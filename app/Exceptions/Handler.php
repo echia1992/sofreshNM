@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -47,4 +48,20 @@ class Handler extends ExceptionHandler
             //
         });
     }
+
+    public function render($request, Throwable $e)
+    {
+        if ($e instanceof ValidationException) {
+            //custom response
+            $response = [
+                'success' => false,
+                'message' => "Validation Error",
+                'error' =>$e->errors()
+            ];
+    
+            return response()->json($response, 422);
+        }
+        return parent::render($request, $e);
+    }
+
 }

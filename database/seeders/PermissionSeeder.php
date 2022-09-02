@@ -26,39 +26,41 @@ class PermissionSeeder extends Seeder
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         // create permissions
-        Permission::create(['name' => 'edit articles']);
-        Permission::create(['name' => 'delete articles']);
-        Permission::create(['name' => 'publish articles']);
-        Permission::create(['name' => 'unpublish articles']);
+        // Permission::create(['name' => 'edit articles']);
+        // Permission::create(['name' => 'delete articles']);
+        // Permission::create(['name' => 'publish articles']);
+        // Permission::create(['name' => 'unpublish articles']);
 
         // create roles and assign existing permissions
-        $role1 = Role::create(['name' => 'writer']);
-        $role1->givePermissionTo('edit articles');
-        $role1->givePermissionTo('delete articles');
+        // $role1 = Role::create(['name' => 'writer']);
+        // $role1->givePermissionTo('edit articles');
+        // $role1->givePermissionTo('delete articles');
 
-        $role2 = Role::create(['name' => 'admin']);
-        $role2->givePermissionTo('publish articles');
-        $role2->givePermissionTo('unpublish articles');
+        $role2 = Role::create(['name' => 'sub-admin']);
+        // $role2->givePermissionTo('publish articles');
+        // $role2->givePermissionTo('unpublish articles');
 
-        $role3 = Role::create(['name' => 'Super-Admin']);
+        $role3 = Role::create(['name' => 'super-admin']);
         // gets all permissions via Gate::before rule; see AuthServiceProvider
 
         // create demo users
-        $user = \App\Models\User::factory()->create([
-            'name' => 'Example User',
-            'email' => 'test@example.com',
-        ]);
-        $user->assignRole($role1);
+        // $user = \App\Models\User::factory()->create([
+        //     'name' => 'Example User',
+        //     'email' => 'test@example.com',
+        // ]);
+        // $user->assignRole($role1);
 
         $user = \App\Models\User::factory()->create([
             'name' => 'Example Admin User',
-            'email' => 'admin@example.com',
+            'email' => 'subadmin@example.com',
+            'password' => 'password'
         ]);
         $user->assignRole($role2);
 
         $user = \App\Models\User::factory()->create([
             'name' => 'Super-Admin User',
             'email' => 'superadmin@example.com',
+            'password' => 'password'
         ]);
         $user->assignRole($role3);
     }

@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Store;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreRequest;
+use App\Http\Resources\StoreResource;
+use App\Models\Store;
+use App\Services\Stores\StoreService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Response;
+
+class StoreController extends Controller
+{
+    public function __construct(StoreService $storeService)
+    {
+        $this->storeService = $storeService;
+    }
+
+    function createStore(StoreRequest $request){
+      $new_store = $this->storeService->createStore($request->validated());
+      return Response::createdResponse("New Store Created", new StoreResource($new_store));
+    }
+
+    function getAllStores(){
+        $all_stores = $this->storeService->getAllStores();
+        return Response::successResponse("Stores Fetched", StoreResource::collection($all_stores));
+    }
+
+    function getSingleStore($slug){
+        $store = $this->storeService->getSingleStore($slug);
+        return Response::successResponse("Store Fetched", new StoreResource($store));
+    }
+}
