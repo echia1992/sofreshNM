@@ -25,11 +25,17 @@ class StoreController extends Controller
 
     function getAllStores(){
         $all_stores = $this->storeService->getAllStores();
+        if($all_stores->isEmpty()){
+            return Response::notFoundResponse("No Stores");
+        }
         return Response::successResponse("Stores Fetched", StoreResource::collection($all_stores));
     }
 
     function getSingleStore($slug){
         $store = $this->storeService->getSingleStore($slug);
-        return Response::successResponse("Store Fetched", new StoreResource($store));
+        if(is_null($store)) {
+            return Response::notFoundResponse("No Store With this Info");
+        }
+        return Response::successResponse("Store Found", new StoreResource($store));
     }
 }

@@ -24,11 +24,12 @@ class ResponseMixin {
         };
     }
 
-    public function errorResponse(){
+    public function notFoundResponse(){
         return function (string $message = "", ?int $status_code = 404){
             return response()->json([
                 "success" => false,
                 "message" => $message,
+                "data" => []
             ], $status_code);
         };
     }
