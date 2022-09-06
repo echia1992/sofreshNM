@@ -20,7 +20,7 @@ class StoreService {
         }
     }
 
-    public function getAllStores(){
+    public function getAllStores(): Store{
         try {
             return $this->store->where('is_active', true) ->orderBy('created_at', 'DESC')->get();
         } catch (\Throwable $th) {
@@ -28,9 +28,19 @@ class StoreService {
         }
     }
 
-    public function getSingleStore($slug){
+    public function getSingleStore($slug): Store{
         try {
-            return $this->store->where('slug', $slug) ->first();
+            return $this->store->where('slug', $slug)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    public function updateStore($slug, $data): Store{
+        try {
+            $store = $this->store->where('slug', $slug)->first();
+            $store->update($data);
+            return $store;
         } catch (\Throwable $th) {
             throw $th;
         }

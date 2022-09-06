@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Store;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRequest;
+use App\Http\Requests\UpdateStoreRequest;
 use App\Http\Resources\StoreResource;
 use App\Models\Store;
 use App\Services\Stores\StoreService;
@@ -37,5 +38,10 @@ class StoreController extends Controller
             return Response::notFoundResponse("No Store With this Info");
         }
         return Response::successResponse("Store Found", new StoreResource($store));
+    }
+
+    function updateStore($slug, UpdateStoreRequest $request){
+        $updated_store = $this->storeService->updateStore($slug, $request->validated());
+        return Response::successResponse("Store Updated", new StoreResource($updated_store));
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\Store\StoreController;
+use App\Http\Controllers\Admin\SubAdmin\SubAdminController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,13 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::post('stores', 'createStore')->name('create.store');
             Route::get('stores', 'getAllStores')->name('get.stores');
             Route::get('stores/{slug}', 'getSingleStore')->name('get.store');
+            Route::put('stores/{slug}', 'updateStore')->name('update.store');
+        });
+        Route::controller(SubAdminController::class)->group(function(){
+            Route::post('sub-admins', 'addSubAdmin')->name('create.sub-admin');
+            Route::get('sub-admins', 'getAllSubAdmins')->name('get.sub-admins');
+            Route::get('sub-admins/{id}', 'getSingleSubAdmin')->name('get.sub-admin');
+            Route::put('sub-admins/{id}', 'updateSubAdmin')->name('update.sub-admin');
         });
     });
 });

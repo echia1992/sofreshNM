@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Constants\Roles;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
@@ -36,11 +37,11 @@ class PermissionSeeder extends Seeder
         // $role1->givePermissionTo('edit articles');
         // $role1->givePermissionTo('delete articles');
 
-        $role2 = Role::create(['name' => 'sub-admin']);
+        $role2 = Role::create(['name' => Roles::SUB_ADMIN]);
         // $role2->givePermissionTo('publish articles');
         // $role2->givePermissionTo('unpublish articles');
 
-        $role3 = Role::create(['name' => 'super-admin']);
+        $role3 = Role::create(['name' => Roles::SUPER_ADMIN]);
         // gets all permissions via Gate::before rule; see AuthServiceProvider
 
         // create demo users
@@ -53,14 +54,16 @@ class PermissionSeeder extends Seeder
         $user = \App\Models\User::factory()->create([
             'name' => 'Example Admin User',
             'email' => 'subadmin@example.com',
-            'password' => 'password'
+            'password' => 'password',
+            "phone_no" => "0000000000"
         ]);
         $user->assignRole($role2);
 
         $user = \App\Models\User::factory()->create([
             'name' => 'Super-Admin User',
             'email' => 'superadmin@example.com',
-            'password' => 'password'
+            'password' => 'password',
+            "phone_no" => "0000000001"
         ]);
         $user->assignRole($role3);
     }

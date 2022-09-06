@@ -31,9 +31,15 @@ class StoreRequest extends FormRequest
             'phone_no' =>['bail', 'required', 'unique:stores,phone_no', 'digits:11'],
             'image_location' => ['bail', 'required'],
             'store_map_url' => ['bail', 'required', 'url'],
-            'sub_admin' => ['bail', 'nullable', 'exists:users,id'],
+            'sub_admin' => ['bail', 'nullable', 'exists:users,id', 'unique:stores,sub_admin'],
             'longitude' => ['bail', 'nullable'],
             'latitude' => ['bail', 'nullable'] 
+        ];
+    }
+
+    function messages(){
+        return [
+            'sub_admin.unique' => "This subadmin has been assigned to a store"
         ];
     }
 }

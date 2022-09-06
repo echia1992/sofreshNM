@@ -20,13 +20,13 @@ return new class extends Migration
             $table->string('email', 256)->unique();
             $table->string('phone_no', 11)->unique();
             $table->string('image_location');
-            $table->string('slug');
+            $table->string('slug')->index();
             $table->string('store_map_url');
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(true)->index();
             $table->unsignedBigInteger('sub_admin')->nullable();
-            $table->foreign('sub_admin')
-            ->references('id')->on('users');
+            $table->foreign('sub_admin')->references('id')->on('users');
             $table->json('meta')->nullable();    
+            $table->timestamp('deleted_at')->nullable();
             $table->timestamps();
         });
     }

@@ -25,6 +25,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone_no',
+        'meta'
     ];
 
     /**
@@ -44,6 +46,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'meta' => "object"    
     ];
 
     protected function password(): Attribute {
@@ -52,8 +55,8 @@ class User extends Authenticatable
         );
     }
 
-    public function stores(){
-        return $this->hasMany(Store::class, 'sub_admin');
+    public function store(){
+        return $this->hasOne(Store::class, 'sub_admin');
     }
 
 }
