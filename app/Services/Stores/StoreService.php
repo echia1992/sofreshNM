@@ -22,7 +22,7 @@ class StoreService {
 
     public function getAllStores(): Store{
         try {
-            return $this->store->where('is_active', true) ->orderBy('created_at', 'DESC')->get();
+            return $this->store->where('is_active', true)->orderBy('created_at', 'DESC')->get();
         } catch (\Throwable $th) {
             throw $th;
         }
