@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\Category\CategoryController;
+use App\Http\Controllers\Admin\Product\ProductController;
 use App\Http\Controllers\Admin\Store\StoreController;
 use App\Http\Controllers\Admin\SubAdmin\SubAdminController;
 use App\Http\Controllers\Auth\LoginController;
@@ -42,5 +43,16 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('categories', 'getAllCategories')->name('all.category');
             Route::get('categories/{slug}', 'getCategory')->name('category');
         });
+
+         // categroies endpoint
+         Route::controller(ProductController::class)->group(function(){
+            Route::post('products', 'addProduct')->name('create.product');
+            Route::get('products', 'getAllProducts')->name('all.product');
+            // Route::get('products/{slug}', 'getCategory')->name('category');
+        });
+    });
+
+    Route::group(['middleware' => ['role:sub-admin'], 'prefix' => 'admin', 'as' => 'admin.'], function(){
+
     });
 });

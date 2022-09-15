@@ -10,6 +10,8 @@ class Category extends Model
 {
     use HasFactory, SlugTrait;
 
+    protected $hidden = ['pivot'];
+    
     protected $fillable = [
         "name",
         "description",
@@ -21,4 +23,8 @@ class Category extends Model
     protected $cast = [
         "meta" => "object"
     ];
+
+    public function products(){
+        return $this->belongsToMany(Product::class, 'category_products')->withTimestamps();
+    }
 }

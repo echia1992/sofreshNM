@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryFormRequest;
 use App\Http\Resources\CategoryResource;
 use App\Services\Category\CategoryService;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
 class CategoryController extends Controller
@@ -18,7 +17,6 @@ class CategoryController extends Controller
     }
 
     function createCategory(CategoryFormRequest $request){
-
        $new_category = $this->categoryService->createCategory($request->validated());
        return Response::createdResponse("Category Created", new CategoryResource($new_category));
     }
