@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Admin\Store;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreRequest;
-use App\Http\Requests\UpdateStoreRequest;
+use App\Http\Requests\Store\StoreRequest;
+use App\Http\Requests\Store\UpdateStoreRequest;
 use App\Http\Resources\StoreResource;
 use App\Models\Store;
 use App\Services\Stores\StoreService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
 
 class StoreController extends Controller
@@ -32,16 +32,12 @@ class StoreController extends Controller
         return Response::successResponse("Stores Fetched", StoreResource::collection($all_stores));
     }
 
-    function getSingleStore($slug){
-        $store = $this->storeService->getSingleStore($slug);
-        if(is_null($store)) {
-            return Response::notFoundResponse("No Store With this Info");
-        }
+    function getSingleStore(Store $store){
         return Response::successResponse("Store Found", new StoreResource($store));
     }
 
-    function updateStore($slug, UpdateStoreRequest $request){
-        $updated_store = $this->storeService->updateStore($slug, $request->validated());
-        return Response::successResponse("Store Updated", new StoreResource($updated_store));
+    function updateStore(UpdateStoreRequest $request, Store $store){
+        $updated_store = $this->storeService->updateStore($store, $request->validated());
+        return Response::successResponse("Store Updated", new StoreResource($store));
     }
 }

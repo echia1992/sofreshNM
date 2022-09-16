@@ -23,8 +23,7 @@ return new class extends Migration
             $table->string('slug')->index();
             $table->string('store_map_url');
             $table->boolean('is_active')->default(true)->index();
-            $table->unsignedBigInteger('sub_admin')->nullable();
-            $table->foreign('sub_admin')->references('id')->on('users');
+            $table->foreignId('sub_admin')->constrained('users');
             $table->json('meta')->nullable();    
             $table->timestamp('deleted_at')->nullable();
             $table->timestamps();

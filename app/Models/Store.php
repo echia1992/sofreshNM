@@ -11,6 +11,8 @@ class Store extends Model
 {
     use HasFactory, SoftDeletes, SlugTrait;
 
+    protected $hidden = ['pivot'];
+
     protected $fillable = [
         "name",
         "email",
@@ -27,5 +29,9 @@ class Store extends Model
 
     public function user(){
         return $this->belongsTo(User::class, 'sub_admin');
+    }
+
+    public function products(){
+        return $this->belongsToMany(Product::class, 'store_product')->withTimestamps();;
     }
 }

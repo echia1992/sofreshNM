@@ -5,6 +5,7 @@ namespace App\Providers;
 // use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,7 @@ class AuthServiceProvider extends ServiceProvider
 
          // Implicitly grant "Super-Admin" role all permission checks using can()
        Gate::before(function ($user, $ability) {
+        Log::info(auth()->user());
             if ($user->hasRole('super-admin')) {
                 return true;
             }

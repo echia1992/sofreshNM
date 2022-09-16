@@ -31,4 +31,8 @@ class Product extends Model
     public function categories(){
         return $this->belongsToMany(Category::class, 'category_products')->withTimestamps();;
     }
+
+    public function stores(){
+        return $this->belongsToMany(Store::class, 'store_product')->withTimestamps();;
+    }
 }

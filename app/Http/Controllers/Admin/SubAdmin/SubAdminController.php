@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Admin\SubAdmin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SubAdminFormRequest;
-use App\Http\Requests\UpdateSubAdminRequest;
+use App\Http\Requests\SubAdmin\SubAdminFormRequest;
+use App\Http\Requests\SubAdmin\UpdateSubAdminRequest;
 use App\Http\Resources\SubAdminResource;
+use App\Models\User;
 use App\Services\SubAdmin\SubAdminService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
@@ -31,12 +32,8 @@ class SubAdminController extends Controller
         return Response::successResponse("SubAdmin fetched", SubAdminResource::collection($sub_admins));
     }
 
-    function getSingleSubAdmin($id){
-        $sub_admin = $this->subAdminService->getSingleSubAdmin($id);
-        if(is_null($sub_admin)) {
-            return Response::notFoundResponse("No Store With this Info");
-        }
-        return Response::successResponse("SubAdmin Found", new SubAdminResource($sub_admin));
+    function getSingleSubAdmin(User $user){
+        return Response::successResponse("SubAdmin Found", new SubAdminResource($user));
     }
 
     function updateSubAdmin($id, UpdateSubAdminRequest $request){

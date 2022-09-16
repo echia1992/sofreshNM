@@ -22,7 +22,8 @@ class ProductResource extends JsonResource
             "price" => $this->price,
             "promo_price" => $this->promo_price,
             "meta" => $this->meta,
-            "categories" => $this->categories
+            "categories" => $this->categories,
+            "stores" => $this->stores
         ];
     }
 }

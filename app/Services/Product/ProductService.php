@@ -17,8 +17,16 @@ class ProductService {
     function addProduct(array $data){
         try {
             DB::transaction(function () use($data, ) {
-                $this->product = $this->product->create($data);
-                return $this->product->categories()->attach($data['category_id']);
+                $this->product = $this->product->updateOrcreate(
+                    ['name' => $data['name']],
+                    [
+                        "image" => $data['image'],
+                        "price" => $data['price'],
+                        "promo_price" => $data['promo_price']
+                    ],
+                );
+                $this->product->categories()->sync($data['category_id']);
+                $this->product->stores()->sync($data['store_id']);
             });
             return $this->product;
         } catch (\Throwable $th) {
@@ -34,4 +42,14 @@ class ProductService {
             throw $th;
         }
     }
+
+    function updateProduct($product, $data){
+        try {
+            return $product->update($data);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+
 }

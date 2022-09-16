@@ -2,7 +2,9 @@
 
 namespace App\Exceptions;
 
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -48,6 +50,7 @@ class Handler extends ExceptionHandler
             //
         });
     }
+    
 
     public function render($request, Throwable $e)
     {
@@ -60,6 +63,19 @@ class Handler extends ExceptionHandler
             ];
     
             return response()->json($response, 422);
+        }
+
+       
+        if ($e instanceof ModelNotFoundException) {
+            $model_name = class_basename($e->getModel());
+            //custom response
+            $response = [
+                'success' => false,
+                'message' => "$model_name not found",
+                'data' => []
+            ];
+    
+            return response()->json($response, 404);
         }
         return parent::render($request, $e);
     }

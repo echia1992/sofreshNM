@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Store;
 
+use App\Models\Store;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class UpdateStoreRequest extends FormRequest
@@ -26,6 +28,7 @@ class UpdateStoreRequest extends FormRequest
      */
     public function rules(Request $request)
     {
+        Log::info($this->store);
         return [
             'name' =>['bail', 'required', Rule::unique('users')->ignore($request->input('name')), 'max:256'],
             'email' =>['bail', 'required', 'email', Rule::unique('users')->ignore($request->input('email')), 'max:256'],

@@ -22,7 +22,9 @@ class StoreResource extends JsonResource
             "phone_no" => $this->phone_no,
             "image_location" => $this->image_location,
             "store_map_url" => $this->store_map_url,
-            "sub_admin" => $this->whenLoaded($this->user->name ?? 'not assigned to sub admin') 
+            "sub_admin" => $this->whenLoaded($this->user->name ?? 'not assigned to sub admin'),
+            "products" => $this->whenLoaded('products', fn() => ProductResource::collection($this->products)),
+            "products" => $this->products
         ];
     }
 }

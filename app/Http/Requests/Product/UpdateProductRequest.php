@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Product;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class CategoryFormRequest extends FormRequest
+class UpdateProductRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
     /**
@@ -25,8 +25,12 @@ class CategoryFormRequest extends FormRequest
     public function rules()
     {
         return [
-            "name" => ['bail', 'required','unique:categories,name'],
-            'description' => ['bail', 'required']
+            "name" => ['bail', 'required'],
+            "image" => ['bail', 'required', 'string'],
+            "category_id" => ["bail", 'required', "exists:categories,id"],
+            "store_id" => ["bail", 'required', "exists:stores,id"],
+            "price" => ['bail', 'required', 'numeric'],
+            "promo_price" => ["bail", "nullable", "numeric"] 
         ];
     }
 }

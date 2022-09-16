@@ -26,7 +26,7 @@ class SubAdminService {
         }
     }
 
-    function getAllSubAdmins(?bool $status = false): User{
+    function getAllSubAdmins(?bool $status = false){
         try {
             $query = $this->user->query();
             if(is_null($status)){
@@ -38,19 +38,9 @@ class SubAdminService {
         }
     }
 
-    public function getSubAdmin($id): User{
+    public function updateSubAdmin($user, $data): User{
         try {
-            return $this->user->where('slug', $id)->first();
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
-
-    public function updateSubAdmin($id, $data): User{
-        try {
-            $sub_admin = $this->user->where('id', $id)->first();
-            $sub_admin->update($data);
-            return $sub_admin;
+            return $user->update($data);
         } catch (\Throwable $th) {
             throw $th;
         }

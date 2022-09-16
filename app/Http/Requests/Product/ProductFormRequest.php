@@ -26,10 +26,21 @@ class ProductFormRequest extends FormRequest
     {
         return [
             "name" => ['bail', 'required'],
-            "image" => ['bail', 'string'],
-            "category_id" => ["bail", "exists:categories,id"],
-            "price" => ['bail', 'numeric'],
+            "image" => ['bail', 'required', 'string'],
+            "category_id" => ["bail", 'required', "exists:categories,id"],
+            "store_id" => ["bail", 'required', "exists:stores,id"],
+            "price" => ['bail', 'required', 'numeric'],
             "promo_price" => ["bail", "nullable", "numeric"] 
+        ];
+    }
+    
+    function messages()
+    {
+        return [
+            'category_id.required' => 'A product needs to belong to a category',
+            'category.exists' => 'The selected category does not exists',
+            'store_id.required' => 'A product needs to belong to a store',
+            'store_id.exists' => 'The selected store does not exists'
         ];
     }
 }

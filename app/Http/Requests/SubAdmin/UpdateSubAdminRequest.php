@@ -1,11 +1,14 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\SubAdmin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
-class SubAdminFormRequest extends FormRequest
+class UpdateSubAdminRequest extends FormRequest
 {
+
     protected $stopOnFirstFailure = true;
     /**
      * Determine if the user is authorized to make this request.
@@ -22,12 +25,12 @@ class SubAdminFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(Request $request)
     {
         return [
             "name" => ['bail', 'required', 'string', 'max:256'],
-            "email" => ['bail', 'required', 'email', 'unique:users'],
-            "phone_no" => ['bail', 'required', 'digits:11', 'unique:users']
+            "email" => ['bail', 'required', 'email', Rule::unique('users')->ignore($request->input('email'))],
+            "phone_no" => ['bail', 'required', 'digits:11', Rule::unique('users')->ignore($request->input('phone_no'))]
         ];
     }
 }

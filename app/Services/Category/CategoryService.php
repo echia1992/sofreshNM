@@ -29,9 +29,19 @@ class CategoryService {
         }
     }
 
-    function getCategory($slug) {
+    function getCategory($slug): Category {
         try {
             return $this->category->where('slug', $slug)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function updateCategory(string $slug, array $data): Category {
+        try {
+            $category = $this->category->where('slug', $slug)->first();
+            $category->update($data);
+            return $category;
         } catch (\Throwable $th) {
             throw $th;
         }
