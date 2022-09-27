@@ -30,7 +30,7 @@ class UpdateProductRequest extends FormRequest
             "category_id" => ["bail", 'required', "exists:categories,id"],
             "store_id" => ["bail", 'required', "exists:stores,id"],
             "price" => ['bail', 'required', 'numeric'],
-            "promo_price" => ["bail", "nullable", "numeric"] 
+            "discount" => ["bail", "nullable", "numeric"] 
         ];
     }
 }

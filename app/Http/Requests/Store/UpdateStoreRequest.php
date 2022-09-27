@@ -28,14 +28,13 @@ class UpdateStoreRequest extends FormRequest
      */
     public function rules(Request $request)
     {
-        Log::info($this->store);
         return [
-            'name' =>['bail', 'required', Rule::unique('users')->ignore($request->input('name')), 'max:256'],
-            'email' =>['bail', 'required', 'email', Rule::unique('users')->ignore($request->input('email')), 'max:256'],
-            'phone_no' =>['bail', 'required', Rule::unique('users')->ignore($request->input('phone_no')), 'digits:11'],
-            'image_location' => ['bail', 'required'],
+            'name' =>['bail', 'required', Rule::unique('stores')->ignore($this->store->id), 'max:256'],
+            'email' =>['bail', 'required', 'email', Rule::unique('stores')->ignore($this->store->id), 'max:256'],
+            'phone_no' =>['bail', 'required', Rule::unique('stores')->ignore($this->store->id), 'digits:11'],
+            'image' => ['bail', 'required'],
             'store_map_url' => ['bail', 'required', 'url'],
-            'sub_admin' => ['bail', 'nullable', 'exists:users,id', Rule::unique('stores')->ignore($request->input('sub_admin'))],
+            'sub_admin' => ['bail', 'nullable', 'exists:users,id', Rule::unique('stores')->ignore($this->store->id)],
             'longitude' => ['bail', 'nullable'],
             'latitude' => ['bail', 'nullable'] 
         ];

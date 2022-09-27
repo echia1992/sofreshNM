@@ -29,8 +29,8 @@ class UpdateSubAdminRequest extends FormRequest
     {
         return [
             "name" => ['bail', 'required', 'string', 'max:256'],
-            "email" => ['bail', 'required', 'email', Rule::unique('users')->ignore($request->input('email'))],
-            "phone_no" => ['bail', 'required', 'digits:11', Rule::unique('users')->ignore($request->input('phone_no'))]
+            "email" => ['bail', 'required', 'email', Rule::unique('users')->ignore($this->user->id)],
+            "phone_no" => ['bail', 'required', 'digits:11', Rule::unique('users')->ignore($this->user->id)]
         ];
     }
 }

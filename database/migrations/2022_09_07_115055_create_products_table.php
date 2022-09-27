@@ -21,7 +21,8 @@ return new class extends Migration
             $table->string('image');
             $table->boolean('is_active')->default(true);
             $table->decimal('price', 10, 2);
-            $table->decimal('promo_price', 10, 2)->nullable();
+            $table->decimal('discount', 10, 2)->nullable();
+            $table->foreignId('created_by')->constrained('users');
             $table->json("meta")->nullable();
             $table->timestamp('deleted_at')->nullable();
             $table->timestamps();

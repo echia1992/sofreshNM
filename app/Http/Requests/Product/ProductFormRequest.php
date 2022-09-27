@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Product;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ProductFormRequest extends FormRequest
 {
@@ -22,15 +24,20 @@ class ProductFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(Request $request)
     {
         return [
-            "name" => ['bail', 'required'],
+            "name" => ['bail', Rule::unique('products')->ignore($request->input('name'), 'name'), 'required'],
             "image" => ['bail', 'required', 'string'],
-            "category_id" => ["bail", 'required', "exists:categories,id"],
-            "store_id" => ["bail", 'required', "exists:stores,id"],
+            "category_id" => ["bail", 'nullable', "exists:categories,id"],
+            "store_id" => ["bail", 'nullable', "exists:stores,id"],
             "price" => ['bail', 'required', 'numeric'],
-            "promo_price" => ["bail", "nullable", "numeric"] 
+            "discount" => ["bail", "nullable", "numeric"],
+            "is_active" => [
+                'bail', 
+                'nullable', 
+                Rule::in([true, false])
+            ]
         ];
     }
     

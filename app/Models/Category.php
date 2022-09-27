@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\PaginateCollection;
 use App\Traits\SlugTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Category extends Model
 {
-    use HasFactory, SlugTrait;
+    use HasFactory, SlugTrait, PaginateCollection;
 
     protected $hidden = ['pivot'];
     
@@ -25,6 +26,9 @@ class Category extends Model
     ];
 
     public function products(){
-        return $this->belongsToMany(Product::class, 'category_products')->withTimestamps();
+        return $this->belongsToMany(Product::class, 'category_product')->withTimestamps();
     }
+
+
+
 }

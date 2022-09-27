@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Services\Admin;
+
+use App\Models\Store;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+
+class StoreService {
+
+    public function __construct(Store $store, Request $request)
+    {
+        $this->store = $store;
+        $this->request = $request;
+    }
+
+    public function createStore(array $data): Store{
+        try {
+            $store  = $this->store->create($data);
+            return $store;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function getAllStores(){
+        try {
+            return $this->store->paginateData($this->request);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    public function updateStore($store, $data): Store {
+        try {
+            $store->update($data);
+            return $store;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+}

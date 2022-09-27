@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Mixins\ResponseMixin;
+use App\Scopes\PaginateScope;
+use Illuminate\Http\Request;
 use Illuminate\Routing\ResponseFactory;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        
     }
 
     /**

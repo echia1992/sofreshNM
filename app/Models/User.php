@@ -4,18 +4,20 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Traits\PaginateCollection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Http\Request;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable, HasRoles;
+    use HasApiTokens, HasFactory, Notifiable, PaginateCollection;
     
-
     /**
      * The attributes that are mass assignable.
      *
@@ -26,7 +28,8 @@ class User extends Authenticatable
         'email',
         'password',
         'phone_no',
-        'meta'
+        'meta',
+        'role'
     ];
 
     /**
@@ -46,7 +49,8 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'meta' => "object"    
+        'meta' => "object",
+        "is_active" => 'boolean' 
     ];
 
     protected function password(): Attribute {
@@ -58,5 +62,12 @@ class User extends Authenticatable
     public function store(){
         return $this->hasOne(Store::class, 'sub_admin');
     }
+
+    function hasRole(string $role): bool
+    {
+        return $this->user->role = $role;
+    }
+
+
 
 }

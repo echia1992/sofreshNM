@@ -30,9 +30,12 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->routes(function () {
-            Route::middleware('api')
+
+            foreach(array_diff(scandir(base_path('routes/apis')), array('..', '.')) as $routeFile){
+                Route::middleware('api')
                 ->prefix('api/v1/')
-                ->group(base_path('routes/api.php'));
+                ->group(base_path("routes/apis/$routeFile"));
+            }
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));

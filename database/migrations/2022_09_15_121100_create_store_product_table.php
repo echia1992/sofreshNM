@@ -2,6 +2,7 @@
 
 use App\Models\Product;
 use App\Models\Store;
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -19,6 +20,11 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(Store::class)->constrained();
             $table->foreignIdFor(Product::class)->constrained();
+            $table->boolean('is_active')->default(true);
+            $table->decimal('price', 8, 2);
+            $table->decimal('discount', 8, 2)->nullable();
+            $table->boolean('free_delivery')->default(false);
+            $table->foreignId('assigned_by')->constrained('users');
             $table->timestamps();
         });
     }

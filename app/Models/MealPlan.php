@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Models;
+
+use App\Traits\PaginateCollection;
+use App\Traits\SlugTrait;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class MealPlan extends Model
+{
+    use HasFactory, SlugTrait, PaginateCollection;
+
+    protected $fillable = [
+        'name',
+        'description',
+        'price',
+        'slug',
+        'is_active'
+    ];
+
+    protected $casts = [
+        'meta' => 'object'
+    ];
+
+
+
+    public function products(){
+        return $this->belongsToMany(Product::class, 'mealplan_product')->withTimestamps();;
+    }
+
+    public function stores(){
+        return $this->belongsToMany(Store::class, 'store_mealplan')
+                ->withPivot('is_active', 'assigned_by')
+                ->withTimestamps();
+    }
+}

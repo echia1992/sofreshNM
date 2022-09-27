@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Store;
 
+use App\Rules\CheckSubAdmin;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreRequest extends FormRequest
@@ -29,9 +30,9 @@ class StoreRequest extends FormRequest
             'name' =>['bail', 'required', 'unique:stores,name', 'max:256'],
             'email' =>['bail', 'required', 'email', 'unique:stores,email', 'max:256'],
             'phone_no' =>['bail', 'required', 'unique:stores,phone_no', 'digits:11'],
-            'image_location' => ['bail', 'required'],
+            'image' => ['bail', 'required'],
             'store_map_url' => ['bail', 'required', 'url'],
-            'sub_admin' => ['bail', 'nullable', 'exists:users,id', 'unique:stores,sub_admin'],
+            'sub_admin' => ['bail', 'nullable', 'exists:users,id', new CheckSubAdmin, 'unique:stores,sub_admin'],
             'longitude' => ['bail', 'nullable'],
             'latitude' => ['bail', 'nullable'] 
         ];

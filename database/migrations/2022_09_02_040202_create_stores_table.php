@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name', 256)->unique();
             $table->string('email', 256)->unique();
             $table->string('phone_no', 11)->unique();
-            $table->string('image_location');
+            $table->string('image');
             $table->string('slug')->index();
             $table->string('store_map_url');
             $table->boolean('is_active')->default(true)->index();
