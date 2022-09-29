@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Resources;
+namespace App\Http\Resources\Admin;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class GenericNamedResource extends JsonResource
+class GenericPivotResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -16,8 +16,9 @@ class GenericNamedResource extends JsonResource
     {
         return [
             "id" => $this->id,
+            "pivot_id" => $this->pivot->id,
             "name" => $this->when($this->name, $this->name),
-            "is_active" => $this->is_active,
+            "is_active" => $this->when($this->pivot->is_active, $this->pivot->is_active),
             "product" => $this->when($this->product, $this->product),
             "store" => $this->when($this->store, $this->store),
             "discount" => $this->when($this->pivot->discount, $this->pivot->discount),

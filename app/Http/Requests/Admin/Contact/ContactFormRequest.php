@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\SubAdmin;
+namespace App\Http\Requests\Admin\Contact;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class SubAdminFormRequest extends FormRequest
+class ContactFormRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
     /**
@@ -25,9 +25,12 @@ class SubAdminFormRequest extends FormRequest
     public function rules()
     {
         return [
-            "name" => ['bail', 'required', 'string', 'max:256'],
-            "email" => ['bail', 'required', 'email', 'unique:users'],
-            "phone_no" => ['bail', 'required', 'digits:11', 'unique:users']
+            'social_media_address' => ['bail', 'required'],
+            'main_address' => ['bail', 'required'],
+            'main_phone' => ['bail', 'required'],
+            'contact_us_email_address' => ['bail', 'required', 'email:filter'],
+            'inquiry_email_address' => ['bail', 'required', 'email:filter'],
+            "is_active" => ['bail', 'required']
         ];
     }
 }

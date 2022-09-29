@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Store;
+namespace App\Http\Requests\Admin\Store;
 
 use App\Rules\CheckSubAdmin;
 use Illuminate\Foundation\Http\FormRequest;

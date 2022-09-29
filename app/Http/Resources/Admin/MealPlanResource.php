@@ -17,14 +17,18 @@ class MealPlanResource extends JsonResource
     {
         return [
             "id" => $this->id,
-            "name" => $this->names,
+            "name" => $this->name,
             "description" => $this->description,
             "slug" => $this->slug,
             "price" => $this->price,
             "is_active" => $this->is_active,
             "meta" => $this->meta,
-            "products" => $this->products,
-            "stores" => $this->whenLoaded('stores', fn() => StoreResource::collection($this->store)),
+            "no_of_products" => $this->products->count(),
+            "no_of_stores" => $this->whenLoaded("stores", $this->stores->count()),
+            "products" => $this->whenLoaded("products", fn() => GenericPivotResource::collection($this->products)),
+            "stores" => $this->stores->map(function($store){
+                return ["store_name" => $store->name];
+            }),
         ];
     }
 }

@@ -23,9 +23,13 @@ class StoreResource extends JsonResource
             "image" => $this->image,
             "is_active" => $this->is_active,
             "store_map_url" => $this->store_map_url,
-            "sub_admin" => $this->whenLoaded($this->user->name ?? 'not assigned to sub admin'),
-            "products" => $this->whenLoaded('products', fn() => ProductResource::collection($this->products)),
-            "mealplans" => $this->whenLoaded('mealplans', fn() => MealPlanResource::collection($this->mealPlans))
+            "sub_admin" => $this->whenLoaded('user', fn() => $this->user->name),
+            "no_of_products" => $this->whenLoaded("products", fn() => $this->products->count()),
+            "no_of_meal_plans" => $this->whenLoaded("mealPlans", $this->mealPlans->count()),
+            "products" => $this->when(!$request->route()->named('admin.all.stores'), 
+                            $this->whenLoaded('products', fn() => GenericPivotResource::collection($this->products))),
+            "mealplans" => $this->when(!$request->route()->named('admin.all.stores'), 
+                            $this->whenLoaded('mealPlans', fn() => MealPlanResource::collection($this->mealPlans)))
         ];
     }
 }

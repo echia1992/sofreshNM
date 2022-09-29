@@ -2,6 +2,7 @@
 
 namespace App\Services\Admin;
 
+use App\Models\Contact;
 use App\Models\Slider;
 use App\Models\Sticker;
 use Illuminate\Support\Arr;
@@ -10,11 +11,13 @@ class SettingService {
 
     function __construct(
         Slider $slider,
-        Sticker $sticker
+        Sticker $sticker,
+        Contact $contact
     )
     {
         $this->slider = $slider;
         $this->sticker = $sticker;
+        $this->contact = $contact;
     }
 
     function addSticker($data){
@@ -34,6 +37,25 @@ class SettingService {
                 ["name" => $data['name']],
                Arr::except($data, $data['name'])
             );
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function addWebsiteContact($data){
+        try {
+            return $this->contact->updateOrCreate(
+                ["is_active" => $data['is_active']],
+                Arr::except($data, $data['is_active'])
+            );
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function getWebsiteContact(){
+        try {
+            return $this->contact->first();
         } catch (\Throwable $th) {
             throw $th;
         }

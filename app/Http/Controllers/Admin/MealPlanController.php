@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MealPlan\MealPlanFormRequest;
+use App\Http\Resources\Admin\GenericPivotResource;
 use App\Http\Resources\Admin\MealPlanResource;
 use App\Models\MealPlan;
 use App\Services\Admin\MealPlanService;
@@ -36,6 +37,6 @@ class MealPlanController extends Controller
             "store_id" => ['bail', 'required', 'exists:stores,id']
         ]);
         $updated_meal_plan = $this->mealPlanService->updateMealPlanToStore($mealPlan, $data);
-        return Response::successResponse("MealPlan Updated To Store", MealPlanResource::collection($updated_meal_plan));
+        return Response::successResponse("MealPlan Updated To Store", GenericPivotResource::collection($updated_meal_plan));
     }
 }

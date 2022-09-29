@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Slider;
+namespace App\Http\Requests\Admin\Slider;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Slider\SliderFormRequest;
-use App\Http\Requests\Sticker\AddStickerRequest;
+use App\Http\Requests\Admin\Contact\ContactFormRequest;
+use App\Http\Requests\Admin\Slider\SliderFormRequest;
+use App\Http\Requests\Admin\Sticker\AddStickerRequest;
+use App\Http\Resources\Admin\ContactResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Models\Slider;
@@ -44,6 +46,16 @@ class SettingController extends Controller
 
     function getSlider(Slider $slider){
         return new SliderResource($slider);
+    }
+
+    function addWebsiteContact(ContactFormRequest $request) {
+        $add_web_contact = $this->settingService->addWebsiteContact($request->validated());
+        return Response::createdResponse("Contact Data Addedd", new ContactResource($add_web_contact));
+    }
+
+    function getWebsiteContact(){
+        $get_web_contact = $this->settingService->getWebsiteContact();
+        return new ContactResource($get_web_contact);
     }
 
     

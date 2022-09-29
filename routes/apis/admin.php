@@ -32,8 +32,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('', 'getAllStores')->name('all.stores');
             Route::get('{store}', 'getSingleStore')->name('get.store');
             Route::put('{store}', 'updateStore')->name('update.store');
-            Route::get('{store}/products', 'getProductStore')->name('product.store');
-            Route::get('{store}/mealplans', 'getMealPlanStore')->name('mealplan.store');
+            Route::get('{store}/products', 'getStoreProduct')->name('store.product');
+            Route::get('{store}/mealplans', 'getStoreMealPlan')->name('store.meal_plan');
         });
         // subadmin endpoint
         Route::prefix('subadmins')->controller(SubAdminController::class)->group(function(){
@@ -73,6 +73,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::post('sliders', 'addSlider')->name('create.slider');
             Route::get('sliders', 'allSliders')->name('all.slider');
             Route::get('sliders/{slider}', 'getSlider')->name('get.slider');
+            Route::post('web-contact', 'addWebsiteContact')->name('web-contact');
+            Route::get('web-contact', 'getWebsiteContact')->name('get.web-contact');
 
         });
 

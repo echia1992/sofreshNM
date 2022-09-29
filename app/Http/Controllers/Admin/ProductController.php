@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Product\ProductFormRequest;
 use App\Http\Requests\Product\AddProductToStoreRequest;
+use App\Http\Resources\Admin\GenericPivotResource;
 use App\Http\Resources\Admin\ProductResource;
 use App\Models\Product;
 use App\Models\Store;
@@ -39,7 +40,7 @@ class ProductController extends Controller
 
     function updateProductToStore(Product $product, AddProductToStoreRequest $request){
         $updated_store = $this->productService->updateProductToStore($product, $request->validated());
-        return Response::successResponse("Product Updated To Store", ProductResource::collection($updated_store));
+        return Response::successResponse("Product Updated To Store", GenericPivotResource::collection($updated_store));
     }
 
 

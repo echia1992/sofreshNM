@@ -24,14 +24,15 @@ class MealPlan extends Model
     ];
 
 
-
     public function products(){
-        return $this->belongsToMany(Product::class, 'mealplan_product')->withTimestamps();;
+        return $this->belongsToMany(Product::class, 'mealplan_product')
+                    ->withPivot(['id'])
+                    ->withTimestamps();;
     }
 
     public function stores(){
         return $this->belongsToMany(Store::class, 'store_mealplan')
-                ->withPivot('is_active', 'assigned_by')
+                ->withPivot(['id', 'is_active', 'assigned_by'])
                 ->withTimestamps();
     }
 }

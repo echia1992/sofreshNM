@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Sticker;
+namespace App\Http\Requests\Admin\Sticker;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;

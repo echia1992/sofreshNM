@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Store;
+namespace App\Http\Requests\Admin\Store;
 
 use App\Models\Store;
 use Illuminate\Foundation\Http\FormRequest;

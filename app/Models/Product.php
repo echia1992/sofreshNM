@@ -40,8 +40,9 @@ class Product extends Model
 
     public function stores(){
         return $this->belongsToMany(Store::class, 'store_product')
-                    ->withPivot('is_active', 'assigned_by')
-                    ->withTimestamps();
+                     ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
+                     ->withTimestamps()
+                     ->orderBy('created_at', 'desc');
     }
 
 }

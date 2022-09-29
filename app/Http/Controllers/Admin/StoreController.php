@@ -3,18 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Store\AddProductToStoreRequest;
-use App\Http\Requests\Store\StoreRequest;
-use App\Http\Requests\Store\UpdateStoreRequest;
+use App\Http\Requests\Admin\Store\StoreRequest;
+use App\Http\Requests\Admin\Store\UpdateStoreRequest;
+use App\Http\Resources\Admin\GenericPivotResource;
+use App\Http\Resources\Admin\MealPlanResource;
+use App\Http\Resources\Admin\ProductResource;
 use App\Http\Resources\Admin\StoreResource;
-use App\Models\MealPlan;
-use App\Models\Product;
 use App\Models\Store;
 use App\Services\Admin\StoreService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
-use Illuminate\Validation\Rule;
 
 class StoreController extends Controller
 {
@@ -42,12 +39,12 @@ class StoreController extends Controller
         return Response::successResponse("Store Updated", new StoreResource($updated_store));
     }
 
-    function getProductStore(Store $store){
-        return $store->getActiveProducts;
+    function getStoreProduct(Store $store){
+        return GenericPivotResource::collection($store->getActiveProducts);
     }
     
-    function getMealPlanStore(Store $store){
-        return $store->getActiveMealPlans;
+    function getStoreMealPlan(Store $store){
+        return GenericPivotResource::collection($store->getActiveMealPlans);
     }
 
 }

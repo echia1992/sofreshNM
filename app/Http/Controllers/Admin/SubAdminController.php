@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SubAdmin\SubAdminFormRequest;
-use App\Http\Requests\SubAdmin\UpdateSubAdminRequest;
+use App\Http\Requests\Admin\SubAdmin\SubAdminFormRequest;
+use App\Http\Requests\Admin\SubAdmin\UpdateSubAdminRequest;
 use App\Http\Resources\Admin\SubAdminResource;
 use App\Models\User;
 use App\Services\Admin\SubAdminService;

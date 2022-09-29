@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Admin;
 
+use App\Http\Resources\CategoryResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
 
@@ -24,8 +25,13 @@ class ProductResource extends JsonResource
             "discount" => $this->discount,
             "is_active" => $this->is_active,
             "meta" => $this->meta,
-            "categories" => $this->whenLoaded('categories', fn() => StoreResource::collection($this->categories)),
-            "stores" => $this->whenLoaded('stores', fn() => StoreResource::collection($this->store)),
+            "no_of_stores" => $this->whenLoaded('stores', fn() => $this->stores->count()),
+            "categories" => $this->whenLoaded('categories', fn() => CategoryResource::collection($this->categories)),
+            "stores" => $this->when($request->route()->named('admin.product.store'), $this->stores->map(function($store){
+                return [
+                    "store_name" => $store->name
+                ];
+            })),
         ];
     }
 }
