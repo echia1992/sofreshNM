@@ -35,28 +35,28 @@ class Store extends Model
 
     public function products(){
         return $this->belongsToMany(Product::class, 'store_product')
-                        ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
-                        ->withTimestamps()
-                        ->orderBy('created_at', 'desc');
+                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
+                ->withTimestamps()
+                ->orderBy('created_at', 'desc');
     }
 
     function getActiveProducts(){
         return $this->belongsToMany(Product::class, 'store_product')
-            ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
+                ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
                 ->withPivot(['id', 'price', 'discount', 'assigned_by']);
     }
 
     public function mealPlans(){
         return $this->belongsToMany(MealPlan::class, 'store_mealplan')
-                        ->withPivot(['id','is_active', 'assigned_by'])
-                        ->withTimestamps()
+                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
+                ->withTimestamps()
                         ->orderBy('created_at', 'desc');
     }
 
     function getActiveMealPlans(){
         return $this->belongsToMany(MealPlan::class, 'store_mealplan')
             ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-                ->withPivot(['id', 'is_active', 'assigned_by']);
+            ->withPivot(['id', 'is_active', 'assigned_by']);
     }
 
 }

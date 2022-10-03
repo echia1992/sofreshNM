@@ -16,11 +16,12 @@ class MealPlanResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name' => $this->name,
-            "description" => $this->description,
+            'product_name' => $this->name,
             "slug" => $this->slug,
-            "price" => $this->price,
-            "is_active" => $this->pivot->is_active
+            "price" => $this->pivot->price,
+            "is_active" => $this->pivot->is_active,
+            "discount" => $this->pivot->discount,
+            "free_delivery" => $this->pivot->free_delivery
         ];
     }
 }

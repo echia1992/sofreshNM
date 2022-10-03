@@ -19,7 +19,6 @@ class StoreSeeder extends Seeder
     public function run()
     {
         $stores = Store::factory()
-                        ->count(1)
                         ->forUser([
                             'email' => 'subadmin@example.com',
                         ])

@@ -22,7 +22,7 @@ class UserFactory extends Factory
             'name' => 'User 2',
             'email' => fake()->email(),
             'phone_no' => fake()->phoneNumber(),
-            'role' => Constants::USER,
+            'role' => Constants::SUB_ADMIN,
             'is_active' => true,
             'password' => 'password'
         ];

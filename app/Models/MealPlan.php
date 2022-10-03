@@ -34,7 +34,7 @@ class MealPlan extends Model
 
     public function stores(){
         return $this->belongsToMany(Store::class, 'store_mealplan')
-                ->withPivot(['id', 'is_active', 'assigned_by'])
+                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
                 ->withTimestamps();
     }
 
