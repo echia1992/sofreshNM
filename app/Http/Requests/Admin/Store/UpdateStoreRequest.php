@@ -30,7 +30,7 @@ class UpdateStoreRequest extends FormRequest
     {
         return [
             'name' =>['bail', 'required', Rule::unique('stores')->ignore($this->store->id), 'max:256'],
-            'email' =>['bail', 'required', 'email', Rule::unique('stores')->ignore($this->store->id), 'max:256'],
+            'email' =>['bail', 'required', 'email:filter', Rule::unique('stores')->ignore($this->store->id), 'max:256'],
             'phone_no' =>['bail', 'required', Rule::unique('stores')->ignore($this->store->id), 'digits:11'],
             'image' => ['bail', 'required'],
             'store_map_url' => ['bail', 'required', 'url'],

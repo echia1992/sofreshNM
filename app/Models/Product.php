@@ -26,8 +26,9 @@ class Product extends Model
         "created_by"
     ];
 
-    protected $cast = [
-        "meta" => "object"
+    protected $casts = [
+        "meta" => "object",
+        "image" => "array"
     ];
 
     public function categories(){
@@ -43,6 +44,10 @@ class Product extends Model
                      ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
                      ->withTimestamps()
                      ->orderBy('created_at', 'desc');
+    }
+
+    function user(){
+        return $this->belongsTo(User::class, 'created_by');
     }
 
 }

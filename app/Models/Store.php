@@ -25,7 +25,7 @@ class Store extends Model
         "phone_no"
     ];
 
-    protected $cast = [
+    protected $casts = [
         'meta' => 'object'
     ];
 

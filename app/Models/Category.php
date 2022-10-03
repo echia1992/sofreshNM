@@ -21,7 +21,7 @@ class Category extends Model
         "meta"
     ];
 
-    protected $cast = [
+    protected $casts = [
         "meta" => "object"
     ];
 

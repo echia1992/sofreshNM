@@ -31,6 +31,7 @@ class MealPlanFormRequest extends FormRequest
             "name" => ['bail','required', Rule::unique('meal_plans')->ignore($request->input('name'), 'name')],
             "description" => ['bail', 'required'],
             "price" => ['bail', 'required'],
+            "image" => ['bail', 'array'],
             "status" => ['bail', 'nullable', 'boolean'],
             "products_id" => ['bail', 'required', 'array', 'exists:products,id']
         ];
@@ -40,7 +41,7 @@ class MealPlanFormRequest extends FormRequest
     function messages()
     {
         return [
-            'product_ids.exists' => "One of the product ids is invalid"
+            'products_id.exists' => "One of the  selected products does not exists"
         ];
     }
 }

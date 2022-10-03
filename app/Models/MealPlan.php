@@ -16,11 +16,13 @@ class MealPlan extends Model
         'description',
         'price',
         'slug',
-        'is_active'
+        'is_active',
+        'image'
     ];
 
     protected $casts = [
-        'meta' => 'object'
+        'meta' => 'object',
+        'image' => 'array'
     ];
 
 
@@ -35,4 +37,5 @@ class MealPlan extends Model
                 ->withPivot(['id', 'is_active', 'assigned_by'])
                 ->withTimestamps();
     }
+
 }

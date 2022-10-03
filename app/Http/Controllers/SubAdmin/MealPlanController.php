@@ -7,7 +7,6 @@ use App\Http\Resources\SubAdmin\MealPlanResource;
 use App\Models\MealPlan;
 use App\Services\SubAdmin\MealPlanService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 class MealPlanController extends Controller

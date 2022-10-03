@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Services\BaseService\BaseService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class ProductService extends BaseService {
@@ -22,7 +23,10 @@ class ProductService extends BaseService {
             DB::transaction(function () use($data) {
                 $this->product = $this->product->updateOrcreate(
                     ['name' => $data['name']],
-                    Arr::except($data, $data['name'])
+                    array_merge(
+                        Arr::except($data, $data['name']),
+                        ["created_by" => Auth::id()]
+                    )
                 );
                 $this->product->categories()->sync($data['category_id']);
                 $this->request->whenFilled('store_id', function ($input) use($data) {
@@ -31,7 +35,7 @@ class ProductService extends BaseService {
                             "is_active" => $data['is_active'] ?? true,
                             "price" => $data['price'],
                             "discount" => $data['discount'],
-                            "assigned_by" => auth()->user()->id
+                            "assigned_by" => Auth::id()
                         ]
                     ]);
                 });

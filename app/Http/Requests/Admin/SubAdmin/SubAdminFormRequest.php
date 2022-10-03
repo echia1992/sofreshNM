@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin\SubAdmin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SubAdminFormRequest extends FormRequest
 {
@@ -26,8 +27,9 @@ class SubAdminFormRequest extends FormRequest
     {
         return [
             "name" => ['bail', 'required', 'string', 'max:256'],
-            "email" => ['bail', 'required', 'email', 'unique:users'],
-            "phone_no" => ['bail', 'required', 'digits:11', 'unique:users']
+            "email" => ['bail', 'required', 'email:filter', 'unique:users'],
+            "phone_no" => ['bail', 'required', 'digits:11', 'unique:users'],
+            "is_active" => ['bail', 'nullable', Rule::in([true, false])]
         ];
     }
 }

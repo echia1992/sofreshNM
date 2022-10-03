@@ -39,7 +39,10 @@ class ProductController extends Controller
     }
 
     function updateProductToStore(Product $product, AddProductToStoreRequest $request){
-        $updated_store = $this->productService->updateProductToStore($product, $request->validated());
+        $updated_store = $this->productService->updateProductToStore(
+            $product, 
+            $request->validated()
+        );
         return Response::successResponse("Product Updated To Store", GenericPivotResource::collection($updated_store));
     }
 

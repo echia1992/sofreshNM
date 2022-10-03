@@ -28,7 +28,7 @@ class StoreRequest extends FormRequest
 
         return [
             'name' =>['bail', 'required', 'unique:stores,name', 'max:256'],
-            'email' =>['bail', 'required', 'email', 'unique:stores,email', 'max:256'],
+            'email' =>['bail', 'required', 'email:filter', 'unique:stores,email', 'max:256'],
             'phone_no' =>['bail', 'required', 'unique:stores,phone_no', 'digits:11'],
             'image' => ['bail', 'required'],
             'store_map_url' => ['bail', 'required', 'url'],

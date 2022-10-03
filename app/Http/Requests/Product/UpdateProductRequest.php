@@ -26,7 +26,7 @@ class UpdateProductRequest extends FormRequest
     {
         return [
             "name" => ['bail', 'required'],
-            "image" => ['bail', 'required', 'string'],
+            "image" => ['bail', 'array', 'required', 'string'],
             "category_id" => ["bail", 'required', "exists:categories,id"],
             "store_id" => ["bail", 'required', "exists:stores,id"],
             "price" => ['bail', 'required', 'numeric'],

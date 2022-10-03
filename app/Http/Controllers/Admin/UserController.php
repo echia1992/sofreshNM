@@ -18,7 +18,7 @@ class UserController extends Controller
         ->orderBy('created_at', 'desc')
         ->get();
 
-        return Response::successResponse("SubAdmin fetched", UserResource::collection($users));
+        return UserResource::collection($users);
     }
 
 }

@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\Sticker\AddStickerRequest;
 use App\Http\Resources\Admin\ContactResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
+use App\Models\Contact;
 use App\Models\Slider;
 use App\Models\Sticker;
 use App\Services\Admin\SettingService;
@@ -57,6 +58,7 @@ class SettingController extends Controller
         $get_web_contact = $this->settingService->getWebsiteContact();
         return new ContactResource($get_web_contact);
     }
+    
 
     
 }

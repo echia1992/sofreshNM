@@ -18,7 +18,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->index();
-            $table->string('image');
+            $table->json('image');
             $table->boolean('is_active')->default(true);
             $table->decimal('price', 10, 2);
             $table->decimal('discount', 10, 2)->nullable();
