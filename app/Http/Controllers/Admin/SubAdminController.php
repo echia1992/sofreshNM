@@ -2,35 +2,67 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Constants\Constants;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\SubAdmin\SubAdminFormRequest;
-use App\Http\Requests\Admin\SubAdmin\UpdateSubAdminRequest;
+use App\Http\Requests\User\UpdateUserRequest;
+use App\Http\Requests\User\UserFormRequest;
 use App\Http\Resources\Admin\SubAdminResource;
+use App\Http\Resources\Admin\UserResource;
 use App\Models\User;
 use App\Services\Admin\SubAdminService;
+use App\Services\User\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
 class SubAdminController extends Controller
 {
-    function __construct(SubAdminService $subAdminService)
+    function __construct(
+        SubAdminService $subAdminService,
+        UserService $userService
+    )
     {
         $this->subAdminService = $subAdminService;
+        $this->userService = $userService;
     }
 
-    function addSubAdmin(SubAdminFormRequest $request){
-        $new_sub_admin = $this->subAdminService->addSubAdmin($request->validated());
-        return Response::createdResponse("New Sub-admin Added", new SubAdminResource($new_sub_admin));
+    function getAllSubAdmin(Request $request){
+        $sub_admins = $this->userService->getAllUsers($request, Constants::SUB_ADMIN);
+        return SubAdminResource::collection($sub_admins);
     }
 
     function getSingleSubAdmin(User $user){
+        $user = $user->subAdmin($user->id)->first();
+        if(is_null($user)) {
+            return Response::notFoundResponse("Not a sub admin");
+        }
         return Response::successResponse("SubAdmin Found", new SubAdminResource($user));
     }
 
-    function updateSubAdmin(UpdateSubAdminRequest $request, User $user){
-        $updated_sub_admin = $this->subAdminService->updateSubAdmin($user, $request->validated());
-        return Response::successResponse("SubAdmin Updated", new SubAdminResource($updated_sub_admin));
+    function addSubAdmin(UserFormRequest $request){
+        $sub_admin = $this->subAdminService->addSubAdmin($request->validated());
+        return  Response::createdResponse(
+            "New SubAdmin Added", 
+            new SubAdminResource($sub_admin)
+        );
     }
+
+    function updateSubAdmin(UpdateUserRequest $request, User $user){
+        $user = $user->subAdmin($user->id)->first();
+        if(is_null($user)) {
+            return Response::notFoundResponse("Not a sub admin");
+        }
+
+        $sub_admin = $this->subAdminService->updateSubAdmin(
+            $request->validated(),
+            $user
+        );
+        return  Response::successResponse(
+            "Data Updated", 
+            new SubAdminResource($sub_admin)
+        );
+    }
+
+
 
 
 

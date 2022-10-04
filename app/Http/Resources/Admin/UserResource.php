@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Admin;
 
+use App\Constants\Constants;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserResource extends JsonResource
@@ -21,6 +22,7 @@ class UserResource extends JsonResource
             "email" => $this->email,
             "role" => $this->role,
             "is_active" => $this->is_active,
+            "store" => $this->store->name,
             "meta" => $this->meta
         ];
     }

@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Http\Requests\Admin\SubAdmin;
+namespace App\Http\Requests\User;
 
+use App\Constants\Constants;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
-class SubAdminFormRequest extends FormRequest
+class UserFormRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
     /**
@@ -29,7 +31,9 @@ class SubAdminFormRequest extends FormRequest
             "name" => ['bail', 'required', 'string', 'max:256'],
             "email" => ['bail', 'required', 'email:filter', 'unique:users'],
             "phone_no" => ['bail', 'required', 'digits:11', 'unique:users'],
-            "is_active" => ['bail', 'nullable', Rule::in([true, false])]
+            "address" => ['bail', 'nullable'],
+            "is_active" => ['bail', 'nullable', Rule::in([true, false])],
+            "password" => ["sometimes", "required", Password::default()]
         ];
     }
 }

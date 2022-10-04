@@ -3,13 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\User\UserFormRequest;
 use App\Http\Resources\Admin\UserResource;
 use App\Models\User;
+use App\Services\User\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
 class UserController extends Controller
 {
+    function __construct(UserService $userService)
+    {
+        $this->userService = $userService;
+    }
+
     function getAllUsers(Request $request){
 
         $users = User::query()
@@ -19,6 +26,11 @@ class UserController extends Controller
         ->get();
 
         return UserResource::collection($users);
+    }
+
+
+    function addUser(UserFormRequest $request) {
+        return $this->userService->addUser($request);
     }
 
 }

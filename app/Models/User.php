@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Constants\Constants;
 use App\Traits\PaginateCollection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -30,7 +31,8 @@ class User extends Authenticatable
         'phone_no',
         'meta',
         "is_active",
-        'role'
+        'role',
+        'address'
     ];
 
     /**
@@ -67,6 +69,11 @@ class User extends Authenticatable
     function hasRole(string $role): bool
     {
         return $this->user->role = $role;
+    }
+
+    function scopeSubAdmin($query, $value){
+        return $query->where('id', $value)
+                    ->where('role', Constants::SUB_ADMIN);
     }
 
 

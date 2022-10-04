@@ -6,6 +6,7 @@ use App\Constants\Constants;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class SubAdminService {
 
@@ -19,7 +20,7 @@ class SubAdminService {
             $data = array_merge(
                 $data, 
                 [
-                    "password" => "password",
+                    "password" => Str::random(10),
                     "role" => Constants::SUB_ADMIN
                 ]
             );
@@ -30,7 +31,7 @@ class SubAdminService {
         }
     }
 
-    public function updateSubAdmin($user, $data): User{
+    public function updateSubAdmin($data, $user): User{
         try {
             $update_user = $user->update($data);
             return $user;
