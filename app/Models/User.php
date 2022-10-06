@@ -76,6 +76,10 @@ class User extends Authenticatable
                     ->where('role', Constants::SUB_ADMIN);
     }
 
+    function carts(){
+        return $this->hasMany(Cart::class);
+    }
+
 
 
 }

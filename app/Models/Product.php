@@ -50,4 +50,8 @@ class Product extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    function carts(){
+        return $this->hasMany(Cart::class);
+    }
+
 }

@@ -21,7 +21,6 @@ class SubAdminResource extends JsonResource
             "email" => $this->email,
             "role" => $this->role,
             "is_active" => $this->is_active,
-            "store" => $this->store,
             "store" => $this->whenLoaded('store', fn() => new StoreResource($this->store)),
             "meta" => $this->meta ?? ""
         ];

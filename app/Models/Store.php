@@ -59,4 +59,8 @@ class Store extends Model
             ->withPivot(['id', 'is_active', 'assigned_by']);
     }
 
+    function carts(){
+        return $this->hasMany(Cart::class);
+    }
+
 }
