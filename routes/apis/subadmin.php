@@ -11,7 +11,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
             Route::get('', 'getStoreMealPlans')->name('mealplans');
             Route::put('{meal_plan}', 'updateMealPlanToStore')->name('update.mealplan');
-
         });
 
         Route::prefix('products')->controller(ProductController::class)->group(function(){

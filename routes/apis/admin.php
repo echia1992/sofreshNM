@@ -42,22 +42,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('{user}', 'getSingleSubAdmin')->name('get.subadmin');
             Route::put('{user}', 'updateSubAdmin')->name('update.subadmin');
         });
-        // categroies endpoint
-        Route::prefix('categories')->controller(CategoryController::class)->group(function(){
-            Route::post('', 'createCategory')->name('create.category');
-            Route::get('', 'getAllCategories')->name('all.category');
-            Route::get('{category}', 'getCategory')->name('category');
-            Route::put('{category}', 'updateCategory')->name('update.category');
-        });
-
-        // categroies endpoint
+      
+        // products endpoint
         Route::prefix('products')->controller(ProductController::class)->group(function(){
-            Route::post('', 'createProduct')->name('create.product');
-            Route::get('', 'getAllProducts')->name('all.products');
-            Route::get('{product}', 'getProduct')->name('product');
-            Route::put('{product}', 'updateProduct')->name('update.product');
             Route::put('{product}', 'updateProductToStore')->name('update.store.product');
-
         });
 
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
@@ -85,4 +73,5 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
         
     });
+
 });

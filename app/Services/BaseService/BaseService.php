@@ -23,7 +23,7 @@ abstract class BaseService {
     function addProduct($data){
         try {
             DB::transaction(function () use($data) {
-                $this->product = $this->product->updateOrcreate(
+                $this->product = $this->product->create(
                     ['name' => $data['name']],
                     array_merge(
                         Arr::except($data, $data['name']),

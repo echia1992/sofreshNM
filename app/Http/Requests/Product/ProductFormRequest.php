@@ -31,7 +31,7 @@ class ProductFormRequest extends FormRequest
             "name" => ['bail', 'required', Rule::unique('products')->ignore($request->input('name'), 'name')],
             "image" => ['bail', 'required', 'array'],
             "category_id" => ["bail", 'nullable', "exists:categories,id"],
-            "store_id" => ["bail", Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
+            "store_id" => ["bail", 'nullable', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
             "quantity" => ['bail', Rule::requiredIf($request->store_id), 'numeric'],
             "price" => ['bail', 'required', 'numeric'],
             "discount" => ["bail", "nullable", "numeric"],

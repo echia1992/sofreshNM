@@ -18,8 +18,10 @@ class Role
      */
     public function handle(Request $request, Closure $next, $role)
     {
+        $roles = explode("|", $role);
+        
         if(Auth::check()) {
-            if(Auth::user()->role === $role && Auth::user()->is_active === true) {
+            if(in_array(Auth::user()->role, $roles) && Auth::user()->is_active === true) {
                  return $next($request);
             }
             else {

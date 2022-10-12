@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Product\ProductFormRequest;
 use App\Http\Requests\Product\AddProductToStoreRequest;
+use App\Http\Requests\Product\UpdateProductRequest;
 use App\Http\Resources\Admin\GenericPivotResource;
 use App\Http\Resources\Admin\ProductResource;
 use App\Models\Product;
@@ -35,6 +36,15 @@ class ProductController extends Controller
             return new ProductResource($product);
         } catch (\Throwable $th) {
             return Response::serverErrorResponse("Something went wrong");
+        }
+    }
+
+    function updateProduct(UpdateProductRequest $request, Product $product){
+        try {
+            $updated_product = $product->update($request->validated());
+            return Response::successResponse("Product Updated", new ProductResource($product));
+        } catch (\Throwable $th) {
+            throw $th;
         }
     }
 

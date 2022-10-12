@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Product;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class UpdateProductRequest extends FormRequest
 {
@@ -22,15 +24,29 @@ class UpdateProductRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(Request $request)
     {
         return [
-            "name" => ['bail', 'required'],
-            "image" => ['bail', 'array', 'required', 'string'],
-            "category_id" => ["bail", 'required', "exists:categories,id"],
-            "store_id" => ["bail", 'required', "exists:stores,id"],
+            "name" => ['bail', 'required', Rule::unique('products')->ignore($this->product->id)],
+            "image" => ['bail', 'required', 'array'],
+            "category_id" => ["bail", 'nullable', "exists:categories,id"],
             "price" => ['bail', 'required', 'numeric'],
-            "discount" => ["bail", "nullable", "numeric"] 
+            "discount" => ["bail", "nullable", "numeric"],
+            "is_active" => [
+                'bail', 
+                'nullable', 
+                Rule::in([true, false])
+            ]
+        ];
+    }
+    
+    function messages()
+    {
+        return [
+            'category_id.required' => 'A product needs to belong to a category',
+            'category.exists' => 'The selected category does not exists',
+            'store_id.required' => 'A product needs to belong to a store',
+            'store_id.exists' => 'The selected store does not exists'
         ];
     }
 }

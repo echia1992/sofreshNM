@@ -33,10 +33,8 @@ class CategoryController extends Controller
         return Response::successResponse("Category Found", new CategoryResource($category));
     }
 
-
     function updateCategory(UpdateCategoryRequest $request, Category $category){
         $category = $this->categoryService->updateCategory($category, $request->validated());
         return Response::successResponse("Category Updated", new CategoryResource($category));
-
     }
 }
