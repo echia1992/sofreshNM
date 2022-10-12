@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('', 'getAllProducts')->name('all.products');
             Route::get('{product}', 'getProduct')->name('product');
             Route::put('{product}', 'updateProduct')->name('update.product');
+        });
+
+        Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
+            Route::get('', 'getAllMealPlans')->name('all.mealplan');
+            Route::get('{meal_plan}', 'getMealPlan')->name('get.mealplan');
         });
     });
 });

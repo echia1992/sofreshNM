@@ -34,7 +34,11 @@ class CategoryController extends Controller
     }
 
     function updateCategory(UpdateCategoryRequest $request, Category $category){
-        $category = $this->categoryService->updateCategory($category, $request->validated());
-        return Response::successResponse("Category Updated", new CategoryResource($category));
+       try {
+            $updated_category = $category->updated($request->validated());
+            return Response::successResponse("Category Updated", new CategoryResource($category));
+       } catch (\Throwable $th) {
+        throw $th;
+       }
     }
 }
