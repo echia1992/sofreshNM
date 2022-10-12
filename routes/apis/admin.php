@@ -44,18 +44,18 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
         // categroies endpoint
         Route::prefix('categories')->controller(CategoryController::class)->group(function(){
-            Route::post('', 'createCategory')->name('create.category')->middleware('role:subadmin');;
-            Route::get('', 'getAllCategories')->name('all.category')->middleware('role:subadmin');;
-            Route::get('{category}', 'getCategory')->name('category')->middleware('role:subadmin');;
-            Route::put('{category}', 'updateCategory')->name('update.category')->middleware('role:subadmin');;
+            Route::post('', 'createCategory')->name('create.category');
+            Route::get('', 'getAllCategories')->name('all.category');
+            Route::get('{category}', 'getCategory')->name('category');
+            Route::put('{category}', 'updateCategory')->name('update.category');
         });
 
         // categroies endpoint
         Route::prefix('products')->controller(ProductController::class)->group(function(){
-            Route::post('', 'createProduct')->name('create.product')->middleware('role:subadmin');
-            Route::get('', 'getAllProducts')->name('all.products')->middleware('role:subadmin');;
-            Route::get('{product}', 'getProduct')->name('product')->middleware('role:subadmin');;
-            Route::put('{product}', 'updateProduct')->name('update.product')->middleware('role:subadmin');;
+            Route::post('', 'createProduct')->name('create.product');
+            Route::get('', 'getAllProducts')->name('all.products');
+            Route::get('{product}', 'getProduct')->name('product');
+            Route::put('{product}', 'updateProduct')->name('update.product');
             Route::put('{product}', 'updateProductToStore')->name('update.store.product');
 
         });
