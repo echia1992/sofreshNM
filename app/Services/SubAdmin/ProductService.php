@@ -4,13 +4,13 @@ namespace App\Services\SubAdmin;
 
 use App\Models\Category;
 use App\Models\Product;
-use App\Services\Admin\ProductService as AdminProductService;
+use App\Services\BaseService\BaseService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class ProductService {
+class ProductService extends BaseService {
 
     function __construct(Product $product, Category $category, Request $request){
         $this->product = $product;

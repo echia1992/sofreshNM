@@ -18,34 +18,6 @@ class ProductService extends BaseService {
         $this->request = $request;
     }
 
-    function addProduct($data){
-        try {
-            DB::transaction(function () use($data) {
-                $this->product = $this->product->updateOrcreate(
-                    ['name' => $data['name']],
-                    array_merge(
-                        Arr::except($data, $data['name']),
-                        ["created_by" => Auth::id()]
-                    )
-                );
-                $this->product->categories()->sync($data['category_id']);
-                $this->request->whenFilled('store_id', function ($input) use($data) {
-                    $this->product->stores()->sync([
-                        $data['store_id']  => [
-                            "is_active" => $data['is_active'] ?? true,
-                            "price" => $data['price'],
-                            "discount" => $data['discount'],
-                            "assigned_by" => Auth::id()
-                        ]
-                    ]);
-                });
-            });
-            return $this->product;
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
-
     function updateProductToStore($product, $data){
         try {
             $store = $product->stores()->where('store_id', $data['store_id'])->first();

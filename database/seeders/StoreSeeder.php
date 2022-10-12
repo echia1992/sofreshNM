@@ -32,7 +32,8 @@ class StoreSeeder extends Seeder
                                         "price" => fake()->numberBetween(1, 4),
                                         "discount" => fake()->numberBetween(1, 3),
                                         "free_delivery" => fake()->boolean(),
-                                        "assigned_by" => 1
+                                        "assigned_by" => 1,
+                                        "quantity" => fake()->numberBetween(1, 5)
                                     ]
                         )
                         ->hasAttached(
@@ -42,7 +43,8 @@ class StoreSeeder extends Seeder
                                         "price" => fake()->numberBetween(1, 4),
                                         "discount" => fake()->numberBetween(1, 3),
                                         "free_delivery" => fake()->boolean(),
-                                        "assigned_by" => 1
+                                        "assigned_by" => 1,
+                                        "quantity" => fake()->numberBetween(1, 5)
                                     ]
                         )
                         ->create();

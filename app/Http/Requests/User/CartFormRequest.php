@@ -27,7 +27,8 @@ class CartFormRequest extends FormRequest
     {
         return [
             "cart" => ['bail','required', 'array'],
-            "cart.*.product_id" => ['bail', 'required', 'exists:products,id'],
+            "cart.*.product_id" => ['bail', 'nullable', 'exists:products,id'],
+            "cart.*.meal_plan_id" => ['bail', 'nullable', 'exists:meal_plans,id'],
             "cart.*.store_id" => ['bail', 'required', 'exists:stores,id'],
             "cart.*.quantity" => ['bail', 'required', 'numeric'],
         ];
@@ -37,6 +38,7 @@ class CartFormRequest extends FormRequest
     {
         return [
             'cart.*.product_id.exists' => 'This product cannot be found',
+            'cart.*.meal_plan_id.exists' => 'This meal plan cannot be found',
             'cart.*.store_id.exists' => 'This store cannot be found'
 
         ];

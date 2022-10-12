@@ -22,6 +22,7 @@ class ProductResource extends JsonResource
             "price" => $this->pivot->price,
             "is_active" => $this->pivot->is_active,
             "discount" => $this->pivot->discount,
+            "quantity" => $this->pivot->quantity,
             "free_delivery" => $this->pivot->free_delivery
         ];
     }

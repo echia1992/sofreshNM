@@ -35,7 +35,7 @@ class Store extends Model
 
     public function products(){
         return $this->belongsToMany(Product::class, 'store_product')
-                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
+                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity'])
                 ->withTimestamps()
                 ->orderBy('created_at', 'desc');
     }
@@ -48,7 +48,7 @@ class Store extends Model
 
     public function mealPlans(){
         return $this->belongsToMany(MealPlan::class, 'store_mealplan')
-                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery'])
+                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity'])
                 ->withTimestamps()
                         ->orderBy('created_at', 'desc');
     }

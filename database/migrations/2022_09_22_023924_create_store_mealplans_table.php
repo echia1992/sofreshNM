@@ -19,8 +19,9 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(Store::class)->constrained();
             $table->foreignIdFor(MealPlan::class)->constrained();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(false);
             $table->decimal('price', 8, 2);
+            $table->integer('quantity')->default(0);
             $table->decimal('discount', 8, 2)->nullable();
             $table->boolean('free_delivery')->default(false);
             $table->foreignId('assigned_by')->constrained('users');

@@ -15,6 +15,7 @@ class Cart extends Model
         'user_id',
         'product_id',
         'store_id',
+        'meal_plan_id',
         'quantity',
         'meta',
         'is_active',
@@ -35,5 +36,9 @@ class Cart extends Model
 
     function product(){
         return $this->belongsTo(Product::class);
+    }
+
+    function mealPlan(){
+        return $this->belongsTo(MealPlan::class);
     }
 }

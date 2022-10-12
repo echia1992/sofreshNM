@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\MealPlan;
 use App\Models\Product;
 use App\Models\Store;
 use App\Models\User;
@@ -19,7 +20,8 @@ return new class extends Migration
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class)->constrained();
-            $table->foreignIdFor(Product::class)->constrained();
+            $table->foreignIdFor(Product::class)->nullable()->constrained();
+            $table->foreignIdFor(MealPlan::class)->nullable()->constrained();
             $table->foreignIdFor(Store::class)->constrained();
             $table->integer('quantity')->default(1);
             $table->boolean('is_active')->default(true)->index();

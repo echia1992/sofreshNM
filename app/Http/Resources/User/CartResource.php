@@ -16,7 +16,8 @@ class CartResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'product' => $this->product->name,
+            'product' => $this->when($this->product, $this->product->name),
+            'meal_plan' => $this->when($this->mealPlan, $this->mealPlan->name),
             'store' => $this->store->name,
             "quantity" => $this->quantity
         ];

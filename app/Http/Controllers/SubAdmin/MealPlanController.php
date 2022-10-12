@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\SubAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\MealPlan\UpdateMealPlanToStore;
 use App\Http\Resources\SubAdmin\MealPlanResource;
 use App\Models\MealPlan;
 use App\Services\SubAdmin\MealPlanService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Response;
 use Illuminate\Validation\Rule;
 
 class MealPlanController extends Controller
@@ -21,12 +23,14 @@ class MealPlanController extends Controller
         return MealPlanResource::collection($store_meal_plans);
     }
 
-    function updateMealPlanToStore(Request $request, MealPlan $mealPlan){
-        $data = $request->validate([
-            "is_active" => ['bail','required', Rule::in([true, false])],
-        ]);
-
-        $update_meal_plan_to_store = $this->mealPlanService->updateMealPlanToStore($mealPlan, $data);
-        return MealPlanResource::collection($update_meal_plan_to_store);
+    function updateMealPlanToStore(UpdateMealPlanToStore $request, MealPlan $mealPlan){
+        $update_meal_plan_to_store = $this->mealPlanService->updateMealPlanToStore(
+            $mealPlan, 
+            $request->validated()
+        );
+        return Response::successResponse(
+            "MealPlan Updated",
+            MealPlanResource::collection($update_meal_plan_to_store)    
+        );
     }
 }

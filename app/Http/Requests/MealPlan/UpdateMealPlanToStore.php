@@ -27,8 +27,9 @@ class UpdateMealPlanToStore extends FormRequest
     {
         return [
             'is_active' => ['bail', 'required', Rule::in([false, true])],
-            "price" => ['bail', 'nullable', 'numeric'],
+            "price" => ['bail', 'required', 'numeric'],
             "discount" => ['bail', 'nullable', 'numeric'],
+            'quantity' => ['bail', 'required', 'numeric'],
             "store_id" => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:stores,id'],
             "free_delivery" => ["bail", "nullable", Rule::in([false, true])]
         ];
