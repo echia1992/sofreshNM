@@ -8,10 +8,12 @@ use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Requests\User\UserFormRequest;
 use App\Http\Resources\Admin\SubAdminResource;
 use App\Http\Resources\Admin\UserResource;
+use App\Mail\WelcomeSubAdminMessage;
 use App\Models\User;
 use App\Services\Admin\SubAdminService;
 use App\Services\User\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Response;
 
 class SubAdminController extends Controller
