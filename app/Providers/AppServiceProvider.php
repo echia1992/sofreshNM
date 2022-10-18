@@ -6,6 +6,7 @@ use App\Mixins\ResponseMixin;
 use App\Scopes\PaginateScope;
 use Illuminate\Http\Request;
 use Illuminate\Routing\ResponseFactory;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,5 +29,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         ResponseFactory::mixin(new ResponseMixin());
+
+        Http::macro('shiip', function(string $authorization_key = null) {
+            return Http::withHeaders([
+                'Authorization' => $authorization_key,
+                'Accept' => 'application/json'
+            ])->baseUrl(config('services.shiip.base_url'));
+        });
     }
 }

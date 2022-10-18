@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('store_map_url');
             $table->boolean('is_active')->default(true)->index();
             $table->foreignId('sub_admin')->constrained('users');
+            $table->string('longitude');
+            $table->string('latitude');
             $table->json('meta')->nullable();    
             $table->timestamp('deleted_at')->nullable();
             $table->timestamps();

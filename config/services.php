@@ -31,4 +31,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'shiip' => [
+        'base_url' => env('SHIIP_BASE_URL'),
+    ],
+
 ];

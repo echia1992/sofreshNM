@@ -13,7 +13,7 @@ class WelcomeSubAdminMessage extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $user, $password;
+    public $user, $password, $img_url;
 
     /**
      * Create a new message instance.

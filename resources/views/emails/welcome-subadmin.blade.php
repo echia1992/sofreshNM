@@ -17,14 +17,14 @@
 </head>
 <body bgcolor="#fff" style="margin: 90px 20px;">
   <div style="text-align: center;">
-    <img src="{{ asset('img/hi.png') }}" alt="">
+    <img src="{{ $message->embed(base_path() . '/public/img/hi.png') }}" alt="">
     <h1 style="color: #041D05; font-size: 40px; font-weight: 600; line-height: 44px; font-family: 'BR Firma', sans-serif;">Hello, {{ $user->name }}</h1>
-    <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">You have been added as manager of a store to sofreshng</p>
   </div>
   <div class="content">
     <div style="padding: 60px 30px; margin: 30px 10px; border: 1px solid #EBF5EB;">
       <div>
-        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet  consectetur.</p>
+        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">You can login with the email you receive with this mail and your password is {{ $password }}</p>
         <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lectus egestas netus arcu adipiscing nisi. Posuere convallis platea sit ac id integer.</p>
       </div>
       <div style="margin-top: 50px;">
@@ -40,7 +40,7 @@
         line-height: 22px;
         font-weight: 700;
         color: #fff;
-        border-radius: 30px;">Lorem Ipsum</button>
+        border-radius: 30px;">Sofreshng</button>
       </div>
     </div>
   </div>
