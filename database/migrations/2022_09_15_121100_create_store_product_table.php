@@ -26,6 +26,7 @@ return new class extends Migration
             $table->decimal('discount', 8, 2)->nullable();
             $table->boolean('free_delivery')->default(false);
             $table->foreignId('assigned_by')->constrained('users');
+            $table->json('images')->nullable();
             $table->timestamps();
         });
     }
