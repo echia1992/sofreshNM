@@ -31,7 +31,7 @@ class StoreRequest extends FormRequest
             'email' =>['bail', 'required', 'email:filter', 'unique:stores,email', 'max:256'],
             'phone_no' =>['bail', 'required', 'unique:stores,phone_no', 'digits:11'],
             'image' => ['bail', 'required'],
-            'store_map_url' => ['bail', 'required', 'url'],
+            'store_map_url' => ['bail', 'nullable', 'url'],
             'sub_admin' => ['bail', 'nullable', 'exists:users,id', new CheckSubAdmin, 'unique:stores,sub_admin'],
             'longitude' => ['bail', 'required'],
             'latitude' => ['bail', 'required'] 

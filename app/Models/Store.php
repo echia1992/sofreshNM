@@ -22,7 +22,9 @@ class Store extends Model
         "store_map_url",
         "sub_admin",
         "slug",
-        "phone_no"
+        "phone_no",
+        "longitude",
+        "latitude"
     ];
 
     protected $casts = [

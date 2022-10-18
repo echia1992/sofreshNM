@@ -24,6 +24,8 @@ class StoreResource extends JsonResource
             "is_active" => $this->is_active,
             "store_map_url" => $this->store_map_url,
             "sub_admin" => $this->user->name,
+            "longitude" => $this->longitude,
+            "latitude" => $this->latitude,
             "no_of_products" => $this->whenLoaded("products", fn() => $this->products->count()),
             "no_of_meal_plans" => $this->whenLoaded("mealPlans", $this->mealPlans->count()),
             "products" => $this->when(!$request->routeIs('admin.all.stores'), 
