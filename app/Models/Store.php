@@ -28,37 +28,41 @@ class Store extends Model
     ];
 
     protected $casts = [
-        'meta' => 'object'
+        'meta' => 'object',
+        "image" => 'array',
     ];
 
     public function user(){
         return $this->belongsTo(User::class, 'sub_admin');
     }
 
-    public function products(){
-        return $this->belongsToMany(Product::class, 'store_product')
-                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity'])
+    function getActiveProducts(){
+        return $this->belongsToMany(Product::class, ProductStore::class)
+                ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
+                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
+                ->orderBy('created_at', 'desc');
+    }
+
+    public function mealPlans(){
+        return $this->belongsToMany(MealPlan::class, MealPlanStore::class)
+                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
                 ->withTimestamps()
                 ->orderBy('created_at', 'desc');
     }
 
-    function getActiveProducts(){
-        return $this->belongsToMany(Product::class, 'store_product')
-                ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-                ->withPivot(['id', 'price', 'discount', 'assigned_by']);
-    }
-
-    public function mealPlans(){
-        return $this->belongsToMany(MealPlan::class, 'store_mealplan')
-                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity'])
-                ->withTimestamps()
-                        ->orderBy('created_at', 'desc');
-    }
-
     function getActiveMealPlans(){
-        return $this->belongsToMany(MealPlan::class, 'store_mealplan')
+        return $this->belongsToMany(MealPlan::class, MealPlanStore::class)
             ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-            ->withPivot(['id', 'is_active', 'assigned_by']);
+            ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
+            ->orderBy('created_at', 'desc');    
+    }
+
+    public function products()
+    {
+        return $this->belongsToMany(Product::class)
+                    ->using(ProductStore::class)
+                    ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
+                    ->orderBy('created_at', 'desc');
     }
 
     function carts(){

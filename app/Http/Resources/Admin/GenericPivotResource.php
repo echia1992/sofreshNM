@@ -22,7 +22,10 @@ class GenericPivotResource extends JsonResource
             "product" => $this->when($this->product, $this->product),
             "store" => $this->when($this->store, $this->store),
             "discount" => $this->when($this->pivot->discount, $this->pivot->discount),
+            "quantity" => $this->when($this->pivot->quantity, $this->pivot->quantity),
             "price" => $this->when($this->pivot->price, $this->pivot->price),
+            "image" => $this->when($this->image, $this->image),
+            "store_image" => $this->when($this->pivot->image, $this->pivot->image),
             "free_delivery" => $this->when($this->pivot->free_delivery, $this->pivot->free_delivery)    
         ];
     }

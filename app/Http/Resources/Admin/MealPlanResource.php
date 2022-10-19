@@ -26,9 +26,6 @@ class MealPlanResource extends JsonResource
             "no_of_products" => $this->products->count(),
             "no_of_stores" => $this->whenLoaded("stores", $this->stores->count()),
             "products" => $this->whenLoaded("products", fn() => GenericPivotResource::collection($this->products)),
-            "stores" => $this->stores->map(function($store){
-                return ["store_name" => $store->name];
-            }),
         ];
     }
 }

@@ -16,7 +16,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('store_product', function (Blueprint $table) {
+        Schema::create('product_store', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Store::class)->constrained();
             $table->foreignIdFor(Product::class)->constrained();
@@ -26,7 +26,7 @@ return new class extends Migration
             $table->decimal('discount', 8, 2)->nullable();
             $table->boolean('free_delivery')->default(false);
             $table->foreignId('assigned_by')->constrained('users');
-            $table->json('images')->nullable();
+            $table->json('image')->nullable();
             $table->timestamps();
         });
     }

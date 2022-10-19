@@ -24,9 +24,8 @@ abstract class BaseService {
         try {
             DB::transaction(function () use($data) {
                 $this->product = $this->product->create(
-                    ['name' => $data['name']],
                     array_merge(
-                        Arr::except($data, $data['name']),
+                        $data,
                         ["created_by" => Auth::id()]
                     )
                 );
@@ -38,7 +37,8 @@ abstract class BaseService {
                             "price" => $data['price'],
                             "discount" => $data['discount'],
                             "assigned_by" => Auth::id(),
-                            "quantity" => $data['quantity']
+                            "quantity" => $data['quantity'],
+                            "image" => $data['image']
                         ]
                     ]);
                 });

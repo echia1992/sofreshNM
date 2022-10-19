@@ -28,7 +28,9 @@ class Product extends Model
 
     protected $casts = [
         "meta" => "object",
-        "image" => "array"
+        "image" => "array",
+        "products.pivot.image" => "array"
+
     ];
 
     public function categories(){
@@ -39,15 +41,20 @@ class Product extends Model
         return $this->belongsToMany(MealPlan::class, 'mealplan_product')->withTimestamps();;
     }
 
-    public function stores(){
-        return $this->belongsToMany(Store::class, 'store_product')
-                     ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity'])
-                     ->withTimestamps()
-                     ->orderBy('created_at', 'desc');
-    }
+    // public function stores(){
+    //     return $this->belongsToMany(Store::class, 'product_store')
+    //                  ->withPivot(['id','is_active', 'price', 'discount', 'image', 'assigned_by', 'free_delivery', 'quantity'])
+    //                  ->withTimestamps()
+    //                  ->orderBy('created_at', 'desc');
+    // }
 
     function user(){
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function stores()
+    {
+        return $this->belongsToMany(Store::class)->using(ProductStore::class);
     }
 
     function carts(){

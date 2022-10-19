@@ -15,7 +15,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('store_mealplan', function (Blueprint $table) {
+        Schema::create('mealplan_store', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Store::class)->constrained();
             $table->foreignIdFor(MealPlan::class)->constrained();
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->decimal('discount', 8, 2)->nullable();
             $table->boolean('free_delivery')->default(false);
             $table->foreignId('assigned_by')->constrained('users');
-            $table->json('images')->nullable();
+            $table->json('image')->nullable();
             $table->timestamps();
         });
     }
