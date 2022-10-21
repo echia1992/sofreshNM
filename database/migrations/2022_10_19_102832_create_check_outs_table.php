@@ -24,6 +24,8 @@ return new class extends Migration
             $table->foreignIdFor(Store::class)->constrained();
             $table->json('carts_id');
             $table->decimal('total_amount', 10, 2);
+            $table->string('delivery_type', ['pickup', 'order'])->index();
+            $table->string('delivery_fee')->nullable();
             $table->enum('status', ['unpaid', 'paid'])->index()->default('unpaid');
             $table->json('meta')->nullable();
             $table->timestamps();

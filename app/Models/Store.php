@@ -19,6 +19,7 @@ class Store extends Model
         "name",
         "email",
         "image",
+        "store_map_url",
         "sub_admin",
         "slug",
         "phone_no",
@@ -27,7 +28,7 @@ class Store extends Model
     ];
 
     protected $casts = [
-        'meta' => 'array',
+        'meta' => 'object',
         "image" => 'array',
     ];
 
@@ -38,7 +39,7 @@ class Store extends Model
     function getActiveProducts(){
         return $this->belongsToMany(Product::class, ProductStore::class)
                 ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
+                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
                 ->orderBy('created_at', 'desc');
     }
 
@@ -66,10 +67,6 @@ class Store extends Model
 
     function carts(){
         return $this->hasMany(Cart::class);
-    }
-
-    function checkOuts(){
-        return $this->hasMany(CheckOut::class);
     }
 
 }

@@ -21,11 +21,12 @@ class MealPlanResource extends JsonResource
             "description" => $this->description,
             "slug" => $this->slug,
             "price" => $this->price,
+            "image" => $this->image,
             "is_active" => $this->is_active,
             "meta" => $this->meta,
-            "no_of_products" => $this->products->count(),
-            "no_of_stores" => $this->whenLoaded("stores", $this->stores->count()),
-            "products" => $this->whenLoaded("products", fn() => GenericPivotResource::collection($this->products)),
+            "no_of_products" => $this->whenCounted("products"),
+            "no_of_stores" => $this->whenCounted("stores"),
+            "products" => $this->whenLoaded("products")
         ];
     }
 }

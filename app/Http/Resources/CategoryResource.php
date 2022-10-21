@@ -21,8 +21,8 @@ class CategoryResource extends JsonResource
             "name" => $this->name,
             "description" => $this->description,
             "slug" => $this->slug,
-            "products" => $this->products
-            // "products" => $this->whenLoaded('products', fn() => ProductResource::collection($this->products))
+            "no_of_products" =>  $this->whenCounted('products'),
+            "products" => GenericNamedResource::collection($this->whenLoaded('products'))
         ];
     }
 }

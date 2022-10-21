@@ -36,7 +36,7 @@ class Product extends Model
     }
 
     public function mealPlans(){
-        return $this->belongsToMany(MealPlan::class, 'mealplan_product')->withTimestamps();;
+        return $this->belongsToMany(MealPlan::class, MealPlanProduct::class)->withTimestamps();;
     }
 
     // public function stores(){

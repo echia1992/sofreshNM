@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Mixins\ResponseMixin;
 use App\Scopes\PaginateScope;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Routing\ResponseFactory;
 use Illuminate\Support\Facades\Http;
@@ -29,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        Model::preventLazyLoading(! app()->isProduction());
+        
         ResponseFactory::mixin(new ResponseMixin());
 
         Http::macro('shiip', function(string $authorization_key = null) {

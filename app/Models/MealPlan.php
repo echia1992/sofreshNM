@@ -27,8 +27,8 @@ class MealPlan extends Model
 
 
     public function products(){
-        return $this->belongsToMany(Product::class, 'mealplan_product')
-                    ->withPivot(['id'])
+        return $this->belongsToMany(Product::class, MealPlanProduct::class)
+                    ->withPivot(['id', 'product_id'])
                     ->withTimestamps();;
     }
 
