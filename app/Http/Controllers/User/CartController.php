@@ -16,9 +16,9 @@ class CartController extends Controller
         $this->cartService = $cartService;
     }
 
-    function getAllCarts(){
+    function getUserActiveCarts(){
         try {
-            $carts = auth()->user()->carts;
+            $carts = auth()->user()->carts->where('is_active', true);
             return CartResource::collection($carts);
         } catch (\Throwable $th) {
             throw $th;
@@ -34,7 +34,8 @@ class CartController extends Controller
     }
 
     function addToCart(CartFormRequest $request){
-        return $this->cartService->addToCart($request);
+        $new_carts = $this->cartService->addToCart($request->validated());
+        return CartResource::collection($new_carts);
     }
 
     function removeCart(Cart $cart){

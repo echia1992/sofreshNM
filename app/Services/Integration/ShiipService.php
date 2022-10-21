@@ -2,18 +2,11 @@
 
 namespace App\Services\Integration;
 
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class ShiipService {
-
-
-    function authenticate($data){
-        try {
-            return Http::shiip()->post('/auth/login', $data);
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
 
     function getShipmentRates($data){
         try {
@@ -31,19 +24,19 @@ class ShiipService {
         }
     }
 
-    function bookShipment($login_data, $shipment_data){
+    function bookShipment($shipment_data){
         try {
-            $authorization_key = $this->authenticate($login_data);
+            $shiipAuthService = new ShiipAuthService; 
+            $authorization_key = $shiipAuthService();
             return Http::shiip($authorization_key)->post("/shipments", $shipment_data);
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    function assignShipment($login_data, $shipment_id){
+    function assignShipment($shipment_id){
         try {
-            $authorization_key = $this->authenticate($login_data);
-            return Http::shiip($authorization_key)->post(
+            return Http::shiip()->post(
                 "/shipments/externalAssignment/$shipment_id");
         } catch (\Throwable $th) {
             throw $th;
@@ -52,16 +45,20 @@ class ShiipService {
 
     function cancelShipment($id){
         try {
-            return Http::shiip()->get(
+            $shiipAuthService = new ShiipAuthService; 
+            $authorization_key = $shiipAuthService();
+            return Http::shiip($authorization_key)->get(
                 "/shipments/externalCancelOrder/$id");
         } catch (\Throwable $th) {
             throw $th;
         }   
     }
 
-    function trackShipment(){
+    function trackShipment($reference){
         try {
-            return Http::shiip()->get("/shipments/track");
+            $shiipAuthService = new ShiipAuthService; 
+            $authorization_key = $shiipAuthService();
+            return Http::shiip($authorization_key)->get("/shipments/track?reference=$reference");
         } catch (\Throwable $th) {
             throw $th;
         }   

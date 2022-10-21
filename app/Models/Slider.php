@@ -16,11 +16,14 @@ class Slider extends Model
         "is_active",
         "type",
         "image",
-        "video"
+        "video",
+        "text_on_image",
+        "meta"
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
-        "image" => "array"
+        "image" => "array",
+        "meta" => "array"
     ];
 }

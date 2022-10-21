@@ -26,8 +26,9 @@ class CartService {
             $cart_data = collect($data);
             $user = Auth::user();
             $cart_data->each(function($cart, $key) use($user){
-                $user->carts()->createMany($cart);
+              $user->carts()->createMany($cart);
             });
+            return $user->activeCarts;
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -36,7 +37,7 @@ class CartService {
     function viewCarts(){
         try {
             $user = Auth::user();
-            return $user->carts;
+            return $user->carts->where('active', true)->get();
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -61,6 +62,38 @@ class CartService {
         try {
             $user = Auth::user();
             return $user->carts()->where('id', $cart->id)->increment('quantity', $data['quantity'] ?? 1);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function checkProductQuantityInStore($cart){
+        try {
+            $product = $cart->store->products->where('pivot.product_id', $cart->product_id)->first();
+            if($product->pivot->quantity == $cart->quantity || $product->pivot->quantity < $cart->quantity){
+                return [
+                    "quantity" => 0
+                ];
+            }
+            return [
+                "quantity" => $product?->pivot?->quantity
+            ];
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function checkMealPlanQuantityInStore($cart){
+        try {
+            $meal_plan = $cart->store->mealPlans->where('pivot.meal_plan_id', $cart->meal_plan_id)->first();
+            if($meal_plan->pivot->quantity == $cart->quantity || $meal_plan->pivot->quantity < $cart->quantity ){
+                return [
+                    "quantity" => 0
+                ];
+            }
+            return [
+                "quantity" => $meal_plan?->pivot?->quantity
+            ];
         } catch (\Throwable $th) {
             throw $th;
         }

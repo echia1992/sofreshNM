@@ -1,7 +1,12 @@
 <?php
 
 use App\Http\Controllers\User\CartController;
+use App\Http\Controllers\User\CheckoutController;
 use Illuminate\Support\Facades\Route;
+
+// Route::post('sofresh/paystack-webhook', [WebhookController::class, 'webhook']);
+
+Route::post('book', [CheckoutController::class, 'bookShipment']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
 
@@ -9,11 +14,16 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         // carts
         Route::prefix('carts')->controller(CartController::class)->group(function(){
             Route::post('', 'addToCart')->name('carts');
-            Route::get('', 'getAllCarts')->name('all.carts');
+            Route::get('', 'getUserActiveCarts')->name('user.carts');
             Route::get('{cart:id}', 'getACart')->name('single.cart');
             Route::patch('{cart:id}/decrement', 'decreaseQuantity')->name('decrease.quantity');
-            Route::patch('{cart:id}/increment', 'increaseQuantity')->name('increase.quantity');
+            Route::patch('{cart:id}/increment', 'increaseQuantity')->name('increase.quantity')->middleware(['check.product.quantity', 'check.mealplan.quantity']);
             Route::delete('{cart:id}/delete', 'removeCart')->name('remove.cart');
+        });
+
+        // checkouts
+        Route::prefix('checkouts')->controller(CheckoutController::class)->group(function(){
+            Route::post('', 'addCheckout')->name('user.checkout');
         });
 
     }); 

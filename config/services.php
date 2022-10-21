@@ -33,6 +33,8 @@ return [
 
     'shiip' => [
         'base_url' => env('SHIIP_BASE_URL'),
+        'email_phone' => env('SHIIP_AUTH_EMAIL_PHONE'),
+        "password" => env('SHIIP_AUTH_PASSWORD')
     ],
 
 ];

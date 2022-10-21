@@ -21,7 +21,7 @@ class MealPlan extends Model
     ];
 
     protected $casts = [
-        'meta' => 'object',
+        'meta' => 'array',
         'image' => 'array'
     ];
 

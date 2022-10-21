@@ -27,10 +27,8 @@ class Product extends Model
     ];
 
     protected $casts = [
-        "meta" => "object",
+        "meta" => "array",
         "image" => "array",
-        "products.pivot.image" => "array"
-
     ];
 
     public function categories(){

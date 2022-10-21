@@ -19,8 +19,10 @@ return new class extends Migration
             $table->string('slug')->index();
             $table->enum('type', ['image', 'video'])->index();
             $table->json('image')->nullable();
+            $table->string('text_on_image')->nullable();
             $table->string('video')->nullable();
             $table->boolean('is_active')->default(false)->index();
+            $table->json('meta')->nullable();
             $table->timestamps();
         });
     }

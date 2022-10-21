@@ -19,10 +19,11 @@ class Cart extends Model
         'quantity',
         'meta',
         'is_active',
+        "total_amount"
     ];
 
     protected $casts = [
-        'meta' => 'object',
+        'meta' => 'array',
         'is_active' => 'boolean'
     ];
 

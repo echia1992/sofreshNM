@@ -20,6 +20,6 @@ class Sticker extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
-        'meta' => 'object'
+        'meta' => 'array'
     ];
 }

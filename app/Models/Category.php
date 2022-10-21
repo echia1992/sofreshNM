@@ -22,7 +22,7 @@ class Category extends Model
     ];
 
     protected $casts = [
-        "meta" => "object"
+        "meta" => "array"
     ];
 
     public function products(){

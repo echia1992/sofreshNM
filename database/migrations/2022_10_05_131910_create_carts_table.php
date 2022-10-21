@@ -24,9 +24,11 @@ return new class extends Migration
             $table->foreignIdFor(MealPlan::class)->nullable()->constrained();
             $table->foreignIdFor(Store::class)->constrained();
             $table->integer('quantity')->default(1);
+            $table->decimal('total_amount', 10, 2);
             $table->boolean('is_active')->default(true)->index();
             $table->json('meta')->nullable();
             $table->timestamps();
+            $table->index(['store_id', 'product_id', 'meal_plan_id', 'is_active']);
         });
     }
 

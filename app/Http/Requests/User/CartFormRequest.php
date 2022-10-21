@@ -2,7 +2,11 @@
 
 namespace App\Http\Requests\User;
 
+use App\Rules\IfStoreHasMealPlan;
+use App\Rules\IfStoreHasProduct;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 
 class CartFormRequest extends FormRequest
 {
@@ -25,12 +29,18 @@ class CartFormRequest extends FormRequest
      */
     public function rules()
     {
+        
         return [
             "cart" => ['bail','required', 'array'],
-            "cart.*.product_id" => ['bail', 'nullable', 'exists:products,id'],
-            "cart.*.meal_plan_id" => ['bail', 'nullable', 'exists:meal_plans,id'],
+            "cart.*.product_id" => [
+                'bail', 
+                'nullable',
+                new IfStoreHasProduct
+            ],
+            "cart.*.meal_plan_id" => ['bail', 'nullable', new IfStoreHasMealPlan],
             "cart.*.store_id" => ['bail', 'required', 'exists:stores,id'],
             "cart.*.quantity" => ['bail', 'required', 'numeric'],
+            "cart.*.total_amount" => ['bail', 'required', 'numeric']
         ];
     }
 
@@ -40,7 +50,6 @@ class CartFormRequest extends FormRequest
             'cart.*.product_id.exists' => 'This product cannot be found',
             'cart.*.meal_plan_id.exists' => 'This meal plan cannot be found',
             'cart.*.store_id.exists' => 'This store cannot be found'
-
         ];
     }
 }

@@ -21,7 +21,6 @@ return new class extends Migration
             $table->string('phone_no')->unique();
             $table->string('image');
             $table->string('slug')->index();
-            $table->string('store_map_url');
             $table->boolean('is_active')->default(true)->index();
             $table->foreignId('sub_admin')->constrained('users');
             $table->string('longitude');

@@ -20,7 +20,7 @@ class Contact extends Model
     ];
 
     protected $casts = [
-        'meta' => 'object',
+        'meta' => 'array',
         'is_active' => 'boolean'
     ];
 }

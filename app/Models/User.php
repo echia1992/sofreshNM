@@ -52,7 +52,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'meta' => "object",
+        'meta' => "array",
         "is_active" => 'boolean' 
     ];
 
@@ -77,7 +77,21 @@ class User extends Authenticatable
     }
 
     function carts(){
-        return $this->hasMany(Cart::class);
+        return $this->hasMany(Cart::class)->orderBy('created_at', 'desc');
+    }
+
+    function activeCarts(){
+        return $this->hasMany(Cart::class)
+                    ->where('is_active', true)
+                    ->orderBy('created_at', 'desc');
+    }
+
+    function checkOuts(){
+        return $this->hasMany(CheckOut::class);
+    }
+
+    function couriers(){
+        return $this->hasMany(Courier::class);
     }
 
 

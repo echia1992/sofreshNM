@@ -29,11 +29,12 @@ class SliderFormRequest extends FormRequest
             "name" => ['bail', 'required'],
             "type" => ['bail', 'required', Rule::in(["image", "video"])],
             "image" => ['bail', 'array', Rule::requiredIf(request()->input('type') == "image")],
+            "text_on_image" => ['bail', 'nullable', 'string'],
             "video" => ['bail', Rule::requiredIf(request()->input('type') == "video")],
             "is_active" => [
-                    'bail', 
-                    "required",
-                    Rule::unique('sliders')->where(fn ($query) => $query->where('is_active', true))
+                'bail', 
+                "required",
+                Rule::unique('sliders')->where(fn ($query) => $query->where('is_active', true))
             ],
         ];
     }
