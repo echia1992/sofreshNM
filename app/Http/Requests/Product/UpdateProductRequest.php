@@ -27,7 +27,7 @@ class UpdateProductRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            "name" => ['bail', 'required', Rule::unique('products')->ignore($this->product->id)],
+            "name" => ['bail', 'required', Rule::unique('products')->ignore($this->product->slug)],
             "image" => ['bail', 'required', 'array'],
             "category_id" => ["bail", 'nullable', "exists:categories,id"],
             "price" => ['bail', 'required', 'numeric'],

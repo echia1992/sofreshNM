@@ -28,7 +28,7 @@ class ProductFormRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            "name" => ['bail', 'required', Rule::unique('products')->ignore($request->input('name'), 'name')],
+            "name" => ['bail', 'required', 'unique:products'],
             "image" => ['bail', 'required', 'array'],
             "category_id" => ["bail", 'nullable', "exists:categories,id"],
             "store_id" => ["bail", 'nullable', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
