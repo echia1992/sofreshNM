@@ -11,6 +11,8 @@ class Courier extends Model
 
     protected $fillable = [
         "name",
+        "user_id",
+        "checkout_ids",
         "redis_key",
         "rate_id",
         "to_address",
@@ -19,7 +21,8 @@ class Courier extends Model
     ];
 
     protected $casts = [
-        "meta" => "array"
+        "meta" => "array",
+        "checkout_ids" => "array"
     ];
 
 

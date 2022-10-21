@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('couriers', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class)->constrained();
-            $table->foreignIdFor(CheckOut::class)->constrained();
+            $table->json('checkout_ids')->nullable();
             $table->string('name')->nullable();
             $table->json('to_address')->nullable();
             $table->string('estimated_days')->nullable();
