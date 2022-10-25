@@ -37,4 +37,8 @@ return [
         "password" => env('SHIIP_AUTH_PASSWORD')
     ],
 
+    'paystack' => [
+        'secret_key' => env('PAYSTACK_SECRET_KEY')
+    ],
+
 ];

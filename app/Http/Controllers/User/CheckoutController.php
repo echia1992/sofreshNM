@@ -20,12 +20,7 @@ class CheckoutController extends Controller
     }
 
 
-    function addCheckout(AddCheckOutRequest $request){
-        $check_out_data = $request->validated()['checkout'];
-        $courier_data = $request->validated()['courier'];
-        
-        return $check_out_data;
-       
+    function addCheckout(AddCheckOutRequest $request){       
         return $this->checkOutService->createCheckOut($request->validated());
     }
 }

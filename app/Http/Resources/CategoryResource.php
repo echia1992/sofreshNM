@@ -15,14 +15,15 @@ class CategoryResource extends JsonResource
      */
     public function toArray($request)
     {
+        $no_of_product = $this->products->count();
                
         return [
             "id" => $this->id,
             "name" => $this->name,
             "description" => $this->description,
             "slug" => $this->slug,
-            "no_of_products" =>  $this->whenCounted('products'),
-            "products" => GenericNamedResource::collection($this->whenLoaded('products'))
+            "no_of_products" => $this->whenLoaded('products', $no_of_product),
+            "products" => GenericNamedResource::collection($this->whenLoaded('products', $this->products))
         ];
     }
 }

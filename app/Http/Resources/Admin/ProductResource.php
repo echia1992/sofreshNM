@@ -28,9 +28,9 @@ class ProductResource extends JsonResource
             "is_active" => $this->is_active,
             "meta" => $this->meta,
             "no_of_stores" => $this->when(auth()->user()->role == Constants::ADMIN, 
-                $this->whenCounted('stores')
+                $this->whenLoaded('stores', $this->stores->count())
             ),
-            "categories" => GenericNamedResource::collection($this->whenLoaded('categories')),
+            "categories" => GenericNamedResource::collection($this->whenLoaded('categories', $this->categories)),
             // "stores" => $this->when($request->route()->named('admin.product.store'), $this->stores->map(function($store){
             //     return [
             //         "store_name" => $store->name

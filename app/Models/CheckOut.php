@@ -14,6 +14,8 @@ class CheckOut extends Model
         "store_id",
         "carts_id",
         "total_amount",
+        "delivery_type",
+        "delivery_fee",
         "status",
         "meta"
     ];
@@ -32,6 +34,6 @@ class CheckOut extends Model
     }
 
     function courier(){
-        return $this->hasMany(Courier::class);
+        return $this->hasOne(Courier::class);
     }
 }

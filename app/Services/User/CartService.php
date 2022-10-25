@@ -34,6 +34,14 @@ class CartService {
         }
     }
 
+    function getCartById($ids){
+        try {
+            return $this->cart->whereIn('id', $ids)->get();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
     function viewCarts(){
         try {
             $user = Auth::user();

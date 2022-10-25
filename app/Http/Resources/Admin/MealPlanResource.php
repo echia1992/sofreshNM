@@ -24,9 +24,9 @@ class MealPlanResource extends JsonResource
             "image" => $this->image,
             "is_active" => $this->is_active,
             "meta" => $this->meta,
-            "no_of_products" => $this->whenCounted("products"),
-            "no_of_stores" => $this->whenCounted("stores"),
-            "products" => $this->whenLoaded("products")
+            "no_of_products" => $this->whenLoaded("products", $this->products->count()),
+            "no_of_stores" => $this->whenLoaded("stores", $this->stores->count()),
+            // "products" => $this->whenLoaded("products")
         ];
     }
 }

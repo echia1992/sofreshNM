@@ -17,16 +17,18 @@ class Courier extends Model
         "rate_id",
         "to_address",
         "estimated_days",
+        "delivery_fee",
         "meta"
     ];
 
     protected $casts = [
         "meta" => "array",
-        "checkout_ids" => "array"
+        "checkout_ids" => "array",
+        "to_address" => "array"
     ];
 
 
-    function checkOuts(){
+    function checkOut(){
         return $this->belongsTo(CheckOut::class);
     }
 

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\User;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class AddCheckOutRequest extends FormRequest
@@ -26,16 +27,16 @@ class AddCheckOutRequest extends FormRequest
     public function rules()
     {
         return [
-            "checkout" => ['bail','required', 'array'],
-            "checkout.*.store_id" => ['bail', 'required', 'exists:stores,id'],
-            "checkout.*.carts_id" => ['bail','required', 'array', 'exists:carts,id'],
-            "courier" => ['bail','required', 'array'],
-            "courier.*.name" => ['bail', 'required', 'string'],
-            "courier.*.redis_key" => ['bail', 'required', 'string'],
-            "courier.*.rate_id" => ['bail', 'required', 'string'],
-            "courier.*.to_address" => ['bail', 'required', 'string'],
-            "courier.*.estimated_days" => ['bail', 'required', 'string'],
-            "courier.*.meta" => ['bail', 'nullable']
+            "checkout.store_id" => ['bail', 'required', 'exists:stores,id'],
+            "checkout.carts_id" => ['bail','required', 'array', 'exists:carts,id'],
+            "checkout.delivery_type" => ['bail','required', Rule::in(['pickup', 'order'])],
+            "courier.name" => ['bail', 'required_if:checkout.delivery_type,order', 'string'],
+            "courier.redis_key" => ['bail', 'required_if:checkout.delivery_type,order', 'string'],
+            "courier.rate_id" => ['bail', 'required_if:checkout.delivery_type,order', 'string'],
+            "courier.to_address" => ['bail', 'required_if:checkout.delivery_type,order', 'string'],
+            "courier.estimated_days" => ['bail', 'required_if:checkout.delivery_type,order', 'string'],
+            "courier.delivery_fee" => ['bail', 'required_if:checkout.delivery_type,order'],
+            "courier.meta" => ['bail', 'nullable']
         ];
     }
 }
