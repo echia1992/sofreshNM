@@ -69,7 +69,9 @@ class CartService {
     function increaseQuantity($data, $cart){
         try {
             $user = Auth::user();
-            return $user->carts()->where('id', $cart->id)->increment('quantity', $data['quantity'] ?? 1);
+            return $user->carts()->where('id', $cart->id)
+                                ->increment('quantity', 
+                                    $data['quantity'] ?? 1);
         } catch (\Throwable $th) {
             throw $th;
         }

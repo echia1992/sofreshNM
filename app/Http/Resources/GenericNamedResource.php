@@ -18,6 +18,7 @@ class GenericNamedResource extends JsonResource
         return [
             "id" => $this->id,
             "name" => $this->when($this->name, $this->name, new MissingValue()),
+            "description" => $this->when($this->description, $this->description),
             "slug" => $this->when($this->slug, $this->slug, new MissingValue()),
             "email" => $this->when($this->email, $this->email),
             "is_active" => $this->when($this->is_active, $this->is_active),

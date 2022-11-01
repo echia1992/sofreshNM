@@ -18,6 +18,7 @@ class ProductResource extends JsonResource
         return [
             "id" => $this->pivot->id,
             'product_name' => $this->name,
+            'description' => $this->description ?? '',
             "slug" => $this->slug,
             "price" => $this->pivot->price,
             "is_active" => $this->pivot->is_active,
@@ -25,7 +26,7 @@ class ProductResource extends JsonResource
             "quantity" => $this->pivot->quantity,
             "free_delivery" => $this->pivot->free_delivery,
             "image" => $this->when($this->image, $this->image),
-            "store_image" => $this->when($this->pivot->image, $this->pivot->image)  
+            "store_product_image" => $this->when($this->pivot->image, $this->pivot->image)  
         ];
     }
 

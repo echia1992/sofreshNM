@@ -18,6 +18,7 @@ class ProductFactory extends Factory
     {
         return [
             "name" => "product" . fake()->randomNumber,
+            "description" => fake()->text,
             "image" => [fake()->url()],
             "is_active" => true,
             "price" => fake()->numberBetween(0, 4),

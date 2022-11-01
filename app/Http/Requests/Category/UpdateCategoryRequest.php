@@ -27,7 +27,7 @@ class UpdateCategoryRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            "name" => ['bail', 'required', Rule::unique('categories')->ignore($this->category->id)],
+            "name" => ['bail', 'required', Rule::unique('categories')->ignore($this->category->slug)],
             'description' => ['bail', 'required']
         ];
     }

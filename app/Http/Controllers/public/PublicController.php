@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\MealPlanResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
+use App\Http\Resources\GenericNamedResource;
 use App\Models\MealPlan;
+use App\Models\Product;
 use App\Models\Store;
 use App\Services\Admin\MealPlanService;
 use App\Services\Admin\SettingService;
@@ -52,6 +54,21 @@ class PublicController extends Controller
 
     function getMealPlan(MealPlan $mealPlan){
         return new MealPlanResource($mealPlan);
+    }
+
+    function getAllProducts(Request $request){
+        $query = Product::query();
+
+        $query->where('is_active', true)
+        ->when($request->slug, function($query) use($request){
+            $query->where('slug', $request->input('slug'));
+        })->when($request->name, function($query) use($request){
+            $query->where('name', 'like', '%' . $request->name . '%');
+        });
+
+        $result = $query->inRandomOrder()->paginate($request->page_size ?? 10);
+
+        return GenericNamedResource::collection($result);
     }
     
 }

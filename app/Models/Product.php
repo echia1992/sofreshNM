@@ -22,6 +22,7 @@ class Product extends Model
         "price",
         "discount",
         "meta",
+        "description",
         "deleted_at",
         "created_by"
     ];

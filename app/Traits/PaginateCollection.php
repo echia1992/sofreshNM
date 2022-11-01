@@ -11,7 +11,10 @@ trait PaginateCollection {
             $query->where('type', $request->input('type'));
         })->when($request->slug, function($query) use($request){
             $query->where('slug', $request->input('slug'));
+        })->when($request->search, function($query) use($request){
+            $query->where('name', 'like', '%' . $request->search . '%');
         });
         return $query->latest()->paginate($request->page_size ?? 10);
     }
 }
+
