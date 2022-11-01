@@ -25,12 +25,12 @@ class ProductService extends BaseService {
                 $product->stores()->attach($data['store_id'],
                     array_merge($data, ['assigned_by' => auth()->user()->id])
                 );
-                return $product->stores;
+                return $store->products;
             }
             $product->stores()->updateExistingPivot($data['store_id'],
                 array_merge($data, ['assigned_by' => auth()->user()->id])
             );
-            return $product->stores;
+            return $store->products;
         } catch (\Throwable $th) {
             throw $th;
         }
