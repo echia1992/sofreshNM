@@ -19,7 +19,6 @@ class Store extends Model
         "name",
         "email",
         "image",
-        "store_map_url",
         "sub_admin",
         "slug",
         "phone_no",
