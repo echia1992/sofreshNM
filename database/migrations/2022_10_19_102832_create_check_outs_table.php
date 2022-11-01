@@ -27,6 +27,7 @@ return new class extends Migration
             $table->enum('delivery_type', ['pickup', 'order'])->index();
             $table->string('delivery_fee')->nullable();
             $table->enum('status', ['unpaid', 'paid'])->index()->default('unpaid');
+            $table->string('reference')->unique();
             $table->json('meta')->nullable();
             $table->timestamps();
         });

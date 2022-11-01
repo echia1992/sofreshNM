@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\MealPlan;
 
+use App\Models\MealPlan;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -29,6 +30,7 @@ class MealPlanFormRequest extends FormRequest
     {
         return [
             "name" => ['bail','required', Rule::unique('meal_plans')->ignore($request->input('name'), 'name')],
+            "meal_plan_type_id" => ['bail', 'required', 'integer', 'exists:meal_plan_types,id'],
             "description" => ['bail', 'required'],
             "price" => ['bail', 'required'],
             "image" => ['bail', 'array'],

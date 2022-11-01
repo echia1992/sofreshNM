@@ -13,6 +13,7 @@ class MealPlan extends Model
 
     protected $fillable = [
         'name',
+        'meal_plan_type_id',
         'description',
         'price',
         'slug',
@@ -25,16 +26,19 @@ class MealPlan extends Model
         'image' => 'array'
     ];
 
+    public function mealPlanTypes(){
+        return $this->belongsTo(MealPlanType::class, 'meal_plan_type_id');
+    }
 
     public function products(){
         return $this->belongsToMany(Product::class, MealPlanProduct::class)
-                    ->withPivot(['id', 'product_id'])
+                    ->withPivot(['id', 'meal_plan_type_id', 'product_id'])
                     ->withTimestamps();;
     }
 
     public function stores(){
         return $this->belongsToMany(Store::class, MealPlanStore::class)
-                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
+                ->withPivot(['id', 'meal_plan_type_id', 'is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
                 ->withTimestamps();
     }
 

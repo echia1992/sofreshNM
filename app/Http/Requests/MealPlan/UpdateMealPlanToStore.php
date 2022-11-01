@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\MealPlan;
 
+use App\Models\MealPlan;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -27,6 +28,7 @@ class UpdateMealPlanToStore extends FormRequest
     {
         return [
             'is_active' => ['bail', 'required', Rule::in([false, true])],
+            "meal_plan_type_id" => ['bail', 'required', 'integer', 'exists:meal_plan_types,id'],
             "price" => ['bail', 'required', 'numeric'],
             "discount" => ['bail', 'nullable', 'numeric'],
             'quantity' => ['bail', 'required', 'numeric'],

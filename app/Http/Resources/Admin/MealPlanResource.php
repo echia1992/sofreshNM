@@ -18,6 +18,7 @@ class MealPlanResource extends JsonResource
         return [
             "id" => $this->id,
             "name" => $this->name,
+            "meal_plan_type" => $this->mealPlanTypes->name,
             "description" => $this->description,
             "slug" => $this->slug,
             "price" => $this->price,
@@ -25,8 +26,8 @@ class MealPlanResource extends JsonResource
             "is_active" => $this->is_active,
             "meta" => $this->meta,
             "no_of_products" => $this->whenLoaded("products", $this->products->count()),
-            "no_of_stores" => $this->whenLoaded("stores", $this->stores->count()),
-            // "products" => $this->whenLoaded("products")
+            "no_of_stores" => $this->when(! $request->routeIs('public.meal_plans'), $this->whenLoaded("stores", $this->stores->count())) ,
+            "products" => $this->whenLoaded("products", $this->products)
         ];
     }
 }

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Constants\Constants;
 use App\Models\MealPlan;
 use App\Models\Product;
+use Database\Factories\MealPlanFactory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -18,12 +19,15 @@ class MealPlanSeeder extends Seeder
     public function run()
     {
         $categories = MealPlan::factory()
-                                ->count(10)
-                                ->has(
+                                ->hasAttached(
                                     Product::factory()
-                                            ->forUser([
-                                                "role" => Constants::ADMIN 
-                                            ])
+                                        ->count(10)
+                                        ->forUser([
+                                            "role" => Constants::ADMIN 
+                                        ]),
+                                        ["meal_plan_type_id" => fake()->numberBetween(1, 4)]
+                                        
+    
                                 )
                                 ->create();
     }

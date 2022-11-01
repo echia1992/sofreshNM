@@ -15,7 +15,7 @@ class GenericPivotResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id" => $this->id,
+            "id" => $this->when($this->id, $this->id),
             "pivot_id" => $this->pivot->id,
             "slug" => $this->slug,
             "name" => $this->when($this->name, $this->name),

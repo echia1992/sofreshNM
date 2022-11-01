@@ -20,10 +20,10 @@ class GenericNamedResource extends JsonResource
             "name" => $this->when($this->name, $this->name, new MissingValue()),
             "slug" => $this->when($this->slug, $this->slug, new MissingValue()),
             "email" => $this->when($this->email, $this->email),
-            "is_active" => $this->when($this->is_active, $this->active),
+            "is_active" => $this->when($this->is_active, $this->is_active),
             "price" => $this->when($this->price, $this->price),
-            "discount" => $this->when($this->is_active, $this->active),
-            "image" => $this->when($this->discount, $this->discount),
+            "discount" => $this->when($this->discount, $this->discount),
+            "image" => $this->when($this->image, $this->image),
             "meta" => $this->when($this->meta, $this->meta),
         ];
     }

@@ -19,7 +19,6 @@ class CheckoutController extends Controller
         $this->shiipService = $shiipService;
     }
 
-
     function addCheckout(AddCheckOutRequest $request){       
         return $this->checkOutService->createCheckOut($request->validated());
     }

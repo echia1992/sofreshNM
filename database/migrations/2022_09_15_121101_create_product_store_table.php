@@ -20,7 +20,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(Store::class)->constrained();
             $table->foreignIdFor(Product::class)->constrained();
-            $table->boolean('is_active')->default(false);
+            $table->boolean('is_active')->index()->default(false);
             $table->decimal('price', 8, 2);
             $table->integer('quantity')->default(0);
             $table->decimal('discount', 8, 2)->nullable();

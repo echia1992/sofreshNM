@@ -66,8 +66,8 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'role' => \App\Http\Middleware\Role::class,
         'check.product.quantity' => \App\Http\Middleware\CheckProductQuantityInStore::class,
-        'check.mealplan.quantity' => \App\Http\Middleware\CheckMealPlanQuantityInStore::class
-        
+        'check.mealplan.quantity' => \App\Http\Middleware\CheckMealPlanQuantityInStore::class,
+        'check.store' => \App\Http\Middleware\CheckStoreForProduct::class,
 
     ];
 }

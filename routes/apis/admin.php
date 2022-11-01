@@ -49,6 +49,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
+            Route::post('types', 'createMealPlanType')->name('create.mealplan.type');
+            Route::get('types', 'getAllMealPlanTypes')->name('all.mealplan.type');
             Route::post('', 'createMealPlan')->name('create.mealplan');
             Route::put('{meal_plan}', 'updateMealPlanToStore')->name('update.store.mealplan');
         });

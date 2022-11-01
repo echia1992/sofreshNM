@@ -60,5 +60,21 @@ class SettingService {
             throw $th;
         }
     }
+
+    function getSticker(){
+        try {
+            return $this->sticker->where('is_active', true)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function getSlider(){
+        try {
+            return $this->slider->where('is_active', true)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
     
 }

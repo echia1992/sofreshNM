@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\MealPlan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,7 +20,8 @@ class MealPlanFactory extends Factory
         return [
             "name" => "mealplan-".fake()->randomNumber,
             "description" => fake()->text(),
-            "price" => fake()->numberBetween(1, 4),
+            "price" => fake()->numberBetween(1000, 4000),
+            "meal_plan_type_id" => fake()->numberBetween(1, 4),
             "image" => [fake()->url()],
             "is_active" => fake()->boolean()    
         ];

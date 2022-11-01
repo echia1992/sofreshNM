@@ -30,12 +30,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // Model::preventLazyLoading(! app()->isProduction());
+        //Model::preventLazyLoading(! app()->isProduction());
         
         ResponseFactory::mixin(new ResponseMixin());
 
         Http::macro('shiip', function(string $authorization_key = null) {
-            Log::info("Bearer $authorization_key");
             return Http::withHeaders([
                 'Authorization' => "Bearer $authorization_key",
                 'Accept' => 'application/json'

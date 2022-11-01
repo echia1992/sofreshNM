@@ -22,11 +22,13 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::patch('{cart:id}/decrement', 'decreaseQuantity')->name('decrease.quantity');
             Route::patch('{cart:id}/increment', 'increaseQuantity')->name('increase.quantity')->middleware(['check.product.quantity', 'check.mealplan.quantity']);
             Route::delete('{cart:id}/delete', 'removeCart')->name('remove.cart');
+            Route::get('product/{cart:id}', 'checkProductQuantityInStore');
+            Route::get('meal_plan/{cart:id}', 'checkMealPlanQuantityInStore');
         });
 
         // checkouts
         Route::prefix('checkouts')->controller(CheckoutController::class)->group(function(){
-            Route::post('', 'addCheckout')->name('user.checkout');
+            Route::post('', 'addCheckout')->name('user.checkout')->middleware('check.store');
         });
 
     }); 
