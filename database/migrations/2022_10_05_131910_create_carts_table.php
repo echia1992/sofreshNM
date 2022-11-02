@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreignIdFor(User::class)->constrained();
             $table->foreignIdFor(Product::class)->nullable()->constrained();
             $table->foreignIdFor(MealPlan::class)->nullable()->constrained();
-            $table->foreignIdFor(Store::class)->constrained();
+            $table->foreignIdFor(Store::class)->nullable()->constrained();
             $table->integer('quantity')->default(1);
             $table->decimal('total_amount', 10, 2);
             $table->boolean('is_active')->default(true)->index();

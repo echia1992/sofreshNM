@@ -4,6 +4,7 @@ namespace App\Http\Resources\User;
 
 use App\Http\Resources\SubAdmin\MealPlanResource;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Http\Resources\MissingValue;
 
 class CartResource extends JsonResource
 {
@@ -16,24 +17,28 @@ class CartResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'product' => $this->when(
-                $this->product_id, 
-                $this->store->getActiveProducts->where(
-                    'pivot.product_id', 
-                    $this->product_id
-                )->pluck('pivot')
-            ),
-            'meal_plan' => $this->when(
-                $this->meal_plan_id, 
-                $this->store->getActiveMealPlans->where(
-                    'pivot.meal_plan_id', 
-                    $this->meal_plan_id
-                )->pluck('pivot')
-            ),   
-            'store' => $this->store->name,
+            'cart_id' => $this->id,  
             "quantity" => $this->quantity,
-            "total_amount" => $this->total_amount
+            "total_amount" => $this->total_amount,
+            "product" => $this->product_id
+            // 'store' => $this->when($this->store, $this->store->name, new MissingValue()),
+            // 'store_product' => $this->when(
+            //     $this->store_id, 
+            //     $this->store->getActiveProducts->where(
+            //         'pivot.product_id', 
+            //         $this->product_id
+            //     )->pluck('pivot'),
+            //     new MissingValue()
+            // ),
+            // 'store_meal_plan' => $this->when(
+            //     $this->store_id, 
+            //     $this->store->getActiveMealPlans->where(
+            //         'pivot.meal_plan_id', 
+            //         $this->meal_plan_id
+            //     )->pluck('pivot'),
+            //     new MissingValue()
+
+            // ), 
         ];
     }
 }
