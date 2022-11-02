@@ -59,4 +59,11 @@ class Product extends Model
         return $this->hasMany(Cart::class);
     }
 
+    public function extras()
+    {
+        return $this->belongsToMany(Extra::class, 'extra_product')
+        ->withPivot(['id', 'is_active', 'name', 'price'])
+        ->withTimestamps();
+    }
+
 }

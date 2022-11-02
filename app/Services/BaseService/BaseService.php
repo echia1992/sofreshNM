@@ -12,7 +12,7 @@ abstract class BaseService {
 
     function __construct(
         Category $category,
-        Product $product
+        Product $product,
     )
     {
         $this->category = $category;

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ExtraController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
@@ -25,6 +26,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
             Route::get('', 'getAllMealPlans')->name('all.mealplan');
             Route::get('{meal_plan}', 'getMealPlan')->name('get.mealplan');
+        });
+
+        Route::prefix('extras')->controller(ExtraController::class)->group(function(){
+            Route::post('', 'createExtra')->name('create.extra');
+            Route::get('{product}', 'getExtras')->name('all.extra');
         });
     });
 });
