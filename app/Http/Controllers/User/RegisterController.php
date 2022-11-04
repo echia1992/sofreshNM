@@ -21,7 +21,7 @@ class RegisterController extends Controller
             $data = $request->validate([
                "name" => ['bail', 'required', 'max:256'],
                "email" => ['bail', 'required', 'email:filter', 'unique:users'],
-               "phone_no" => ['bail', 'required', 'digits:11'],
+               "phone_no" => ['bail', 'required', 'digits:11', 'unique:users'],
                "address" => ['bail', 'required', 'max:256'],
                "password" => ['bail', 'required', Password::default()]
             ]);
