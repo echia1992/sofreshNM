@@ -30,7 +30,6 @@ class WebhookService {
         $input = @file_get_contents("php://input");
         $event = json_decode($input, false);
         Log::info("Event is here");
-        Log::info($event);
         $this->verifyTransactionStatus($event);
         
     }
@@ -38,14 +37,12 @@ class WebhookService {
 
     function verifyTransactionStatus($event){
         if($event->event == "transfer.success"){
-            Log::info("transactio got here for transfer");
-            Log::info($event->data);
+            Log::info("transaction got here for transfer");
             // $this->transferEvent($event->data);
         }
 
         if($event->event == "charge.success"){
             Log::info("transaction got here for charge");
-            Log::info($event->data);
             // $this->chargeEvent($event->data);
         }
         
