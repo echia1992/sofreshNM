@@ -57,7 +57,7 @@ class WebhookService {
     function chargeEvent($data){
         Log::info('inside charge event function');
         if($data->status == "success"){
-
+            Log::info($data->reference);
             $transaction = $this->checkTransactionByReference($data->reference);
             Log::info($transaction);
 
