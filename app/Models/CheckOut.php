@@ -30,11 +30,15 @@ class CheckOut extends Model
         return $this->belongsTo(User::class);
     }
 
-    function stores(){
+    function store(){
         return $this->belongsTo(Store::class);
     }
 
     function courier(){
         return $this->hasOne(Courier::class);
+    }
+
+    function transaction(){
+        return $this->hasOne(Transaction::class);
     }
 }

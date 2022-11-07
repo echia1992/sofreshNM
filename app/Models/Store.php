@@ -68,4 +68,11 @@ class Store extends Model
         return $this->hasMany(Cart::class);
     }
 
+    function checkouts(){
+        return $this->hasMany(CheckOut::class);
+    }
+
+    
+
+
 }

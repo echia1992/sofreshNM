@@ -50,13 +50,14 @@ class CheckOutService {
         try {
             $check_out_data = $data['checkout'];
             $courier_data = $data['courier'] ?? '';
+            $transaction = $data['transaction'];
             $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
             $cart = $this->cartService->getCartById($data['checkout']['carts_id']);
             $total_cart_amount = $cart->sum('total_amount');
 
-            DB::transaction(function () use($data, $user, $check_out_data, $total_cart_amount, $courier_data, $cart) {
+            DB::transaction(function () use($data, $user, $check_out_data, $total_cart_amount, $courier_data, $cart, $transaction) {
                 
                 // create checkout
                 $check_out = $user->checkOuts()->create(
@@ -71,6 +72,14 @@ class CheckOutService {
 
                 //update cart to inactive
                 $cart->each(fn($item) => $item->update(["is_active" => false]));
+
+                //create transaction
+                $user->transactions()->create([
+                    "check_out_id" => $check_out->id,
+                    "reference" => $transaction['reference'],
+                    "amount" => $total_cart_amount + $courier_data['delivery_fee'] ?? 0,
+                    "status" => "pending"
+                ]);
 
                 // create courier
                 if($data['checkout']['delivery_type'] == 'order') {

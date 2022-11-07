@@ -36,7 +36,9 @@ class AddCheckOutRequest extends FormRequest
             "courier.to_address" => ['bail', 'required_if:checkout.delivery_type,order', 'string'],
             "courier.estimated_days" => ['bail', 'required_if:checkout.delivery_type,order', 'string'],
             "courier.delivery_fee" => ['bail', 'required_if:checkout.delivery_type,order'],
-            "courier.meta" => ['bail', 'nullable']
+            "courier.meta" => ['bail', 'nullable'],
+            "transaction.access_code" => ['bail', 'required'],
+            "transaction.reference" => ['bail', 'required'],
         ];
     }
 }

@@ -2,13 +2,18 @@
 
 namespace App\Services\User;
 
+use App\Models\Transaction;
 use Illuminate\Support\Facades\Log;
 
 class WebhookService {
 
-    function __construct(CheckOutService $checkOutService)
+    function __construct(
+        CheckOutService $checkOutService,
+        Transaction $transaction
+    )
     {
         $this->checkOutService = $checkOutService;
+        $this->transaction = $transaction;
     }
 
     function verifyPaystackWebhook(){
@@ -42,8 +47,7 @@ class WebhookService {
         }
 
         if($event->event == "charge.success"){
-            Log::info("transaction got here for charge");
-            // $this->chargeEvent($event->data);
+           $this->chargeEvent($event->data);
         }
         
     }
@@ -54,7 +58,7 @@ class WebhookService {
     }
 
     function chargeEvent($data){
-
+        Log::info($data['reference']);
     }
 
     

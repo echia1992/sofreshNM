@@ -20,7 +20,6 @@ class CheckoutController extends Controller
     }
 
     function addCheckout(AddCheckOutRequest $request){   
-        return $request->validated();    
         return $this->checkOutService->createCheckOut($request->validated());
     }
 }
