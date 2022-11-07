@@ -16,8 +16,9 @@ class WebhookController extends Controller
     }
 
     function paystackWebhook(){
-        Log::info("paystack here");
+
         $this->webhookService->verifyPaystackWebhook();
+        
         return response()->json([
             "success" => true
         ] ,200);

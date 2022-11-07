@@ -3,6 +3,7 @@
 namespace App\Services\User;
 
 use App\Models\Transaction;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class WebhookService {
@@ -35,22 +36,17 @@ class WebhookService {
         $input = @file_get_contents("php://input");
         $event = json_decode($input, false);
         Log::info("Event is here");
-        $this->verifyTransactionStatus($event);
+
+        return $this->verifyTransactionStatus($event);
         
     }
 
 
     function verifyTransactionStatus($event){
-        if($event->event == "transfer.success"){
-            Log::info("transaction got here for transfer");
-            // $this->transferEvent($event->data);
-        }
-
         if($event->event == "charge.success"){
             Log::info('transaction got here for charge');
-           $this->chargeEvent($event->data);
+           return $this->chargeEvent($event->data);
         }
-        
     }
 
 
@@ -59,7 +55,41 @@ class WebhookService {
     }
 
     function chargeEvent($data){
-        Log::info($data['reference']);
+
+        if($data->status == "success"){
+
+            $transaction = $this->checkTransactionByReference($data->reference);
+
+            if(is_null($transaction)){
+                return;
+            }
+
+            if($transaction->amount == $data->amount){
+
+                $check_out = $this->checkOutService->getCheckoutById(
+                    $transaction->check_out_id
+                );
+
+               DB::transaction(function () use($check_out, $transaction) {
+
+                    $check_out->update([
+                        "status" => "paid"
+                    ]);
+
+                    $transaction->update([
+                        "status" => "successful"
+                    ]);
+
+               });
+            }
+
+        }
+    }
+
+    function checkTransactionByReference($reference){
+        return $this->transaction->where('reference', $reference)
+                    ->where('status', 'pending')
+                    ->first();
     }
 
     

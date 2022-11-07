@@ -20,10 +20,10 @@ return new class extends Migration
             $table->foreignIdFor(User::class)->constrained();
             $table->foreignIdFor(CheckOut::class)->constrained();
             $table->string('access_code')->nullable();
-            $table->string('reference')->nullable();
+            $table->string('reference')->nullable()->index();
             $table->decimal('amount', 8, 2);
             $table->json('customer')->nullable();
-            $table->enum('status', ['pending', 'failed', 'successful'])->nullable();
+            $table->enum('status', ['pending', 'failed', 'successful'])->nullable()->index();
             $table->timestamps();
         });
     }
