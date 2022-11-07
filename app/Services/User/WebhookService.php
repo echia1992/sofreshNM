@@ -37,7 +37,7 @@ class WebhookService {
         $event = json_decode($input, false);
         Log::info("Event is here");
 
-        return $this->verifyTransactionStatus($event);
+        $this->verifyTransactionStatus($event);
         
     }
 
@@ -45,7 +45,7 @@ class WebhookService {
     function verifyTransactionStatus($event){
         if($event->event == "charge.success"){
             Log::info('transaction got here for charge');
-           return $this->chargeEvent($event->data);
+            $this->chargeEvent($event->data);
         }
     }
 
@@ -59,8 +59,10 @@ class WebhookService {
         if($data->status == "success"){
 
             $transaction = $this->checkTransactionByReference($data->reference);
+            Log::info($transaction);
 
             if(is_null($transaction)){
+                Log::info('transaction not found');
                 return;
             }
 
