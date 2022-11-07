@@ -12,10 +12,9 @@ class WebhookService {
     }
 
     function verifyPaystackWebhook(){
-        return $_SERVER;
+      
         if ((strtoupper($_SERVER['REQUEST_METHOD']) != 'POST' ) || !array_key_exists('x-paystack-signature', $_SERVER) ) 
             exit();
-        Log::info('here');
         // Retrieve the request's body
         $input = @file_get_contents("php://input");
         define('PAYSTACK_SECRET_KEY', config('services.paystack.secret_key'));
@@ -36,9 +35,27 @@ class WebhookService {
 
 
     function verifyTransactionStatus($event){
-       if($event->event == "transfer.success"){
+        if($event->event == "transfer.success"){
+            Log::info("transactio got here for transfer");
+            Log::info($event->data);
+            // $this->transferEvent($event->data);
+        }
+
+        if($event->event == "charge.success"){
+            Log::info("transaction got here for charge");
+            Log::info($event->data);
+            // $this->chargeEvent($event->data);
+        }
         
-       }
+    }
+
+
+    function transferEvent($data){
+      
+    }
+
+    function chargeEvent($data){
+
     }
 
     

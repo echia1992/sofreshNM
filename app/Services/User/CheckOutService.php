@@ -69,7 +69,7 @@ class CheckOutService {
                     )
                 );
 
-                //upate cart to inactive
+                //update cart to inactive
                 $cart->each(fn($item) => $item->update(["is_active" => false]));
 
                 // create courier
@@ -96,9 +96,16 @@ class CheckOutService {
                                     ->first();
 
                 $product = $this->product->where('id', $cart['product_id'])->first();
-                
+                $message = "This store does not have $product->name in stock";
+
+                if(is_null($check_product)){
+                    return [
+                        "message" => $message
+                    ];
+                }
+    
                 if($cart['quantity'] > $check_product->quantity){
-                    $message = "This store does not have $product->name of this quantity in store";
+                    $message = "This store does not have $product->name of this quantity in stock";
                     return [
                         "message" => $message
                     ];
