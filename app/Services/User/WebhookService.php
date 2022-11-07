@@ -89,10 +89,8 @@ class WebhookService {
     }
 
     function checkTransactionByReference($reference){
-        Log::info('inside transaction function');
-        $transaction = $this->transaction->where('reference', $reference)
-                    ->where('status', 'pending')
-                    ->first();
+        Log::info('inside transaction function ' . $reference);
+        $transaction = $this->transaction->where('reference', $reference)->first();
         Log::info($transaction);
         return $transaction;
 
