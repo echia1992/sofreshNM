@@ -47,6 +47,7 @@ class WebhookService {
         }
 
         if($event->event == "charge.success"){
+            Log::info('transaction got here for charge');
            $this->chargeEvent($event->data);
         }
         
