@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Admin;
 
+use App\Http\Resources\GenericNamedResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
 
@@ -27,7 +28,7 @@ class MealPlanResource extends JsonResource
             "meta" => $this->meta,
             "no_of_products" => $this->whenLoaded("products", $this->products->count()),
             "no_of_stores" => $this->when(! $request->routeIs('public.meal_plans'), $this->whenLoaded("stores", $this->stores->count())) ,
-            "products" => $this->whenLoaded("products", $this->products)
+            "products" => $this->whenLoaded("products", GenericNamedResource::collection($this->products))
         ];
     }
 }

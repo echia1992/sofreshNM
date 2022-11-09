@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\BlogCategoryFormRequest;
+use App\Http\Requests\Admin\BlogFormRequest;
+use App\Http\Resources\Admin\BlogCategoryResource;
+use App\Http\Resources\Admin\BlogResource;
+use App\Models\Blog;
+use App\Models\BlogCategory;
+use App\Services\Admin\BlogService;
+use Illuminate\Http\Request;
+
+class BlogController extends Controller
+{
+    function __construct(
+        BlogService $blogService
+    )
+    {
+        $this->blogService = $blogService;
+    }
+
+    function createBlogCategory(BlogCategoryFormRequest $request){
+        $new_blog_category = $this->blogService->createBlogCategory($request->validated());
+        return new BlogCategoryResource($new_blog_category);
+    }
+
+    function createBlog(BlogFormRequest $request){
+        $new_blog = $this->blogService->createBlog($request->validated());
+        return new BlogResource($new_blog);
+    }
+
+    function allBlogCategories(Request $request){
+        $blog_categories = BlogCategory::PaginateData($request);
+        return BlogCategoryResource::collection($blog_categories);
+    }
+
+    function allBlogs(Request $request){
+        $blogs = Blog::PaginateData($request);
+        return BlogResource::collection($blogs);
+    }
+
+
+}

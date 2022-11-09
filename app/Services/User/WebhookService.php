@@ -2,6 +2,7 @@
 
 namespace App\Services\User;
 
+use App\Models\CheckOut;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -64,7 +65,7 @@ class WebhookService {
     function chargeEvent($data){
         $courierService = App::make(CourierService::class);
         if($data->status == "success"){
-
+            Log::info('it got here');
             $transaction = $this->checkTransactionByReference($data->reference);
             if(is_null($transaction)){
                 return;
@@ -79,16 +80,16 @@ class WebhookService {
                DB::transaction(function () use($check_out, $transaction) {
 
                     $transaction->update([
-                        "status" => "successful"
+                        "status" => Transaction::SUCCESSFUL
                     ]);
 
                     $check_out->update([
-                        "payment_status" => "paid"
+                        "payment_status" => CheckOut::PAID
                     ]);
 
                });
 
-               if($check_out->delivery_type === "order"){
+               if($check_out->delivery_type === CheckOut::ORDER){
                     $courierService->initiateDelivery($check_out->id);
                }
 
@@ -100,7 +101,7 @@ class WebhookService {
     function checkTransactionByReference($reference){
         try {
             return $this->transaction->where('reference', $reference)
-                                    ->where('status', 'pending')
+                                    ->where('status', Transaction::PENDING)
                                     ->first();
         } catch (\Throwable $th) {
             throw $th;

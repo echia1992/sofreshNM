@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\ProductController;
@@ -72,6 +73,14 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::prefix('users')->controller(UserController::class)->group(function(){
             Route::get('', 'getAllUsers')->name('users');
             Route::post('', 'addUser')->name('create.user');
+        });
+
+
+        Route::prefix('blogs')->controller(BlogController::class)->group(function(){
+            Route::post('categories', 'createBlogCategory')->name('create.blog.category');
+            Route::post('', 'createBlog')->name('create.blog');
+            Route::get('categories', 'allBlogCategories')->name('all.blog.category');
+            Route::get('', 'allBlogs')->name('all.blog');
         });
         
     });

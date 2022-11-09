@@ -21,7 +21,7 @@ class WebhookController extends Controller
     }
 
     function paystackWebhook(){
-
+        Log::info('paystack webhook');
         $this->webhookService->verifyPaystackWebhook();
         return response()->json([
             "success" => true
@@ -34,7 +34,7 @@ class WebhookController extends Controller
         return response()->json([
             "success" => true
         ] ,200);
-        
+
     }
 
 }

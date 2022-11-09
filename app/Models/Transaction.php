@@ -9,8 +9,11 @@ class Transaction extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
+    const SUCCESSFUL = "successful";
+    const PENDING = "pending";
+    const FAILED = "failed";
 
+    protected $guarded = [];
 
     function users(){
         return $this->belongsTo(User::class);

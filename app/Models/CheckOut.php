@@ -9,6 +9,12 @@ class CheckOut extends Model
 {
     use HasFactory;
 
+    const PAID = "paid";
+    const UNPAID = "unpaid";
+
+    const PICKUP = "pickup";
+    const ORDER = "order";
+
     protected $fillable = [
         "user_id",
         "store_id",
