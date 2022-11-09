@@ -98,6 +98,7 @@ class CheckOutService {
 
     function checkIfStoreHasProduct($cart_ids, $store){
         try {
+            
             $carts = $this->cartService->getCartById($cart_ids);
             foreach($carts as $cart){
                 $check_product = $this->productStore->where('store_id', $store)

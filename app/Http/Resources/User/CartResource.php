@@ -20,7 +20,8 @@ class CartResource extends JsonResource
             'cart_id' => $this->id,  
             "quantity" => $this->quantity,
             "total_amount" => $this->total_amount,
-            "product" => $this->product_id
+            "product_id" => $this->product_id,
+            "product_name" => $this->product->name
             // 'store' => $this->when($this->store, $this->store->name, new MissingValue()),
             // 'store_product' => $this->when(
             //     $this->store_id, 

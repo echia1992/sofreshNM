@@ -69,7 +69,7 @@ class Store extends Model
     }
 
     function checkouts(){
-        return $this->hasMany(CheckOut::class);
+        return $this->hasMany(CheckOut::class)->latest();
     }
 
     

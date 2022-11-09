@@ -3,18 +3,22 @@
 namespace App\Services\User;
 
 use App\Models\Transaction;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+
 
 class WebhookService {
 
     function __construct(
         CheckOutService $checkOutService,
-        Transaction $transaction
+        Transaction $transaction,
+        CourierService $courierService
     )
     {
         $this->checkOutService = $checkOutService;
         $this->transaction = $transaction;
+        $this->courierService = $courierService;
     }
 
     function verifyPaystackWebhook(){
@@ -35,16 +39,19 @@ class WebhookService {
         // Do something - that will not take long - with $event
         $input = @file_get_contents("php://input");
         $event = json_decode($input, false);
-        Log::info("Event is here");
-
         $this->verifyTransactionStatus($event);
         
+    }
+
+    function verifyShiipWebhook(){
+        $input = @file_get_contents("php://input");
+        $data = json_decode($input, false);
+        $this->courierService->trackShipment($data);
     }
 
 
     function verifyTransactionStatus($event){
         if($event->event == "charge.success"){
-            Log::info('transaction got here for charge');
             $this->chargeEvent($event->data);
         }
     }
@@ -55,14 +62,11 @@ class WebhookService {
     }
 
     function chargeEvent($data){
-        Log::info('inside charge event function');
+        $courierService = App::make(CourierService::class);
         if($data->status == "success"){
-            Log::info($data->reference);
-            $transaction = $this->checkTransactionByReference($data->reference);
-            Log::info($transaction);
 
+            $transaction = $this->checkTransactionByReference($data->reference);
             if(is_null($transaction)){
-                Log::info('transaction not found');
                 return;
             }
 
@@ -74,25 +78,33 @@ class WebhookService {
 
                DB::transaction(function () use($check_out, $transaction) {
 
-                    $check_out->update([
-                        "status" => "paid"
-                    ]);
-
                     $transaction->update([
                         "status" => "successful"
                     ]);
 
+                    $check_out->update([
+                        "status" => "paid"
+                    ]);
+
                });
+
+               if($check_out->delivery_type === "order"){
+                    $courierService->initiateDelivery($check_out->id);
+               }
+
             }
 
         }
     }
 
     function checkTransactionByReference($reference){
-        Log::info('inside transaction function ' . $reference);
-        $transaction = $this->transaction->where('reference', $reference)->first();
-        Log::info($transaction);
-        return $transaction;
+        try {
+            return $this->transaction->where('reference', $reference)
+                                    ->where('status', 'pending')
+                                    ->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
 
     }
 

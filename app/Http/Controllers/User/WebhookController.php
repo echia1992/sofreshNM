@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Services\Integration\ShiipService;
 use App\Services\User\WebhookService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -10,22 +11,30 @@ use Illuminate\Support\Facades\Log;
 class WebhookController extends Controller
 {
 
-    function __construct(WebhookService $webhookService)
+    function __construct(
+        WebhookService $webhookService,
+        ShiipService $shiipService
+    )
     {
         $this->webhookService = $webhookService;
+        $this->shiipService = $shiipService;
     }
 
     function paystackWebhook(){
 
         $this->webhookService->verifyPaystackWebhook();
-        
         return response()->json([
             "success" => true
         ] ,200);
     }
 
+    function shiipWebhook(Request $request){
 
-    function shiipWebhook(){
+        $this->webhookService->verifyShiipWebhook();
+        return response()->json([
+            "success" => true
+        ] ,200);
         
     }
+
 }

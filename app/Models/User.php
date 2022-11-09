@@ -98,6 +98,10 @@ class User extends Authenticatable
         return $this->hasMany(Transaction::class);
     }
 
+    function shipments(){
+        return $this->hasMany(Shipment::class);
+    }
+
 
 
 }

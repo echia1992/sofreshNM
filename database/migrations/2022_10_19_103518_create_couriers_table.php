@@ -23,8 +23,9 @@ return new class extends Migration
             $table->json('to_address')->nullable();
             $table->string('estimated_days')->nullable();
             $table->string('delivery_fee')->nullable();
-            $table->string('redis_key');
-            $table->string('rate_id');
+            $table->string('redis_key')->nullable();
+            $table->string('rate_id')->nullable();
+            $table->boolean('is_active')->default(true)->index();
             $table->json('meta')->nullable();
             $table->timestamps();
         });

@@ -32,6 +32,14 @@ class StoreService {
         }
     }
 
+    function viewOrders(){
+        try {
+            return $this->authStore()->checkOuts;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
   
 
 }
