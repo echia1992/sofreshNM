@@ -29,7 +29,7 @@ class WebhookController extends Controller
     }
 
     function shiipWebhook(Request $request){
-
+        Log::info('paystack webhook');
         $this->webhookService->verifyShiipWebhook();
         return response()->json([
             "success" => true

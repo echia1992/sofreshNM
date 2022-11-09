@@ -47,6 +47,8 @@ class WebhookService {
     function verifyShiipWebhook(){
         $input = @file_get_contents("php://input");
         $data = json_decode($input, false);
+        Log::info('shiip webhook');
+        print_r($data);
         $this->courierService->trackShipment($data);
     }
 

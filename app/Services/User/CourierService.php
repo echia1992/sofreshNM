@@ -6,6 +6,7 @@ namespace App\Services\User;
 use App\Models\Courier;
 use App\Models\Shipment;
 use App\Services\Integration\ShiipService;
+use Illuminate\Support\Facades\Log;
 
 class CourierService {
 
@@ -80,8 +81,9 @@ class CourierService {
     function trackShipment($data){
         try {
             $reference = $data->shipment->data->reference;
+            Log::info($reference);
             $track_data = $this->shiipService->trackShipment($reference);
-
+            print_r($track_data);
         } catch (\Throwable $th) {
             throw $th;
         }
