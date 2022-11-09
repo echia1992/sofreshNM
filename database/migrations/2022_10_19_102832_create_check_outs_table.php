@@ -26,8 +26,10 @@ return new class extends Migration
             $table->decimal('total_amount', 10, 2);
             $table->enum('delivery_type', ['pickup', 'order'])->index();
             $table->string('delivery_fee')->nullable();
-            $table->enum('status', ['unpaid', 'paid'])->index()->default('unpaid');
-            $table->
+            $table->enum('payment_status', ['unpaid', 'paid'])->index()->default('unpaid');
+            $table->enum('order_status', [
+                'order_placed', 'order_in_progress', 'shipped', 'out_for_delivery', 'delivered'])
+                ->default('order_Placed')->nullable();
             $table->string('reference')->unique();
             $table->json('meta')->nullable();
             $table->timestamps();

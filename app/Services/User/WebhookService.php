@@ -83,7 +83,7 @@ class WebhookService {
                     ]);
 
                     $check_out->update([
-                        "status" => "paid"
+                        "payment_status" => "paid"
                     ]);
 
                });

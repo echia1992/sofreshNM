@@ -18,6 +18,8 @@ class CheckOut extends Model
         "delivery_fee",
         "status",
         "reference",
+        "payment_status",
+        "order_status",
         "meta"
     ];
 
