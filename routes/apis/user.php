@@ -30,7 +30,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         // checkouts
-        Route::prefix('checkouts')->controller(CheckoutController::class)->group(function(){
+        Route::prefix('orders')->controller(CheckoutController::class)->group(function(){
             Route::post('', 'addCheckout')->name('user.checkout');
             // Route::post('', 'addCheckout')->name('user.checkout')->middleware('check.store');
         });
