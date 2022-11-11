@@ -73,12 +73,13 @@ class CheckOutService {
                 //update cart to inactive
                 $cart->each(fn($item) => $item->update(["is_active" => false]));
 
+                $delivery_fee = $courier_data['delivery_fee'] ?? 0;
                 //create transaction
                 $user->transactions()->create([
                     "check_out_id" => $check_out->id,
                     "reference" => $transaction['reference'],
                     "transaction_id" => $transaction['transaction_id'],
-                    "amount" => $total_cart_amount + $courier_data['delivery_fee'] ?? 0,
+                    "amount" => $total_cart_amount + $delivery_fee,
                     "status" => "pending"
                 ]);
 
