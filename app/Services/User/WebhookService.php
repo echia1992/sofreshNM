@@ -106,7 +106,8 @@ class WebhookService {
 
     function checkTransactionByReference($reference){
         try {
-            return Transaction::where('reference', $reference)->first();
+            $convert_reference = strval($reference);
+            return Transaction::where('reference', $convert_reference)->first();
         } catch (\Throwable $th) {
             throw $th;
         }
