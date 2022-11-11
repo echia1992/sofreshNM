@@ -106,9 +106,7 @@ class WebhookService {
 
     function checkTransactionByReference($reference){
         try {
-            return $this->transaction->where('reference', $reference)
-                                    ->where('status', "pending")
-                                    ->first();
+            return Transaction::where('reference', $reference)->first();
         } catch (\Throwable $th) {
             throw $th;
         }
