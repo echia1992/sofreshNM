@@ -73,6 +73,8 @@ class WebhookService {
                 return;
             }
 
+            Log::info($transaction);
+
             if($transaction->amount == $data->amount){
 
                 $check_out = $this->checkOutService->getCheckoutById(
