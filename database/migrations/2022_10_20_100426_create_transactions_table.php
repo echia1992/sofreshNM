@@ -19,7 +19,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(User::class)->constrained();
             $table->foreignIdFor(CheckOut::class)->constrained();
-            $table->string('access_code')->nullable();
+            $table->string('transaction_id')->nullable();
             $table->string('reference')->nullable()->index();
             $table->decimal('amount', 8, 2);
             $table->json('customer')->nullable();

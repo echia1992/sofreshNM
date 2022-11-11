@@ -13,7 +13,19 @@ class Transaction extends Model
     const PENDING = "pending";
     const FAILED = "failed";
 
-    protected $guarded = [];
+    protected $fillable = [
+        "user_id",
+        "check_out_id",
+        "transaction_id",
+        "reference",
+        "amount",
+        "customer",
+        "status"
+    ];
+
+    protected $casts = [
+        "customer" => 'array'
+    ];
 
     function users(){
         return $this->belongsTo(User::class);

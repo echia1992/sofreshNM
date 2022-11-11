@@ -77,6 +77,7 @@ class CheckOutService {
                 $user->transactions()->create([
                     "check_out_id" => $check_out->id,
                     "reference" => $transaction['reference'],
+                    "transaction_id" => $transaction['transaction_id'],
                     "amount" => $total_cart_amount + $courier_data['delivery_fee'] ?? 0,
                     "status" => "pending"
                 ]);
