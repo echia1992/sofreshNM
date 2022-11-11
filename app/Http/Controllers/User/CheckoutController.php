@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\AddCheckOutRequest;
 use App\Models\Store;
+use App\Models\Transaction;
 use App\Services\Integration\ShiipService;
 use App\Services\User\CheckOutService;
 use Illuminate\Http\Request;

@@ -66,7 +66,6 @@ class WebhookService {
         $courierService = App::make(CourierService::class);
         if($data->status == "success"){
             Log::info('it got here');
-            Log::info(gettype($data->reference));
             $transaction = $this->checkTransactionByReference($data->reference);
             Log::info($transaction);
 
@@ -106,8 +105,8 @@ class WebhookService {
 
     function checkTransactionByReference($reference){
         try {
-            $convert_reference = strval($reference);
-            return Transaction::where('reference', $convert_reference)->first();
+            Log::info($reference);
+            return Transaction::where('reference', $reference)->first();
         } catch (\Throwable $th) {
             throw $th;
         }
