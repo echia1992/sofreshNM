@@ -66,7 +66,7 @@ class WebhookService {
         $courierService = App::make(CourierService::class);
         if($data->status == "success"){
             Log::info('it got here');
-            Log::info($data->reference);
+            Log::info(gettype($data->reference));
             $transaction = $this->checkTransactionByReference($data->reference);
             Log::info($transaction);
 
