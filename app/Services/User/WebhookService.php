@@ -47,8 +47,6 @@ class WebhookService {
     function verifyShiipWebhook(){
         $input = @file_get_contents("php://input");
         $data = json_decode($input, false);
-        Log::info('shiip webhook');
-        print_r($data);
         $this->courierService->trackShipment($data);
     }
 
@@ -68,12 +66,14 @@ class WebhookService {
         $courierService = App::make(CourierService::class);
         if($data->status == "success"){
             Log::info('it got here');
+            Log::info($data->reference);
             $transaction = $this->checkTransactionByReference($data->reference);
+            Log::info($transaction);
+
             if(is_null($transaction)){
                 return;
             }
 
-            Log::info($transaction);
 
             if($transaction->amount == $data->amount){
 
