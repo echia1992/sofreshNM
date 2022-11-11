@@ -69,7 +69,6 @@ class WebhookService {
             Log::info($data->reference);
             $reference = $data->reference;
             $transaction = DB::table('transactions')->where('reference', $reference)->first();
-            Log::info($transaction);
 
             if(is_null($transaction)){
                 Log::info($data->amount);
@@ -77,7 +76,7 @@ class WebhookService {
                 return;
             }
 
-
+            Log::info($transaction->amount);
             if($transaction->amount == $data->amount){
 
                 $check_out = $this->checkOutService->getCheckoutById(
