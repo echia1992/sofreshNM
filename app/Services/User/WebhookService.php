@@ -71,6 +71,8 @@ class WebhookService {
             Log::info($transaction);
 
             if(is_null($transaction)){
+                Log::info($data->amount);
+                Log::info('no transaction found');
                 return;
             }
 
