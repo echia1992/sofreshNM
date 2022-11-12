@@ -67,7 +67,7 @@ class WebhookService {
         if($data->status == "success"){
             Log::info('it got here');
             Log::info($data->reference);
-            $reference = $data->reference;
+            $reference = (string)$data->reference;
             $transaction = DB::table('transactions')->where('reference', '=', $reference)->first();
             print_r($transaction);
             if(is_null($transaction)){
