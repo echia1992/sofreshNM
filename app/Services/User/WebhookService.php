@@ -68,8 +68,9 @@ class WebhookService {
             Log::info('it got here');
             Log::info($data->reference);
             $reference = (string)$data->reference;
-            $transaction = DB::table('transactions')->where('reference', '=', $reference)->first();
-            print_r($transaction);
+            $transaction = Transaction::where('reference', '=', $reference)->first();
+            // Log::info($transaction);
+            print_r(json_decode($transaction));
             if(is_null($transaction)){
                 Log::info($data->amount);
                 Log::info('no transaction found');
