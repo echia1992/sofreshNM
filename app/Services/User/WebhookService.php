@@ -69,7 +69,7 @@ class WebhookService {
             Log::info($data->reference);
             $reference = $data->reference;
             $transaction = DB::table('transactions')->where('reference', '=', $reference)->first();
-
+            print_r($transaction);
             if(is_null($transaction)){
                 Log::info($data->amount);
                 Log::info('no transaction found');
