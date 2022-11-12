@@ -9,6 +9,7 @@ use App\Models\Transaction;
 use App\Services\Integration\ShiipService;
 use App\Services\User\CheckOutService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
@@ -21,7 +22,7 @@ class CheckoutController extends Controller
         $this->shiipService = $shiipService;
     }
 
-    function addCheckout(AddCheckOutRequest $request){   
+    function addCheckout(AddCheckOutRequest $request){  
         return $this->checkOutService->createCheckOut($request->validated());
     }
 
