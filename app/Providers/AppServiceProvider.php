@@ -40,5 +40,13 @@ class AppServiceProvider extends ServiceProvider
                 'Accept' => 'application/json'
             ])->baseUrl(config('services.shiip.base_url'));
         });
+
+
+        Http::macro('paystack', function(string $authorization_key = null) {
+            return Http::withHeaders([
+                'Authorization' => "Bearer " . config('services.paystack.secret_key'),
+                'Accept' => 'application/json'
+            ])->baseUrl(config('services.paystack.base_url'));
+        });
     }
 }

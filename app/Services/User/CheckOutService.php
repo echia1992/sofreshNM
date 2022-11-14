@@ -7,6 +7,9 @@ use App\Models\Cart;
 use App\Models\CheckOut;
 use App\Models\Product;
 use App\Models\ProductStore;
+use App\Models\Transaction;
+use App\Services\Integration\PaystackService;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -15,6 +18,7 @@ use Illuminate\Support\Str;
 
 
 class CheckOutService {
+    public $response;
 
     function __construct(
         CheckOut $checkOut,
@@ -50,14 +54,13 @@ class CheckOutService {
         try {
             $check_out_data = $data['checkout'];
             $courier_data = $data['courier'] ?? '';
-            $transaction = $data['transaction'];
             $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
             $cart = $this->cartService->getCartById($data['checkout']['carts_id']);
             $total_cart_amount = $cart->sum('total_amount');
 
-            DB::transaction(function () use($data, $user, $check_out_data, $total_cart_amount, $courier_data, $cart, $transaction) {
+            DB::transaction(function () use($data, $user, $check_out_data, $total_cart_amount, $courier_data, $cart) {
                 
                 // create checkout
                 $check_out = $user->checkOuts()->create(
@@ -74,15 +77,7 @@ class CheckOutService {
                 $cart->each(fn($item) => $item->update(["is_active" => false]));
 
                 $delivery_fee = $courier_data['delivery_fee'] ?? 0;
-                //create transaction
-                $user->transactions()->create([
-                    "check_out_id" => $check_out->id,
-                    "reference" => $transaction['reference'],
-                    "transaction_id" => $transaction['transaction_id'],
-                    "amount" => $total_cart_amount + $delivery_fee,
-                    "status" => "pending"
-                ]);
-
+                
                 // create courier
                 if($data['checkout']['delivery_type'] == 'order') {
                     $check_out->courier()->create(
@@ -91,7 +86,30 @@ class CheckOutService {
                         ])
                     );
                 }
+
+                //initialize transaction
+                $data = [
+                    "email" => Auth::user()->email,
+                    "amount" => $total_cart_amount + $delivery_fee,
+                    "callback_url" => config('services.paystack.callback_url')
+                ];
+
+                $this->response = $this->initializeTranaction($data);
+                $response_data = json_decode($this->response, false);
+       
+
+                 //create transaction
+                 $user->transactions()->create([
+                    "check_out_id" => $check_out->id,
+                    "reference" => $response_data->data->reference,
+                    "access_code" => $response_data->data->access_code,
+                    "amount" => $total_cart_amount + $delivery_fee,
+                    "status" => Transaction::PENDING
+                ]);
+
             });
+
+            return $this->response;
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -134,6 +152,11 @@ class CheckOutService {
         } catch (\Throwable $th) {
             throw $th;
         }
+    }
+
+    function initializeTranaction($data){
+        $paystack = App::make(PaystackService::class);
+        return $paystack->initializeTransaction($data);
     }
 
 

@@ -64,44 +64,45 @@ class WebhookService {
 
     function chargeEvent($data){
         $courierService = App::make(CourierService::class);
+    
         if($data->status == "success"){
             Log::info('it got here');
             Log::info($data->reference);
-            $reference = (string)$data->reference;
-            $transaction = Transaction::where('reference', '=', $reference)->first();
-            // Log::info($transaction);
-            print_r(json_decode($transaction));
+            $transaction = $this->checkTransactionByReference($data->reference);
             if(is_null($transaction)){
                 Log::info($data->amount);
                 Log::info('no transaction found');
                 return;
             }
+
             Log::info("transaction found");
             Log::info($transaction->amount);
             $amount = $data->amount / 100;
             Log::info($amount);
-            if($transaction->amount == $amount){
 
-                $check_out = $this->checkOutService->getCheckoutById(
-                    $transaction->check_out_id
-                );
+            if($transaction->amount != $amount){
+                Log::info("invalid amount");
+                return;
+            }
 
-               DB::transaction(function () use($check_out, $transaction) {
+            $check_out = $this->checkOutService->getCheckoutById(
+                $transaction->check_out_id
+            );
 
-                    $transaction->update([
-                        "status" => Transaction::SUCCESSFUL
-                    ]);
+            DB::transaction(function () use($check_out, $transaction) {
 
-                    $check_out->update([
-                        "payment_status" => CheckOut::PAID
-                    ]);
+                $transaction->update([
+                    "status" => Transaction::SUCCESSFUL
+                ]);
 
-               });
+                $check_out->update([
+                    "payment_status" => CheckOut::PAID
+                ]);
 
-               if($check_out->delivery_type === CheckOut::ORDER){
-                    $courierService->initiateDelivery($check_out->id);
-               }
+            });
 
+            if($check_out->delivery_type === CheckOut::ORDER){
+                $courierService->initiateDelivery($check_out->id);
             }
 
         }
@@ -110,7 +111,9 @@ class WebhookService {
     function checkTransactionByReference($reference){
         try {
             Log::info($reference);
-            return Transaction::where('reference', $reference)->first();
+            return $this->transaction->where('reference', $reference)
+                                     ->where('status', Transaction::PENDING)->first();
+
         } catch (\Throwable $th) {
             throw $th;
         }

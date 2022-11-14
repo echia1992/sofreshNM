@@ -16,7 +16,7 @@ class Transaction extends Model
     protected $fillable = [
         "user_id",
         "check_out_id",
-        "transaction_id",
+        "access_code",
         "reference",
         "amount",
         "customer",
