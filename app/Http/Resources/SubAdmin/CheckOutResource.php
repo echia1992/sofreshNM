@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\SubAdmin;
 
+use App\Http\Resources\GenericNamedResource;
 use App\Http\Resources\User\CartResource;
 use App\Services\User\CartService;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -20,7 +21,7 @@ class CheckOutResource extends JsonResource
         $cartService = App::make(CartService::class);
         return [
             "id" => $this->id,
-            "user_id" => $this->user_id,
+            "user" => $this->whenLoaded('users', GenericNamedResource::make($this->users)),
             "carts" => CartResource::collection($cartService->getCartById($this->carts_id)),
             "courier" => $this->when($this->courier, $this->courier),
             "total_amount" => $this->total_amount,
