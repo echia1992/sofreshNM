@@ -26,6 +26,7 @@ class OrderResource extends JsonResource
             "carts" => CartResource::collection($cartService->getCartById($this->carts_id)),
             "total_amount" => $this->total_amount,
             "delivery_type" => $this->delivery_type,
+            "delivery_fee" => $this->when($this->delivery_type == "order", $this->delivery_fee),            "payment_status" => $this->payment_status,
             "payment_status" => $this->payment_status,
             "order_status" => $this->order_status,
             "reference" => $this->reference,
