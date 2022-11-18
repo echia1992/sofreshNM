@@ -88,9 +88,10 @@ class CheckOutService {
                 }
 
                 //initialize transaction
+                $total_amount = ($total_cart_amount + $delivery_fee) * 100;
                 $data = [
                     "email" => Auth::user()->email,
-                    "amount" => $total_cart_amount + $delivery_fee,
+                    "amount" => $total_amount,
                     "callback_url" => config('services.paystack.callback_url')
                 ];
 
