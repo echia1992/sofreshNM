@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MealPlanController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StoreController;
@@ -70,11 +71,14 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         });
 
+        Route::prefix('users')->controller(OrderController::class)->group(function(){
+            Route::get('orders', 'getAllOrders')->name('admin.orders');
+        });
+
         Route::prefix('users')->controller(UserController::class)->group(function(){
             Route::get('', 'getAllUsers')->name('users');
             Route::post('', 'addUser')->name('create.user');
         });
-
 
         Route::prefix('blogs')->controller(BlogController::class)->group(function(){
             Route::post('categories', 'createBlogCategory')->name('create.blog.category');

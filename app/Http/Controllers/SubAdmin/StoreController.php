@@ -17,7 +17,6 @@ class StoreController extends Controller
 
     function viewOrders(){
         $orders = $this->storeService->viewOrders();
-
         return CheckOutResource::collection($orders);
     }
 

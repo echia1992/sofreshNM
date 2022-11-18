@@ -96,10 +96,9 @@ class CheckOutService {
 
                 $this->response = $this->initializeTranaction($data);
                 $response_data = json_decode($this->response, false);
-       
 
                  //create transaction
-                 $user->transactions()->create([
+                $user->transactions()->create([
                     "check_out_id" => $check_out->id,
                     "reference" => $response_data->data->reference,
                     "access_code" => $response_data->data->access_code,
@@ -166,10 +165,6 @@ class CheckOutService {
         } catch (\Throwable $th) {
             throw $th;
         }
-    }
-
-    function updateCheckout(){
-
     }
     
     

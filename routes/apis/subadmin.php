@@ -19,9 +19,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{product}', 'updateProductToStore')->name('update.product');
         });
 
-        Route::prefix('orders')->controller(StoreController::class)->group(function(){
-            Route::get('', 'viewOrders')->name('orders');
-            Route::get('{order}', 'singleOrder')->name('singleOrder');
+        Route::prefix('users')->controller(StoreController::class)->group(function(){
+            Route::get('orders', 'viewOrders')->name('orders');
+            Route::get('orders/{order}', 'singleOrder')->name('singleOrder');
         });
 
     }); 

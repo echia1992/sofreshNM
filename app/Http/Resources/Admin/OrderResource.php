@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Resources\Admin;
+
+use App\Http\Resources\User\CartResource;
+use App\Services\User\CartService;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\App;
+
+class OrderResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
+     */
+    public function toArray($request)
+    {
+        $cartService = App::make(CartService::class);
+        return [
+            "id" => $this->id, 
+            "user" => $this->whenLoaded('users', $this->users->name),
+            "store" => $this->whenLoaded('stores', $this->stores->name),
+            "carts" => CartResource::collection($cartService->getCartById($this->carts_id)),
+            "total_amount" => $this->total_amount,
+            "delivery_type" => $this->delivery_type,
+            "payment_status" => $this->payment_status,
+            "order_status" => $this->order_status,
+            "reference" => $this->reference,
+            "courier" => $this->when($this->delivery_type == "order", $this->courier),
+            "transaction" => $this->whenLoaded("transaction", $this->transaction),
+            "created_at" => $this->created_at->diffForHumans(),
+        ];
+    }
+}

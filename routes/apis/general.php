@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MealPlanController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
             Route::get('', 'getAllMealPlans')->name('all.mealplan');
             Route::get('{meal_plan}', 'getMealPlan')->name('get.mealplan');
+        });
+
+        Route::prefix('users')->controller(OrderController::class)->group(function(){
+            ROute::put('orders/{check_out}', 'changeOrderStatus')->name('change.order.status');
         });
     });
 });
