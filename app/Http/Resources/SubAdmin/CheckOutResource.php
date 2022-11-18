@@ -29,6 +29,8 @@ class CheckOutResource extends JsonResource
             "delivery_fee" => $this->delivery_fee,
             "status" => $this->status,
             "reference" => $this->reference,
+            "courier" => $this->when($this->delivery_type == "order", $this->courier),
+            "transaction" => $this->whenLoaded("transaction", $this->transaction),
             "meta" => $this->meta,
             "created_at" => $this->created_at->diffForHumans()
         ];
