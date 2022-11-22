@@ -8,23 +8,29 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::prefix('public')->controller(PublicController::class)->group(function(){
-    Route::get('sticker', 'getSticker');
-    Route::get('slider', 'getSlider');
 
-    Route::prefix('stores')->group(function () {
-      Route::get('', 'getStores');
-      Route::get('{store}', 'getStore');
-    });
+  Route::get('sticker', 'getSticker');
+  Route::get('slider', 'getSlider');
 
-    Route::prefix('meal_plans')->group(function () {
-      Route::get('', 'getMealPlans')->name('public.meal_plans');
-      Route::get('{meal_plan}', 'getMealPlan');
-    });
+  Route::prefix('stores')->group(function () {
+    Route::get('', 'getStores');
+    Route::get('{store}', 'getStore');
+  });
 
-    Route::prefix('products')->group(function () {
-      Route::get('', 'getAllProducts')->name('public.products');
-      Route::get('{product}', 'getAproduct');
-    });
+  Route::prefix('meal_plans')->group(function () {
+    Route::get('', 'getMealPlans')->name('public.meal_plans');
+    Route::get('{meal_plan}', 'getMealPlan');
+  });
+
+  Route::prefix('products')->group(function () {
+    Route::get('', 'getAllProducts')->name('public.products');
+    Route::get('{product}', 'getAproduct');
+  });
+
+  Route::prefix('plans')->group(function(){
+    Route::get('', 'getPlan')->name('public.plan');
+    Route::get('{plan}/plan-type', 'getPlanType')->name('public.plan.type');
+  });
 
 
 

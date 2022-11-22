@@ -3,7 +3,9 @@ namespace App\Traits;
 
 trait PaginateCollection {
 
-    public function scopePaginateData($query, $request)
+
+
+    public function scopePaginateData($query, $request, $option = "latest")
     {
         $query->when($request->is_active, function($query) use($request){
             $query->where('is_active', $request->boolean('is_active'));
@@ -14,7 +16,17 @@ trait PaginateCollection {
         })->when($request->search, function($query) use($request){
             $query->where('name', 'like', '%' . $request->search . '%');
         });
-        return $query->latest()->paginate($request->page_size ?? 10);
+        return $this->returnPattern($query, $option, $request);
+    }
+
+    function returnPattern($query, $option, $request){
+        if($option === "latest"){
+            return $query->latest()->paginate($request->page_size ?? 10);
+        }
+
+        if($option === "random"){
+           return $query->inRandomOrder()->paginate($request->page_size ?? 10);
+        }
     }
 }
 

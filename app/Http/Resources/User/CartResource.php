@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources\User;
 
+use App\Http\Resources\GenericNamedResource;
+use App\Http\Resources\Plan\PlanTypeResource;
 use App\Http\Resources\SubAdmin\MealPlanResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
@@ -20,8 +22,9 @@ class CartResource extends JsonResource
             'cart_id' => $this->id,  
             "quantity" => $this->quantity,
             "total_amount" => $this->total_amount,
-            "product_id" => $this->product_id,
-            "product_name" => $this->product->name
+            "product_id" => $this->when($this->product_id, $this->product_id, new MissingValue()),
+            "plan_type_id" => $this->when($this->plan_type_id, $this->plan_type_id, new MissingValue()),
+            "meta" => $this->when($this->meta, $this->meta, new MissingValue()),
             // 'store' => $this->when($this->store, $this->store->name, new MissingValue()),
             // 'store_product' => $this->when(
             //     $this->store_id, 
@@ -38,7 +41,6 @@ class CartResource extends JsonResource
             //         $this->meal_plan_id
             //     )->pluck('pivot'),
             //     new MissingValue()
-
             // ), 
         ];
     }

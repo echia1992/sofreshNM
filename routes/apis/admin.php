@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StoreController;
@@ -50,6 +51,14 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         // products endpoint
         Route::prefix('products')->controller(ProductController::class)->group(function(){
             Route::put('{product}', 'updateProductToStore')->name('update.store.product');
+        });
+
+        Route::prefix('plans')->controller(PlanController::class)->group(function(){
+            Route::post('', 'createPlan')->name('create.plan');
+            Route::get('', 'getAllPlans')->name('all.plan');
+            Route::post('plan-type', 'createPlanType')->name('create.plan.type');
+            Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
+
         });
 
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){

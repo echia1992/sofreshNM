@@ -7,7 +7,9 @@ use App\Http\Resources\Admin\MealPlanResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Http\Resources\GenericNamedResource;
+use App\Http\Resources\Plan\PlanResource;
 use App\Models\MealPlan;
+use App\Models\Plan;
 use App\Models\Product;
 use App\Models\Store;
 use App\Services\Admin\MealPlanService;
@@ -26,6 +28,17 @@ class PublicController extends Controller
         $this->settingService = $settingService;
         $this->storeService = $storeService;
         $this->mealPlanService = $mealPlanService;
+    }
+
+    function displayCollection($query, $request){
+        $query->where('is_active', true)
+        ->when($request->slug, function($query) use($request){
+            $query->where('slug', $request->input('slug'));
+        })->when($request->search, function($query) use($request){
+            $query->where('name', 'like', '%' . $request->search . '%');
+        });
+
+        return $query->inRandomOrder()->paginate($request->page_size ?? 10);
     }
 
     function getSlider(){
@@ -59,16 +72,32 @@ class PublicController extends Controller
     function getAllProducts(Request $request){
         $query = Product::query();
 
-        $query->where('is_active', true)
-        ->when($request->slug, function($query) use($request){
-            $query->where('slug', $request->input('slug'));
-        })->when($request->name, function($query) use($request){
-            $query->where('name', 'like', '%' . $request->name . '%');
-        });
-
-        $result = $query->inRandomOrder()->paginate($request->page_size ?? 10);
+        $result = $this->displayCollection($query, $request);
 
         return GenericNamedResource::collection($result);
+    }
+
+    function getPlan(Request $request){
+        try {
+            return Plan::select(['name', 'slug'])->where('is_active', true)
+                                                ->inRandomOrder()
+                                                ->get();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+    
+    function getPlanType(Request $request, Plan $plan){
+        try {
+
+            $response = Plan::where('slug', $plan->slug)->with(['planTypes' => function($query) use($request){
+                $this->displayCollection($query, $request);
+            }])->get();
+
+            return PlanResource::collection($response);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
     }
     
 }
