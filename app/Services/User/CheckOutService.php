@@ -54,13 +54,14 @@ class CheckOutService {
         try {
             $check_out_data = $data['checkout'];
             $courier_data = $data['courier'] ?? '';
+            $customer_data = $data['customer_data'] ?? '';
             $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
             $cart = $this->cartService->getCartById($data['checkout']['carts_id']);
             $total_cart_amount = $cart->sum('total_amount');
 
-            DB::transaction(function () use($data, $user, $check_out_data, $total_cart_amount, $courier_data, $cart) {
+            DB::transaction(function () use($data, $user, $check_out_data, $total_cart_amount, $courier_data, $cart, $customer_data) {
                 
                 // create checkout
                 $check_out = $user->checkOuts()->create(
@@ -72,6 +73,13 @@ class CheckOutService {
                         ]
                     )
                 );
+
+                //update customer info
+                if(! empty($customer_data)){
+                    $user->update([
+                        "meta" => $customer_data
+                    ]);
+                }
 
                 //update cart to inactive
                 $cart->each(fn($item) => $item->update(["is_active" => false]));

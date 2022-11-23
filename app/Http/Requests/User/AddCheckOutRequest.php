@@ -30,6 +30,8 @@ class AddCheckOutRequest extends FormRequest
             "checkout.store_id" => ['bail', 'required', 'exists:stores,id'],
             "checkout.carts_id" => ['bail','required', 'array', 'exists:carts,id'],
             "checkout.delivery_type" => ['bail','required', Rule::in(['pickup', 'order'])],
+            "checkout.meta" => ['bail', 'nullable', 'array'],
+            "customer_data" => ['bail', 'nullable', 'array'],
             "courier.name" => ['sometimes', 'required_if:checkout.delivery_type,order'],
             "courier.redis_key" => ['sometimes', 'required_if:checkout.delivery_type,order'],
             "courier.rate_id" => ['sometimes', 'required_if:checkout.delivery_type,order'],
