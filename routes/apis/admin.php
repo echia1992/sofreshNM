@@ -55,8 +55,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::prefix('plans')->controller(PlanController::class)->group(function(){
             Route::post('', 'createPlan')->name('create.plan');
-            Route::get('', 'getAllPlans')->name('all.plan');
-            Route::post('plan-type', 'createPlanType')->name('create.plan.type');
             Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
 
         });

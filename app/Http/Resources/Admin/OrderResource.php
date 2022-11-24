@@ -30,6 +30,7 @@ class OrderResource extends JsonResource
             "payment_status" => $this->payment_status,
             "order_status" => $this->order_status,
             "reference" => $this->reference,
+            "meta" => $this->meta,
             "courier" => $this->when($this->delivery_type == "order", $this->courier),
             "transaction" => $this->whenLoaded("transaction", $this->transaction),
             "created_at" => $this->created_at->diffForHumans(),
