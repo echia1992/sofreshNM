@@ -22,6 +22,10 @@ class OrderController extends Controller
         return OrderResource::collection($orders);
     }
 
+    function getSingleorder(CheckOut $order){
+        return OrderResource::make($order);
+    }
+
     function changeOrderStatus(Checkout $check_out, UpdateOrderStatusRequest $request){
         $order = $this->orderService->updateCheckOutOrderStatus($check_out, $request->validated());
         return OrderResource::make($order);

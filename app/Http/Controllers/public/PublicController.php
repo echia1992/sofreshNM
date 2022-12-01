@@ -54,7 +54,7 @@ class PublicController extends Controller
 
     function getActiveFreeDelivery(Request $request){
         return FreeDelivery::where('is_active', true)
-                                   -> where('store_id', $request->get('store_id'))->first();
+                            ->where('store_id', $request->get('store_id'))->first();
     }
 
     function getStores(){
