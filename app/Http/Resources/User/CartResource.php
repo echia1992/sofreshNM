@@ -22,8 +22,8 @@ class CartResource extends JsonResource
             'cart_id' => $this->id,  
             "quantity" => $this->quantity,
             "total_amount" => $this->total_amount,
-            "product_id" => $this->when($this->product_id, $this->product_id, new MissingValue()),
-            "plan_type_id" => $this->when($this->plan_type_id, $this->plan_type_id, new MissingValue()),
+            "product" => $this->when($this->product_id, GenericNamedResource::make($this->product), new MissingValue()),
+            "plan_type" => $this->when($this->plan_type_id, $this->planType, new MissingValue()),
             "meta" => $this->when($this->meta, $this->meta, new MissingValue()),
             // 'store' => $this->when($this->store, $this->store->name, new MissingValue()),
             // 'store_product' => $this->when(
