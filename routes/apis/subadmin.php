@@ -21,7 +21,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::prefix('users')->controller(StoreController::class)->group(function(){
             Route::get('orders', 'viewOrders')->name('orders');
-            Route::get('orders/{order}', 'singleOrder')->name('singleOrder');
+            Route::get('orders/{order:reference}', 'singleOrder')->name('single.order');
         });
 
     }); 
