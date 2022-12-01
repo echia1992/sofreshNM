@@ -21,6 +21,7 @@ class OrderResource extends JsonResource
         $cartService = App::make(CartService::class);
         return [
             "id" => $this->id, 
+            "reference" => $this->reference,
             "user" => $this->whenLoaded('users', GenericNamedResource::make($this->users)),
             "store" => $this->whenLoaded('stores', $this->stores->name),
             "carts" => CartResource::collection($cartService->getCartById($this->carts_id)),
