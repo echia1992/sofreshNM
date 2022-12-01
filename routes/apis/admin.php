@@ -55,7 +55,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::prefix('plans')->controller(PlanController::class)->group(function(){
             Route::post('', 'createPlan')->name('create.plan');
+            Route::post('plan-type', 'createPlanType')->name('create.plan.type');
             Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
+
 
         });
 
@@ -75,6 +77,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('sliders/{slider}', 'getSlider')->name('get.slider');
             Route::post('web-contact', 'addWebsiteContact')->name('web-contact');
             Route::get('web-contact', 'getWebsiteContact')->name('get.web-contact');
+            Route::post('free-deliveries', 'addFreeDelivery')->name('free-delivery.create');
+            Route::get('free-deliveries', 'getFreeDelivery')->name('free-delivery.get');
 
         });
 

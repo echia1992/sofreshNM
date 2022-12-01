@@ -32,6 +32,10 @@ Route::prefix('public')->controller(PublicController::class)->group(function(){
     Route::get('{plan}/plan-type', 'getPlanType')->name('public.plan.type');
   });
 
+  Route::prefix('free-deliveries')->group(function(){
+    Route::get('', 'getActiveFreeDelivery')->name('free-delivery');
+  });
+
 
 
 });

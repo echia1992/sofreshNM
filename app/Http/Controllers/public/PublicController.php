@@ -8,6 +8,7 @@ use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Http\Resources\GenericNamedResource;
 use App\Http\Resources\Plan\PlanResource;
+use App\Models\FreeDelivery;
 use App\Models\MealPlan;
 use App\Models\Plan;
 use App\Models\Product;
@@ -49,6 +50,11 @@ class PublicController extends Controller
     function getSticker(){
         $sticker = $this->settingService->getSticker();
         return new StickerResource($sticker);
+    }
+
+    function getActiveFreeDelivery(Request $request){
+        return FreeDelivery::where('is_active', true)
+                                   -> where('store_id', $request->get('store_id'))->first();
     }
 
     function getStores(){
