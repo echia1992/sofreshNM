@@ -41,6 +41,40 @@ class MealPlanService {
         }
     }
 
+    function getPlanTypeByStore($status){
+        try {
+            $plan_types = $this->authStore()->planTypes;
+            if(!is_null($status)) {
+                return collect($plan_types)->where('pivot.is_active', (bool)$status)->all();
+            }
+            return $plan_types;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function updatePlanTypeToStore($data, $plan_type){
+        try {
+            $store = $this->authStore();
+
+            $store_plan_type = $store->products()->where('plan_type_id', $plan_type->id)->first();
+
+            if(empty($store_plan_type)) {
+                $plan_type->stores()->attach($store->id,
+                    array_merge($data, ['assigned_by' => auth()->user()->id])
+                );
+                return $store->plan_type;
+            }
+            $plan_type->stores()->updateExistingPivot($store->id,
+                array_merge($data, ['assigned_by' => auth()->user()->id])
+            );
+            return $store->plan_type;
+
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
 
 
 }

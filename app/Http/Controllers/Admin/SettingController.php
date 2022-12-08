@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Contact\ContactFormRequest;
+use App\Http\Requests\Admin\Discount\DiscountFormRequest;
 use App\Http\Requests\Admin\FreeDelivery\FreeDeliveryFormRequest;
 use App\Http\Requests\Admin\Slider\SliderFormRequest;
 use App\Http\Requests\Admin\Sticker\AddStickerRequest;
@@ -67,6 +68,10 @@ class SettingController extends Controller
 
     function getFreeDelivery(Request $request){
         return FreeDelivery::paginateData($request);
+    }
+
+    function addDiscount(DiscountFormRequest $request){
+        return $this->settingService->addDiscount($request->validated());
     }
     
 

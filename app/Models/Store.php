@@ -64,6 +64,14 @@ class Store extends Model
                     ->orderBy('created_at', 'desc');
     }
 
+    public function planTypes()
+    {
+        return $this->belongsToMany(PlanType::class)
+                    ->using(PlanTypeStore::class)
+                    ->withPivot(['id','plan_id', 'duration', 'assigned_by', 'is_active', 'image'])
+                    ->orderBy('created_at', 'desc');
+    }
+
     function carts(){
         return $this->hasMany(Cart::class);
     }

@@ -29,6 +29,7 @@ class PlanTypeFormRequest extends FormRequest
             "name" => ['bail', 'required', 'unique:plan_types'],
             "description" => ['bail', 'nullable'],
             "image" => ['bail', 'nullable', 'array'],
+            "discount" => ['bail', 'numeric'],
             "duration" => ["bail", 'required', 'array'],
             "duration.*.days" => ['bail', 'required', 'numeric'],
             "duration.*.price" => ['bail', 'required', 'numeric'],

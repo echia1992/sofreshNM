@@ -32,4 +32,10 @@ class PlanType extends Model
     function plan(){
         return $this->belongsTo(Plan::class, 'plan_id');
     }
+
+    public function stores()
+    {
+        return $this->belongsToMany(Store::class)->using(PlanTypeStore::class);
+    }
+
 }

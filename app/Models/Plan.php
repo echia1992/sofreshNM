@@ -18,6 +18,7 @@ class Plan extends Model
         'slug',
         'image',
         'is_active',
+        'discout',
         'meta'
     ];
 
