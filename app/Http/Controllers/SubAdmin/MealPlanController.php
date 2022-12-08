@@ -4,11 +4,13 @@ namespace App\Http\Controllers\SubAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MealPlan\UpdateMealPlanToStore;
+use App\Http\Requests\PlanType\UpdatePlanTypeToStoreRequest;
 use App\Http\Resources\SubAdmin\MealPlanResource;
 use App\Models\MealPlan;
 use App\Models\PlanType;
 use App\Services\SubAdmin\MealPlanService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Response;
 
 class MealPlanController extends Controller
@@ -39,7 +41,22 @@ class MealPlanController extends Controller
         return $store_plan_types;
     }
 
-    function updatePlanTypeToStore(Request $request, PlanType $planType){
+    function activatePlanTypeToStore(PlanType $plan_type){
+        try {
+            $plan_type_data = [
+                "plan_id" => $plan_type->plan_id,
+                "duration" => $plan_type->duration,
+                "assigned_by" => Auth::id(),
+                "image" => $plan_type->image
+            ];
+          
+            return Auth::user()->store->planTypes()->attach($plan_type->id, $plan_type_data);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function updatePlanTypeToStore(UpdatePlanTypeToStoreRequest $request, PlanType $planType){
         $update_plan_type_to_store = $this->mealPlanService->updatePlanTypeToStore($request->validated(), $product);
         return $update_plan_type_to_store;
         // return Response::successResponse(

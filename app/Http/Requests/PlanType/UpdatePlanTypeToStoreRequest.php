@@ -5,7 +5,7 @@ namespace App\Http\Requests\PlanType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdatePlanTypeToStore extends FormRequest
+class UpdatePlanTypeToStoreRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
     /**
@@ -26,8 +26,8 @@ class UpdatePlanTypeToStore extends FormRequest
     public function rules()
     {
         return [
-            'is_active' => ['bail', 'required', Rule::in([false, true])],
-            'duration' => ['bail', 'required', 'numeric'],
+            'is_active' => ['bail', 'nullable', Rule::in([false, true])],
+            'duration' => ['bail', 'required', 'array'],
             "store_id" => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:stores,id'],
             "free_delivery" => ["bail", "nullable", Rule::in([false, true])],
             "image" => ['bail', 'nullable', 'array']

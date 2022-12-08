@@ -68,7 +68,7 @@ class Store extends Model
     {
         return $this->belongsToMany(PlanType::class)
                     ->using(PlanTypeStore::class)
-                    ->withPivot(['id','plan_id', 'duration', 'assigned_by', 'is_active', 'image'])
+                    ->withPivot(['id', 'plan_id', 'plan_type_id', 'duration', 'assigned_by', 'is_active', 'image'])
                     ->orderBy('created_at', 'desc');
     }
 

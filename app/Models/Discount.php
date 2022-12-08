@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\PaginateCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Discount extends Model
 {
-    use HasFactory;
+    use HasFactory, PaginateCollection;
 
     const PRODUCT = "product";
     const PLAN = "plan";

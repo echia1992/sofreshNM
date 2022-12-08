@@ -44,6 +44,7 @@ class MealPlanService {
     function getPlanTypeByStore($status){
         try {
             $plan_types = $this->authStore()->planTypes;
+            return $plan_types;
             if(!is_null($status)) {
                 return collect($plan_types)->where('pivot.is_active', (bool)$status)->all();
             }

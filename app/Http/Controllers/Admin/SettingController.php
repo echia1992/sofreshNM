@@ -12,6 +12,7 @@ use App\Http\Resources\Admin\ContactResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Models\Contact;
+use App\Models\Discount;
 use App\Models\FreeDelivery;
 use App\Models\Slider;
 use App\Models\Sticker;
@@ -74,6 +75,10 @@ class SettingController extends Controller
     function addDiscount(DiscountFormRequest $request){
         $discount = $this->settingService->addDiscount($request->validated());
         return Response::createdResponse("Discount added", $discount);
+    }
+
+    function getDiscount(Request $request){
+        return Discount::paginateData($request);
     }
     
 

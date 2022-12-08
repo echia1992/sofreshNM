@@ -28,7 +28,7 @@ class DiscountFormRequest extends FormRequest
     {
         return [
             "store_id" => ['bail', 'nullable', 'exists:stores,id'],
-            "type" => ['bail', 'required', Rule::in(['product','plan'])],
+            "type" => ['bail', 'required', Rule::in(['product', 'plan'])],
             "percentage" => ['bail', 'required'],
             "from" => ['bail', 'required', 'date'],
             "to" => ['bail', 'required', 'date'],
