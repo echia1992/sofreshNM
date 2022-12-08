@@ -99,8 +99,9 @@ class SettingService {
 
     function addDiscount($data){
         try {
-            DB::transaction(function() use($data){
-                $this->discount->create($data);
+            $discount = null;
+            DB::transaction(function() use($data, $discount){
+                $discount = $this->discount->create($data);
                 if($data['type'] === Discount::PRODUCT && $data['is_active'] === true){
                     $this->addDiscountToAllProduct($data['percentage']);
                 }
@@ -109,6 +110,7 @@ class SettingService {
                     $this->addDiscountToAllPlanType($data['percentage']);
                 }
             });
+            return $discount;
         } catch (\Throwable $th) {
             throw $th;
         }

@@ -63,7 +63,8 @@ class SettingController extends Controller
     }
 
     function addFreeDelivery(FreeDeliveryFormRequest $request){
-        return $this->settingService->addFreeDelivery($request->validated());
+        $free_delivery = $this->settingService->addFreeDelivery($request->validated());
+        return Response::createdResponse("Free Delivery Added", $free_delivery);
     }
 
     function getFreeDelivery(Request $request){
@@ -71,7 +72,8 @@ class SettingController extends Controller
     }
 
     function addDiscount(DiscountFormRequest $request){
-        return $this->settingService->addDiscount($request->validated());
+        $discount = $this->settingService->addDiscount($request->validated());
+        return Response::createdResponse("Discount added", $discount);
     }
     
 
