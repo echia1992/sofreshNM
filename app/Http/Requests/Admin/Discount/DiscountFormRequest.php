@@ -28,21 +28,26 @@ class DiscountFormRequest extends FormRequest
     {
         return [
             "store_id" => ['bail', 'nullable', 'exists:stores,id'],
-            "type" => ['bail', 'required', Rule::in(['product', 'plan'])],
-            "percentage" => ['bail', 'required'],
+            "type" => ['bail', 'required', Rule::in(['product', 'plan', 'selection'])],
+            "percentage" => ['bail', 'required', 'numeric'],
             "from" => ['bail', 'required', 'date'],
             "to" => ['bail', 'required', 'date'],
             "is_active" => [
                 'bail', 
                 'required', 
                 Rule::in([true, false]),
-                Rule::unique('discounts')->where(function($query){
-                    $query->where('type', request()->input('type'))
-                        ->where('is_active', true);
+                // Rule::unique('discounts')->where(function($query){
+                //     $query->where('type', request()->input('type'))
+                //         ->where('is_active', true);
                  
-                })
-            ]
+                // })
+            ],
+            "selection" => ['bail', 'required_if:type,selection', 'array'],
+            "selection.*.product_id" => ['bail','nullable', 'exists:products,id'],
+            "selection.*.plan_type_id" => ['bail','nullable', 'exists:plan_types,id'],
+            "selection.*.percentage" => ['bail','required', 'numeric']
         ];
+        
     }
 
 

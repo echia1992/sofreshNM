@@ -12,6 +12,7 @@ class Discount extends Model
 
     const PRODUCT = "product";
     const PLAN = "plan";
+    const SELECTION = "selection";
 
     protected $fillable = [
         "store_id",
@@ -29,4 +30,8 @@ class Discount extends Model
         "from" => 'date:Y-m-d',
         "to" => 'date:Y-m-d'
     ];
+
+    function productOnDiscount(){
+        return $this->hasMany(ProductOnDiscount::class);
+    }
 }

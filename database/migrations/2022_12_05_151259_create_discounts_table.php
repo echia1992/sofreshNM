@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('discounts', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Store::class)->nullable()->constrained();
-            $table->enum('type', ['product', 'plan'])->nullable();
+            $table->enum('type', ['product', 'plan', 'selection'])->nullable();
             $table->string('percentage')->nullable();
             $table->boolean('is_active')->default(true);
             $table->date('from')->nullable();

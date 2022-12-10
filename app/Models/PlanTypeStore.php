@@ -14,6 +14,7 @@ class PlanTypeStore extends Pivot
 
     protected $casts = [
         'image' => 'array',
+        "duration" => 'array',
         'is_active' => 'boolean'
     ];
 

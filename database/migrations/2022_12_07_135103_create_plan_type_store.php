@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreignIdFor(Plan::class)->constrained();
             $table->foreignIdFor(PlanType::class)->constrained();
             $table->boolean('is_active')->index()->default(true);
-            $table->json('duration')->json()->nullable();
+            $table->json('duration')->nullable();
             $table->foreignId('assigned_by')->constrained('users');
             $table->json('image')->nullable();
             $table->json('meta')->nullable();
