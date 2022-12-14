@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
@@ -37,5 +38,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('', 'getAllPlans')->name('all.plan');
             Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
         });
+
+        Route::prefix('dashboard')->controller(DashboardController::class)->group(function(){
+            Route::get('orders/count', 'orderCount')->name('order.count');
+            Route::get('orders/total', 'totalOrder')->name('order.total');
+        });
+        
     });
 });

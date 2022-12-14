@@ -21,7 +21,8 @@ return new class extends Migration
             $table->foreignIdFor(Discount::class)->nullable()->constrained();
             $table->foreignIdFor(Product::class)->nullable()->constrained();
             $table->foreignIdFor(PlanType::class)->nullable()->constrained();
-            $table->decimal('percentage');;
+            $table->decimal('percentage');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

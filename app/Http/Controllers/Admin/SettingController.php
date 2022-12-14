@@ -78,7 +78,7 @@ class SettingController extends Controller
     }
 
     function getDiscount(Request $request){
-        return Discount::paginateData($request);
+        return  Discount::with('productOnDiscount')->paginateData($request);
     }
     
 

@@ -60,7 +60,6 @@ class CartService {
         }
     }
 
-
     function decreaseQuantity($data, $cart){
         try {
             $user = Auth::user();

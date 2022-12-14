@@ -45,29 +45,7 @@ class MealPlanController extends Controller
     }
 
     function activatePlanTypeToStore(PlanType $plan_type){
-        try {
-            $store = Auth::user()->store;
-            $check_if_plan_type_exists = $store->planTypes->where('pivot.store_id', $store->id)
-                                    ->where('pivot.plan_type_id', $plan_type->id)->first();
-                                    
-            if(!empty($check_if_plan_type_exists)){
-                return response()->json([
-                    "status" => false,
-                    "message" => "This Product has already exists in this store" 
-                ]);
-            }
-
-            $plan_type_data = [
-                "plan_id" => $plan_type->plan_id,
-                "duration" => $plan_type->duration,
-                "assigned_by" => Auth::id(),
-                "image" => $plan_type->image,
-            ];
-        
-            return $store->planTypes()->attach($plan_type->id, $plan_type_data);
-        } catch (\Throwable $th) {
-            throw $th;
-        }
+        return $this->mealPlanService->activatePlanTypeToStore($plan_type);
     }
 
     function updatePlanTypeToStore(UpdatePlanTypeToStoreRequest $request, PlanType $planType){

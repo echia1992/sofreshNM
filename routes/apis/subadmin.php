@@ -25,8 +25,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::post('plan-type/{plan_type}', 'activatePlanTypeToStore')->name('activate.plan-type');
         });
 
-        
-
         Route::prefix('users')->controller(StoreController::class)->group(function(){
             Route::get('orders', 'viewOrders')->name('orders');
             Route::get('orders/{order:reference}', 'singleOrder')->name('single.order');

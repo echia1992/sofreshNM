@@ -15,20 +15,24 @@ use App\Models\Product;
 use App\Models\Store;
 use App\Services\Admin\MealPlanService;
 use App\Services\Admin\SettingService;
+use App\Services\public\PublicService;
 use App\Services\public\StoreService;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\ResourceResponse;
 
 class PublicController extends Controller
 {
     function __construct(
         SettingService $settingService,
         StoreService $storeService,
-        MealPlanService $mealPlanService
+        MealPlanService $mealPlanService,
+        PublicService $publicService
     )
     {
         $this->settingService = $settingService;
         $this->storeService = $storeService;
         $this->mealPlanService = $mealPlanService;
+        $this->publicService = $publicService;
     }
 
     function displayCollection($query, $request){
@@ -104,6 +108,18 @@ class PublicController extends Controller
         } catch (\Throwable $th) {
             throw $th;
         }
+    }
+
+    function addComplain(Request $request){
+        $validated_data = $request->validate([
+            'name' => ['bail', 'required', 'max:256'],
+            "email" => ['bail', 'required', 'email:filter', 'max:256'],
+            "phone_no" => ['bail', 'required', 'numeric', 'digits:11'],
+            "subject" => ['bail', 'required'],
+            "content" => ['bail', 'required', 'max:256']
+        ]);
+
+        return $this->publicService->addComplain($validated_data);
     }
     
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
@@ -57,8 +58,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::post('', 'createPlan')->name('create.plan');
             Route::post('plan-type', 'createPlanType')->name('create.plan.type');
             Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
-
-
         });
 
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
@@ -81,14 +80,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('free-deliveries', 'getFreeDelivery')->name('free-delivery.get');
             Route::post('discounts', 'addDiscount')->name('add.discount');
             Route::get('discounts', 'getDiscount')->name('get.discount');
-
-
         });
 
         Route::prefix('users')->controller(OrderController::class)->group(function(){
             Route::get('orders', 'getAllOrders')->name('admin.orders');
             Route::get('orders/{order:reference}', 'getSingleOrder')->name('admin.single.order');
-
         });
 
         Route::prefix('users')->controller(UserController::class)->group(function(){
@@ -101,6 +97,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::post('', 'createBlog')->name('create.blog');
             Route::get('categories', 'allBlogCategories')->name('all.blog.category');
             Route::get('', 'allBlogs')->name('all.blog');
+        });
+
+        Route::prefix('dashboard')->controller(DashboardController::class)->group(function(){
+            Route::get('stores/count', 'storeCount')->name('store.count');
         });
         
     });

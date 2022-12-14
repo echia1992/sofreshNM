@@ -3,6 +3,7 @@
 namespace App\Services\SubAdmin;
 
 use App\Models\MealPlan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class MealPlanService {
@@ -54,22 +55,43 @@ class MealPlanService {
         }
     }
 
+
+    function activatePlanTypeToStore($plan_type){
+        try {
+            $store = $this->authStore();
+            $check_if_plan_type_exists = $store->planTypes->where('pivot.store_id', $store->id)
+                                    ->where('pivot.plan_type_id', $plan_type->id)->first();
+                                    
+            if(!empty($check_if_plan_type_exists)){
+                return response()->json([
+                    "status" => false,
+                    "message" => "This Plan has already exists in this store" 
+                ]);
+            }
+
+            $plan_type_data = [
+                "plan_id" => $plan_type->plan_id,
+                "duration" => $plan_type->duration,
+                "assigned_by" => Auth::id(),
+                "image" => $plan_type->image,
+            ];
+        
+            return $store->planTypes()->attach($plan_type->id, $plan_type_data);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+
     function updatePlanTypeToStore($data, $plan_type){
         try {
             $store = $this->authStore();
-
-            $store_plan_type = $store->products()->where('plan_type_id', $plan_type->id)->first();
-
-            if(empty($store_plan_type)) {
-                $plan_type->stores()->attach($store->id,
-                    array_merge($data, ['assigned_by' => auth()->user()->id])
-                );
-                return $store->plan_type;
-            }
+            
             $plan_type->stores()->updateExistingPivot($store->id,
                 array_merge($data, ['assigned_by' => auth()->user()->id])
             );
-            return $store->plan_type;
+
+            return $store->planTypes;
 
         } catch (\Throwable $th) {
             throw $th;

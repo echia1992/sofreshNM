@@ -36,6 +36,6 @@ Route::prefix('public')->controller(PublicController::class)->group(function(){
     Route::get('', 'getActiveFreeDelivery')->name('free-delivery');
   });
 
-
+  Route::post('complains', [PublicController::class, 'addComplain'])->name('add.complain');
 
 });

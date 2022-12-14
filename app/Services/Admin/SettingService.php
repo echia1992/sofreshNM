@@ -104,7 +104,6 @@ class SettingService {
 
     function addDiscount($data){
         try {
-
             DB::transaction(function() use($data){
                 $discount = $this->discount->create($data);
                 if($data['type'] === Discount::PRODUCT && $data['is_active'] === true){
@@ -180,6 +179,7 @@ class SettingService {
             $discount->productOnDiscount()->createMany($discount_data);
 
             collect($discount_data)->each(function($products){
+
                 if(Arr::exists($products, 'product_id')){
                     $product = Product::where('id', $products['product_id'])->first();
                     $discount_price = $this->calculatePercentage($products['percentage'], $product->price);
