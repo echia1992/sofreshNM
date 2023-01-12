@@ -27,13 +27,13 @@ class PlanController extends Controller
         return PlanTypeResource::collection(PlanType::with('plan')->paginateData($request));
     }
 
-    function createPlan(PlanFormRequest $request){
-        $new_plan = $this->planService->createPlan($request->validated());
+    function createPlan(PlanFormRequest $request, Plan $plan){
+        $new_plan = $this->planService->createPlan($request->validated(), $plan);
         return PlanResource::make($new_plan);
     }
 
-    function createPlanType(PlanTypeFormRequest $request){
-        $new_plan_type = $this->planService->createPlanType($request->validated());
+    function createPlanType(PlanTypeFormRequest $request, PlanType $plan_type){
+        $new_plan_type = $this->planService->createPlanType($request->validated(), $plan_type);
         return new PlanTypeResource($new_plan_type);
     }
 

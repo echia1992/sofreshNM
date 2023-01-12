@@ -19,8 +19,8 @@ class CategoryController extends Controller
         $this->categoryService = $categoryService;
     }
 
-    function createCategory(CategoryFormRequest $request){
-       $new_category = $this->categoryService->createCategory($request->validated());
+    function createCategory(CategoryFormRequest $request, Category $category){
+       $new_category = $this->categoryService->createCategory($request->validated(), $category);
        return Response::createdResponse("Category Created", new CategoryResource($new_category));
     }
 

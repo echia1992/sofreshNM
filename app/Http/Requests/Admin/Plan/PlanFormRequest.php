@@ -24,8 +24,9 @@ class PlanFormRequest extends FormRequest
      */
     public function rules()
     {
+        $plan_id = $this->plan->id ?? '';
         return [
-            "name" => ['bail', 'required', 'unique:plans'],
+            "name" => ['bail', 'required', 'unique:plans,name,'.$plan_id],
             "email" => ['bail', 'required', 'email:filter'],
             "description" => ['bail', 'nullable'],
             "image" => ['bail', 'nullable', 'array'],

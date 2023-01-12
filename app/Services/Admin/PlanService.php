@@ -17,17 +17,23 @@ class PlanService {
     }
 
 
-    function createPlan($data){
+    function createPlan($data, $plan){
         try {
-            return $this->plan->create($data);
+            return $this->plan->updateOrCreate(
+                ["id" => $plan->id ?? ''],
+                $data
+            );
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    function createPlanType($data){
+    function createPlanType($data, $plan_type){
         try {
-            return $this->planType->create($data);
+            return $this->planType->updateOrCreate(
+                ["id" => $plan_type->id ?? ''],
+                $data
+            );
         } catch (\Throwable $th) {
             throw $th;
         }

@@ -19,6 +19,7 @@ use App\Services\public\PublicService;
 use App\Services\public\StoreService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceResponse;
+use Illuminate\Validation\Rule;
 
 class PublicController extends Controller
 {
@@ -111,11 +112,12 @@ class PublicController extends Controller
     }
 
     function addComplain(Request $request){
+        
         $validated_data = $request->validate([
             'name' => ['bail', 'required', 'max:256'],
             "email" => ['bail', 'required', 'email:filter', 'max:256'],
             "phone_no" => ['bail', 'required', 'numeric', 'digits:11'],
-            "subject" => ['bail', 'required'],
+            "subject" => ['bail', 'required', Rule::in([])],
             "content" => ['bail', 'required', 'max:256']
         ]);
 

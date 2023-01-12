@@ -29,7 +29,7 @@ class MealPlanFormRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            "name" => ['bail','required', Rule::unique('meal_plans')->ignore($request->input('name'), 'name')],
+            "name" => ['bail','required', 'unique:meal_plans,name,'],
             "meal_plan_type_id" => ['bail', 'required', 'integer', 'exists:meal_plan_types,id'],
             "description" => ['bail', 'required'],
             "price" => ['bail', 'required'],
