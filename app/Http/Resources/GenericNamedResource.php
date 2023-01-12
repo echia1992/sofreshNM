@@ -29,6 +29,8 @@ class GenericNamedResource extends JsonResource
             "discount" => $this->when($this->discount, $this->discount),
             "image" => $this->when($this->image, $this->image),
             "meta" => $this->when($this->meta, $this->meta),
+            "categories" => GenericNamedResource::collection($this->whenLoaded('categories', $this->categories)),
+
         ];
     }
 }
