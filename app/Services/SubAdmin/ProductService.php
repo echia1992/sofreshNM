@@ -36,12 +36,21 @@ class ProductService extends BaseService {
 
     function updateProductToStore($data, $product){
         try {
-            $store_id = $this->authStore()->id;
-            $product->stores()->sync([ 
-                $store_id => 
+            $store = $this->authStore();
+
+            $store_product = $store->products()->where('product_id', $product->id)->first();
+
+            if(empty($store_product)) {
+                $product->stores()->attach($store->id,
+                    array_merge($data, ['assigned_by' => auth()->user()->id])
+                );
+                return $store->products;
+            }
+            $product->stores()->updateExistingPivot($store->id,
                 array_merge($data, ['assigned_by' => auth()->user()->id])
-            ]);
-            return $this->authStore()->products;
+            );
+            return $store->products;
+
         } catch (\Throwable $th) {
             throw $th;
         }

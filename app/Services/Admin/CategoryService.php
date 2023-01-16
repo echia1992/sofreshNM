@@ -12,9 +12,12 @@ class CategoryService extends BaseService {
         $this->category = $category;
     }
 
-    function createCategory($data): Category{
+    function createCategory($data, $category): Category{
         try {
-            return $this->category->create($data);
+            return $this->category->updateOrCreate(
+                ['id' => $category->id ?? ''],
+                $data
+            );
         } catch (\Throwable $th) {
             throw $th;
         }

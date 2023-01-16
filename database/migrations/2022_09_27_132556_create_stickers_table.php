@@ -15,9 +15,11 @@ return new class extends Migration
     {
         Schema::create('stickers', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('slug')->index();
-            $table->string('description');
+            $table->enum('type', ['sticker', 'popup'])->index();
+            $table->string('content');
+            $table->json('image')->nullable();
             $table->boolean('is_active')->default(false)->index();
             $table->json('meta')->nullable();
             $table->timestamps();

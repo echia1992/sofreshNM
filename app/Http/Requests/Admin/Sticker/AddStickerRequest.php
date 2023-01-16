@@ -26,18 +26,23 @@ class AddStickerRequest extends FormRequest
     {
         return [
             "name" => ['bail', 'required'],
-            "description" => ['bail', 'required'],
+            "content" => ['bail', 'required'],
+            "type" => ['bail', 'required', Rule::in(['popup', 'sticker'])],
+            "image" => ['bail', 'nullable', 'array'],
             "is_active" => ['bail', 
                             'required', 
                             Rule::in([true, false]),
-                            Rule::unique('stickers')->where(fn ($query) => $query->where('is_active', true))
+                            Rule::unique('stickers')->where(function ($query) {
+                                $query->where('type', request()->input('type'))
+                                        ->where('is_active', true);
+                            })
             ]
         ];
     }
 
     function messages(){
         return [
-            'is_active.unique' => 'There is an existing active sticker'
+            'is_active.unique' => "There is an existing active" . request()->input('type')
         ];
     }
 }

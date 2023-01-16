@@ -7,6 +7,7 @@ use App\Http\Requests\MealPlan\MealPlanFormRequest;
 use App\Http\Requests\MealPlan\UpdateMealPlanToStore;
 use App\Http\Resources\Admin\GenericPivotResource;
 use App\Http\Resources\Admin\MealPlanResource;
+use App\Http\Resources\MealPlanTypeResource;
 use App\Models\MealPlan;
 use App\Services\Admin\MealPlanService;
 use Illuminate\Http\Request;
@@ -17,6 +18,23 @@ class MealPlanController extends Controller
 {
     function __construct(MealPlanService $mealPlanService){
         $this->mealPlanService = $mealPlanService;
+    }
+
+    function createMealPlanType(Request $request){
+        $data = $request->validate([
+            "name" => ['bail', 'required', 'string'],
+            "description" => ['bail', 'required', 'string'],
+            "image" => ['bail', 'required', 'array'],
+            "is_active" => ['bail', 'nullable', Rule::in([true, false])],
+            "meta" => ['bail', 'nullable', 'array']
+        ]);
+        $meal_plan_type = $this->mealPlanService->createMealPlanType($data);
+        return new MealPlanTypeResource($meal_plan_type);
+    }
+
+    function getAllMealPlanTypes(Request $request){
+        $meal_plan_types = $this->mealPlanService->getAllMealPlanTypes($request);
+        return MealPlanTypeResource::collection($meal_plan_types);
     }
 
     function createMealPlan(MealPlanFormRequest $request){

@@ -3,24 +3,51 @@
 namespace App\Services\Admin;
 
 use App\Models\MealPlan;
+use App\Models\MealPlanType;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class MealPlanService {
     
-    function __construct(MealPlan $mealPlan)
+    function __construct(
+        MealPlan $mealPlan,
+        MealPlanType $mealPlanType,
+    )
     {
         $this->mealPlan = $mealPlan;
+        $this->mealPlanType = $mealPlanType;
     }
 
-    function createMealPlan($data){
-
-        DB::transaction(function () use($data) {
-            $this->mealPlan  = $this->mealPlan->updateOrCreate(
+    function createMealPlanType($data){
+        try {
+            return $this->mealPlanType->updateOrCreate(
                 ["name" => $data['name']],
                 Arr::except($data, $data['name'])
             );
-            $this->mealPlan->products()->sync($data['products_id']);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function getAllMealPlanTypes($request){
+        try {
+            return $this->mealPlanType->paginateData($request);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+
+
+    function createMealPlan($data){
+        DB::transaction(function () use($data) {
+            $this->mealPlan = $this->mealPlan->updateOrCreate(
+                ["name" => $data['name']],
+                Arr::except($data, $data['name'])
+            );
+            $this->mealPlan->products()->syncWithPivotValues(
+                $data['products_id'], ['meal_plan_type_id' => $data['meal_plan_type_id']]
+            );
         });
         return $this->mealPlan;
     }

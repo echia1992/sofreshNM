@@ -22,8 +22,8 @@ class ProductController extends Controller
         $this->productService = $productService;
     }
 
-    function createProduct(ProductFormRequest $request){
-        $new_product = $this->productService->addProduct($request->validated());
+    function createProduct(ProductFormRequest $request, Product $product){
+        $new_product = $this->productService->addProduct($request->validated(), $product);
         return Response::createdResponse('New Product Added', new ProductResource($new_product));
     }
 

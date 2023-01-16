@@ -4,12 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Contact\ContactFormRequest;
+use App\Http\Requests\Admin\Discount\DiscountFormRequest;
+use App\Http\Requests\Admin\FreeDelivery\FreeDeliveryFormRequest;
 use App\Http\Requests\Admin\Slider\SliderFormRequest;
 use App\Http\Requests\Admin\Sticker\AddStickerRequest;
 use App\Http\Resources\Admin\ContactResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Models\Contact;
+use App\Models\Discount;
+use App\Models\FreeDelivery;
 use App\Models\Slider;
 use App\Models\Sticker;
 use App\Services\Admin\SettingService;
@@ -57,6 +61,24 @@ class SettingController extends Controller
     function getWebsiteContact(){
         $get_web_contact = $this->settingService->getWebsiteContact();
         return new ContactResource($get_web_contact);
+    }
+
+    function addFreeDelivery(FreeDeliveryFormRequest $request){
+        $free_delivery = $this->settingService->addFreeDelivery($request->validated());
+        return Response::createdResponse("Free Delivery Added", $free_delivery);
+    }
+
+    function getFreeDelivery(Request $request){
+        return FreeDelivery::paginateData($request);
+    }
+
+    function addDiscount(DiscountFormRequest $request){
+        $discount = $this->settingService->addDiscount($request->validated());
+        return Response::createdResponse("Discount added", $discount);
+    }
+
+    function getDiscount(Request $request){
+        return  Discount::with('productOnDiscount')->paginateData($request);
     }
     
 

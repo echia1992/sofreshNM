@@ -19,7 +19,6 @@ class Store extends Model
         "name",
         "email",
         "image",
-        "store_map_url",
         "sub_admin",
         "slug",
         "phone_no",
@@ -39,13 +38,13 @@ class Store extends Model
     function getActiveProducts(){
         return $this->belongsToMany(Product::class, ProductStore::class)
                 ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
+                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'free_delivery', 'image'])
                 ->orderBy('created_at', 'desc');
     }
 
     public function mealPlans(){
         return $this->belongsToMany(MealPlan::class, MealPlanStore::class)
-                ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
+                ->withPivot(['id', 'meal_plan_type_id', 'is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
                 ->withTimestamps()
                 ->orderBy('created_at', 'desc');
     }
@@ -53,7 +52,7 @@ class Store extends Model
     function getActiveMealPlans(){
         return $this->belongsToMany(MealPlan::class, MealPlanStore::class)
             ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-            ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
+            ->withPivot(['id', 'meal_plan_type_id', 'is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
             ->orderBy('created_at', 'desc');    
     }
 
@@ -65,8 +64,23 @@ class Store extends Model
                     ->orderBy('created_at', 'desc');
     }
 
+    public function planTypes()
+    {
+        return $this->belongsToMany(PlanType::class)
+                    ->using(PlanTypeStore::class)
+                    ->withPivot(['id', 'plan_id', 'plan_type_id', 'duration', 'assigned_by', 'is_active', 'image'])
+                    ->orderBy('created_at', 'desc');
+    }
+
     function carts(){
         return $this->hasMany(Cart::class);
     }
+
+    function checkouts(){
+        return $this->hasMany(CheckOut::class)->latest();
+    }
+
+    
+
 
 }

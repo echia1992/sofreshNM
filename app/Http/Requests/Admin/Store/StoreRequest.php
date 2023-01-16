@@ -25,14 +25,15 @@ class StoreRequest extends FormRequest
      */
     public function rules()
     {
+        $store_id = $this->store->id ?? '';
 
         return [
-            'name' =>['bail', 'required', 'unique:stores,name', 'max:256'],
-            'email' =>['bail', 'required', 'email:filter', 'unique:stores,email', 'max:256'],
-            'phone_no' =>['bail', 'required', 'unique:stores,phone_no', 'digits:11'],
+            'name' =>['bail', 'required', 'unique:stores,name,'.$store_id, 'max:256'],
+            'email' =>['bail', 'required', 'email:filter', 'unique:stores,email,'.$store_id, 'max:256'],
+            'phone_no' =>['bail', 'required', 'unique:stores,phone_no,'.$store_id, 'digits:11'],
             'image' => ['bail', 'required'],
             'store_map_url' => ['bail', 'nullable', 'url'],
-            'sub_admin' => ['bail', 'nullable', 'exists:users,id', new CheckSubAdmin, 'unique:stores,sub_admin'],
+            'sub_admin' => ['bail', 'nullable', 'exists:users,id', 'integer', new CheckSubAdmin, 'unique:stores,sub_admin,'.$store_id],
             'longitude' => ['bail', 'required'],
             'latitude' => ['bail', 'required'] 
         ];

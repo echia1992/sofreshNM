@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\MealPlan;
+use App\Models\MealPlanType;
 use App\Models\Product;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -17,6 +18,7 @@ return new class extends Migration
     {
         Schema::create('mealplan_product', function (Blueprint $table) {
             $table->id();
+            $table->foreignIdFor(MealPlanType::class)->constrained();
             $table->foreignIdFor(MealPlan::class)->constrained();
             $table->foreignIdFor(Product::class)->constrained();
             $table->timestamps();

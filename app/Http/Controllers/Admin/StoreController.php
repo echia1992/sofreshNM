@@ -20,8 +20,8 @@ class StoreController extends Controller
         $this->storeService = $storeService;
     }
 
-    function createStore(StoreRequest $request){
-      $new_store = $this->storeService->createStore($request->validated());
+    function createStore(StoreRequest $request, Store $store){
+      $new_store = $this->storeService->createStore($request->validated(), $store);
       return Response::createdResponse("New Store Created", new StoreResource($new_store));
     }
 

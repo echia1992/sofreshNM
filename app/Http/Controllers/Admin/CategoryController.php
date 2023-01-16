@@ -19,8 +19,8 @@ class CategoryController extends Controller
         $this->categoryService = $categoryService;
     }
 
-    function createCategory(CategoryFormRequest $request){
-       $new_category = $this->categoryService->createCategory($request->validated());
+    function createCategory(CategoryFormRequest $request, Category $category){
+       $new_category = $this->categoryService->createCategory($request->validated(), $category);
        return Response::createdResponse("Category Created", new CategoryResource($new_category));
     }
 
@@ -34,7 +34,7 @@ class CategoryController extends Controller
 
     function updateCategory(UpdateCategoryRequest $request, Category $category){
        try {
-            $updated_category = $category->updated($request->validated());
+            $updated_category = $category->update($request->validated());
             return Response::successResponse("Category Updated", new CategoryResource($category));
        } catch (\Throwable $th) {
         throw $th;

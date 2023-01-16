@@ -20,10 +20,11 @@ abstract class BaseService {
     }
 
 
-    function addProduct($data){
+    function addProduct($data, $product){
         try {
-            DB::transaction(function () use($data) {
-                $this->product = $this->product->create(
+            DB::transaction(function () use($data, $product) {
+                $this->product = $this->product->updateOrCreate(
+                    ["id" => $product->id],
                     array_merge(
                         $data,
                         ["created_by" => Auth::id()]
@@ -64,4 +65,5 @@ abstract class BaseService {
             throw $th;
         }
     }
+
 }

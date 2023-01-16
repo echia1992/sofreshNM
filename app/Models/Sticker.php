@@ -13,13 +13,17 @@ class Sticker extends Model
 
     protected $fillable = [
         "name",
-        'description',
+        'content',
         'is_active',
-        'meta'
+        'type',
+        'image',
+        'meta',
+        
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'image' => 'array',
         'meta' => 'array'
     ];
 }

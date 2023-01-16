@@ -5,6 +5,7 @@ namespace App\Http\Requests\Product;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Log;
 
 class UpdateProductRequest extends FormRequest
 {
@@ -25,9 +26,10 @@ class UpdateProductRequest extends FormRequest
      * @return array<string, mixed>
      */
     public function rules(Request $request)
-    {
+    {    
         return [
-            "name" => ['bail', 'required', Rule::unique('products')->ignore($this->product->slug)],
+            "name" => ['bail', 'required', Rule::unique('products')->ignore($this->product)],
+            "description" => ['bail', 'nullable', 'max:256'],
             "image" => ['bail', 'required', 'array'],
             "category_id" => ["bail", 'nullable', "exists:categories,id"],
             "price" => ['bail', 'required', 'numeric'],

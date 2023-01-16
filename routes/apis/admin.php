@@ -1,7 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MealPlanController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StoreController;
@@ -9,7 +13,9 @@ use App\Http\Controllers\Admin\SubAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Middleware\Role;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,7 +34,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::group(['middleware' => ['role:admin'], 'prefix' => 'admin', 'as' => 'admin.'], function(){
         // Stores endpoint
         Route::prefix('stores')->controller(StoreController::class)->group(function(){
-            Route::post('', 'createStore')->name('create.store');
+            Route::post('{store?}', 'createStore')->name('create.store');
             Route::get('', 'getAllStores')->name('all.stores');
             Route::get('{store}', 'getSingleStore')->name('get.store');
             Route::put('{store}', 'updateStore')->name('update.store');
@@ -48,7 +54,15 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{product}', 'updateProductToStore')->name('update.store.product');
         });
 
+        Route::prefix('plans')->controller(PlanController::class)->group(function(){
+            Route::post('{plan?}', 'createPlan')->name('create.plan');
+            Route::post('plan-type/{plan_type?}', 'createPlanType')->name('create.plan.type');
+            Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
+        });
+
         Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
+            Route::post('types', 'createMealPlanType')->name('create.mealplan.type');
+            Route::get('types', 'getAllMealPlanTypes')->name('all.mealplan.type');
             Route::post('', 'createMealPlan')->name('create.mealplan');
             Route::put('{meal_plan}', 'updateMealPlanToStore')->name('update.store.mealplan');
         });
@@ -62,12 +76,31 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('sliders/{slider}', 'getSlider')->name('get.slider');
             Route::post('web-contact', 'addWebsiteContact')->name('web-contact');
             Route::get('web-contact', 'getWebsiteContact')->name('get.web-contact');
+            Route::post('free-deliveries', 'addFreeDelivery')->name('free-delivery.create');
+            Route::get('free-deliveries', 'getFreeDelivery')->name('free-delivery.get');
+            Route::post('discounts', 'addDiscount')->name('add.discount');
+            Route::get('discounts', 'getDiscount')->name('get.discount');
+        });
 
+        Route::prefix('users')->controller(OrderController::class)->group(function(){
+            Route::get('orders', 'getAllOrders')->name('admin.orders');
+            Route::get('orders/{order:reference}', 'getSingleOrder')->name('admin.single.order');
         });
 
         Route::prefix('users')->controller(UserController::class)->group(function(){
             Route::get('', 'getAllUsers')->name('users');
             Route::post('', 'addUser')->name('create.user');
+        });
+
+        Route::prefix('blogs')->controller(BlogController::class)->group(function(){
+            Route::post('categories', 'createBlogCategory')->name('create.blog.category');
+            Route::post('', 'createBlog')->name('create.blog');
+            Route::get('categories', 'allBlogCategories')->name('all.blog.category');
+            Route::get('', 'allBlogs')->name('all.blog');
+        });
+
+        Route::prefix('dashboard')->controller(DashboardController::class)->group(function(){
+            Route::get('stores/count', 'storeCount')->name('store.count');
         });
         
     });

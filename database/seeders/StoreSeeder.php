@@ -40,6 +40,7 @@ class StoreSeeder extends Seeder
                             MealPlan::factory()
                                     ->count(10),
                                     [
+                                        "meal_plan_type_id" => 1,
                                         "price" => fake()->numberBetween(1, 4),
                                         "discount" => fake()->numberBetween(1, 3),
                                         "free_delivery" => fake()->boolean(),

@@ -35,11 +35,18 @@ class AppServiceProvider extends ServiceProvider
         ResponseFactory::mixin(new ResponseMixin());
 
         Http::macro('shiip', function(string $authorization_key = null) {
-            Log::info("Bearer $authorization_key");
             return Http::withHeaders([
                 'Authorization' => "Bearer $authorization_key",
                 'Accept' => 'application/json'
             ])->baseUrl(config('services.shiip.base_url'));
+        });
+
+
+        Http::macro('paystack', function(string $authorization_key = null) {
+            return Http::withHeaders([
+                'Authorization' => "Bearer " . config('services.paystack.secret_key'),
+                'Accept' => 'application/json'
+            ])->baseUrl(config('services.paystack.base_url'));
         });
     }
 }

@@ -15,11 +15,12 @@ return new class extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
-            $table->string('social_media_address');
-            $table->string('main_address');
-            $table->string('main_phone');
-            $table->string('contact_us_email_address');
-            $table->string('inquiry_email_address');
+            $table->string('social_media_address')->nullable();
+            $table->string('main_address')->nullable();
+            $table->string('main_phone')->nullable();
+            $table->string('contact_us_email_address')->nullable();
+            $table->string('inquiry_email_address')->nullable();
+            $table->string('whatsapp_no')->nullable();
             $table->boolean('is_active')->default(true);
             $table->json('meta')->nullable();
             $table->timestamps();

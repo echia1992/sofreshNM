@@ -15,9 +15,12 @@ class StoreService {
         $this->request = $request;
     }
 
-    public function createStore(array $data): Store{
+    public function createStore(array $data, $store): Store{
         try {
-            $store  = $this->store->create($data);
+            $store  = $this->store->updateOrCreate(
+                ["id" => $store->id ?? ''],
+                $data
+            );
             return $store;
         } catch (\Throwable $th) {
             throw $th;
@@ -36,6 +39,14 @@ class StoreService {
         try {
             $store->update($data);
             return $store;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function getStoreById($id){
+        try {
+          return $this->store->where('id', $id)->first();
         } catch (\Throwable $th) {
             throw $th;
         }

@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('image');
             $table->string('slug')->index();
             $table->boolean('is_active')->default(true)->index();
-            $table->foreignId('sub_admin')->constrained('users');
+            $table->foreignId('sub_admin')->nullable()->constrained('users');
             $table->string('longitude');
             $table->string('latitude');
             $table->json('meta')->nullable();    

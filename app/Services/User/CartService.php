@@ -5,6 +5,7 @@ namespace App\Services\User;
 use App\Models\Cart;
 use App\Models\Product;
 use App\Models\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
@@ -23,11 +24,19 @@ class CartService {
 
     function addToCart($data){
         try {
-            $cart_data = collect($data);
+
             $user = Auth::user();
-            $cart_data->each(function($cart, $key) use($user){
-              $user->carts()->createMany($cart);
-            });
+            
+            $data = $data['cart'];
+
+            foreach($data as $cart){
+                $user->carts()->updateOrCreate(
+                    [
+                        "id" => $cart['cart_id']  ?? ''
+                    ],
+                    Arr::except($cart, $cart['cart_id'] ?? '')
+                );
+            }
             return $user->activeCarts;
         } catch (\Throwable $th) {
             throw $th;
@@ -51,7 +60,6 @@ class CartService {
         }
     }
 
-
     function decreaseQuantity($data, $cart){
         try {
             $user = Auth::user();
@@ -69,7 +77,9 @@ class CartService {
     function increaseQuantity($data, $cart){
         try {
             $user = Auth::user();
-            return $user->carts()->where('id', $cart->id)->increment('quantity', $data['quantity'] ?? 1);
+            return $user->carts()->where('id', $cart->id)
+                                ->increment('quantity', 
+                                    $data['quantity'] ?? 1);
         } catch (\Throwable $th) {
             throw $th;
         }

@@ -24,8 +24,9 @@ class CategoryFormRequest extends FormRequest
      */
     public function rules()
     {
+        $category_id = $this->category->id ?? '';
         return [
-            "name" => ['bail', 'required','unique:categories,name'],
+            "name" => ['bail', 'required','unique:categories,name,'.$category_id],
             'description' => ['bail', 'required']
         ];
     }

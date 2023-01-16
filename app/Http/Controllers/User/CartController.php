@@ -59,4 +59,14 @@ class CartController extends Controller
         ]);
         return $this->cartService->increaseQuantity($data, $cart);
     }
+
+    function checkProductQuantityInStore(Cart $cart){
+        return $this->cartService->checkProductQuantityInStore($cart);
+    }
+
+    function checkMealPlanQuantityInStore(Cart $cart){
+        return $this->cartService->checkMealPlanQuantityInStores($cart);
+    }
+
+    
 }
