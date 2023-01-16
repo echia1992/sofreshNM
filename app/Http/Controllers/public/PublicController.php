@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\public;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\User\ComplainFormRequest;
 use App\Http\Resources\Admin\MealPlanResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
@@ -67,7 +68,7 @@ class PublicController extends Controller
         return $stores;
     }
 
-    function getStore(Store $store){
+    function getStoreProducts(Store $store){
         return $store->getActiveProducts;
     }
 
@@ -111,17 +112,8 @@ class PublicController extends Controller
         }
     }
 
-    function addComplain(Request $request){
-        
-        $validated_data = $request->validate([
-            'name' => ['bail', 'required', 'max:256'],
-            "email" => ['bail', 'required', 'email:filter', 'max:256'],
-            "phone_no" => ['bail', 'required', 'numeric', 'digits:11'],
-            "subject" => ['bail', 'required', Rule::in([])],
-            "content" => ['bail', 'required', 'max:256']
-        ]);
-
-        return $this->publicService->addComplain($validated_data);
+    function addComplain(ComplainFormRequest $request){
+        return $this->publicService->addComplain($request->validated());
     }
     
 }

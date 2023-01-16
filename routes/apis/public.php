@@ -14,7 +14,7 @@ Route::prefix('public')->controller(PublicController::class)->group(function(){
 
   Route::prefix('stores')->group(function () {
     Route::get('', 'getStores');
-    Route::get('{store}', 'getStore');
+    Route::get('{store}', 'getStoreProducts');
   });
 
   Route::prefix('meal_plans')->group(function () {

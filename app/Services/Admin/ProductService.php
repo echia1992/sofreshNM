@@ -12,10 +12,17 @@ use Illuminate\Support\Facades\DB;
 
 class ProductService extends BaseService {
 
-    function __construct(Product $product, Category $category, Request $request){
+    function __construct(
+        Product $product, 
+        Category $category, 
+        Request $request,
+        StoreService $storeService,
+    )
+    {
         $this->product = $product;
         $this->category = $category;
         $this->request = $request;
+        $this->storeService = $storeService;
     }
 
     function updateProductToStore($product, $data){
@@ -25,6 +32,7 @@ class ProductService extends BaseService {
                 $product->stores()->attach($data['store_id'],
                     array_merge($data, ['assigned_by' => auth()->user()->id])
                 );
+                $store = $this->storeService->getStoreById($data['store_id']);
                 return $store->products;
             }
             $product->stores()->updateExistingPivot($data['store_id'],

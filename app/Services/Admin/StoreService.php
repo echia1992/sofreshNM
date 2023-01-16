@@ -44,4 +44,12 @@ class StoreService {
         }
     }
 
+    function getStoreById($id){
+        try {
+          return $this->store->where('id', $id)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
 }
