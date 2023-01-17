@@ -38,7 +38,6 @@ class MealPlanService {
     }
 
 
-
     function createMealPlan($data){
         DB::transaction(function () use($data) {
             $this->mealPlan = $this->mealPlan->updateOrCreate(

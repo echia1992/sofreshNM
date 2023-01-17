@@ -9,6 +9,8 @@ use Illuminate\Validation\Rule;
 
 class UpdateCategoryRequest extends FormRequest
 {
+
+    protected $stopOnFirstFailure = true;
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -27,7 +29,7 @@ class UpdateCategoryRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            "name" => ['bail', 'required', Rule::unique('categories')->ignore($this->category->slug)],
+            "name" => ['bail', 'required', Rule::unique('categories')->ignore($this->category->id)],
             'description' => ['bail', 'required']
         ];
     }
