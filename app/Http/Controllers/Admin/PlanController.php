@@ -32,8 +32,8 @@ class PlanController extends Controller
         return PlanResource::make($new_plan);
     }
 
-    function createPlanType(PlanTypeFormRequest $request, PlanType $plan_type){
-        $new_plan_type = $this->planService->createPlanType($request->validated(), $plan_type);
+    function createPlanType(PlanTypeFormRequest $request, PlanType $planType){
+        $new_plan_type = $this->planService->createPlanType($request->validated(), $planType);
         return new PlanTypeResource($new_plan_type);
     }
 
