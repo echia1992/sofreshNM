@@ -42,6 +42,13 @@ class Store extends Model
                 ->orderBy('created_at', 'desc');
     }
 
+    function getActiveExtras(){
+        return $this->belongsToMany(Extra::class, ExtraProductStore::class)
+                ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
+                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
+                ->orderBy('created_at', 'desc');
+    }
+
     public function mealPlans(){
         return $this->belongsToMany(MealPlan::class, MealPlanStore::class)
                 ->withPivot(['id', 'meal_plan_type_id', 'is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])

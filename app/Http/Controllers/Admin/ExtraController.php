@@ -42,6 +42,14 @@ class ExtraController extends Controller
         return ExtraResource::collection(Extra::paginateData($request));
     }
 
+    function getExtra(Extra $extra){
+        try {
+            return new ExtraResource($extra);
+        } catch (\Throwable $th) {
+            return Response::serverErrorResponse("Something went wrong");
+        }
+    }
+
     function updateExtraProductToStore(Extra $extra, UpdateExtraToStoreProductRequest $request){
         $updated_product = $this->extraService->updateExtraProductToStore(
             $extra, 

@@ -47,4 +47,8 @@ class StoreController extends Controller
         return GenericPivotResource::collection($store->getActiveMealPlans);
     }
 
+    function getStoreExtras(Store $store){
+        return GenericPivotResource::collection($store->getActiveExtras);
+    }
+
 }

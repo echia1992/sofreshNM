@@ -52,4 +52,16 @@ class ExtraService extends BaseService {
             throw $th;
         }
     }
+
+    function getStoreProductExtras($status = null){
+        try {
+            $extras = $this->authStore()->extras;
+            if(!is_null($status)) {
+                return collect($extras)->where('pivot.is_active', (bool) $status)->all();
+            }
+            return $extras;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
 }

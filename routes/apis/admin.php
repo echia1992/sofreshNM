@@ -40,6 +40,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('{store}', 'getSingleStore')->name('get.store');
             Route::put('{store}', 'updateStore')->name('update.store');
             Route::get('{store}/products', 'getStoreProduct')->name('store.product');
+            Route::get('{store}/extras', 'getStoreExtras')->name('store.extra');
             Route::get('{store}/mealplans', 'getStoreMealPlan')->name('store.meal_plan');
         });
         // subadmin endpoint
