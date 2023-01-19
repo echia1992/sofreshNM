@@ -38,12 +38,6 @@ class CartFormRequest extends FormRequest
                 'exists:products,id'
                 // new IfStoreHasProduct
             ],
-            "cart.*.meal_plan_id" => [
-                'bail', 
-                'nullable', 
-                'exists:products,id'
-                // new IfStoreHasMealPlan
-            ],
             "cart.*.plan_type_id" => [
                 'bail', 
                 'nullable', 
