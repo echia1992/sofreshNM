@@ -30,7 +30,7 @@ class PlanService {
 
     function createPlanType($data, $plan_type){
         try {
-            return $this->planType->create(
+            return $this->planType->updateOrCreate(
                 ['id' => $plan_type->id ?? ''],    
                 $data
             );

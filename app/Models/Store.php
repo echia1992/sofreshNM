@@ -42,20 +42,6 @@ class Store extends Model
                 ->orderBy('created_at', 'desc');
     }
 
-    public function mealPlans(){
-        return $this->belongsToMany(MealPlan::class, MealPlanStore::class)
-                ->withPivot(['id', 'meal_plan_type_id', 'is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
-                ->withTimestamps()
-                ->orderBy('created_at', 'desc');
-    }
-
-    function getActiveMealPlans(){
-        return $this->belongsToMany(MealPlan::class, MealPlanStore::class)
-            ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-            ->withPivot(['id', 'meal_plan_type_id', 'is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
-            ->orderBy('created_at', 'desc');    
-    }
-
     public function products()
     {
         return $this->belongsToMany(Product::class)

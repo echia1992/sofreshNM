@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Admin;
 
+use App\Http\Resources\Plan\PlanTypeResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class StoreResource extends JsonResource
@@ -26,11 +27,11 @@ class StoreResource extends JsonResource
             "longitude" => $this->longitude,
             "latitude" => $this->latitude,
             "no_of_products" => $this->whenLoaded('products', $this->products->count()),
-            "no_of_meal_plans" => $this->whenLoaded("mealPlans", $this->mealPlans->count()),
+            "no_of_plans" => $this->whenLoaded("planTypes", $this->planTypes->count()),
             "products" => $this->when(!$request->routeIs('admin.all.stores'), 
                             $this->whenLoaded('products', fn() => GenericPivotResource::collection($this->products))),
-            "mealplans" => $this->when(!$request->routeIs('admin.all.stores'), 
-                            $this->whenLoaded('mealPlans', fn() => MealPlanResource::collection($this->mealPlans)))
+            "planType" => $this->when(!$request->routeIs('admin.all.stores'), 
+                            $this->whenLoaded('planTypes', fn() => PlanTypeResource::collection($this->planTypes)))
         ];
     }
 }

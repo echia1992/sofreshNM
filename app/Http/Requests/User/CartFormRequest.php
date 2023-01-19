@@ -63,7 +63,7 @@ class CartFormRequest extends FormRequest
     {
         return [
             'cart.*.product_id.exists' => 'This product cannot be found',
-            'cart.*.meal_plan_id.exists' => 'This meal plan cannot be found',
+            'cart.*.plan_type_id.exists' => 'This plan cannot be found',
             'cart.*.store_id.exists' => 'This store cannot be found'
         ];
     }

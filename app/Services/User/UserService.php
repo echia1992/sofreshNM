@@ -17,7 +17,7 @@ class UserService {
         return $this->user->query()
         ->when($request->is_active, fn($query) => $query->where('is_active', $request->boolean('is_active')))
         ->when($role, fn($query) => $query->where('role', $role))
-        ->orderBy('created_at', 'desc')
+        ->latest()
         ->get();
     }
 
