@@ -81,6 +81,8 @@ abstract class BaseService {
                                 'price' => $data['price'],
                                 'product_id' => $data['product_id'],
                                 "assigned_by" => Auth::id(),
+                                "image" => $data['image']
+
                             ]
                         ]);
                     });
