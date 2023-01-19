@@ -101,10 +101,10 @@ class CartService {
         }
     }
 
-    function checkMealPlanQuantityInStore($cart){
+    function checkPlanQuantityInStore($cart){
         try {
-            $meal_plan = $cart->store->mealPlans->where('pivot.meal_plan_id', $cart->meal_plan_id)->first();
-            if($meal_plan->pivot->quantity == $cart->quantity || $meal_plan->pivot->quantity < $cart->quantity ){
+            $plan_type = $cart->store->planTypes->where('pivot.meal_plan_id', $cart->plan_type_id)->first();
+            if($plan_type->pivot->quantity == $cart->quantity || $plan_type->pivot->quantity < $cart->quantity ){
                 return [
                     "quantity" => 0
                 ];

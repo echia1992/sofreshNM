@@ -23,11 +23,10 @@ abstract class BaseService {
     }
 
 
-    function addProduct($data, $product){
+    function addProduct($data){
         try {
-            DB::transaction(function () use($data, $product) {
-                $this->product = $this->product->updateOrCreate(
-                    ["id" => $product->id],
+            DB::transaction(function () use($data) {
+                $this->product = $this->product->create(
                     array_merge(
                         $data,
                         ["created_by" => Auth::id()]

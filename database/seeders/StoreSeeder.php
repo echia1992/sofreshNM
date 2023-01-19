@@ -6,7 +6,6 @@ use App\Constants\Constants;
 use App\Models\MealPlan;
 use App\Models\Product;
 use App\Models\Store;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class StoreSeeder extends Seeder
@@ -36,18 +35,18 @@ class StoreSeeder extends Seeder
                                         "quantity" => fake()->numberBetween(1, 5)
                                     ]
                         )
-                        ->hasAttached(
-                            MealPlan::factory()
-                                    ->count(10),
-                                    [
-                                        "meal_plan_type_id" => 1,
-                                        "price" => fake()->numberBetween(1, 4),
-                                        "discount" => fake()->numberBetween(1, 3),
-                                        "free_delivery" => fake()->boolean(),
-                                        "assigned_by" => 1,
-                                        "quantity" => fake()->numberBetween(1, 5)
-                                    ]
-                        )
+                        // ->hasAttached(
+                        //     MealPlan::factory()
+                        //             ->count(10),
+                        //             [
+                        //                 "meal_plan_type_id" => 1,
+                        //                 "price" => fake()->numberBetween(1, 4),
+                        //                 "discount" => fake()->numberBetween(1, 3),
+                        //                 "free_delivery" => fake()->boolean(),
+                        //                 "assigned_by" => 1,
+                        //                 "quantity" => fake()->numberBetween(1, 5)
+                        //             ]
+                        // )
                         ->create();
     }
 }

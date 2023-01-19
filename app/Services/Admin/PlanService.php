@@ -20,7 +20,7 @@ class PlanService {
     function createPlan($data, $plan){
         try {
             return $this->plan->updateOrCreate(
-                ["id" => $plan->id ?? ''],
+                ['id' => $plan->id ?? ''],    
                 $data
             );
         } catch (\Throwable $th) {
@@ -31,7 +31,7 @@ class PlanService {
     function createPlanType($data, $plan_type){
         try {
             return $this->planType->updateOrCreate(
-                ["id" => $plan_type->id ?? ''],
+                ['id' => $plan_type->id ?? ''],    
                 $data
             );
         } catch (\Throwable $th) {

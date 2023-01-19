@@ -38,12 +38,6 @@ class CartFormRequest extends FormRequest
                 'exists:products,id'
                 // new IfStoreHasProduct
             ],
-            "cart.*.meal_plan_id" => [
-                'bail', 
-                'nullable', 
-                'exists:products,id'
-                // new IfStoreHasMealPlan
-            ],
             "cart.*.plan_type_id" => [
                 'bail', 
                 'nullable', 
@@ -63,7 +57,7 @@ class CartFormRequest extends FormRequest
     {
         return [
             'cart.*.product_id.exists' => 'This product cannot be found',
-            'cart.*.meal_plan_id.exists' => 'This meal plan cannot be found',
+            'cart.*.plan_type_id.exists' => 'This plan cannot be found',
             'cart.*.store_id.exists' => 'This store cannot be found'
         ];
     }

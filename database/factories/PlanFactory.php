@@ -5,9 +5,9 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\MealPlanType>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Plan>
  */
-class MealPlanTypeFactory extends Factory
+class PlanFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -17,10 +17,12 @@ class MealPlanTypeFactory extends Factory
     public function definition()
     {
         return [
-            "name" => fake()->randomElement(["breakfast", "dinner", "lunch", "full"]),
-            "description" => fake()->text(),
+            "name" => fake()->text,
+            "email" => fake()->email(),
+            "description" => fake()->text,
             "image" => [fake()->url()],
-            "is_active" => true   
+            "is_active" => true,
+            
         ];
     }
 }

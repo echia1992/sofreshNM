@@ -15,6 +15,7 @@ use App\Models\Plan;
 use App\Models\Product;
 use App\Models\Store;
 use App\Services\Admin\MealPlanService;
+use App\Services\Admin\PlanService;
 use App\Services\Admin\SettingService;
 use App\Services\public\PublicService;
 use App\Services\public\StoreService;
@@ -27,13 +28,13 @@ class PublicController extends Controller
     function __construct(
         SettingService $settingService,
         StoreService $storeService,
-        MealPlanService $mealPlanService,
+        PlanService $planService,
         PublicService $publicService
     )
     {
         $this->settingService = $settingService;
         $this->storeService = $storeService;
-        $this->mealPlanService = $mealPlanService;
+        $this->planService = $planService;
         $this->publicService = $publicService;
     }
 
@@ -72,15 +73,6 @@ class PublicController extends Controller
         return $store->getActiveProducts;
     }
 
-    function getMealPlans(Request $request){
-        $meal_plans = $this->mealPlanService->getAllMealPlans($request);
-        return MealPlanResource::collection($meal_plans);
-    }
-
-    function getMealPlan(MealPlan $mealPlan){
-        return new MealPlanResource($mealPlan);
-    }
-
     function getAllProducts(Request $request){
         $query = Product::query();
 
@@ -92,8 +84,8 @@ class PublicController extends Controller
     function getPlan(Request $request){
         try {
             return Plan::select(['name', 'slug'])->where('is_active', true)
-                                                ->inRandomOrder()
-                                                ->get();
+                    ->inRandomOrder()
+                    ->get();
         } catch (\Throwable $th) {
             throw $th;
         }

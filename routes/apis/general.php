@@ -13,14 +13,14 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     // categroies endpoint
     Route::middleware(['role:admin|subadmin'])->group(function(){
         Route::prefix('categories')->controller(CategoryController::class)->group(function(){
-            Route::post('{category?}', 'createCategory')->name('create.category');
+            Route::post('', 'createCategory')->name('create.category');
             Route::get('', 'getAllCategories')->name('all.category');
             Route::get('{category}', 'getCategory')->name('category');
             Route::put('{category}', 'updateCategory')->name('update.category');
         });
 
         Route::prefix('products')->controller(ProductController::class)->group(function(){
-            Route::post('{product?}', 'createProduct')->name('create.product');
+            Route::post('', 'createProduct')->name('create.product');
             Route::get('', 'getAllProducts')->name('all.products');
             Route::get('{product}', 'getProduct')->name('product');
             Route::put('{product}', 'updateProduct')->name('update.product');
