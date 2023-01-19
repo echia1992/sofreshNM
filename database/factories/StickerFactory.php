@@ -18,7 +18,7 @@ class StickerFactory extends Factory
     {
         return [
             "name" => fake()->name(),
-            "description" => fake()->text(),
+            "content" => fake()->text(),
             "is_active" => fake()->boolean()
         ];
     }

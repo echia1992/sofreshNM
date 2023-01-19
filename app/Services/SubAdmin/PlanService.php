@@ -6,7 +6,7 @@ use App\Models\MealPlan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class MealPlanService {
+class PlanService {
     
     function __construct()
     {
