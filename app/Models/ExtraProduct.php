@@ -14,9 +14,9 @@ class ExtraProduct extends Model
         'is_active' => 'boolean'
     ];
 
-    // function extra(){
-    //     return $this->belongsTo(Extra::class);
-    // }
+    function extra(){
+        return $this->belongsTo(Extra::class);
+    }
 
     protected $table = 'extra_product';
 }

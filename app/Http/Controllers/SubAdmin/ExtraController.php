@@ -24,7 +24,7 @@ class ExtraController extends Controller
         return $update_extra_product_to_store;
         return Response::successResponse(
             "Product Updated",
-            AdminExtraResource::collection($update_product_to_store)
+            AdminExtraResource::collection($update_extra_product_to_store)
         );
     }
 

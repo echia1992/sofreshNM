@@ -57,6 +57,8 @@ class ProductController extends Controller
     }
 
 
-
+    function getProductExtras(Product $product){
+        return GenericPivotResource::collection($product->getActiveExtraProdct);
+    }
 
 }

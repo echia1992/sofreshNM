@@ -49,6 +49,13 @@ class Product extends Model
     //                  ->orderBy('created_at', 'desc');
     // }
 
+    function getActiveExtraProdct(){
+        return $this->belongsToMany(Extra::class, ExtraProduct::class)
+                ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
+                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
+                ->orderBy('created_at', 'desc');
+    }
+
     function user(){
         return $this->belongsTo(User::class, 'created_by');
     }
