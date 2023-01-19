@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SubAdmin\ExtraController;
 use App\Http\Controllers\SubAdmin\MealPlanController;
 use App\Http\Controllers\SubAdmin\ProductController;
 use App\Http\Controllers\SubAdmin\StoreController;
@@ -17,6 +18,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::prefix('products')->controller(ProductController::class)->group(function(){
             Route::get('', 'getStoreProducts')->name('products');
             Route::put('{product}', 'updateProductToStore')->name('update.product');
+        });
+
+        Route::prefix('extras')->controller(ExtraController::class)->group(function(){
+            // Route::get('', 'getStoreProducts')->name('products');
+            Route::put('{extra}', 'updateExtraToStoreProduct')->name('update.extra');
         });
 
         Route::prefix('plans')->controller(MealPlanController::class)->group(function(){

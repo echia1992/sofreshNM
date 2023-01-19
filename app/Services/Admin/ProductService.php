@@ -44,4 +44,12 @@ class ProductService extends BaseService {
         }
     }
 
+    function getProductById($id){
+        try {
+          return $this->product->where('id', $id)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
 }

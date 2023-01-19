@@ -33,7 +33,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::prefix('extras')->controller(ExtraController::class)->group(function(){
             Route::post('', 'createExtra')->name('create.extra');
-            Route::get('{product}', 'getExtras')->name('all.extra');
+            Route::get('', 'getAllExtra')->name('all.extra');
+            Route::put('{extra}', 'updateExtra')->name('update.extra');
         });
 
         Route::prefix('users')->controller(OrderController::class)->group(function(){

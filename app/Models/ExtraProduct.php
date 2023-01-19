@@ -9,5 +9,14 @@ class ExtraProduct extends Model
 {
     use HasFactory;
 
+    protected $casts = [
+        'image' => 'array',
+        'is_active' => 'boolean'
+    ];
+
+    // function extra(){
+    //     return $this->belongsTo(Extra::class);
+    // }
+
     protected $table = 'extra_product';
 }

@@ -32,12 +32,5 @@ class ProductController extends Controller
             ProductResource::collection($update_product_to_store)
         );
     }
-
-    
-
-
-
-
-    
     
 }

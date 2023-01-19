@@ -16,10 +16,13 @@ return new class extends Migration
         Schema::create('extras', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('description')->nullable();
             $table->string('slug')->index();
             $table->decimal('price', 10, 2);
             $table->foreignId('created_by')->constrained('users');
-            $table->json('meta')->nullable();
+            $table->json('image');
+            $table->json("meta")->nullable();
+            $table->decimal('discount', 10, 2)->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamp('deleted_at')->nullable();
             $table->timestamps();

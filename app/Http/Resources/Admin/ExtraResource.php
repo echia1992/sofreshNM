@@ -23,6 +23,7 @@ class ExtraResource extends JsonResource
             "is_active" => $this->is_active,
             "meta" => $this->meta,
             "products" => GenericNamedResource::collection($this->whenLoaded('products', $this->products)),
+            "stores" => GenericNamedResource::collection($this->whenLoaded('stores', $this->stores)),
             "categories" => GenericNamedResource::collection($this->whenLoaded('categories', $this->categories)),
         ];
     }

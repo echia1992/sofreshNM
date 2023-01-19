@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ExtraController;
 use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
@@ -52,6 +53,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         // products endpoint
         Route::prefix('products')->controller(ProductController::class)->group(function(){
             Route::put('{product}', 'updateProductToStore')->name('update.store.product');
+        });
+
+        //extras
+        Route::prefix('extras')->controller(ExtraController::class)->group(function(){
+            Route::put('{extra}', 'updateExtraProductToStore')->name('update.extra.store');
         });
 
         Route::prefix('plans')->controller(PlanController::class)->group(function(){
