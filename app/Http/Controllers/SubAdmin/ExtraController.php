@@ -19,17 +19,16 @@ class ExtraController extends Controller
 
     function updateExtraToStoreProduct(UpdateExtraToStoreProductRequest $request, Extra $extra)
     {
-        return 'hello';
         $update_extra_product_to_store = $this->extraService->updateExtraToStoreProduct($request->validated(), $extra);
-        return $update_extra_product_to_store;
+        // return $update_extra_product_to_store;
         return Response::successResponse(
-            "Product Updated",
+            "Extra Updated To Store Product",
             AdminExtraResource::collection($update_extra_product_to_store)
         );
     }
 
     function getStoreProductExtras(Request $request){
-        $store_products = $this->extraService->getStoreProductExtras($request->input('is_active'));
-        return AdminExtraResource::collection($store_products);
+        $product_extras = $this->extraService->getStoreProductExtras($request->input('is_active'));
+        return AdminExtraResource::collection($product_extras);
     }
 }

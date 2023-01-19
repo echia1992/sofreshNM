@@ -10,8 +10,8 @@ class ExtraProduct extends Model
     use HasFactory;
 
     protected $casts = [
-        'image' => 'array',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
+        'image' => 'array'
     ];
 
     function extra(){

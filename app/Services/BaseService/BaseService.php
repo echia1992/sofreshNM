@@ -71,7 +71,7 @@ abstract class BaseService {
                             "discount" => $data['discount'] ?? null,
                             "assigned_by" => Auth::id(),
                             "quantity" => $data['quantity'],
-                            "image" => isset($data['image']) ?? $data['image']
+                            "image" => $data['image']
                         ]
                     ]);
                     $this->request->whenFilled('store_id', function () use($data) {

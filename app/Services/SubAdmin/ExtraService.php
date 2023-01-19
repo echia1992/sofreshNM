@@ -24,7 +24,7 @@ class ExtraService extends BaseService {
         try {
             $store = $this->authStore();
 
-            $extra_store_product = $store->extra()->where('extra_id', $extra->id)->first();
+            $extra_store_product = $extra->stores()->where('store_id', $data['store_id'])->first();
 
             if(empty($extra_store_product)) {
                 $extra->stores()->attach($store->id,
@@ -42,7 +42,7 @@ class ExtraService extends BaseService {
                     "price" => $data['price'],
                     "discount" => $data['discount'],
                     "quantity" => $data['quantity'],
-                    "image" => isset($data['image']) ?? $data['image'],
+                    "image" => $data['image'],
                     'assigned_by' => auth()->user()->id
                 ]
             );

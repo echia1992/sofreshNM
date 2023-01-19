@@ -10,8 +10,8 @@ class ExtraProductStore extends Model
     use HasFactory;
 
     protected $casts = [
+        'is_active' => 'boolean',
         'image' => 'array',
-        'is_active' => 'boolean'
     ];
 
     protected $table = 'extra_product_store';
