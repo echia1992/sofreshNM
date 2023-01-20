@@ -29,9 +29,4 @@ class Category extends Model
         return $this->belongsToMany(Product::class, 'category_product')->withTimestamps();
     }
 
-    public function extras()
-    {
-        return $this->belongsToMany(Extra::class, 'category_extra')->withTimestamps();
-    }
-
 }
