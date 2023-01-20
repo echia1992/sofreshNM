@@ -62,7 +62,19 @@ abstract class BaseService {
                         ["created_by" => Auth::id()]
                     )
                 );
-                // $this->extra->categories()->sync($data['category_id']);
+                $this->request->whenFilled('store_id', function () use($data) {
+                    $this->extra->stores()->sync([
+                        $data['store_id'] => [
+                            'is_active' => $data['is_active'] ?? true,
+                            'price' => $data['price'],
+                            'product_id' => $data['product_id'],
+                            "assigned_by" => Auth::id(),
+                            "image" => isset($data['image']) ?? $data['image']
+
+                        ]
+                    ]);
+                });
+
                 $this->request->whenFilled('product_id', function () use($data) {
                     $this->extra->products()->sync([
                         $data['product_id'] => [
@@ -71,21 +83,9 @@ abstract class BaseService {
                             "discount" => $data['discount'] ?? null,
                             "assigned_by" => Auth::id(),
                             "quantity" => $data['quantity'],
-                            "image" => $data['image']
+                            "image" => isset($data['image']) ?? $data['image']
                         ]
                     ]);
-                    $this->request->whenFilled('store_id', function () use($data) {
-                        $this->extra->stores()->sync([
-                            $data['store_id'] => [
-                                'is_active' => $data['is_active'] ?? true,
-                                'price' => $data['price'],
-                                'product_id' => $data['product_id'],
-                                "assigned_by" => Auth::id(),
-                                "image" => $data['image']
-
-                            ]
-                        ]);
-                    });
                 });
 
             });

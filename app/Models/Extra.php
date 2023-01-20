@@ -35,11 +35,6 @@ class Extra extends Model
         return $this->belongsToMany(Product::class, 'extra_product')
                     ->withTimestamps();
     }
-
-    public function categories()
-    {
-        return $this->belongsToMany(Category::class, 'category_extra')->withTimestamps();
-    }
     
     public function stores()
     {
