@@ -59,7 +59,7 @@ class ExtraService extends BaseService {
                 "price" => $data['price'],
                 "discount" => $data['discount'],
                 "quantity" => $data['quantity'],
-                "image" => $data['image'],
+                "image" => isset($data['image']) ?? $data['image'],
                 'assigned_by' => auth()->user()->id
             ]
            );
