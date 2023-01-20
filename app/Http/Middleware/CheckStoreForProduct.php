@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\User\CheckOutService;
+use App\Services\User\OrderService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -18,10 +18,10 @@ class CheckStoreForProduct
      */
     public function handle(Request $request, Closure $next)
     {
-        $checkOutService = App::make(CheckOutService::class);
-        $response = $checkOutService->checkIfStoreHasProduct(
-            $request->checkout['carts_id'],
-            $request->checkout['store_id']
+        $OrderService = App::make(OrderService::class);
+        $response = $OrderService->checkIfStoreHasProduct(
+            $request->order['carts_id'],
+            $request->order['store_id']
         );
         if(! is_null($response)){
             return response()->json($response);

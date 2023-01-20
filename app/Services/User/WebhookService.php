@@ -2,7 +2,7 @@
 
 namespace App\Services\User;
 
-use App\Models\CheckOut;
+use App\Models\Order;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -12,12 +12,12 @@ use Illuminate\Support\Facades\Log;
 class WebhookService {
 
     function __construct(
-        CheckOutService $checkOutService,
+        OrderService $orderService,
         Transaction $transaction,
         CourierService $courierService
     )
     {
-        $this->checkOutService = $checkOutService;
+        $this->orderService = $orderService;
         $this->transaction = $transaction;
         $this->courierService = $courierService;
     }
@@ -75,34 +75,31 @@ class WebhookService {
                 return;
             }
 
-            Log::info("transaction found");
-            Log::info($transaction->amount);
+           
             $amount = $data->amount / 100;
-            Log::info($amount);
 
             if($transaction->amount != $amount){
-                Log::info("invalid amount");
                 return;
             }
 
-            $check_out = $this->checkOutService->getCheckoutById(
-                $transaction->check_out_id
+            $order = $this->orderService->getOrderById(
+                $transaction->order_id
             );
 
-            DB::transaction(function () use($check_out, $transaction) {
+            DB::transaction(function () use($order, $transaction) {
 
                 $transaction->update([
                     "status" => Transaction::SUCCESSFUL
                 ]);
 
-                $check_out->update([
-                    "payment_status" => CheckOut::PAID
+                $order->update([
+                    "payment_status" => Order::PAID
                 ]);
 
             });
 
-            if($check_out->delivery_type === CheckOut::ORDER){
-                $courierService->initiateDelivery($check_out->id);
+            if($order->delivery_type === Order::ORDER){
+                $courierService->initiateDelivery($order->id);
             }
 
         }

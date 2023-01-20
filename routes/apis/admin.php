@@ -4,7 +4,6 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExtraController;
-use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\ProductController;
@@ -41,7 +40,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{store}', 'updateStore')->name('update.store');
             Route::get('{store}/products', 'getStoreProduct')->name('store.product');
             Route::get('{store}/extras', 'getStoreExtras')->name('store.extra');
-            Route::get('{store}/mealplans', 'getStoreMealPlan')->name('store.meal_plan');
         });
         // subadmin endpoint
         Route::prefix('subadmins')->controller(SubAdminController::class)->group(function(){
@@ -62,16 +60,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('plans')->controller(PlanController::class)->group(function(){
-            Route::post('{plan?}', 'createPlan')->name('create.plan');
+            Route::post('/store/{plan?}', 'createPlan')->name('create.plan');
             Route::post('plan-type/{plan_type?}', 'createPlanType')->name('create.plan.type');
             Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
-        });
-
-        Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
-            Route::post('types', 'createMealPlanType')->name('create.mealplan.type');
-            Route::get('types', 'getAllMealPlanTypes')->name('all.mealplan.type');
-            Route::post('', 'createMealPlan')->name('create.mealplan');
-            Route::put('{meal_plan}', 'updateMealPlanToStore')->name('update.store.mealplan');
         });
 
         Route::prefix('settings')->controller(SettingController::class)->group(function(){

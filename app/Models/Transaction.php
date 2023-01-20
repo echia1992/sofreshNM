@@ -15,7 +15,7 @@ class Transaction extends Model
 
     protected $fillable = [
         "user_id",
-        "check_out_id",
+        "order_id",
         "access_code",
         "reference",
         "amount",
@@ -31,7 +31,7 @@ class Transaction extends Model
         return $this->belongsTo(User::class);
     }
 
-    function checkout(){
-        return $this->belongsTo(CheckOut::class);
+    function order(){
+        return $this->belongsTo(Order::class);
     }
 }

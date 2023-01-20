@@ -86,8 +86,8 @@ class User extends Authenticatable
                     ->orderBy('created_at', 'desc');
     }
 
-    function checkOuts(){
-        return $this->hasMany(CheckOut::class);
+    function orders(){
+        return $this->hasMany(Order::class);
     }
 
     function couriers(){

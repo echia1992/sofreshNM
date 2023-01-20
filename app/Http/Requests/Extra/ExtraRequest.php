@@ -43,8 +43,6 @@ class ExtraRequest extends FormRequest
     public function messages()
     {
         return [
-            'category_id.required' => 'An extra needs to belong to a category',
-            'category.exists' => 'The selected category does not exists',
             'product_id.required' => 'A extra needs to belong to a product',
             'product_id.exists' => 'The selected product does not exists',
             'store_id.exists' => 'The selected store does not exists'

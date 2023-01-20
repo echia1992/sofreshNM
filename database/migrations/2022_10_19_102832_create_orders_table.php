@@ -18,7 +18,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('check_outs', function (Blueprint $table) {
+        Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class)->constrained();
             $table->foreignIdFor(Store::class)->constrained();
@@ -43,6 +43,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('check_outs');
+        Schema::dropIfExists('orders');
     }
 };

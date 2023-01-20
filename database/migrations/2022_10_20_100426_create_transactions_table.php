@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\CheckOut;
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class)->constrained();
-            $table->foreignIdFor(CheckOut::class)->constrained();
+            $table->foreignIdFor(Order::class)->constrained();
             $table->string('access_code')->nullable();
             $table->string('reference')->nullable()->index();
             $table->decimal('amount', 8, 2);

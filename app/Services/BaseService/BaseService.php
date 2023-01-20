@@ -62,6 +62,7 @@ abstract class BaseService {
                         ["created_by" => Auth::id()]
                     )
                 );
+                
                 $this->request->whenFilled('store_id', function () use($data) {
                     $this->extra->stores()->sync([
                         $data['store_id'] => [
@@ -69,8 +70,7 @@ abstract class BaseService {
                             'price' => $data['price'],
                             'product_id' => $data['product_id'],
                             "assigned_by" => Auth::id(),
-                            "image" => isset($data['image']) ?? $data['image']
-
+                            "image" => json_encode($data['image'])
                         ]
                     ]);
                 });
@@ -83,7 +83,7 @@ abstract class BaseService {
                             "discount" => $data['discount'] ?? null,
                             "assigned_by" => Auth::id(),
                             "quantity" => $data['quantity'],
-                            "image" => isset($data['image']) ?? $data['image']
+                            "image" => json_encode($data['image'])
                         ]
                     ]);
                 });

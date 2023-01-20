@@ -29,6 +29,7 @@ class ExtraController extends Controller
     function createExtra (ExtraRequest $request)
     {
         $new_extra = $this->extraService->addExtra($request->validated());
+        return $new_extra;
         return Response::createdResponse('New extra created', new ExtraResource($new_extra));
     }
 
@@ -55,7 +56,6 @@ class ExtraController extends Controller
             $extra, 
             $request->validated()
         );
-        // return $updated_store;
         return Response::successResponse("Extra Updated To Store", GenericPivotResource::collection($updated_product));
     }
 

@@ -19,8 +19,8 @@ class CheckMealPlanQuantityInStore
     public function handle(Request $request, Closure $next)
     {
         $cartService = App::make(CartService::class);
-        if(! is_null($request->cart->meal_plan_id)) {
-            $quantity = $cartService->checkMealPlanQuantityInStore($request->cart);
+        if(! is_null($request->cart->plan_type_id)) {
+            $quantity = $cartService->checkPlanQuantityInStore($request->cart);
             if($quantity['quantity'] == 0){
                 return response()->json([
                     "success" => false,

@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\MealPlanController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\ProductController;
@@ -26,12 +25,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{product}', 'updateProduct')->name('update.product');
             Route::get('{product}/extras', 'getProductExtras')->name('product.extras');
         });
-
-        Route::prefix('mealplans')->controller(MealPlanController::class)->group(function(){
-            Route::get('', 'getAllMealPlans')->name('all.mealplan');
-            Route::get('{meal_plan}', 'getMealPlan')->name('get.mealplan');
-        });
-
+        
         Route::prefix('extras')->controller(ExtraController::class)->group(function(){
             Route::post('', 'createExtra')->name('create.extra');
             Route::get('', 'getAllExtra')->name('all.extra');
@@ -40,7 +34,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('users')->controller(OrderController::class)->group(function(){
-            Route::put('orders/{check_out}', 'changeOrderStatus')->name('change.order.status');
+            Route::put('orders/{order}', 'changeOrderStatus')->name('change.order.status');
         });
 
         Route::prefix('plans')->controller(PlanController::class)->group(function(){

@@ -6,7 +6,7 @@ use App\Traits\PaginateCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class CheckOut extends Model
+class Order extends Model
 {
     use HasFactory, PaginateCollection;
 

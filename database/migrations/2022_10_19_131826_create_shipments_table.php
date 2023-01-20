@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\Models\CheckOut;
+use App\Models\Order;
 use App\Models\Courier;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\User\CartController;
-use App\Http\Controllers\User\CheckoutController;
+use App\Http\Controllers\User\OrderController;
 use App\Http\Controllers\User\RegisterController;
 use App\Http\Controllers\User\WebhookController;
 use Illuminate\Support\Facades\Route;
@@ -12,7 +12,7 @@ Route::post('sofresh/shiip-webhook', [WebhookController::class, 'shiipWebhook'])
 
 Route::post('register', RegisterController::class)->name('user.register');
 
-Route::post('book', [CheckoutController::class, 'bookShipment']);
+Route::post('book', [OrderController::class, 'bookShipment']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
 
@@ -29,10 +29,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('meal_plan/{cart:id}', 'checkMealPlanQuantityInStore');
         });
 
-        // checkouts
-        Route::prefix('orders')->controller(CheckoutController::class)->group(function(){
-            Route::post('', 'addOrder')->name('user.checkout');
-            // Route::post('', 'addCheckout')->name('user.checkout')->middleware('check.store');
+        // Orders
+        Route::prefix('orders')->controller(OrderController::class)->group(function(){
+            Route::post('', 'addOrder')->name('user.Order');
+            // Route::post('', 'addOrder')->name('user.Order')->middleware('check.store');
         });
 
     }); 

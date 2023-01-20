@@ -4,7 +4,7 @@
 namespace App\Services\User;
 
 use App\Models\Cart;
-use App\Models\CheckOut;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductStore;
 use App\Models\Transaction;
@@ -17,18 +17,18 @@ use Illuminate\Support\Str;
 
 
 
-class CheckOutService {
+class OrderService {
     public $response;
 
     function __construct(
-        CheckOut $checkOut,
+        Order $order,
         CourierService $courierService,
         CartService $cartService,
         ProductStore $productStore,
         Product $product
     )
     {
-        $this->checkOut = $checkOut;
+        $this->order = $order;
         $this->courierService = $courierService;
         $this->cartService = $cartService;
         $this->productStore = $productStore;
@@ -39,7 +39,7 @@ class CheckOutService {
     {
         try {
             $reference = Str::random($length);
-            $check_referenece = $this->getCheckoutByReference($reference);
+            $check_referenece = $this->getOrderByReference($reference);
             if($check_referenece){
                 return $this->generateReference($length);
             }
@@ -50,22 +50,22 @@ class CheckOutService {
     }
 
 
-    function createCheckOut($data){
+    function createOrder($data){
         try {
-            $check_out_data = $data['checkout'];
+            $order_data = $data['order'];
             $courier_data = $data['courier'] ?? '';
             $customer_data = $data['customer_data'] ?? '';
             $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
-            $cart = $this->cartService->getCartById($data['checkout']['carts_id']);
+            $cart = $this->cartService->getCartById($data['order']['carts_id']);
             $total_cart_amount = $cart->sum('total_amount');
 
-            DB::transaction(function () use($data, $user, $check_out_data, $total_cart_amount, $courier_data, $cart, $customer_data) {
+            DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $courier_data, $cart, $customer_data) {
                 
-                // create checkout
-                $check_out = $user->checkOuts()->create(
-                    array_merge($check_out_data, 
+                // create Order
+                $order = $user->orders()->create(
+                    array_merge($order_data, 
                         [
                             "total_amount" => $total_cart_amount,
                             "reference" => $this->generateReference(12),
@@ -87,8 +87,8 @@ class CheckOutService {
                 $delivery_fee = $courier_data['delivery_fee'] ?? 0;
                 
                 // create courier
-                if($data['checkout']['delivery_type'] == 'order') {
-                    $check_out->courier()->create(
+                if($data['order']['delivery_type'] == 'order') {
+                    $order->courier()->create(
                         array_merge($courier_data, [
                             "user_id" => $user->id
                         ])
@@ -108,7 +108,7 @@ class CheckOutService {
 
                  //create transaction
                 $user->transactions()->create([
-                    "check_out_id" => $check_out->id,
+                    "order_id" => $order->id,
                     "reference" => $response_data->data->reference,
                     "access_code" => $response_data->data->access_code,
                     "amount" => $total_cart_amount + $delivery_fee,
@@ -154,9 +154,9 @@ class CheckOutService {
         }
     }
 
-    function getCheckoutById($id){
+    function getOrderById($id){
         try {
-            return $this->checkOut->where('id', $id)->first();
+            return $this->order->where('id', $id)->first();
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -168,9 +168,9 @@ class CheckOutService {
     }
 
 
-    function getCheckoutByReference($reference){
+    function getOrderByReference($reference){
         try {
-            return $this->checkOut->where('reference', $reference)->first();
+            return $this->order->where('reference', $reference)->first();
         } catch (\Throwable $th) {
             throw $th;
         }

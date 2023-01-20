@@ -29,9 +29,9 @@ class CourierService {
         }
     }
 
-    function getCourierByCheckOutId($check_out_id){
+    function getCourierByOrderId($order_id){
         try {
-            return $this->courier->where('check_out_id', $check_out_id)
+            return $this->courier->where('order_id', $order_id)
                                     ->where('is_active', true)
                                     ->first();
         } catch (\Throwable $th) {
@@ -39,9 +39,9 @@ class CourierService {
         }
     }
 
-    function initiateDelivery($check_out_id){
+    function initiateDelivery($order_id){
         try {
-            $courier_data = $this->getCourierByCheckOutId($check_out_id);
+            $courier_data = $this->getCourierByOrderId($order_id);
             $shiipment_data = [
                 "redis_key" => $courier_data->redis_key,
                 "user_id" => 14,

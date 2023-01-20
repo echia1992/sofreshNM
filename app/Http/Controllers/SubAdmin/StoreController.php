@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\SubAdmin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\SubAdmin\CheckOutResource;
-use App\Models\CheckOut;
+use App\Http\Resources\SubAdmin\OrderResource;
+use App\Models\Order;
 use App\Services\SubAdmin\StoreService;
 use Illuminate\Http\Request;
 
@@ -15,14 +15,13 @@ class StoreController extends Controller
         $this->storeService = $storeService;
     }
 
-
     function viewOrders(){
         $orders = $this->storeService->viewOrders();
-        return CheckOutResource::collection($orders);
+        return OrderResource::collection($orders);
     }
 
-    function singleOrder(CheckOut $order){
-        return CheckOutResource::make($order);
+    function singleOrder(Order $order){
+        return OrderResource::make($order);
     }
 
 }

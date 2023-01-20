@@ -2,22 +2,22 @@
 
 
 namespace App\Services\BaseService;
-use App\Models\CheckOut;
+use App\Models\Order;
 
 class OrderService {
 
-    function __construct(CheckOut $check_out)
+    function __construct(Order $order)
     {
-        $this->check_out = $check_out;
+        $this->order = $order;
     }
 
 
-    function updateCheckoutOrderStatus($check_out, $data){
+    function updateOrderOrderStatus($order, $data){
         try {
-            $check_out->update([
+            $order->update([
                 "order_status" => $data['order_status']
             ]);
-            return $check_out;
+            return $order;
         } catch (\Throwable $th) {
             throw $th;
         }

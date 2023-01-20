@@ -2,7 +2,7 @@
 
 namespace App\Services\Admin;
 
-use App\Models\CheckOut;
+use App\Models\Order;
 use App\Models\Store;
 use Illuminate\Http\Request;
 
@@ -10,11 +10,11 @@ class DashboardService {
 
     function __construct(
         Store $store,
-        CheckOut $checkout
+        Order $order
     )
     {
         $this->store = $store;
-        $this->checkout = $checkout;
+        $this->order = $order;
     }
 
     function authStore(){
@@ -33,10 +33,10 @@ class DashboardService {
         try {
             
             if(is_null($this->authStore())){
-                return $this->checkout->whereNotNull('reference')
+                return $this->order->whereNotNull('reference')
                     ->orWhereMonth('')->count();
             }
-            return $this->authStore()->checkOuts->count();
+            return $this->authStore()->orders->count();
 
         } catch (\Throwable $th) {
             throw $th;
@@ -47,9 +47,9 @@ class DashboardService {
         try {
             
             if(is_null($this->authStore())){
-                return $this->checkout->where('payment_status', CheckOut::PAID)->sum('total_amount');
+                return $this->order->where('payment_status', Order::PAID)->sum('total_amount');
             }
-            return $this->authStore()->checkOuts->where('payment_status', CheckOut::PAID)->sum('total_amount');
+            return $this->authStore()->orders->where('payment_status', Order::PAID)->sum('total_amount');
 
         } catch (\Throwable $th) {
             throw $th;

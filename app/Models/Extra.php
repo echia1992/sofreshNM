@@ -21,7 +21,6 @@ class Extra extends Model
         "discount",
         "meta",
         "description",
-        "deleted_at",
         "created_by"
     ];
 

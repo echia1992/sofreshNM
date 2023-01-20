@@ -61,9 +61,7 @@ class PlanService {
         try {
             $store = $this->authStore();
             
-            $plan_type->stores()->updateExistingPivot($store->id,
-                array_merge($data, ['assigned_by' => auth()->user()->id])
-            );
+            $plan_type->stores()->updateExistingPivot($store->id, $data);
 
             return $store->planTypes;
 

@@ -16,7 +16,7 @@ class UpdateOrderStatusRequest extends FormRequest
      */
     public function authorize()
     {
-        if(Auth::user()->role === "admin" || Auth::user()->store->id == $this->check_out->store_id){
+        if(Auth::user()->role === "admin" || Auth::user()->store->id == $this->order->store_id){
             return true;
         }
         return false;

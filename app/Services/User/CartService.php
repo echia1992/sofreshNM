@@ -110,7 +110,7 @@ class CartService {
                 ];
             }
             return [
-                "quantity" => $meal_plan?->pivot?->quantity
+                "quantity" => $plan_type?->pivot?->quantity
             ];
         } catch (\Throwable $th) {
             throw $th;

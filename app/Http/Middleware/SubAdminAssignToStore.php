@@ -19,7 +19,7 @@ class SubAdminAssignToStore
         if(is_null(auth()->user()->store)){
             return response()->json([
                 "success" => false,
-                "message" => "You have not been assigned to store yet",
+                "message" => "You have not been assigned to a store yet",
                 "data" => []   
             ]);
         }

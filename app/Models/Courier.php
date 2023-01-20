@@ -12,7 +12,7 @@ class Courier extends Model
     protected $fillable = [
         "name",
         "user_id",
-        "check_out_id",
+        "order_id",
         "redis_key",
         "rate_id",
         "to_address",
@@ -29,8 +29,8 @@ class Courier extends Model
     ];
 
 
-    function checkOut(){
-        return $this->belongsTo(CheckOut::class);
+    function order(){
+        return $this->belongsTo(Order::class);
     }
 
     function users(){
