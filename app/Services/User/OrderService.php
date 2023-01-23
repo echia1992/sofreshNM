@@ -59,7 +59,14 @@ class OrderService {
 
             // get all cart by there ids and sum the total amount
             $cart = $this->cartService->getCartById($data['order']['carts_id']);
-            $total_cart_amount = $cart->sum('total_amount');
+            
+            $extras = $cart->pluck('extras')->flatten(1);
+
+            $extras_amount = $extras->sum('total_amount');
+            
+            $cart_amount = $cart->sum('total_amount');
+
+            $total_cart_amount = $cart_amount + $extras_amount;
 
             DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $courier_data, $cart, $customer_data) {
                 

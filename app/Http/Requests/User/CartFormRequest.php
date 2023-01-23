@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\User;
 
+use App\Rules\CheckExtraInProduct;
 use App\Rules\IfStoreHasMealPlan;
 use App\Rules\IfStoreHasProduct;
 use Illuminate\Foundation\Http\FormRequest;
@@ -45,10 +46,16 @@ class CartFormRequest extends FormRequest
 
                 // new IfStoreHasMealPlan
             ],
-            "cart.*.store_id" => ['bail', 'nullable', 'exists:stores,id'],
-            "cart.*.cart_id" => ['bail', 'nullable', 'exists:carts,id'],
             "cart.*.quantity" => ['bail', 'required', 'numeric'],
             "cart.*.total_amount" => ['bail', 'required', 'numeric'],
+            "cart.*.extras" => [
+                'bail', 
+                'array',
+                'nullable'
+            ],
+            "cart.*.store_id" => ['bail', 'nullable', 'exists:stores,id'],
+            "cart.*.cart_id" => ['bail', 'nullable', 'exists:carts,id'],
+           
             "cart.*.meta" => ['bail', 'nullable', 'array']
         ];
     }

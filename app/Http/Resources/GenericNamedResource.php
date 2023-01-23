@@ -29,6 +29,7 @@ class GenericNamedResource extends JsonResource
             "discount" => $this->when($this->discount, $this->discount),
             "image" => $this->when($this->image, $this->image),
             "meta" => $this->when($this->meta, $this->meta),
+            "extras" => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('getActiveExtraProduct', $this->getActiveExtraProduct))) ,
             "categories" => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('categories', $this->categories))) ,
 
         ];

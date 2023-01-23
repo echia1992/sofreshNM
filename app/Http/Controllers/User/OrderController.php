@@ -17,16 +17,16 @@ use Illuminate\Support\Facades\DB;
 class OrderController extends Controller
 {
     function __construct(
-        OrderService $OrderService,
+        OrderService $orderService,
         ShiipService $shiipService
     )
     {
-        $this->OrderService = $OrderService;
+        $this->orderService = $orderService;
         $this->shiipService = $shiipService;
     }
 
     function addOrder(AddOrderRequest $request){  
-        return $this->OrderService->createOrder($request->validated());
+        return $this->orderService->createOrder($request->validated());
     }
 
 
