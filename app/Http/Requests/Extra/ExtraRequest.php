@@ -34,7 +34,7 @@ class ExtraRequest extends FormRequest
             "image" => ['bail', 'required', 'array'],
             "discount" => ["bail", "nullable", "numeric"],
             "quantity" => ['bail', 'nullable', Rule::requiredIf($request->store_id), 'numeric'],
-            "product_id" => ["bail", "required", "numeric", "exists:products,id"],
+            "product_id" => ["bail", "nullable", "numeric", "exists:products,id"],
             "store_id" => ["bail", 'nullable', 'numeric', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
             "is_active" => ["bail","nullable", Rule::in([true, false])]
         ];
