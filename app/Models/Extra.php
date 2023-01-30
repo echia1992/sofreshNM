@@ -19,6 +19,7 @@ class Extra extends Model
         "is_active",
         "price",
         "discount",
+        "quantity",
         "meta",
         "description",
         "created_by"
