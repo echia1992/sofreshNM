@@ -24,7 +24,7 @@ class PlanTypeFormRequest extends FormRequest
      */
     public function rules()
     {
-        $plan_type_id = $this->plan_type->id ?? '';
+        $plan_type_id = $this->planType->id ?? '';
 
         return [
             "plan_id" => ['bail', 'required', 'exists:plans,id'],

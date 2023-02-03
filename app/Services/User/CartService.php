@@ -32,7 +32,7 @@ class CartService {
             foreach($data as $cart){
                 $user->carts()->updateOrCreate(
                     [
-                        "id" => $cart['cart_id']  ?? ''
+                        "id" => $cart['cart_id'] ?? ''
                     ],
                     Arr::except($cart, $cart['cart_id'] ?? '')
                 );
