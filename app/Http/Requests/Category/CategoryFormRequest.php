@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Category;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CategoryFormRequest extends FormRequest
 {
@@ -24,10 +25,15 @@ class CategoryFormRequest extends FormRequest
      */
     public function rules()
     {
-        $category_id = $this->category->id ?? '';
         return [
-            "name" => ['bail', 'required','unique:categories,name,'.$category_id],
-            'description' => ['bail', 'required']
+            "name" => [
+                'bail', 
+                'required',
+                Rule::unique('categories', 'name')->ignore($this->category?->id)
+            ],
+            'description' => ['bail', 'required'],
+            "image" => ['bail', 'required', 'url'],
+            "minimum_price" => ['bail', 'required', 'numeric']
         ];
     }
 }

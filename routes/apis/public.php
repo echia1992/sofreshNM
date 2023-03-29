@@ -27,6 +27,10 @@ Route::prefix('public')->controller(PublicController::class)->group(function(){
     Route::get('{product}', 'getAproduct');
   });
 
+  Route::prefix('categories')->group(function(){
+    Route::get('', 'categories')->name('public.categories');
+  });
+
   Route::prefix('plans')->group(function(){
     Route::get('', 'getPlan')->name('public.plan');
     Route::get('{plan}/plan-type', 'getPlanType')->name('public.plan.type');

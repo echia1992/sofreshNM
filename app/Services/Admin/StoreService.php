@@ -17,7 +17,12 @@ class StoreService {
 
     public function createStore(array $data, $store): Store{
         try {
-            $store  = $this->store->create($data);
+            $store  = $this->store->updateOrCreate(
+                [
+                    'id' => $store?->id
+                ],
+                $data
+            );
             return $store;
         } catch (\Throwable $th) {
             throw $th;

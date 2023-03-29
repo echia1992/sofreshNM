@@ -31,7 +31,7 @@ class PlanService {
     function createPlanType($data, $plan_type){
         try {
             return $this->planType->updateOrCreate(
-                ['id' => $plan_type->id ?? ''],    
+                ['id' => $plan_type?->id ],    
                 $data
             );
         } catch (\Throwable $th) {

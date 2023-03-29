@@ -23,12 +23,16 @@ class Store extends Model
         "slug",
         "phone_no",
         "longitude",
-        "latitude"
+        "latitude",
+        "is_active",
+        "delivery_status"
     ];
 
     protected $casts = [
         'meta' => 'object',
         "image" => 'array',
+        "is_active" => 'boolean',
+        "delivery_status" => 'boolean'
     ];
 
     public function user(){

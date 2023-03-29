@@ -25,7 +25,7 @@ class CategoryController extends Controller
     }
 
     function getAllCategories(Request $request){
-        return CategoryResource::collection(Category::PaginateData($request)); 
+        return CategoryResource::collection($this->categoryService->getAllCategories($request)); 
     }
 
     function getCategory(Category $category){

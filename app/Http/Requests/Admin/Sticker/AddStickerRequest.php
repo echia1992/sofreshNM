@@ -32,7 +32,7 @@ class AddStickerRequest extends FormRequest
             "is_active" => ['bail', 
                             'required', 
                             Rule::in([true, false]),
-                            Rule::unique('stickers')->where(function ($query) {
+                            Rule::unique('stickers')->ignore($this->sticker?->id)->where(function ($query) {
                                 $query->where('type', request()->input('type'))
                                         ->where('is_active', true);
                             })

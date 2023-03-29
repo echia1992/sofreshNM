@@ -34,14 +34,13 @@ class SettingService {
         $this->productOnDiscount = $productOnDiscount;
     }
 
-    function addSticker($data){
+    function addSticker($data, $sticker){
         try {
             return $this->sticker->updateOrCreate(
                 [
-                    "name" => $data['name'],
-                    "type" => $data['type']
+                    'id' => $sticker?->id
                 ],
-                Arr::except($data, $data['name'])
+                $data
             );
         } catch (\Throwable $th) {
             throw $th;

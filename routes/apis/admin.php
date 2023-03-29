@@ -34,7 +34,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::group(['middleware' => ['role:admin'], 'prefix' => 'admin', 'as' => 'admin.'], function(){
         // Stores endpoint
         Route::prefix('stores')->controller(StoreController::class)->group(function(){
-            Route::post('', 'createStore')->name('create.store');
+            Route::match(['post', 'put'], '{store?}', 'createStore')->name('create.store');
             Route::get('', 'getAllStores')->name('all.stores');
             Route::get('{store}', 'getSingleStore')->name('get.store');
             Route::put('{store}', 'updateStore')->name('update.store');
@@ -44,7 +44,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         // subadmin endpoint
         Route::prefix('subadmins')->controller(SubAdminController::class)->group(function(){
             Route::get('', 'getAllSubAdmin')->name('all.subadmin');
-            Route::post('', 'addSubAdmin')->name('create.subadmin');
+            Route::match(['post', 'put'], '{user?}', 'addSubAdmin')->name('create.subadmin');
             Route::get('{user}', 'getSingleSubAdmin')->name('get.subadmin');
             Route::put('{user}', 'updateSubAdmin')->name('update.subadmin');
         });
@@ -69,7 +69,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('settings')->controller(SettingController::class)->group(function(){
-            Route::post('stickers', 'addSticker')->name('create.sticker');
+            Route::match(['post', 'put'], 'stickers/{sticker?}', 'addSticker')->name('create.sticker');
             Route::get('stickers', 'allStickers')->name('all.sticker');
             Route::get('stickers/{sticker}', 'getSticker')->name('get.sticker');
             Route::post('sliders', 'addSlider')->name('create.slider');

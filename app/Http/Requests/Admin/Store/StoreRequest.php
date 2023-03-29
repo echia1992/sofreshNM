@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin\Store;
 
 use App\Rules\CheckSubAdmin;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreRequest extends FormRequest
 {
@@ -28,12 +29,40 @@ class StoreRequest extends FormRequest
         $store_id = $this->store->id ?? '';
 
         return [
-            'name' =>['bail', 'required', 'unique:stores,name,'.$store_id, 'max:256'],
-            'email' =>['bail', 'required', 'email:filter', 'unique:stores,email,'.$store_id, 'max:256'],
-            'phone_no' =>['bail', 'required', 'unique:stores,phone_no,'.$store_id, 'digits:11'],
+            'name' =>[
+                'bail', 
+                'required', 
+                Rule::unique('stores', 'name')->ignore($this->store?->id),
+                'max:256'
+            ],
+            'email' =>[
+                'bail', 
+                'required', 
+                'email:filter', 
+                Rule::unique('stores', 'email')->ignore($this->store?->id),
+                'max:256'
+            ],
+            'phone_no' =>[
+                'bail', 
+                'required', 
+                Rule::unique('stores', 'phone_no')->ignore($this->store?->id),
+                'digits:11'
+            ],
             'image' => ['bail', 'required'],
             'store_map_url' => ['bail', 'nullable', 'url'],
-            'sub_admin' => ['bail', 'nullable', 'exists:users,id', 'integer', new CheckSubAdmin, 'unique:stores,sub_admin,'.$store_id],
+            'sub_admin' => [
+                'bail', 
+                'nullable', 
+                'exists:users,id', 
+                'integer', 
+                new CheckSubAdmin, 
+                Rule::unique('stores', 'sub_admin')->ignore($this->store?->id),
+            ],
+            'delivery_status' => [
+                'bail',
+                'required',
+                'boolean'
+            ],
             'longitude' => ['bail', 'required'],
             'latitude' => ['bail', 'required'] 
         ];

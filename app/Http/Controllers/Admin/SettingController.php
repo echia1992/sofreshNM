@@ -31,8 +31,8 @@ class SettingController extends Controller
         return StickerResource::collection(Sticker::paginateData($request));
     }
 
-    function addSticker(AddStickerRequest $request){
-        $add_sticker = $this->settingService->addSticker($request->validated());
+    function addSticker(AddStickerRequest $request, Sticker $sticker){
+        $add_sticker = $this->settingService->addSticker($request->validated(), $sticker);
         return Response::createdResponse("Sticker Added", new StickerResource($add_sticker));
     }
 

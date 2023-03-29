@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Http\Resources\Admin\ProductResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Arr;
 
@@ -16,6 +17,7 @@ class CategoryResource extends JsonResource
     public function toArray($request)
     {
         $no_of_product = $this->products->count();
+        $products = $this->whenLoaded('products');
                
         return [
             "id" => $this->id,
@@ -23,7 +25,7 @@ class CategoryResource extends JsonResource
             "description" => $this->description,
             "slug" => $this->slug,
             "no_of_products" => $this->whenLoaded('products', $no_of_product),
-            "products" => GenericNamedResource::collection($this->whenLoaded('products', $this->products))
+            "products" => ProductResource::collection($products)
         ];
     }
 }

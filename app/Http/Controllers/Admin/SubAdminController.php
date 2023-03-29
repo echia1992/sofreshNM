@@ -40,8 +40,8 @@ class SubAdminController extends Controller
         return Response::successResponse("SubAdmin Found", new SubAdminResource($user));
     }
 
-    function addSubAdmin(UserFormRequest $request){
-        $sub_admin = $this->subAdminService->addSubAdmin($request->validated());
+    function addSubAdmin(UserFormRequest $request, User $user){
+        $sub_admin = $this->subAdminService->addSubAdmin($request->validated(), $user);
         return  Response::createdResponse(
             "New SubAdmin Added", 
             new SubAdminResource($sub_admin)

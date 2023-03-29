@@ -18,6 +18,7 @@ class ProductResource extends JsonResource
      */
     public function toArray($request)
     {
+        $categories = $this->whenLoaded('categories');
         return [
             "id" => $this->id,
             "name" => $this->name,
@@ -31,7 +32,7 @@ class ProductResource extends JsonResource
             "no_of_stores" => $this->when(auth()->user()->role == Constants::ADMIN, 
                 $this->whenLoaded('stores', $this->stores->count())
             ),
-            "categories" => GenericNamedResource::collection($this->whenLoaded('categories', $this->categories)),
+            "categories" => CategoryResource::collection($categories),
             // "stores" => $this->when($request->route()->named('admin.product.store'), $this->stores->map(function($store){
             //     return [
             //         "store_name" => $store->name

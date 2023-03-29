@@ -17,7 +17,7 @@ class SubAdminService {
         $this->request = $request;
     }
 
-    function addSubAdmin(array $data): User {
+    function addSubAdmin(array $data, User $user): User {
         try {
             $password = Str::random(10);
             $data = array_merge(
@@ -27,8 +27,15 @@ class SubAdminService {
                     "role" => Constants::SUB_ADMIN
                 ]
             );
-            $sub_admin = $this->user->create($data);
-            Mail::to($data['email'])->send(new WelcomeSubAdminMessage($sub_admin, $password));
+            $sub_admin = $this->user->updateOrCreate(
+                [
+                    'id' => $user?->id
+                ],
+                $data
+            );
+            if(!$user->id){
+                Mail::to($data['email'])->send(new WelcomeSubAdminMessage($sub_admin, $password));
+            }
             return $sub_admin;
         } catch (\Throwable $th) {
             throw $th;

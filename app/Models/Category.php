@@ -18,7 +18,9 @@ class Category extends Model
         "description",
         "slug",
         "is_active",
-        "meta"
+        "meta",
+        "minimum_price",
+        "image"
     ];
 
     protected $casts = [

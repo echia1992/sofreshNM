@@ -7,8 +7,10 @@ use App\Http\Requests\User\ComplainFormRequest;
 use App\Http\Resources\Admin\MealPlanResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
+use App\Http\Resources\CategoryResource;
 use App\Http\Resources\GenericNamedResource;
 use App\Http\Resources\Plan\PlanResource;
+use App\Models\Category;
 use App\Models\FreeDelivery;
 use App\Models\MealPlan;
 use App\Models\Plan;
@@ -29,13 +31,15 @@ class PublicController extends Controller
         SettingService $settingService,
         StoreService $storeService,
         PlanService $planService,
-        PublicService $publicService
+        PublicService $publicService,
+        Category $category
     )
     {
         $this->settingService = $settingService;
         $this->storeService = $storeService;
         $this->planService = $planService;
         $this->publicService = $publicService;
+        $this->category = $category;
     }
 
     function displayCollection($query, $request){
@@ -106,6 +110,16 @@ class PublicController extends Controller
 
     function addComplain(ComplainFormRequest $request){
         return $this->publicService->addComplain($request->validated());
+    }
+
+    function categories(Request $request){
+        if($request->has('slug')){
+            $category = $this->category->where('slug', $request->slug)->first();
+            return $category->load(['products' => function ($query) {
+                $query->where('is_active', false);
+            }]);
+        }
+        return $this->category->inRandomOrder()->paginate($request->page_size ?? 4);
     }
     
 }

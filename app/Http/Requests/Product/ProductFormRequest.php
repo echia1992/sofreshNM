@@ -27,12 +27,15 @@ class ProductFormRequest extends FormRequest
      */
     public function rules(Request $request)
     {
-        $product_id = $this->product->id ?? '';
         return [
-            "name" => ['bail', 'required', 'unique:products,name,'.$product_id],
+            "name" => [
+                'bail', 
+                'required', 
+                Rule::unique('products', 'name')->ignore($this->product?->id)
+            ],
             "description" => ['bail', 'nullable'],
             "image" => ['bail', 'required', 'array'],
-            "category_id" => ["bail", 'nullable', "exists:categories,id"],
+            "category_id" => ["bail", 'required', "exists:categories,id"],
             "store_id" => ["bail", 'nullable', 'numeric', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
             "quantity" => ['bail', 'nullable', Rule::requiredIf($request->store_id), 'numeric'],
             "price" => ['bail', 'required', 'numeric'],
