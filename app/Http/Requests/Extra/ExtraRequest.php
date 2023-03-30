@@ -33,19 +33,19 @@ class ExtraRequest extends FormRequest
             "price" => ["bail", "required", "numeric"],
             "image" => ['bail', 'required', 'array'],
             "discount" => ["bail", "nullable", "numeric"],
-            "quantity" => ['bail', 'nullable', Rule::requiredIf($request->store_id), 'numeric'],
-            "product_id" => ["bail", "nullable", "numeric", "exists:products,id"],
-            "store_id" => ["bail", 'nullable', 'numeric', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
+            "quantity" => ['bail', 'nullable', 'numeric'],
+            // "product_id" => ["bail", "nullable", "numeric", "exists:products,id"],
+            // "store_id" => ["bail", 'nullable', 'numeric', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
             "is_active" => ["bail","nullable", Rule::in([true, false])]
         ];
     }
 
-    public function messages()
-    {
-        return [
-            'product_id.required' => 'A extra needs to belong to a product',
-            'product_id.exists' => 'The selected product does not exists',
-            'store_id.exists' => 'The selected store does not exists'
-        ];
-    }
+    // public function messages()
+    // {
+    //     return [
+    //         'product_id.required' => 'A extra needs to belong to a product',
+    //         'product_id.exists' => 'The selected product does not exists',
+    //         'store_id.exists' => 'The selected store does not exists'
+    //     ];
+    // }
 }

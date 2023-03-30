@@ -45,6 +45,11 @@ abstract class BaseService {
                         ]
                     ]);
                 });
+
+                
+                $this->request->whenFilled('extra_id', function () use($data) {
+                    $this->product->extras()->syncWithPivotValues($data['extra_id'], ['assigned_by' => Auth::id()]);
+                });
             });
             return $this->product;
         } catch (\Throwable $th) {
@@ -55,7 +60,6 @@ abstract class BaseService {
     function addExtra($data)
     {
         try {
-            DB::transaction(function () use($data) {
                 $this->extra = $this->extra->create(
                     array_merge(
                         $data,
@@ -63,32 +67,6 @@ abstract class BaseService {
                     )
                 );
                 
-                $this->request->whenFilled('store_id', function () use($data) {
-                    $this->extra->stores()->sync([
-                        $data['store_id'] => [
-                            'is_active' => $data['is_active'] ?? true,
-                            'price' => $data['price'],
-                            'product_id' => $data['product_id'],
-                            "assigned_by" => Auth::id(),
-                            "image" => json_encode($data['image'])
-                        ]
-                    ]);
-                });
-
-                $this->request->whenFilled('product_id', function () use($data) {
-                    $this->extra->products()->sync([
-                        $data['product_id'] => [
-                            "is_active" => $data['is_active'] ?? true,
-                            "price" => $data['price'],
-                            "discount" => $data['discount'] ?? null,
-                            "assigned_by" => Auth::id(),
-                            "quantity" => $data['quantity'],
-                            "image" => json_encode($data['image'])
-                        ]
-                    ]);
-                });
-
-            });
             return $this->extra;
         } catch (\Throwable $th) {
             throw $th;

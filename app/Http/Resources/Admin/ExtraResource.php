@@ -15,6 +15,7 @@ class ExtraResource extends JsonResource
      */
     public function toArray($request)
     {
+        $products = $this->whenLoaded('products');
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -24,9 +25,7 @@ class ExtraResource extends JsonResource
             "image" => $this->image ?? '',
             "quantity" => $this->quantity,
             "meta" => $this->meta,
-            "products" => GenericNamedResource::collection($this->whenLoaded('products', $this->products)),
-            "stores" => GenericNamedResource::collection($this->whenLoaded('stores', $this->stores)),
-            "categories" => GenericNamedResource::collection($this->whenLoaded('categories', $this->categories)),
+            "products" => GenericNamedResource::collection($products),
         ];
     }
 }
