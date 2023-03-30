@@ -87,7 +87,7 @@ class PublicController extends Controller
 
     function getPlan(Request $request){
         try {
-            return Plan::select(['name', 'slug'])->where('is_active', true)
+            return Plan::select(['id', 'name', 'slug'])->where('is_active', true)
                     ->inRandomOrder()
                     ->get();
         } catch (\Throwable $th) {
