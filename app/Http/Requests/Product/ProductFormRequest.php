@@ -36,6 +36,7 @@ class ProductFormRequest extends FormRequest
             "description" => ['bail', 'nullable'],
             "image" => ['bail', 'required', 'array'],
             "category_id" => ["bail", 'required', "exists:categories,id"],
+            "extra_id" => ["bail", 'nullable', 'array', "exists:extras,id"],
             "store_id" => ["bail", 'nullable', 'numeric', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
             "quantity" => ['bail', 'nullable', Rule::requiredIf($request->store_id), 'numeric'],
             "price" => ['bail', 'required', 'numeric'],
@@ -51,6 +52,8 @@ class ProductFormRequest extends FormRequest
     function messages()
     {
         return [
+            'extra_id.required' => 'An extra needs to belong to a product',
+            'extra.exists' => 'The selected extra does not exist',
             'category_id.required' => 'A product needs to belong to a category',
             'category.exists' => 'The selected category does not exists',
             'store_id.required' => 'A product needs to belong to a store',
