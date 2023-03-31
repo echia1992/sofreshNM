@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\BlogCategoryFormRequest;
-use App\Http\Requests\Admin\BlogFormRequest;
+use App\Http\Requests\Admin\Blog\BlogCategoryFormRequest;
+use App\Http\Requests\Admin\Blog\BlogFormRequest;
 use App\Http\Resources\Admin\BlogCategoryResource;
 use App\Http\Resources\Admin\BlogResource;
 use App\Models\Blog;

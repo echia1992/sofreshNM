@@ -28,6 +28,7 @@ class CategoryController extends Controller
         return CategoryResource::collection($this->categoryService->getAllCategories($request)); 
     }
 
+
     function getCategory(Category $category){
         return Response::successResponse("Category Found", new CategoryResource($category));
     }
