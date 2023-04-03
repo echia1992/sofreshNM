@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('description')->nullable();
             $table->string('slug')->index();
-            $table->decimal('price', 10, 2);
+            $table->decimal('price', 10, 2)->nullable();
             $table->foreignId('created_by')->constrained('users');
             $table->json('image');
             $table->json("meta")->nullable();
