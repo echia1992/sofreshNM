@@ -41,5 +41,7 @@ class BlogController extends Controller
         return BlogResource::collection($blogs);
     }
 
+    
+
 
 }
