@@ -24,6 +24,7 @@ class CategoryResource extends JsonResource
             "name" => $this->name,
             "description" => $this->description,
             "slug" => $this->slug,
+            "image" => $this->image,
             "minimum_price" => $this->minimum_price,
             "no_of_products" => $this->whenLoaded('products', $no_of_product),
             "products" => ProductResource::collection($products)
