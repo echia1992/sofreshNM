@@ -29,8 +29,7 @@ class ExtraController extends Controller
     function createExtra (ExtraRequest $request)
     {
         $new_extra = $this->extraService->addExtra($request->validated());
-        return $new_extra;
-        return Response::createdResponse('New extra created', new ExtraResource($new_extra));
+        return  new ExtraResource($new_extra);
     }
 
     // function getExtras(Extra $extra, Request $request)
