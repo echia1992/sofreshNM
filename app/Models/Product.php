@@ -48,7 +48,7 @@ class Product extends Model
         return $this->belongsToMany(Extra::class, ExtraProduct::class)
         ->with('products')
                 ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
-                ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
+                ->withPivot(['id', 'discount', 'assigned_by', 'quantity', 'image'])
                 ->orderBy('created_at', 'desc');
     }
 

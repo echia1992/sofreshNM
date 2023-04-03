@@ -13,7 +13,6 @@ class ExtraProduct extends Model
     protected $fillable = [
         "image",
         "is_active",
-        "price",
         "discount",
         "meta",
         "created_by",
