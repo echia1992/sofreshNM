@@ -15,6 +15,7 @@ class StoreResource extends JsonResource
      */
     public function toArray($request)
     {
+        $sub_admin = $this->whenLoaded('user');
         return [
             "id" => $this->id,
             "slug" => $this->slug,
@@ -22,8 +23,9 @@ class StoreResource extends JsonResource
             "email" => $this->email,
             "phone_no" => $this->phone_no,
             "image" => $this->image,
+            "delivery_status" => $this->delivery_status,
             "is_active" => $this->is_active,
-            "sub_admin" => $this->whenLoaded('user', $this->user->name ?? ''),
+            "sub_admin" => $sub_admin,
             "longitude" => $this->longitude,
             "latitude" => $this->latitude,
             "no_of_products" => $this->whenLoaded('products', $this->products->count()),
