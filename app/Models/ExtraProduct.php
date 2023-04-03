@@ -16,7 +16,8 @@ class ExtraProduct extends Model
         "price",
         "discount",
         "meta",
-        "created_by"
+        "created_by",
+        "extra_id"
     ];
 
     protected $table = 'extra_product';
