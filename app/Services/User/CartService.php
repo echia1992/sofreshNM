@@ -87,17 +87,9 @@ class CartService {
         }
     }
 
-    function getCartByIds($ids){
+    function getCartById($ids){
         try {
             return $this->cart->whereIn('id', $ids)->get();
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
-
-    function getCartById($id){
-        try {
-            return $this->cart->whereIn('id', $id)->first();
         } catch (\Throwable $th) {
             throw $th;
         }

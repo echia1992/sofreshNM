@@ -66,6 +66,9 @@ class OrderService {
             
             $cart_amount = $cart->sum('total_amount');
 
+            Log::info(["cart" => $cart_amount]);
+            Log::info(["extras" => $extras_amount]);
+
             $total_cart_amount = $cart_amount + $extras_amount;
 
             DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $courier_data, $cart, $customer_data) {
@@ -101,6 +104,8 @@ class OrderService {
                         ])
                     );
                 }
+
+                Log::info($total_cart_amount);
 
                 //initialize transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
