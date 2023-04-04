@@ -104,8 +104,7 @@ class OrderService {
 
                 //initialize transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
-                Log::info($total_amount);
-                return;
+               
                 $data = [
                     "email" => Auth::user()->email,
                     "amount" => $total_amount,
