@@ -28,7 +28,9 @@ class AddOrderRequest extends FormRequest
     {
         return [
             "order.store_id" => ['bail', 'required', 'exists:stores,id'],
-            "order.carts_id" => ['bail','required', 'array', 'exists:carts,id'],
+            "order.carts_id" => ['bail','required', 'array', Rule::exists('carts', 'id')->where(function($query){
+                return $query->where('is_active', true);
+            })],
             "order.delivery_type" => ['bail','required', Rule::in(['pickup', 'order'])],
             "order.meta" => ['bail', 'nullable', 'array'],
             "customer_data" => ['bail', 'nullable', 'array'],
@@ -39,6 +41,12 @@ class AddOrderRequest extends FormRequest
             "courier.estimated_days" => ['sometimes', 'required_if:order.delivery_type,order'],
             "courier.delivery_fee" => ['sometimes', 'required_if:order.delivery_type,order'],
             "courier.meta" => ['sometimes', 'nullable'],
+        ];
+    }
+
+    function messages(){
+        return [
+            'order.carts_id.exists' => 'This Cart is not active'
         ];
     }
 }
