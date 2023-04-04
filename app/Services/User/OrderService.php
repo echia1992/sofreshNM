@@ -113,6 +113,7 @@ class OrderService {
                 $this->response = $this->initializeTranaction($data);
                 $response_data = json_decode($this->response, false);
 
+                Log::info($response_data);
                  //create transaction
                 $user->transactions()->create([
                     "order_id" => $order->id,
