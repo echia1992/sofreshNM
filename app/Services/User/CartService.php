@@ -5,6 +5,8 @@ namespace App\Services\User;
 use App\Models\Cart;
 use App\Models\Product;
 use App\Models\User;
+use App\Services\Admin\ExtraService;
+use App\Services\Admin\ProductService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -14,13 +16,53 @@ class CartService {
     function __construct(
         Product $product,
         User $user,
-        Cart $cart
+        Cart $cart,
+        ProductService $productService,
+        ExtraService $extraService
     )
     {
         $this->product = $product;
         $this->user = $user;
         $this->cart = $cart;
+        $this->productService = $productService;
+        $this->extraService = $extraService;
     }
+
+
+    function getExtraProductData($extras){
+        $extra_data = collect($extras)->map(function($data){
+            $extra = $this->extraService->getExtraById($data['extra_id']);
+            $extra_amount = (int)$extra->price * $data['quantity'];
+            return [
+                "extra_id" => $data['extra_id'],
+                "total_amount" => $extra_amount,
+                "quantity" => $data['quantity']
+            ];
+
+        });
+
+        return $extra_data->all();
+    }
+
+
+    function reformCartData($data){
+        $cart_data = collect($data)->map(function($data){
+            $product = $this->productService->getProductById($data['product_id']);
+            $product_total_amount = (int)$product->price * $data['quantity'];
+            if(Arr::exists($data, 'extras')){
+               $extras = $this->getExtraProductData(($data['extras']));
+            }
+            return [
+                "product_id" => $data['product_id'],
+                "total_amount" => $product_total_amount,
+                "quantity" => $data['quantity'],
+                "extras" => $extras ?? '' 
+            ];
+        });
+
+        return $cart_data->all();
+
+     }
 
     function addToCart($data){
         try {
@@ -29,7 +71,9 @@ class CartService {
             
             $data = $data['cart'];
 
-            foreach($data as $cart){
+            $carts = $this->reformCartData($data);
+            
+            foreach($carts as $cart){
                 $user->carts()->updateOrCreate(
                     [
                         "id" => $cart['cart_id'] ?? ''
@@ -43,9 +87,17 @@ class CartService {
         }
     }
 
-    function getCartById($ids){
+    function getCartByIds($ids){
         try {
             return $this->cart->whereIn('id', $ids)->get();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function getCartById($id){
+        try {
+            return $this->cart->whereIn('id', $id)->first();
         } catch (\Throwable $th) {
             throw $th;
         }

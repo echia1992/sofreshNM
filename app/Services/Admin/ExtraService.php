@@ -76,4 +76,12 @@ class ExtraService extends BaseService {
         }
     }
 
+    function getExtraById($id){
+        try {
+          return $this->extra->where('id', $id)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
 }
