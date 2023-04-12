@@ -120,7 +120,7 @@ class PublicController extends Controller
                 $query->where('is_active', true);
             }]);
         }
-        return $this->category->inRandomOrder()->paginate($request->page_size ?? 4);
+        return $this->category->inRandomOrder()->paginate($request->page_size ?? 10);
        } catch (\Throwable $th) {
         return response()->json([
             'message' => "Something went wrong"
