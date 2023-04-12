@@ -23,6 +23,7 @@ class Order extends Model
         "total_amount",
         "delivery_type",
         "delivery_fee",
+        "delivery_address",
         "status",
         "reference",
         "payment_status",
@@ -39,7 +40,7 @@ class Order extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    function stores(){
+    function store(){
         return $this->belongsTo(Store::class, 'store_id');
     }
 

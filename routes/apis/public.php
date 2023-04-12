@@ -42,4 +42,6 @@ Route::prefix('public')->controller(PublicController::class)->group(function(){
 
   Route::post('complains', [PublicController::class, 'addComplain'])->name('add.complain');
 
+  Route::get('delivery-point', [PublicController::class, 'getDeliveryPoint']);
+
 });

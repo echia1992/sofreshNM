@@ -1,0 +1,2104 @@
+[{
+  "name": "Awolowo Road - Ikoyi/Falomo",
+  "slug": "awolowo-road-ikoyifalomo",
+  "lat": "6.4457534",
+  "lon": "3.4183198",
+  "store": "ikoyi-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Osborne",
+  "slug": "osborne",
+  "lat": "6.4533635",
+  "lon": "3.4136125",
+  "store": "ikoyi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Admiralty Way",
+  "slug": "admiralty-way",
+  "lat": "6.4475419",
+  "lon": "3.4650664",
+  "store": "lekki-phase-1-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "5th Roundabout/Jakande",
+  "slug": "5th-roundaboutjakande",
+  "lat": "6.4367174",
+  "lon": "3.5058939",
+  "store": "lekki-phase-1-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Maryland",
+  "slug": "maryland",
+  "lat": "6.5710388",
+  "lon": "3.3669903",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Awolowo Way - Ikeja/Ikosi",
+  "slug": "awolowo-way-ikejaikosi",
+  "lat": "6.6075887",
+  "lon": "3.3476738",
+  "store": "opebi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Utako",
+  "slug": "utako",
+  "lat": "9.0688074",
+  "lon": "7.4353573",
+  "store": "abuja-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Guzape",
+  "slug": "guzape",
+  "lat": "9.0128062",
+  "lon": "7.4900685",
+  "store": "abuja-outlet",
+  "price": "1500",
+  "enabled": true
+},{
+  "name": "Off Herbert Macaulay Way",
+  "slug": "off-herbert-macaulay-way",
+  "lat": "6.5057534",
+  "lon": "3.3768587",
+  "store": "yaba-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Wuse 2",
+  "slug": "wuse-2",
+  "lat": "9.0804156",
+  "lon": "7.4499858",
+  "store": "abuja-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Bourdillon",
+  "slug": "bourdillon",
+  "lat": "6.4444463",
+  "lon": "3.4297333",
+  "store": "ikoyi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Banana Island",
+  "slug": "banana-island",
+  "lat": "6.4666881",
+  "lon": "3.4412452",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Lekki 1st Roundabout - 3rd Roundabout",
+  "slug": "lekki-1st-roundabout-3rd-roundabout",
+  "lat": "6.4360564",
+  "lon": "3.4529149",
+  "store": "lekki-phase-1-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "GRA - Ikeja",
+  "slug": "gra-ikeja",
+  "lat": "6.5801595",
+  "lon": "3.3415718",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Chevron",
+  "slug": "chevron",
+  "lat": "6.4510757",
+  "lon": "3.5284515",
+  "store": "lekki-phase-1-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Maitama",
+  "slug": "maitama",
+  "lat": "9.0905646",
+  "lon": "7.4755608",
+  "store": "abuja-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Wuye",
+  "slug": "wuye",
+  "lat": "9.0471275",
+  "lon": "7.4339156",
+  "store": "abuja-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Anthony/Town Planning",
+  "slug": "anthonytown-planning",
+  "lat": "6.5634915",
+  "lon": "3.3696728",
+  "store": "gbagada-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Obalende/Onikan",
+  "slug": "obalendeonikan",
+  "lat": "6.4420068",
+  "lon": "3.3922634",
+  "store": "ikoyi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Asokoro",
+  "slug": "asokoro",
+  "lat": "9.0422796",
+  "lon": "7.4998734",
+  "store": "abuja-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Marina",
+  "slug": "marina",
+  "lat": "6.4483793",
+  "lon": "3.3941809",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Allen/Oregun",
+  "slug": "allenoregun",
+  "lat": "6.6005092",
+  "lon": "3.3455717",
+  "store": "opebi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Oniru",
+  "slug": "oniru",
+  "lat": "6.4374363",
+  "lon": "3.4489753",
+  "store": "lekki-phase-1-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Garki",
+  "slug": "garki",
+  "lat": "9.0317353",
+  "lon": "7.4699328",
+  "store": "abuja-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Adeniyi Jones",
+  "slug": "adeniyi-jones",
+  "lat": "6.6114114",
+  "lon": "3.3430856",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Acme Road/WEMPCO Road",
+  "slug": "acme-roadwempco-road",
+  "lat": "6.6255668",
+  "lon": "3.3427211",
+  "store": "opebi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Apo Legislative Quarters/Gudu",
+  "slug": "apo-legislative-quartersgudu",
+  "lat": "9.0091725",
+  "lon": "7.4680258",
+  "store": "abuja-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Herbert Macaulay Way",
+  "slug": "herbert-macaulay-way",
+  "lat": "6.4973777",
+  "lon": "3.3770362",
+  "store": "yaba-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Victoria Island",
+  "slug": "victoria-island",
+  "lat": "6.4300267",
+  "lon": "3.4053779",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Jibowu",
+  "slug": "jibowu",
+  "lat": "6.5174379",
+  "lon": "3.3666677",
+  "store": "yaba-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Ikate/Chisco Bus Stop",
+  "slug": "ikatechisco-bus-stop",
+  "lat": "6.4341844",
+  "lon": "3.4888083",
+  "store": "lekki-phase-1-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Oyingbo",
+  "slug": "oyingbo",
+  "lat": "6.4816077",
+  "lon": "3.3825127",
+  "store": "yaba-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Kingsway",
+  "slug": "kingsway",
+  "lat": "6.4420849",
+  "lon": "3.4063941",
+  "store": "ikoyi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Bariga",
+  "slug": "bariga",
+  "lat": "6.5391954",
+  "lon": "3.3778371",
+  "store": "yaba-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Old Domestic Airport (MM1)",
+  "slug": "old-domestic-airport-mm1",
+  "lat": "6.5778128",
+  "lon": "3.3185867",
+  "store": "opebi-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Mushin",
+  "slug": "mushin",
+  "lat": "6.5287367",
+  "lon": "3.310794",
+  "store": "yaba-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Dolphin",
+  "slug": "dolphin",
+  "lat": "6.4580979",
+  "lon": "3.4106862",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Lekki Phase 1 (Off Admiralty Way)",
+  "slug": "lekki-phase-1-off-admiralty-way",
+  "lat": "6.4501869",
+  "lon": "3.4517454",
+  "store": "lekki-phase-1-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Alexander",
+  "slug": "alexander",
+  "lat": "6.4507948",
+  "lon": "3.446982",
+  "store": "ikoyi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "International Airport",
+  "slug": "international-airport",
+  "lat": "6.5778553",
+  "lon": "3.3185867",
+  "store": "opebi-outlet",
+  "price": "1500",
+  "enabled": true
+},{
+  "name": "Agungi/6th Roundabout",
+  "slug": "agungi6th-roundabout",
+  "lat": "6.4378102",
+  "lon": "3.5144261",
+  "store": "lekki-phase-1-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Iddo",
+  "slug": "iddo",
+  "lat": "6.4718953",
+  "lon": "3.3769873",
+  "store": "yaba-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Mobolaji Bank Anthony",
+  "slug": "mobolaji-bank-anthony",
+  "lat": "6.591425",
+  "lon": "3.3470534",
+  "store": "opebi-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "7up/Alausa",
+  "slug": "7up-alausa",
+  "lat": "6.6048711",
+  "lon": "3.3639652",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Agidingbi/Oba Akran",
+  "slug": "agidingbioba-akran",
+  "lat": "6.6230449",
+  "lon": "3.3500543",
+  "store": "opebi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Air Force Base",
+  "slug": "air-force-base",
+  "lat": "6.5778553",
+  "lon": "3.3185867",
+  "store": "opebi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Mafoluku",
+  "slug": "mafoluku",
+  "lat": "6.5545096",
+  "lon": "3.3285252",
+  "store": "opebi-outlet",
+  "price": "1500",
+  "enabled": true
+},{
+  "name": "Wuse (All Zones)",
+  "slug": "wuse-all-zones",
+  "lat": "9.0703526",
+  "lon": "7.4568907",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Jabi",
+  "slug": "jabi",
+  "lat": "9.0640348",
+  "lon": "7.404933",
+  "store": "abuja-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Akoka",
+  "slug": "akoka",
+  "lat": "6.5276874",
+  "lon": "3.3844857",
+  "store": "yaba-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Apo",
+  "slug": "apo",
+  "lat": "9.0134607",
+  "lon": "7.4889965",
+  "store": "abuja-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Aguda",
+  "slug": "aguda",
+  "lat": "6.4900475",
+  "lon": "3.3294608",
+  "store": "surulere-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Costain",
+  "slug": "costain",
+  "lat": "6.482739",
+  "lon": "3.3664434",
+  "store": "surulere-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Iganmu",
+  "slug": "iganmu",
+  "lat": "6.483801",
+  "lon": "3.3507887",
+  "store": "surulere-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ajao Estate",
+  "slug": "ajao-estate",
+  "lat": "6.5493865",
+  "lon": "3.3189856",
+  "store": "opebi-outlet",
+  "price": "1500",
+  "enabled": true
+},{
+  "name": "Central Area",
+  "slug": "central-area",
+  "lat": "9.0579608",
+  "lon": "7.4546748",
+  "store": "abuja-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Lawanson",
+  "slug": "lawanson",
+  "lat": "6.4998615",
+  "lon": "3.3224503",
+  "store": "surulere-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Yaba",
+  "slug": "yaba",
+  "lat": "6.506946",
+  "lon": "3.3726534",
+  "store": "yaba-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Mabushi/Kado",
+  "slug": "mabushikado",
+  "lat": "9.0834148",
+  "lon": "7.4337868",
+  "store": "abuja-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Fadeyi/Onipanu/Palmgrove",
+  "slug": "fadeyionipanupalmgrove",
+  "lat": "6.5263116",
+  "lon": "3.3561597",
+  "store": "yaba-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Opebi/Opebi Link Road",
+  "slug": "opebiopebi-link-road",
+  "lat": "6.5904471",
+  "lon": "3.3486682",
+  "store": "opebi-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Ebutte Meta",
+  "slug": "ebutte-meta",
+  "lat": "6.4838921",
+  "lon": "3.3662623",
+  "store": "yaba-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Magodo Phase II (Shangisha)/CMD Road/Omole Phase 1",
+  "slug": "magodo-phase-ii-shangishacmd-roadomole-phase-1",
+  "lat": "6.6191454",
+  "lon": "3.3681249",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Lagos Island - Balogun",
+  "slug": "lagos-island-balogun",
+  "lat": "6.457701",
+  "lon": "3.3827698",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Sura",
+  "slug": "sura",
+  "lat": "6.4546646",
+  "lon": "3.4007487",
+  "store": "ikoyi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "CMS",
+  "slug": "cms",
+  "lat": "6.4510458",
+  "lon": "3.3894439",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Lagos Island - Campbell, Campos, Towry, Igbosere",
+  "slug": "lagos-island-campbell-campose-towry-igbosere",
+  "lat": "6.4526704",
+  "lon": "3.3917596",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Apongbon",
+  "slug": "apongbon",
+  "lat": "6.4604656",
+  "lon": "3.3800484",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Adeniji",
+  "slug": "adeniji",
+  "lat": "6.463133",
+  "lon": "3.3916268",
+  "store": "ikoyi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Dolphin Estate Phase 4",
+  "slug": "dolphin-estate-phase-4",
+  "lat": "6.4575966",
+  "lon": "3.3976628",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Victoria Island 2",
+  "lat": "6.4378211",
+  "lon": "3.4229318",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Bourdillon 2",
+  "lat": "6.4443503",
+  "lon": "3.4468353",
+  "store": "ikoyi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Bourdillon 3",
+  "lat": "6.4473674",
+  "lon": "3.4403658",
+  "store": "ikoyi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Victoria Island 3",
+  "lat": "6.4355966",
+  "lon": "3.4384042",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Gbagada",
+  "lat": "6.5569568",
+  "lon": "3.3817239",
+  "store": "gbagada-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Victoria Island 4",
+  "lat": "6.438532",
+  "lon": "3.4289494",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Victoria Island 5",
+  "lat": "6.4373971",
+  "lon": "3.4144193",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Victoria Island 6",
+  "lat": "6.4376598",
+  "lon": "3.4066044",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Opebi",
+  "slug": "opebi",
+  "lat": "6.5882757",
+  "lon": "3.3601985",
+  "store": "opebi-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Opebi 2",
+  "slug": "opebi",
+  "lat": "6.5972054",
+  "lon": "3.3658184",
+  "store": "opebi-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Opebi 3",
+  "slug": "opebi",
+  "lat": "6.5844665",
+  "lon": "3.3659765",
+  "store": "opebi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Maitama 2",
+  "slug": "maitama-2",
+  "lat": "9.0871394",
+  "lon": "7.4922494",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Maitama 3",
+  "slug": "maitama-3",
+  "lat": "9.0841753",
+  "lon": "7.492869",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Maitama 4",
+  "slug": "maitama-4",
+  "lat": "9.0890022",
+  "lon": "7.4800632",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Maitama 5",
+  "slug": "maitama-5",
+  "lat": "9.0905646",
+  "lon": "7.4755608",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Wuse 2 - Main",
+  "slug": "wuse-2-main",
+  "lat": "9.0761765",
+  "lon": "7.4706969",
+  "store": "abuja-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "GRA - Ikeja 2",
+  "slug": "gra-ikeja-2",
+  "lat": "6.5749146",
+  "lon": "3.3624054",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "GRA - Ikeja 3",
+  "slug": "gra-ikeja-3",
+  "lat": "6.5852754",
+  "lon": "3.3424301",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Durumi",
+  "slug": "durumi",
+  "lat": "9.0198841",
+  "lon": "7.4538258",
+  "store": "abuja-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Durumi 2",
+  "slug": "durumi-2",
+  "lat": "9.0246084",
+  "lon": "7.4619771",
+  "store": "abuja-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Utako 2",
+  "slug": "utako-2",
+  "lat": "9.0773225",
+  "lon": "7.4462614",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Wuse Zone 4",
+  "slug": "wuse-zone-4",
+  "lat": "9.0652125",
+  "lon": "7.4712",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Omole Phase 1",
+  "slug": "omole-phase-1",
+  "lat": "6.635401",
+  "lon": "3.3552844",
+  "store": "opebi-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Onipanu 2",
+  "slug": "onipanu-2",
+  "lat": "6.5332366",
+  "lon": "3.3654375",
+  "store": "yaba-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Ogudu GRA",
+  "slug": "ogudu-gra",
+  "lat": "6.5833136",
+  "lon": "3.3807716",
+  "store": "ogudu-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ojota",
+  "slug": "ojota",
+  "lat": "6.587674",
+  "lon": "3.3763371",
+  "store": "ogudu-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Iyana Oworo",
+  "slug": "iyana-oworo",
+  "lat": "6.5491033",
+  "lon": "3.3953413",
+  "store": "gbagada-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Iyana Oworo 2",
+  "slug": "iyana-oworo-2",
+  "lat": "6.5491299",
+  "lon": "3.3887752",
+  "store": "gbagada-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Alapere",
+  "slug": "alapere",
+  "lat": "6.5836213",
+  "lon": "3.3895918",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Ifako",
+  "slug": "ifako",
+  "lat": "6.565546",
+  "lon": "3.3843533",
+  "store": "gbagada-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Ketu",
+  "slug": "ketu",
+  "lat": "6.5964444",
+  "lon": "3.3725451",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Ketu 2",
+  "slug": "ketu-2",
+  "lat": "6.5908231",
+  "lon": "3.3822615",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Ketu 3",
+  "slug": "ketu-3",
+  "lat": "6.584397",
+  "lon": "3.3865702",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Alapere 2",
+  "slug": "alapere-2",
+  "lat": "6.5848826",
+  "lon": "3.3861483",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Alapere 3",
+  "slug": "alapere-3",
+  "lat": "6.5845928",
+  "lon": "3.3877892",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Ogudu Road",
+  "slug": "ogudu-road",
+  "lat": "6.5864312",
+  "lon": "3.3813623",
+  "store": "ogudu-outlet",
+  "price": "300",
+  "enabled": true
+},{
+  "name": "Ogudu Road 2",
+  "slug": "ogudu-road-2",
+  "lat": "6.5842157",
+  "lon": "3.384466",
+  "store": "ogudu-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ogudu Road 3",
+  "slug": "ogudu-road-3",
+  "lat": "6.5752742",
+  "lon": "3.3904005",
+  "store": "ogudu-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ogudu GRA 2",
+  "slug": "ogudu-gra-2",
+  "lat": "6.5783147",
+  "lon": "3.3838865",
+  "store": "ogudu-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ogudu GRA 3",
+  "slug": "ogudu-gra-3",
+  "lat": "6.5723421",
+  "lon": "3.38534",
+  "store": "ogudu-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Alapere 4",
+  "slug": "alapere-4",
+  "lat": "6.5878223",
+  "lon": "3.3950468",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Alapere 5",
+  "slug": "alapere-5",
+  "lat": "6.5858619",
+  "lon": "3.3949929",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Ogudu Orioke 2",
+  "slug": "ogudu-orioke2",
+  "lat": "6.5789197",
+  "lon": "3.3998337",
+  "store": "ogudu-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Alapere 6",
+  "slug": "alapere-6",
+  "lat": "6.5883585",
+  "lon": "3.3951492",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Ogudu Orioke",
+  "slug": "ogudu-orioke",
+  "lat": "6.5756221",
+  "lon": "3.3977241",
+  "store": "ogudu-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Alapere 7",
+  "slug": "alapere-7",
+  "lat": "6.5882364",
+  "lon": "3.3956332",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Alapere 8",
+  "slug": "alapere-8",
+  "lat": "6.5871773",
+  "lon": "3.3943964",
+  "store": "ogudu-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "SoFresh Ogudu",
+  "slug": "sofresh-ogudu",
+  "lat": "6.5808579",
+  "lon": "3.3831975",
+  "store": "ogudu-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Oba Akinjobi Way",
+  "slug": "oba-akinjobi-way",
+  "lat": "6.593724",
+  "lon": "3.3425569",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Somolu",
+  "slug": "somolu",
+  "lat": "6.54547",
+  "lon": "3.3961271",
+  "store": "gbagada-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Iyana Oworo 3",
+  "slug": "iyana-oworo-3",
+  "lat": "6.5468397",
+  "lon": "3.397081",
+  "store": "gbagada-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Oregun",
+  "slug": "oregun",
+  "lat": "6.6053285",
+  "lon": "3.3721606",
+  "store": "opebi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Oregun 2",
+  "slug": "oregun-2",
+  "lat": "6.5933418",
+  "lon": "3.3699976",
+  "store": "opebi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ikosi Ketu",
+  "slug": "ikosi-ketu",
+  "lat": "6.6105511",
+  "lon": "3.3711926",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Ikosi Ketu 2",
+  "slug": "ikosi-ketu-2",
+  "lat": "6.6094895",
+  "lon": "3.3715849",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Ikosi Ketu 3",
+  "slug": "ikosi-ketu-3",
+  "lat": "6.606612",
+  "lon": "3.372883",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Ikosi Ketu 4",
+  "slug": "ikosi-ketu-4",
+  "lat": "6.6033081",
+  "lon": "3.3773248",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Ikosi Ketu 5",
+  "slug": "ikosi-ketu-5",
+  "lat": "6.6000575",
+  "lon": "3.3797388",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Ketu 5",
+  "slug": "ketu-5",
+  "lat": "6.5958157",
+  "lon": "3.3827965",
+  "store": "ogudu-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Oba Akran 3",
+  "slug": "oba-akran-3",
+  "lat": "6.6110677",
+  "lon": "3.3451655",
+  "store": "opebi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Oba Akran 4",
+  "slug": "oba-akran-4",
+  "lat": "6.6101517",
+  "lon": "3.3464012",
+  "store": "opebi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Oba Akran 6",
+  "slug": "oba-akran-6",
+  "lat": "6.5993394",
+  "lon": "3.3378225",
+  "store": "opebi-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Adeniyi Jones 2",
+  "slug": "adeniyi-jones-2",
+  "lat": "6.620081",
+  "lon": "3.3425088",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Ikeja GRA",
+  "slug": "ikeja-gra",
+  "lat": "6.583678",
+  "lon": "3.3560027",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "UBA House",
+  "slug": "uba-house",
+  "lat": "6.4555201",
+  "lon": "3.3810686",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Marina 2",
+  "slug": "marina-2",
+  "lat": "6.4495147",
+  "lon": "3.3947553",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Garki 2",
+  "slug": "garki-2",
+  "lat": "9.0224582",
+  "lon": "7.4814041",
+  "store": "abuja-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Wuse 2 - Main2",
+  "slug": "wuse2-main2",
+  "lat": "9.0751731",
+  "lon": "7.461994",
+  "store": "abuja-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Gudu District",
+  "slug": "gudu-district",
+  "lat": "8.9969233",
+  "lon": "7.4727426",
+  "store": "abuja-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Wuse 2 - Main3",
+  "slug": "wuse2-main3",
+  "lat": "9.0811873",
+  "lon": "7.4610457",
+  "store": "abuja-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Wuse 2 2",
+  "slug": "wuse22",
+  "lat": "9.084074",
+  "lon": "7.471264",
+  "store": "abuja-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Wuse (copy)",
+  "slug": "wuse-copy",
+  "lat": "9.0724213",
+  "lon": "7.4836403",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Jabi 2",
+  "slug": "jabi-2",
+  "lat": "9.0719953",
+  "lon": "7.4291833",
+  "store": "abuja-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Wuse (copy2)",
+  "slug": "wuse-copy2",
+  "lat": "9.07789",
+  "lon": "7.4858326",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Central Area 2",
+  "slug": "central-area-2",
+  "lat": "9.0582461",
+  "lon": "7.4821975",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Jabi 3",
+  "slug": "jabi-3",
+  "lat": "9.0667986",
+  "lon": "7.4282889",
+  "store": "abuja-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Garki 3",
+  "slug": "garki-3",
+  "lat": "9.0381191",
+  "lon": "7.4988281",
+  "store": "abuja-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Wuse 2 4",
+  "slug": "wuse-24",
+  "lat": "9.0533197",
+  "lon": "7.4572442",
+  "store": "abuja-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Garki 4",
+  "slug": "garki-4",
+  "lat": "9.0293898",
+  "lon": "7.4945761",
+  "store": "abuja-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Central Area 3",
+  "slug": "central-area-3",
+  "lat": "9.0462133",
+  "lon": "7.4853038",
+  "store": "abuja-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Lekki Gate",
+  "slug": "lekki-gate",
+  "lat": "6.4450331",
+  "lon": "3.4690038",
+  "store": "lekki-phase-1-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Adeniyi Jones 3",
+  "slug": "adeniyi-jones-3",
+  "lat": "6.6061843",
+  "lon": "3.3360269",
+  "store": "opebi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "7up",
+  "slug": "7up",
+  "lat": "6.6002363",
+  "lon": "3.3726983",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Alausa",
+  "slug": "alausa",
+  "lat": "6.616132",
+  "lon": "3.3603547",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Billings Way",
+  "slug": "billings-way",
+  "lat": "6.6059567",
+  "lon": "3.3630244",
+  "store": "opebi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Billings Way 2",
+  "slug": "billings-way-2",
+  "lat": "6.6024717",
+  "lon": "3.3684532",
+  "store": "opebi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Awolowo Way",
+  "slug": "awolowo-way",
+  "lat": "6.6076724",
+  "lon": "3.3478341",
+  "store": "opebi-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Ilupeju",
+  "slug": "ilupeju",
+  "lat": "6.5418062",
+  "lon": "3.3569438",
+  "store": "gbagada-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Iganmu 2",
+  "slug": "iganmu-2",
+  "lat": "6.4807974",
+  "lon": "3.3588715",
+  "store": "surulere-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Victoria Island 7",
+  "slug": "victoria-island-7",
+  "lat": "6.4391137",
+  "lon": "3.4070118",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Ikoyi 2",
+  "slug": "ikoyi-2",
+  "lat": "6.4536573",
+  "lon": "3.4212148",
+  "store": "ikoyi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Aso Drive",
+  "slug": "aso-drive",
+  "lat": "9.0805625",
+  "lon": "7.5076315",
+  "store": "abuja-outlet",
+  "price": "800",
+  "enabled": true
+},{
+  "name": "Games Village",
+  "slug": "games-village",
+  "lat": "9.014079",
+  "lon": "7.4470444",
+  "store": "abuja-outlet",
+  "price": "1500",
+  "enabled": true
+},{
+  "name": "Odan",
+  "slug": "odan",
+  "lat": "6.4535582",
+  "lon": "3.3873862",
+  "store": "ikoyi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Campbell Street",
+  "slug": "campbell-street",
+  "lat": "6.4495147",
+  "lon": "3.3947553",
+  "store": "ikoyi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Allen Ave",
+  "slug": "allen-ave",
+  "lat": "6.5965054",
+  "lon": "3.3524237",
+  "store": "opebi-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ransome kuti rd",
+  "slug": "ransome-kuti-rd",
+  "lat": "6.5144448",
+  "lon": "3.3846099",
+  "store": "yaba-outlet",
+  "price": "700",
+  "enabled": true
+},{
+  "name": "Awolowo Road",
+  "slug": "awolowo-road",
+  "lat": "6.4416376",
+  "lon": "3.4138521",
+  "store": "ikoyi-outlet",
+  "price": "500",
+  "enabled": true
+},{
+  "name": "Ikeja Gra 4",
+  "slug": "ikeja-gra-4",
+  "lat": "6.588436",
+  "lon": "3.3504238",
+  "store": "opebi-outlet",
+  "price": "900",
+  "enabled": true
+},{
+  "name": "Kosofe",
+  "slug": "kosofe",
+  "lat": "6.5712301",
+  "lon": "3.3799041",
+  "store": "opebi-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Kosofe 2",
+  "slug": "kosofe-2",
+  "lat": "6.5706865",
+  "lon": "3.3817173",
+  "store": "opebi-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Adekunle bus stop",
+  "slug": "adekunle-bus-stop",
+  "lat": "6.4924378",
+  "lon": "3.3768582",
+  "store": "yaba-outlet",
+  "price": "500"
+},{
+  "name": "Sabo Yaba",
+  "slug": "sabo-yaba",
+  "lat": "6.506946",
+  "lon": "3.3726534",
+  "store": "yaba-outlet",
+  "price": "500"
+},{
+  "name": "Onike",
+  "slug": "onike",
+  "lat": "6.5067613",
+  "lon": "3.3782143",
+  "store": "yaba-outlet",
+  "price": "600"
+},{
+  "name": "Iwaya",
+  "slug": "iwaya",
+  "lat": "6.5053537",
+  "lon": "3.3853267",
+  "store": "yaba-outlet",
+  "price": "600"
+},{
+  "name": "Makoko",
+  "slug": "makoko",
+  "lat": "6.5001677",
+  "lon": "3.3830938",
+  "store": "yaba-outlet",
+  "price": "600"
+},{
+  "name": "Tejuosho",
+  "slug": "tejuosho",
+  "lat": "6.506389",
+  "lon": "3.365388",
+  "store": "yaba-outlet",
+  "price": "700"
+},{
+  "name": "Tejuosho 2",
+  "slug": "tejuosho-2",
+  "lat": "6.5082568",
+  "lon": "3.3682314",
+  "store": "yaba-outlet",
+  "price": "700"
+},{
+  "name": "Unilag",
+  "slug": "unilag",
+  "lat": "6.515114",
+  "lon": "3.3864146",
+  "store": "yaba-outlet",
+  "price": "700"
+},{
+  "name": "Yabatech",
+  "slug": "yabatech",
+  "lat": "6.5192154",
+  "lon": "3.3697021",
+  "store": "yaba-outlet",
+  "price": "700"
+},{
+  "name": "Palmgrove",
+  "slug": "palmgrove",
+  "lat": "6.5409892",
+  "lon": "3.3652262",
+  "store": "yaba-outlet",
+  "price": "1200"
+},{
+  "name": "Ijora Olopa",
+  "slug": "ijora-olopa",
+  "lat": "6.4711705",
+  "lon": "3.3652716",
+  "store": "yaba-outlet",
+  "price": "1200"
+},{
+  "name": "Adeniran Ogunsanya",
+  "slug": "adeniran-ogunsanya",
+  "lat": "6.4954782",
+  "lon": "3.3552621",
+  "store": "surulere-outlet",
+  "price": "500"
+},{
+  "name": "Adeniran Ogunsanya 2",
+  "slug": "adeniran-ogunsanya-2",
+  "lat": "6.4920777",
+  "lon": "3.3552299",
+  "store": "surulere-outlet",
+  "price": "500"
+},{
+  "name": "Bode Thomas",
+  "slug": "bode-thomas",
+  "lat": "6.4891654",
+  "lon": "3.3565375",
+  "store": "surulere-outlet",
+  "price": "600"
+},{
+  "name": "Akerele Avenue",
+  "slug": "akerele-avenue",
+  "lat": "6.5009749",
+  "lon": "3.354605",
+  "store": "surulere-outlet",
+  "price": "600"
+},{
+  "name": "Adelabu",
+  "slug": "adelabu",
+  "lat": "6.5001663",
+  "lon": "3.3478903",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Alhaji Masha",
+  "slug": "alhaji-masha",
+  "lat": "6.5000314",
+  "lon": "3.3529047",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Ogunlana Drive",
+  "slug": "ogunlana-drive",
+  "lat": "6.5070694",
+  "lon": "3.3503658",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Eric Moore",
+  "slug": "eric-moore",
+  "lat": "6.4845106",
+  "lon": "3.3546443",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Alaka Estate",
+  "slug": "alaka-estate",
+  "lat": "6.4912466",
+  "lon": "3.3611512",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Babs Animashaun",
+  "slug": "babs-animashaun",
+  "lat": "6.4865123",
+  "lon": "3.3465389",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Abebe Village",
+  "slug": "abebe-village",
+  "lat": "6.4812942",
+  "lon": "3.3616927",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "LUTH",
+  "slug": "luth",
+  "lat": "6.5194126",
+  "lon": "3.3536561",
+  "store": "surulere-outlet",
+  "price": "800"
+},{
+  "name": "Itire",
+  "slug": "itire",
+  "lat": "6.5183412",
+  "lon": "3.343591",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Idiaraba",
+  "slug": "idiaraba",
+  "lat": "6.5190119",
+  "lon": "3.3540939",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Ijeshatedo",
+  "slug": "ijeshatedo",
+  "lat": "6.4941235",
+  "lon": "3.3210046",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Funsho Williams",
+  "slug": "funsho-williams",
+  "lat": "6.4867457",
+  "lon": "3.3637967",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Funsho Williams 2",
+  "slug": "funsho-williams-2",
+  "lat": "6.4988877",
+  "lon": "3.3599768",
+  "store": "surulere-outlet",
+  "price": "700"
+},{
+  "name": "Alaka Estate 2",
+  "slug": "alaka-estate-2",
+  "lat": "6.4897154",
+  "lon": "3.3622484",
+  "store": "surulere-outlet",
+  "price": "800"
+},{
+  "name": "Itire 2",
+  "slug": "itire-2",
+  "lat": "6.5105306",
+  "lon": "3.3528646",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Alaka Estate 3",
+  "slug": "alaka-estate-3",
+  "lat": "6.4912413",
+  "lon": "3.3611512",
+  "store": "surulere-outlet",
+  "price": "800"
+},{
+  "name": "Amuwo Odofin",
+  "slug": "amuwo-odofin",
+  "lat": "6.477648",
+  "lon": "3.2904734",
+  "store": "festac-outlet",
+  "enabled": true,
+  "price": "1500"
+},{
+  "name": "Ago Palace",
+  "slug": "ago-palace",
+  "lat": "6.5034284",
+  "lon": "3.3036819",
+  "store": "festac-outlet",
+  "price": "1500",
+  "enabled": true
+},{
+  "name": "Ago Palace 2",
+  "slug": "ago-palace-2",
+  "lat": "6.4883046",
+  "lon": "3.3000537",
+  "store": "festac-outlet",
+  "enabled": true,
+  "price": "1500"
+},{
+  "name": "Festac Town",
+  "slug": "festac-town",
+  "lat": "6.471805",
+  "lon": "3.2768265",
+  "store": "festac-outlet",
+  "price": "1500"
+},{
+  "name": "Festac 1",
+  "slug": "festac-1",
+  "lat": "6.4702463",
+  "lon": "3.2529286",
+  "store": "festac-outlet",
+  "price": "1500"
+},{
+  "name": "Okota",
+  "slug": "okota",
+  "lat": "6.5167024",
+  "lon": "3.3171141",
+  "store": "festac-outlet",
+  "price": "1500"
+},{
+  "name": "Brown Road",
+  "slug": "brown-road",
+  "lat": "6.4913264",
+  "lon": "3.3379131",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Adetola Street",
+  "slug": "adetola-street",
+  "lat": "6.488876",
+  "lon": "3.3343991",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Akinsulire Street",
+  "slug": "akinsulire-street",
+  "lat": "6.4891919",
+  "lon": "3.3337183",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Bolaji Banwo Street",
+  "slug": "bolaji-banwo-street",
+  "lat": "6.488704",
+  "lon": "3.3351972",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Aguda 2",
+  "slug": "aguda-2",
+  "lat": "6.4955547",
+  "lon": "3.3403725",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Aiyetoro Street",
+  "slug": "aiyetoro-street",
+  "lat": "6.4892093",
+  "lon": "3.3420113",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Itire 3",
+  "slug": "itire-3",
+  "lat": "6.5081653",
+  "lon": "3.3263151",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Anjorin Bus Stop",
+  "slug": "anjorin-bus-stop",
+  "lat": "6.5112659",
+  "lon": "3.3433874",
+  "store": "surulere-outlet",
+  "price": "900"
+},{
+  "name": "Gbagada General Hospital",
+  "slug": "gbagada-general-hospital",
+  "lat": "6.5512519",
+  "lon": "3.3882552",
+  "store": "gbagada-outlet",
+  "price": "600"
+},{
+  "name": "Abeokuta Street",
+  "slug": "abeokuta-street",
+  "lat": "6.4877183",
+  "lon": "3.3832326",
+  "store": "yaba-outlet",
+  "price": "1000"
+},{
+  "name": "Ondo Street",
+  "slug": "ondo-street",
+  "lat": "6.4847403",
+  "lon": "3.3813519",
+  "store": "yaba-outlet",
+  "price": "1000"
+},{
+  "name": "Akiogun Road",
+  "slug": "akioogun-road",
+  "lat": "6.4300977",
+  "lon": "3.454775",
+  "store": "lekki-phase-1-outlet",
+  "price": "600"
+},{
+  "name": "Maroko",
+  "slug": "maroko",
+  "lat": "6.4307581",
+  "lon": "3.4448344",
+  "store": "lekki-phase-1-outlet",
+  "price": "800"
+},{
+  "name": "Elegushi",
+  "slug": "elegushi",
+  "lat": "6.4324015",
+  "lon": "3.4799509",
+  "store": "lekki-phase-1-outlet",
+  "price": "800"
+},{
+  "name": "2nd Toll Gate",
+  "slug": "2nd-toll-gate",
+  "lat": "6.4445743",
+  "lon": "3.5378523",
+  "store": "vgc-outlet",
+  "price": "800"
+},{
+  "name": "VGC",
+  "slug": "vgc",
+  "lat": "6.4643275",
+  "lon": "3.5354871",
+  "store": "vgc-outlet",
+  "price": "600"
+},{
+  "name": "Ajah",
+  "slug": "ajah",
+  "lat": "6.4686108",
+  "lon": "3.5634609",
+  "store": "vgc-outlet",
+  "price": "800"
+},{
+  "name": "After VGC",
+  "slug": "after-vgc",
+  "lat": "6.460889",
+  "lon": "3.5552662",
+  "store": "vgc-outlet",
+  "price": "600"
+},{
+  "name": "Badore",
+  "slug": "badore",
+  "lat": "6.5037641",
+  "lon": "3.5992754",
+  "store": "vgc-outlet",
+  "price": "1000"
+},{
+  "name": "Omole Phase 1(2)",
+  "slug": "omole-phase-1-2",
+  "lat": "6.6376021",
+  "lon": "3.3535967",
+  "store": "opebi-outlet",
+  "price": "1200"
+},{
+  "name": "Magodo Phase 2",
+  "slug": "magodo-phase-2",
+  "lat": "6.6191454",
+  "lon": "3.3681249",
+  "store": "ogudu-outlet",
+  "price": "1200"
+},{
+  "name": "Shangisha",
+  "slug": "shangisha",
+  "lat": "6.6143327",
+  "lon": "3.3727494",
+  "store": "ogudu-outlet",
+  "price": "1200"
+},{
+  "name": "CMD",
+  "slug": "cmd",
+  "lat": "6.61175",
+  "lon": "3.3672532",
+  "store": "ogudu-outlet",
+  "price": "1200"
+},{
+  "name": "Freedom Way",
+  "slug": "freedom-way",
+  "lat": "6.4355428",
+  "lon": "3.4820237",
+  "store": "lekki-phase-1-outlet",
+  "price": "800"
+},{
+  "name": "Obanikoro",
+  "slug": "obanikoro",
+  "lat": "6.5531931",
+  "lon": "3.3695398",
+  "store": "gbagada-outlet",
+  "price": "800"
+},{
+  "name": "Ogunnusi Road",
+  "slug": "ogunnusi-road",
+  "lat": "6.6391428",
+  "lon": "3.3573432",
+  "store": "opebi-outlet",
+  "price": "1200"
+},{
+  "name": "Isheri Road",
+  "slug": "isheri-road",
+  "lat": "6.6390573",
+  "lon": "3.3597643",
+  "store": "opebi-outlet",
+  "price": "1200"
+},{
+  "name": "Akilo Road",
+  "slug": "akilo-road",
+  "lat": "6.621371",
+  "lon": "3.3338351",
+  "store": "opebi-outlet",
+  "price": "1200"
+},{
+  "name": "Morgan Estate",
+  "slug": "morgan-estate",
+  "lat": "6.6471002",
+  "lon": "3.3566511",
+  "store": "opebi-outlet",
+  "price": "1500"
+},{
+  "name": "Grammar School",
+  "slug": "grammar-school",
+  "lat": "6.6399105",
+  "lon": "3.3557221",
+  "store": "opebi-outlet",
+  "price": "1500"
+},{
+  "name": "Oremeta",
+  "slug": "oremeta",
+  "lat": "6.6425105",
+  "lon": "3.3652347",
+  "store": "opebi-outlet",
+  "price": "1500"
+},{
+  "name": "Yaya abatan road",
+  "slug": "yaya-abatan-road",
+  "lat": "6.6359959",
+  "lon": "3.3368845",
+  "store": "opebi-outlet",
+  "price": "1500"
+},{
+  "name": "College road",
+  "slug": "college-road",
+  "lat": "6.6412352",
+  "lon": "3.3283931",
+  "store": "opebi-outlet",
+  "price": "1500"
+},{
+  "name": "Shonola street",
+  "slug": "shonola-street",
+  "lat": "6.6379912",
+  "lon": "3.3431516",
+  "store": "opebi-outlet",
+  "price": "1500"
+},{
+  "name": "Anthony",
+  "slug": "anthony",
+  "lat": "6.5641251",
+  "lon": "3.367044",
+  "store": "gbagada-outlet",
+  "price": "900"
+},{
+  "name": "Otedola Estate",
+  "slug": "otedola-estate",
+  "lat": "6.6298268",
+  "lon": "3.364606",
+  "store": "ogudu-outlet",
+  "price": "1200"
+},{
+  "name": "Isheri/Olowoira",
+  "slug": "isheri-olowoira",
+  "lat": "6.6226624",
+  "lon": "3.3825144",
+  "store": "ogudu-outlet",
+  "price": "1200"
+},{
+  "name": "Isheri oke",
+  "slug": "isheri-oke",
+  "lat": "6.65031",
+  "lon": "3.3911096",
+  "store": "ogudu-outlet",
+  "price": "1200"
+},{
+  "name": "Addo Road",
+  "slug": "addo-road",
+  "lat": "6.4841611",
+  "lon": "3.5721395",
+  "store": "vgc-outlet",
+  "price": "800"
+},{
+  "name": "Addo market",
+  "slug": "addo-market",
+  "lat": "6.4976959",
+  "lon": "3.5829297",
+  "store": "vgc-outlet",
+  "price": "800"
+},{
+  "name": "Langbasa road",
+  "slug": "langbasa-road",
+  "lat": "6.504287",
+  "lon": "3.5796528",
+  "store": "vgc-outlet",
+  "price": "1000"
+},{
+  "name": "Orile",
+  "slug": "orile",
+  "lat": "6.4796888",
+  "lon": "3.3385177",
+  "store": "surulere-outlet",
+  "price": "1500"
+},{
+  "name": "Orile Iganmu",
+  "slug": "orile-iganmu",
+  "lat": "6.4821445",
+  "lon": "3.3368489",
+  "store": "surulere-outlet",
+  "price": "1500"
+},{
+  "name": "Isolo",
+  "slug": "isolo",
+  "lat": "6.5337091",
+  "lon": "3.3215743",
+  "store": "surulere-outlet",
+  "price": "1600"
+},{
+  "name": "Landbridge",
+  "slug": "landbridge",
+  "lat": "6.4348091",
+  "lon": "3.4491461",
+  "store": "lekki-phase-1-outlet",
+  "price": "800"
+},{
+  "name": "The Palms",
+  "slug": "the-palms",
+  "lat": "6.4357545",
+  "lon": "3.449441",
+  "store": "lekki-phase-1-outlet",
+  "price": "800"
+},{
+  "name": "4th Avenue",
+  "slug": "4th-avenue",
+  "lat": "9.1173701",
+  "lon": "7.404795",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "2nd Avenue",
+  "slug": "2nd-avenue",
+  "lat": "9.1026744",
+  "lon": "7.4172303",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "3rd Avenue",
+  "slug": "3rd-avenue",
+  "lat": "9.1001615",
+  "lon": "7.4086417",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "6th Avenue",
+  "slug": "6th-avenue",
+  "lat": "9.1193321",
+  "lon": "7.396623",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "5th Avenue",
+  "slug": "5th-avenue",
+  "lat": "9.1071226",
+  "lon": "7.408301",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "1st Avenue",
+  "slug": "1st-avenue",
+  "lat": "9.1142323",
+  "lon": "7.4081678",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "Efab Metropolis",
+  "slug": "efab-metropolis",
+  "lat": "9.1199557",
+  "lon": "7.3694722",
+  "store": "abuja-outlet",
+  "price": "1500"
+},{
+  "name": "Dawaki",
+  "slug": "dawaki",
+  "lat": "9.133045",
+  "lon": "7.3825712",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "Katampe",
+  "slug": "katampe",
+  "lat": "9.1022447",
+  "lon": "7.4452407",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "Katampe Extension",
+  "slug": "katampe-extension",
+  "lat": "9.119092",
+  "lon": "7.429723",
+  "store": "abuja-outlet",
+  "price": "1200"
+},{
+  "name": "Kado",
+  "slug": "kado",
+  "lat": "9.0905559",
+  "lon": "7.4191713",
+  "store": "abuja-outlet",
+  "price": "800"
+},{
+  "name": "Kado Estate",
+  "slug": "kado-estate",
+  "lat": "9.0821904",
+  "lon": "7.4118768",
+  "store": "abuja-outlet",
+  "price": "800"
+},{
+  "name": "Idu",
+  "slug": "idu",
+  "lat": "9.0436561",
+  "lon": "7.3559473",
+  "store": "abuja-outlet",
+  "price": "1500"
+},{
+  "name": "Lifecamp",
+  "slug": "lifecamp",
+  "lat": "9.0603384",
+  "lon": "7.4169285",
+  "store": "abuja-outlet",
+  "price": "1500"
+},{
+  "name": "Galadimawa",
+  "slug": "galadimawa",
+  "lat": "8.9833539",
+  "lon": "7.4245782",
+  "store": "abuja-outlet",
+  "price": "1500"
+},{
+  "name": "Lokogoma",
+  "slug": "lokogoma",
+  "lat": "8.9786366",
+  "lon": "7.4494482",
+  "store": "abuja-outlet",
+  "price": "1500"
+},{
+  "name": "Pan Atlantic University (Lagos Business School)",
+  "slug": "pan-atlantic-university-lagos-business-school",
+  "lat": "6.4728347",
+  "lon": "3.6013676",
+  "store": "vgc-outlet",
+  "price": "1500"
+},{
+  "name": "Ikota",
+  "slug": "ikota",
+  "lat": "6.446494",
+  "lon": "3.5536966",
+  "store": "vgc-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Ikota 2",
+  "slug": "ikota-2",
+  "lat": "6.4627323",
+  "lon": "3.5546013",
+  "store": "vgc-outlet",
+  "price": "600",
+  "enabled": true
+},{
+  "name": "Lekki Phase 2",
+  "slug": "lekki-phase-2",
+  "lat": "6.4772952",
+  "lon": "3.5905668",
+  "store": "vgc-outlet",
+  "price": "1000",
+  "enabled": true
+},{
+  "name": "Abraham Adesanya",
+  "slug": "abraham-adesanya",
+  "lat": "6.4683428",
+  "lon": "3.5836829",
+  "store": "vgc-outlet",
+  "price": "1200",
+  "enabled": true
+},{
+  "name": "Lifecampp",
+  "slug": "lifecampp",
+  "lat": "9.0603384",
+  "lon": "7.4169285",
+  "store": "abuja-outlet",
+  "price": "1500",
+  "enabled": true
+}]

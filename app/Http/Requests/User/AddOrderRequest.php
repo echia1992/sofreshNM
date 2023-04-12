@@ -34,13 +34,15 @@ class AddOrderRequest extends FormRequest
             "order.delivery_type" => ['bail','required', Rule::in(['pickup', 'order'])],
             "order.meta" => ['bail', 'nullable', 'array'],
             "customer_data" => ['bail', 'nullable', 'array'],
-            "courier.name" => ['sometimes', 'required_if:order.delivery_type,order'],
-            "courier.redis_key" => ['sometimes', 'required_if:order.delivery_type,order'],
-            "courier.rate_id" => ['sometimes', 'required_if:order.delivery_type,order'],
-            "courier.to_address" => ['sometimes', 'required_if:order.delivery_type,order'],
-            "courier.estimated_days" => ['sometimes', 'required_if:order.delivery_type,order'],
-            "courier.delivery_fee" => ['sometimes', 'required_if:order.delivery_type,order'],
-            "courier.meta" => ['sometimes', 'nullable'],
+            "order.delivery_address" => ['bail', 'required_if:order.delivery_type,order'],
+            "order.delivery_fee" => ['bail', 'required_if:order.delivery_type,order']
+            // "courier.name" => ['sometimes', 'required_if:order.delivery_type,order'],
+            // "courier.redis_key" => ['sometimes', 'required_if:order.delivery_type,order'],
+            // "courier.rate_id" => ['sometimes', 'required_if:order.delivery_type,order'],
+            // "courier.to_address" => ['sometimes', 'required_if:order.delivery_type,order'],
+            // "courier.estimated_days" => ['sometimes', 'required_if:order.delivery_type,order'],
+            // "courier.delivery_fee" => ['sometimes', 'required_if:order.delivery_type,order'],
+            // "courier.meta" => ['sometimes', 'nullable'],
         ];
     }
 

@@ -14,6 +14,7 @@ class BlogResource extends JsonResource
      */
     public function toArray($request)
     {
+        $blog_categories = $this->whenLoaded('blogCategories');
         return [
             "id" => $this->id,
             "name" => $this->name,
@@ -22,7 +23,7 @@ class BlogResource extends JsonResource
             "images" => $this->images,
             "is_active" => $this->is_active,
             "meta" => $this->meta,
-            "category" => $this->whenLoaded('blogCategories', $this->blogCategories),
+            "category" => $blog_categories
         ];
     }
 }

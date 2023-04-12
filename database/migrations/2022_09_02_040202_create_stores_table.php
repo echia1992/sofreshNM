@@ -23,8 +23,9 @@ return new class extends Migration
             $table->string('slug')->index();
             $table->boolean('is_active')->default(true)->index();
             $table->foreignId('sub_admin')->nullable()->constrained('users');
-            $table->string('longitude');
-            $table->string('latitude');
+            $table->string('store_map_url');
+            // $table->string('longitude');
+            // $table->string('latitude');
             $table->json('meta')->nullable();    
             $table->timestamp('deleted_at')->nullable();
             $table->timestamps();

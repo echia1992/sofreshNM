@@ -63,8 +63,13 @@ class StoreRequest extends FormRequest
                 'required',
                 'boolean'
             ],
-            'longitude' => ['bail', 'required'],
-            'latitude' => ['bail', 'required'] 
+            'store_map_url' => [
+                'bail',
+                'required',
+                'url'
+            ]
+            // 'longitude' => ['bail', 'required'],
+            // 'latitude' => ['bail', 'required'] 
         ];
     }
 

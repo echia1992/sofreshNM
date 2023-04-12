@@ -3,7 +3,6 @@
 
 namespace App\Services\User;
 
-use App\Models\Cart;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductStore;
@@ -14,7 +13,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-
 
 
 class OrderService {
@@ -53,7 +51,7 @@ class OrderService {
     function createOrder($data){
         try {
             $order_data = $data['order'];
-            $courier_data = $data['courier'] ?? '';
+            // $courier_data = $data['courier'] ?? '';
             $customer_data = $data['customer_data'] ?? '';
             $user = auth()->user();
 
@@ -66,12 +64,9 @@ class OrderService {
             
             $cart_amount = $cart->sum('total_amount');
 
-            Log::info(["cart" => $cart_amount]);
-            Log::info(["extras" => $extras_amount]);
-
             $total_cart_amount = $cart_amount + $extras_amount;
 
-            DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $courier_data, $cart, $customer_data) {
+            DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
                 
                 // create Order
                 $order = $user->orders()->create(
@@ -79,7 +74,8 @@ class OrderService {
                         [
                             "total_amount" => $total_cart_amount,
                             "reference" => $this->generateReference(12),
-                            "delivery_fee" => $courier_data['delivery_fee'] ?? NULL
+                            "delivery_fee" => $order_data['delivery_fee'] ?? NULL,
+                            "delivery_address" => $order_data['delivery_address'] ?? NULL
                         ]
                     )
                 );
@@ -94,22 +90,20 @@ class OrderService {
                 //update cart to inactive
                 $cart->each(fn($item) => $item->update(["is_active" => false]));
 
-                $delivery_fee = $courier_data['delivery_fee'] ?? 0;
+                $delivery_fee = $order_data['delivery_fee'] ?? 0;
                 
                 // create courier
-                if($data['order']['delivery_type'] == 'order') {
-                    $order->courier()->create(
-                        array_merge($courier_data, [
-                            "user_id" => $user->id
-                        ])
-                    );
-                }
-
-                Log::info($total_cart_amount);
+                // if($data['order']['delivery_type'] == 'order') {
+                //     $order->courier()->create(
+                //         array_merge($courier_data, [
+                //             "user_id" => $user->id
+                //         ])
+                //     );
+                // }
 
                 //initialize transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
-               
+
                 $data = [
                     "email" => Auth::user()->email,
                     "amount" => $total_amount,
