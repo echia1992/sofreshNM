@@ -113,13 +113,19 @@ class PublicController extends Controller
     }
 
     function categories(Request $request){
+       try {
         if($request->has('slug')){
             $category = $this->category->where('slug', $request->slug)->first();
             return $category->load(['products' => function ($query) {
-                $query->where('is_active', false);
+                $query->where('is_active', true);
             }]);
         }
         return $this->category->inRandomOrder()->paginate($request->page_size ?? 4);
+       } catch (\Throwable $th) {
+        return response()->json([
+            'message' => "Something went wrong"
+        ]);
+       }
     }
     
 }
