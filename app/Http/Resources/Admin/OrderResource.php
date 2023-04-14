@@ -19,21 +19,25 @@ class OrderResource extends JsonResource
     public function toArray($request)
     {
         $cartService = App::make(CartService::class);
+        $users = $this->whenLoaded('users');
+        $store = $this->whenLoaded('store');
+        $transaction = $this->whenLoaded('transaction');
         return [
             "id" => $this->id, 
             "reference" => $this->reference,
-            "user" => $this->whenLoaded('users', GenericNamedResource::make($this->users)),
-            "store" => $this->whenLoaded('stores', $this->stores->name),
+            "user" => GenericNamedResource::make($users),
+            "store" => $store,
             "carts" => CartResource::collection($cartService->getCartById($this->carts_id)),
             "total_amount" => $this->total_amount,
             "delivery_type" => $this->delivery_type,
-            "delivery_fee" => $this->when($this->delivery_type == "order", $this->delivery_fee),         
+            "delivery_fee" => $this->delivery_fee ?? '', 
+            "delivery_address" => $this->delivery_address,                 
             "payment_status" => $this->payment_status,
             "order_status" => $this->order_status,
             "reference" => $this->reference,
             "meta" => $this->meta,
             "courier" => $this->when($this->delivery_type == "order", $this->courier),
-            "transaction" => $this->whenLoaded("transaction", $this->transaction),
+            "transaction" => $transaction,
             "created_at" => $this->created_at->diffForHumans(),
         ];
     }

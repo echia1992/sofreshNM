@@ -22,8 +22,7 @@ class Store extends Model
         "sub_admin",
         "slug",
         "phone_no",
-        "longitude",
-        "latitude",
+        "store_map_url",
         "is_active",
         "delivery_status"
     ];
@@ -82,6 +81,10 @@ class Store extends Model
 
     function orders(){
         return $this->hasMany(Order::class)->latest();
+    }
+
+    function deliveryPoints(){
+        return $this->hasMany(DeliveryPoint::class);
     }
 
     

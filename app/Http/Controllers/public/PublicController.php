@@ -16,6 +16,7 @@ use App\Models\MealPlan;
 use App\Models\Plan;
 use App\Models\Product;
 use App\Models\Store;
+use App\Services\Admin\DeliveryPointService;
 use App\Services\Admin\MealPlanService;
 use App\Services\Admin\PlanService;
 use App\Services\Admin\SettingService;
@@ -23,6 +24,7 @@ use App\Services\public\PublicService;
 use App\Services\public\StoreService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class PublicController extends Controller
@@ -32,7 +34,8 @@ class PublicController extends Controller
         StoreService $storeService,
         PlanService $planService,
         PublicService $publicService,
-        Category $category
+        Category $category,
+        DeliveryPointService $deliveryPointService
     )
     {
         $this->settingService = $settingService;
@@ -40,6 +43,7 @@ class PublicController extends Controller
         $this->planService = $planService;
         $this->publicService = $publicService;
         $this->category = $category;
+        $this->deliveryPointService = $deliveryPointService;
     }
 
     function displayCollection($query, $request){

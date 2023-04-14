@@ -30,7 +30,6 @@ class CartFormRequest extends FormRequest
      */
     public function rules()
     {
-        
         return [
             "cart" => ['bail','required', 'array'],
             "cart.*.product_id" => [

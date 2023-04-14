@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DeliveryPointController;
 use App\Http\Controllers\Admin\ExtraController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
@@ -102,6 +103,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::prefix('dashboard')->controller(DashboardController::class)->group(function(){
             Route::get('stores/count', 'storeCount')->name('store.count');
+        });
+
+        Route::prefix('delivery-points')->controller(DeliveryPointController::class)->group(function(){
+            Route::match(['post', 'put'], '{deliveryPoint?}', 'addDeliveryPoint')->name('deliveryPoint');
+            Route::get('', 'allDeliveryPoints');
         });
         
     });
