@@ -106,7 +106,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('delivery-points')->controller(DeliveryPointController::class)->group(function(){
-            Route::match(['post', 'put'], '{deliveryPoint?}', 'addDeliveryPoint')->name('deliveryPoint');
+            Route::post('', 'addDeliveryPoint')->name('store.deliveryPoint');
+            Route::put('{deliveryPoint}', 'addDeliveryPoint')->name('update.deliveryPoint');
+
             Route::get('', 'allDeliveryPoints');
         });
         
