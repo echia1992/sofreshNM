@@ -22,7 +22,7 @@ class SubAdminResource extends JsonResource
             "email" => $this->email,
             "role" => $this->role,
             "is_active" => $this->is_active,
-            "store_name" => $store->name,
+            "store_name" => $store->name ?? '',
             "meta" => $this->meta ?? ""
         ];
     }
