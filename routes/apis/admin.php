@@ -110,7 +110,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{deliveryPoint}', 'addDeliveryPoint')->name('update.deliveryPoint');
 
             Route::get('', 'allDeliveryPoints');
-        });
+        }); 
         
     });
 

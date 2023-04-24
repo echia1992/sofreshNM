@@ -36,7 +36,7 @@ class DeliveryPointService {
         }
     }
 
-    function usingHaversineFormula($lat1, $lon1, $lat2, $lon2){
+    private function usingHaversineFormula($lat1, $lon1, $lat2, $lon2){
         // distance between latitudes
         // and longitudes
         $dLat = ($lat2 - $lat1) * M_PI / 180.0;

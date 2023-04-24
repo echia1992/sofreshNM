@@ -56,7 +56,8 @@ class CartService {
                 "product_id" => $data['product_id'],
                 "total_amount" => $product_total_amount,
                 "quantity" => $data['quantity'],
-                "extras" => $extras ?? '' 
+                "extras" => $extras ?? '',
+                "cart_id" => $data['cart_id'] ?? ''
             ];
         });
 
@@ -72,8 +73,9 @@ class CartService {
             $data = $data['cart'];
 
             $carts = $this->reformCartData($data);
-            
+
             foreach($carts as $cart){
+                Log::info($carts);
                 $user->carts()->updateOrCreate(
                     [
                         "id" => $cart['cart_id'] ?? ''

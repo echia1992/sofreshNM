@@ -31,11 +31,11 @@ class AddOrderRequest extends FormRequest
             "order.carts_id" => ['bail','required', 'array', Rule::exists('carts', 'id')->where(function($query){
                 return $query->where('is_active', true);
             })],
-            "order.delivery_type" => ['bail','required', Rule::in(['pickup', 'order'])],
+            "order.delivery_type" => ['bail','required', Rule::in(['pickup', 'delivery'])],
             "order.meta" => ['bail', 'nullable', 'array'],
             "customer_data" => ['bail', 'nullable', 'array'],
-            "order.delivery_address" => ['bail', 'required_if:order.delivery_type,order'],
-            "order.delivery_fee" => ['bail', 'required_if:order.delivery_type,order']
+            "order.delivery_address" => ['bail', 'required_if:order.delivery_type,delivery'],
+            "order.delivery_fee" => ['bail', 'required_if:order.delivery_type,delivery']
             // "courier.name" => ['sometimes', 'required_if:order.delivery_type,order'],
             // "courier.redis_key" => ['sometimes', 'required_if:order.delivery_type,order'],
             // "courier.rate_id" => ['sometimes', 'required_if:order.delivery_type,order'],
