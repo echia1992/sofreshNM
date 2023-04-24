@@ -131,5 +131,9 @@ class PublicController extends Controller
         ]);
        }
     }
+
+    function getDeliveryPoint(Request $request){  
+        return $this->deliveryPointService->getDeliveryPointByLatAndLon($request);
+    }
     
 }
