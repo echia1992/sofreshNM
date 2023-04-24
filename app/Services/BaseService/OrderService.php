@@ -6,9 +6,10 @@ use App\Models\Order;
 
 class OrderService {
 
-    function __construct(Order $order)
+    private $order;
+    function __construct()
     {
-        $this->order = $order;
+        $this->order = new Order();
     }
 
 

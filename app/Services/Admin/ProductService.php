@@ -12,17 +12,17 @@ use Illuminate\Support\Facades\DB;
 
 class ProductService extends BaseService {
 
-    function __construct(
-        Product $product, 
-        Category $category, 
-        Request $request,
-        StoreService $storeService,
-    )
+    private $product;
+    private $category;
+    private $request;
+    private $storeService;
+
+    function __construct()
     {
-        $this->product = $product;
-        $this->category = $category;
-        $this->request = $request;
-        $this->storeService = $storeService;
+        $this->product = new Product();
+        $this->category = new Category();
+        $this->request = new Request();
+        $this->storeService = new StoreService();
     }
 
     function updateProductToStore($product, $data){

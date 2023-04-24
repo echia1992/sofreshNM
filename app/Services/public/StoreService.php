@@ -6,9 +6,10 @@ use App\Models\Store;
 
 class StoreService {
 
-    function __construct(Store $store)
+    private $store;
+    function __construct()
     {
-        $this->store = $store;
+        $this->store = new Store();
     }
 
     function getAllActiveStore(){

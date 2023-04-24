@@ -9,6 +9,12 @@ use Illuminate\Validation\Rule;
 class AddOrderRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
+    private $cartFormRequest;
+
+    function __construct(){
+        $this->cartFormRequest = new CartFormRequest();
+    }
+
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -26,29 +32,26 @@ class AddOrderRequest extends FormRequest
      */
     public function rules()
     {
+        // Log::info($cartFormRequest->validated());
         return [
             "order.store_id" => ['bail', 'required', 'exists:stores,id'],
-            "order.carts_id" => ['bail','required', 'array', Rule::exists('carts', 'id')->where(function($query){
-                return $query->where('is_active', true);
-            })],
+            // "order.carts_id" => ['bail','required', 'array', Rule::exists('carts', 'id')->where(function($query){
+            //     return $query->where('is_active', true);
+            // })],
             "order.delivery_type" => ['bail','required', Rule::in(['pickup', 'delivery'])],
             "order.meta" => ['bail', 'nullable', 'array'],
             "customer_data" => ['bail', 'nullable', 'array'],
             "order.delivery_address" => ['bail', 'required_if:order.delivery_type,delivery'],
             "order.delivery_fee" => ['bail', 'required_if:order.delivery_type,delivery']
-            // "courier.name" => ['sometimes', 'required_if:order.delivery_type,order'],
-            // "courier.redis_key" => ['sometimes', 'required_if:order.delivery_type,order'],
-            // "courier.rate_id" => ['sometimes', 'required_if:order.delivery_type,order'],
-            // "courier.to_address" => ['sometimes', 'required_if:order.delivery_type,order'],
-            // "courier.estimated_days" => ['sometimes', 'required_if:order.delivery_type,order'],
-            // "courier.delivery_fee" => ['sometimes', 'required_if:order.delivery_type,order'],
-            // "courier.meta" => ['sometimes', 'nullable'],
         ];
     }
 
     function messages(){
         return [
-            'order.carts_id.exists' => 'This Cart is not active'
+            'order.carts_id.exists' => 'This Cart is not active',
+            "order.delivery_address.required_if" => "The delivery address is required if order type is delivery",
+            "order.delivery_fee.required_if" => "The delivery fee is required if order type is delivery"
         ];
     }
+
 }

@@ -9,10 +9,9 @@ use Throwable;
 
 class DeliveryPointService {
 
-    function __construct(
-        DeliveryPoint $deliveryPoint
-    ){
-        $this->deliveryPoint = $deliveryPoint;
+    private $deliveryPoint;
+    function __construct(){
+        $this->deliveryPoint = new DeliveryPoint();
     }
 
     function addDeliveryPoint(array $data, DeliveryPoint $deliveryPoint){

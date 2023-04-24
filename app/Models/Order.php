@@ -14,7 +14,7 @@ class Order extends Model
     const UNPAID = "unpaid";
 
     const PICKUP = "pickup";
-    const ORDER = "order";
+    const DELIVERY = "delivery";
 
     protected $fillable = [
         "user_id",

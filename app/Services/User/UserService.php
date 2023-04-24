@@ -8,9 +8,10 @@ use Illuminate\Http\Request;
 
 class UserService {
 
-    function __construct(User $user)
+    private $user;
+    function __construct()
     {
-        $this->user = $user;
+        $this->user = new User();
     }
 
     function getAllUsers(Request $request, $role){

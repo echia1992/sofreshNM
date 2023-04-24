@@ -8,13 +8,12 @@ use Illuminate\Support\Arr;
 
 class BlogService {
 
-    function __construct(
-        Blog $blog,
-        BlogCategory $blogCategory
-    )
+    private $blog;
+    private $blogCategory;
+    function __construct()
     {
-        $this->blog = $blog;
-        $this->blogCategory = $blogCategory;
+        $this->blog = new Blog();
+        $this->blogCategory = new BlogCategory();
     }
 
     function createBlog($data){

@@ -2,6 +2,7 @@
 
 namespace App\Services\SubAdmin;
 
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\Store;
 use App\Services\BaseService\BaseService;
@@ -9,10 +10,13 @@ use Illuminate\Http\Request;
 
 class ExtraService extends BaseService {
     
-    function __construct(Product $product, Store $category, Request $request){
-        $this->product = $product;
-        $this->category = $category;
-        $this->request = $request;
+    private $product;
+    private $category;
+    private $request;
+    function __construct(){
+        $this->product = new Product();
+        $this->category = new Category();
+        $this->request = new Request();
     }
 
     function authStore(){

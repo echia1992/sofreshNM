@@ -11,15 +11,15 @@ use Illuminate\Support\Facades\Log;
 
 class WebhookService {
 
+    private $orderService;
+    private $transaction;
     function __construct(
         OrderService $orderService,
         Transaction $transaction,
-        CourierService $courierService
     )
     {
-        $this->orderService = $orderService;
-        $this->transaction = $transaction;
-        $this->courierService = $courierService;
+        $this->orderService = new OrderService();
+        $this->transaction = new Transaction();
     }
 
     function verifyPaystackWebhook(){
@@ -44,11 +44,11 @@ class WebhookService {
         
     }
 
-    function verifyShiipWebhook(){
-        $input = @file_get_contents("php://input");
-        $data = json_decode($input, false);
-        $this->courierService->trackShipment($data);
-    }
+    // function verifyShiipWebhook(){
+    //     $input = @file_get_contents("php://input");
+    //     $data = json_decode($input, false);
+    //     $this->courierService->trackShipment($data);
+    // }
 
 
     function verifyTransactionStatus($event){
@@ -98,7 +98,7 @@ class WebhookService {
 
             });
 
-            if($order->delivery_type === Order::ORDER){
+            if($order->delivery_type === Order::DELIVERY){
                 $courierService->initiateDelivery($order->id);
             }
 
@@ -107,7 +107,6 @@ class WebhookService {
 
     function checkTransactionByReference($reference){
         try {
-            Log::info($reference);
             return $this->transaction->where('reference', $reference)
                                      ->where('status', Transaction::PENDING)->first();
 

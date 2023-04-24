@@ -13,19 +13,18 @@ use Illuminate\Support\Facades\Log;
 
 class CartService {
     
-    function __construct(
-        Product $product,
-        User $user,
-        Cart $cart,
-        ProductService $productService,
-        ExtraService $extraService
-    )
+    private $product;
+    private $user;
+    private $cart;
+    private $productService;
+    private $extraService;
+    function __construct()
     {
-        $this->product = $product;
-        $this->user = $user;
-        $this->cart = $cart;
-        $this->productService = $productService;
-        $this->extraService = $extraService;
+        $this->product = new Product();
+        $this->user = new User();
+        $this->cart = new Cart();
+        $this->productService = new ProductService();
+        $this->extraService = new ExtraService();
     }
 
 
@@ -74,16 +73,18 @@ class CartService {
 
             $carts = $this->reformCartData($data);
 
-            foreach($carts as $cart){
-                Log::info($carts);
-                $user->carts()->updateOrCreate(
-                    [
-                        "id" => $cart['cart_id'] ?? ''
-                    ],
-                    Arr::except($cart, $cart['cart_id'] ?? '')
-                );
-            }
-            return $user->activeCarts;
+            $carts = $user->carts()->createMany($carts);
+            return $carts;
+
+            // foreach($carts as $cart){
+            //     $user->carts()->updateOrCreate(
+            //         [
+            //             "id" => $cart['cart_id'] ?? ''
+            //         ],
+            //         Arr::except($cart, $cart['cart_id'] ?? '')
+            //     );
+            // }
+            // return $user->activeCarts;
         } catch (\Throwable $th) {
             throw $th;
         }

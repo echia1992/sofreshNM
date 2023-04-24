@@ -7,13 +7,12 @@ use App\Models\PlanType;
 use Illuminate\Support\Facades\DB;
 
 class PlanService {
-    function __construct(
-        Plan $plan,
-        PlanType $planType
-    )
+    private $plan;
+    private $planType;
+    function __construct()
     {
-        $this->plan = $plan;
-        $this->planType = $planType;
+        $this->plan = new Plan();
+        $this->planType = new PlanType();
     }
 
 

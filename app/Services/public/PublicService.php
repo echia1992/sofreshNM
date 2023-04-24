@@ -6,10 +6,10 @@ use App\Models\Complaint;
 
 class PublicService {
 
-    function __construct(
-        Complaint $complaint
-    ){
-        $this->complaint = $complaint;
+    private $complaint;
+    function __construct()
+    {
+        $this->complaint = new Complaint;
     }
 
     function addComplain($data): Complaint{

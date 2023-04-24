@@ -19,21 +19,14 @@ class ExtraService extends BaseService {
     protected $storeService;
     protected $productService;
 
-    public function __construct(
-        Product $product, 
-        Extra $extra, 
-        Category $categories, 
-        Request $request, 
-        StoreService $storeService, 
-        ProductService $productService
-    )
+    public function __construct()
     {
-        $this->categories = $categories;
-        $this->extra = $extra;
-        $this->product = $product;
-        $this->request = $request;
-        $this->storeService = $storeService;
-        $this->productService = $productService;
+        $this->categories = new Category();
+        $this->extra = new Extra();
+        $this->product = new Product();
+        $this->request = new Request();
+        $this->storeService = new StoreService();
+        $this->productService = new ProductService();
     }
 
     function getExtraByProduct($extra, $status = null)

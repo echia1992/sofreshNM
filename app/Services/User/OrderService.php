@@ -16,21 +16,19 @@ use Illuminate\Support\Str;
 
 
 class OrderService {
-    public $response;
 
-    function __construct(
-        Order $order,
-        CourierService $courierService,
-        CartService $cartService,
-        ProductStore $productStore,
-        Product $product
-    )
+    private $response;
+    private $order;
+    private $cartService;
+    private $productStore;
+    private $product;
+
+    function __construct()
     {
-        $this->order = $order;
-        $this->courierService = $courierService;
-        $this->cartService = $cartService;
-        $this->productStore = $productStore;
-        $this->product = $product;
+        $this->order = new Order();
+        $this->cartService = new CartService();
+        $this->productStore = new ProductStore();
+        $this->product = new Product();
     }
 
     function generateReference($length)
@@ -48,7 +46,7 @@ class OrderService {
     }
 
 
-    function createOrder($data){
+    function createOrder($data, $cart_ids){
         try {
             $order_data = $data['order'];
             // $courier_data = $data['courier'] ?? '';
@@ -56,7 +54,7 @@ class OrderService {
             $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
-            $cart = $this->cartService->getCartById($data['order']['carts_id']);
+            $cart = $this->cartService->getCartById($cart_ids);
             
             $extras = $cart->pluck('extras')->flatten(1);
 
@@ -66,12 +64,13 @@ class OrderService {
 
             $total_cart_amount = $cart_amount + $extras_amount;
 
-            $transaction = DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
+            $transaction = DB::transaction(function () use($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
                 
                 // create Order
                 $order = $user->orders()->create(
                     array_merge($order_data, 
                         [
+                            "carts_id" => $cart_ids,
                             "total_amount" => $total_cart_amount,
                             "reference" => $this->generateReference(12),
                             "delivery_fee" => $order_data['delivery_fee'] ?? NULL,
