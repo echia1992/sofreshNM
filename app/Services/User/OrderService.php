@@ -66,7 +66,7 @@ class OrderService {
 
             $total_cart_amount = $cart_amount + $extras_amount;
 
-            DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
+            $transaction = DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
                 
                 // create Order
                 $order = $user->orders()->create(
@@ -91,15 +91,6 @@ class OrderService {
                 $cart->each(fn($item) => $item->update(["is_active" => false]));
 
                 $delivery_fee = $order_data['delivery_fee'] ?? 0;
-                
-                // create courier
-                // if($data['order']['delivery_type'] == 'order') {
-                //     $order->courier()->create(
-                //         array_merge($courier_data, [
-                //             "user_id" => $user->id
-                //         ])
-                //     );
-                // }
 
                 //initialize transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
@@ -114,7 +105,7 @@ class OrderService {
                 $response_data = json_decode($this->response, false);
 
                  //create transaction
-                $user->transactions()->create([
+                return $user->transactions()->create([
                     "order_id" => $order->id,
                     "reference" => $response_data->data->reference,
                     "access_code" => $response_data->data->access_code,
@@ -124,7 +115,11 @@ class OrderService {
 
             });
 
-            return $this->response;
+            if($transaction){
+                //send mail
+                return $this->response;
+            }
+
         } catch (\Throwable $th) {
             throw $th;
         }
