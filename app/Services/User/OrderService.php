@@ -58,10 +58,11 @@ class OrderService {
             
             $extras = $cart->pluck('extras')->flatten(1);
 
+            // sum the total amount of extra(s) in a product
             $extras_amount = $extras->sum('total_amount');
-            
+            // sum the actual amount of the product(s)
             $cart_amount = $cart->sum('total_amount');
-
+            // sum the total product cost and the extras cost
             $total_cart_amount = $cart_amount + $extras_amount;
 
             $transaction = DB::transaction(function () use($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
@@ -91,7 +92,7 @@ class OrderService {
 
                 $delivery_fee = $order_data['delivery_fee'] ?? 0;
 
-                //initialize transaction
+                // multiply total amount by 100 as required by the payment gateway
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
 
                 $data = [
@@ -100,6 +101,7 @@ class OrderService {
                     "callback_url" => config('services.paystack.callback_url')
                 ];
 
+                //initialize transaction
                 $this->response = $this->initializeTranaction($data);
                 $response_data = json_decode($this->response, false);
 
