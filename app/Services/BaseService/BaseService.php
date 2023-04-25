@@ -18,10 +18,10 @@ abstract class BaseService {
     private $request;
     function __construct()
     {
-        $this->category = new Category();
-        $this->product = new Product();
-        $this->extra = new Extra();
-        $this->request = new Request();
+        $this->category = new Category;
+        $this->product = new Product;
+        $this->extra = new Extra;
+        $this->request = new Request;
     }
 
 

@@ -91,6 +91,15 @@ class OrderService {
                 $cart->each(fn($item) => $item->update(["is_active" => false]));
 
                 $delivery_fee = $order_data['delivery_fee'] ?? 0;
+                
+                // create courier
+                // if($data['order']['delivery_type'] == 'order') {
+                //     $order->courier()->create(
+                //         array_merge($courier_data, [
+                //             "user_id" => $user->id
+                //         ])
+                //     );
+                // }
 
                 // multiply total amount by 100 as required by the payment gateway
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
@@ -106,7 +115,7 @@ class OrderService {
                 $response_data = json_decode($this->response, false);
 
                  //create transaction
-                return $user->transactions()->create([
+                $user->transactions()->create([
                     "order_id" => $order->id,
                     "reference" => $response_data->data->reference,
                     "access_code" => $response_data->data->access_code,
@@ -116,11 +125,7 @@ class OrderService {
 
             });
 
-            if($transaction){
-                //send mail
-                return $this->response;
-            }
-
+            return $this->response;
         } catch (\Throwable $th) {
             throw $th;
         }
