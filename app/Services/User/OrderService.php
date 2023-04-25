@@ -3,6 +3,12 @@
 
 namespace App\Services\User;
 
+use App\Jobs\AdminEmailForNewOrder;
+use App\Jobs\SubAdminEmailForNewOrder;
+use App\Jobs\UserEmailForNewOrder;
+use App\Mail\EmailAdminNewOrder;
+use App\Mail\EmailCustomerNewOrder;
+use App\Mail\EmailSubAdminNewOrder;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductStore;
@@ -10,6 +16,7 @@ use App\Models\Transaction;
 use App\Services\Integration\PaystackService;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -57,20 +64,20 @@ class OrderService {
 
             // get all cart by there ids and sum the total amount
             $cart = $this->cartService->getCartById($data['order']['carts_id']);
-            
+
             $extras = $cart->pluck('extras')->flatten(1);
 
             $extras_amount = $extras->sum('total_amount');
-            
+
             $cart_amount = $cart->sum('total_amount');
 
             $total_cart_amount = $cart_amount + $extras_amount;
 
             $transaction = DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
-                
+
                 // create Order
                 $order = $user->orders()->create(
-                    array_merge($order_data, 
+                    array_merge($order_data,
                         [
                             "total_amount" => $total_cart_amount,
                             "reference" => $this->generateReference(12),
@@ -117,6 +124,12 @@ class OrderService {
 
             if($transaction){
                 //send mail
+                Bus::chain([
+                    AdminEmailForNewOrder::dispatch( new EmailAdminNewOrder($user, $this->order)),
+                    SubAdminEmailForNewOrder::dispatch( new EmailSubAdminNewOrder($user, $this->order)),
+                    UserEmailForNewOrder::dispatch( new EmailCustomerNewOrder($user, $this->order)),
+                ])->dispatch();
+
                 return $this->response;
             }
 
@@ -128,7 +141,7 @@ class OrderService {
 
     function checkIfStoreHasProduct($cart_ids, $store){
         try {
-            
+
             $carts = $this->cartService->getCartById($cart_ids);
             foreach($carts as $cart){
                 $check_product = $this->productStore->where('store_id', $store)
@@ -143,7 +156,7 @@ class OrderService {
                         "message" => $message
                     ];
                 }
-    
+
                 if($cart['quantity'] > $check_product->quantity){
                     $message = "This store does not have $product->name of this quantity in stock";
                     return [
@@ -177,6 +190,6 @@ class OrderService {
             throw $th;
         }
     }
-    
-    
+
+
 }
