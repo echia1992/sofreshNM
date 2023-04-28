@@ -14,9 +14,9 @@ class ExtraService extends BaseService {
     private $category;
     private $request;
     function __construct(){
-        $this->product = new Product();
-        $this->category = new Category();
-        $this->request = new Request();
+        $this->product = new Product;
+        $this->category = new Category;
+        $this->request = new Request;
     }
 
     function authStore(){
