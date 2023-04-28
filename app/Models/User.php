@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Constants\Constants;
 use App\Traits\PaginateCollection;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -76,6 +77,13 @@ class User extends Authenticatable
                     ->where('role', Constants::SUB_ADMIN);
     }
 
+    // function scopeSubAdminofOrder(Builder $query, Order $order)
+    // {
+    //     return $query->where('role', Constants::SUB_ADMIN)
+    //                 ->where()
+    // }
+
+
     function carts(){
         return $this->hasMany(Cart::class)->orderBy('created_at', 'desc');
     }
@@ -102,7 +110,7 @@ class User extends Authenticatable
         return $this->hasMany(Shipment::class);
     }
 
-    
+
 
 
 

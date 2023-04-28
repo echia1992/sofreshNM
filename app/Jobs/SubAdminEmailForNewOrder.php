@@ -37,7 +37,8 @@ class SubAdminEmailForNewOrder implements ShouldQueue
      */
     public function handle()
     {
-        Mail::to($this->user)->send(
+        Mail::to($this->user->email)->later(
+            now()->addSeconds(4),
             new EmailSubAdminNewOrder($this->user, $this->order)
         );
     }

@@ -125,9 +125,9 @@ class OrderService {
             if($transaction){
                 //send mail
                 Bus::chain([
-                    AdminEmailForNewOrder::dispatch( new EmailAdminNewOrder($user, $this->order)),
-                    SubAdminEmailForNewOrder::dispatch( new EmailSubAdminNewOrder($user, $this->order)),
-                    UserEmailForNewOrder::dispatch( new EmailCustomerNewOrder($user, $this->order)),
+                    AdminEmailForNewOrder::dispatch( $user, $this->order),
+                    SubAdminEmailForNewOrder::dispatch( $this->order->store->user, $this->order),
+                    UserEmailForNewOrder::dispatch( $user, $this->order),
                 ])->dispatch();
 
                 return $this->response;

@@ -37,7 +37,8 @@ class UserEmailForNewOrder implements ShouldQueue
      */
     public function handle()
     {
-        Mail::to($this->user)->send(
+        Mail::to($this->user->email)->later(
+            now()->addSeconds(4),
             new EmailCustomerNewOrder($this->user, $this->order)
         );
     }
