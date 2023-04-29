@@ -7,10 +7,10 @@ use App\Services\BaseService\BaseService;
 
 class CategoryService extends BaseService {
 
-    private $category;
+  
     function __construct()
     {
-        $this->category = new Category();
+        parent::__construct();
     }
 
     function createCategory($data, $category): Category{

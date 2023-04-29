@@ -2,25 +2,12 @@
 
 namespace App\Services\SubAdmin;
 
-use App\Models\Category;
-use App\Models\Product;
+
 use App\Services\BaseService\BaseService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class ProductService extends BaseService {
 
-    private $product;
-    private $category;
-    private $request;
-    function __construct(){
-        $this->product = new Product();
-        $this->category = new Category();
-        $this->request = new Request();
-    }
-
+   
     function authStore(){
         return auth()->user()->store;
     }

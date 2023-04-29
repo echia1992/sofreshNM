@@ -17,13 +17,14 @@ use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
-    public function __construct(ProductService $productService)
+    private $productService;
+    public function __construct()
     {
-        $this->productService = $productService;
+        $this->productService = new ProductService;
     }
 
     function createProduct(ProductFormRequest $request, Product $product){
-        $new_product = $this->productService->addProduct($request->validated(), $product);
+        $new_product = $this->productService->addProduct($request, $product);
         return Response::createdResponse('New Product Added', new ProductResource($new_product));
     }
 
