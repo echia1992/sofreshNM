@@ -12,17 +12,12 @@ use Illuminate\Support\Facades\DB;
 
 class ProductService extends BaseService {
 
-    private $product;
-    private $category;
-    private $request;
     private $storeService;
 
     function __construct()
     {
-        $this->product = new Product();
-        $this->category = new Category();
-        $this->request = new Request();
         $this->storeService = new StoreService();
+        parent::__construct();
     }
 
     function updateProductToStore($product, $data){
@@ -43,13 +38,4 @@ class ProductService extends BaseService {
             throw $th;
         }
     }
-
-    function getProductById($id){
-        try {
-          return $this->product->where('id', $id)->first();
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
-
 }

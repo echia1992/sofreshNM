@@ -32,12 +32,6 @@ class ExtraController extends Controller
         return  new ExtraResource($new_extra);
     }
 
-    // function getExtras(Extra $extra, Request $request)
-    // {
-    //     $get_extras = $this->extraService->getExtraByProduct($extra, $request['is_active']);
-    //     return Response::successResponse('Product Extras', ExtraResource::collection($get_extras));
-    // }
-
     function getAllExtra(Request $request){
         return ExtraResource::collection(Extra::paginateData($request));
     }
