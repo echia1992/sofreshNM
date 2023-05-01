@@ -8,13 +8,12 @@ use Illuminate\Http\Request;
 
 class DashboardService {    
 
-    function __construct(
-        Store $store,
-        Order $order
-    )
+    private $store;
+    private $order;
+    function __construct()
     {
-        $this->store = $store;
-        $this->order = $order;
+        $this->store = new Store();
+        $this->order = new Order();
     }
 
     function authStore(){

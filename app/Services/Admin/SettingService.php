@@ -17,21 +17,23 @@ use Illuminate\Support\Facades\Log;
 
 class SettingService {
 
+    private $slider;
+    private $sticker;
+    private $contact;
+    private $freeDelivery;
+    private $discount;
+    private $productOnDiscount;
+
     function __construct(
-        Slider $slider,
-        Sticker $sticker,
-        Contact $contact,
-        FreeDelivery $freeDelivery,
-        Discount $discount,
-        ProductOnDiscount $productOnDiscount
+       
     )
     {
-        $this->slider = $slider;
-        $this->sticker = $sticker;
-        $this->contact = $contact;
-        $this->freeDelivery = $freeDelivery;
-        $this->discount = $discount;
-        $this->productOnDiscount = $productOnDiscount;
+        $this->slider = new Slider();
+        $this->sticker = new Sticker();
+        $this->contact = new Contact();
+        $this->freeDelivery = new FreeDelivery();
+        $this->discount = new Discount();
+        $this->productOnDiscount = new ProductOnDiscount();
     }
 
     function addSticker($data, $sticker){

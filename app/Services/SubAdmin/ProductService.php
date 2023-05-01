@@ -12,10 +12,13 @@ use Illuminate\Support\Facades\Log;
 
 class ProductService extends BaseService {
 
-    function __construct(Product $product, Category $category, Request $request){
-        $this->product = $product;
-        $this->category = $category;
-        $this->request = $request;
+    private $product;
+    private $category;
+    private $request;
+    function __construct(){
+        $this->product = new Product();
+        $this->category = new Category();
+        $this->request = new Request();
     }
 
     function authStore(){

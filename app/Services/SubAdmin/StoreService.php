@@ -9,10 +9,12 @@ use Illuminate\Support\Collection;
 
 class StoreService {
 
-    public function __construct(Store $store, Request $request)
+    private $store;
+    private $request;
+    public function __construct()
     {
-        $this->store = $store;
-        $this->request = $request;
+        $this->store = new Store();
+        $this->request = new Request();
     }
 
     function authStore(){

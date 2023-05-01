@@ -12,9 +12,9 @@ use Illuminate\Support\Str;
 
 class SubAdminService {
 
-    public function __construct(User $user, Request $request){
-        $this->user = $user;
-        $this->request = $request;
+    private $user;
+    public function __construct(){
+        $this->user = new User();
     }
 
     function addSubAdmin(array $data, User $user): User {
@@ -44,8 +44,7 @@ class SubAdminService {
 
     public function updateSubAdmin($data, $user): User{
         try {
-            $update_user = $user->update($data);
-            return $user;
+            return tap($user->update($data));
         } catch (\Throwable $th) {
             throw $th;
         }

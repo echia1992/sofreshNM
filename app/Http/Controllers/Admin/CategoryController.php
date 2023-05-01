@@ -14,9 +14,10 @@ use Illuminate\Support\Facades\Response;
 class CategoryController extends Controller
 {
     
-    function __construct(CategoryService $categoryService)
+    private $categoryService;
+    function __construct()
     {
-        $this->categoryService = $categoryService;
+        $this->categoryService = new CategoryService;
     }
 
     function createCategory(CategoryFormRequest $request, Category $category){
@@ -25,7 +26,7 @@ class CategoryController extends Controller
     }
 
     function getAllCategories(Request $request){
-        return CategoryResource::collection($this->categoryService->getAllCategories($request)); 
+        return CategoryResource::collection(Category::paginateData($request)); 
     }
 
 

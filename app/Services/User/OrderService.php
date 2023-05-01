@@ -23,21 +23,19 @@ use Illuminate\Support\Str;
 
 
 class OrderService {
-    public $response;
 
-    function __construct(
-        Order $order,
-        CourierService $courierService,
-        CartService $cartService,
-        ProductStore $productStore,
-        Product $product
-    )
+    private $response;
+    private $order;
+    private $cartService;
+    private $productStore;
+    private $product;
+
+    function __construct()
     {
-        $this->order = $order;
-        $this->courierService = $courierService;
-        $this->cartService = $cartService;
-        $this->productStore = $productStore;
-        $this->product = $product;
+        $this->order = new Order();
+        $this->cartService = new CartService();
+        $this->productStore = new ProductStore();
+        $this->product = new Product();
     }
 
     function generateReference($length)
@@ -55,7 +53,7 @@ class OrderService {
     }
 
 
-    function createOrder($data){
+    function createOrder($data, $cart_ids){
         try {
             $order_data = $data['order'];
             // $courier_data = $data['courier'] ?? '';
@@ -67,10 +65,12 @@ class OrderService {
 
             $extras = $cart->pluck('extras')->flatten(1);
 
+            // sum the total amount of extra(s) in a product
             $extras_amount = $extras->sum('total_amount');
 
+            // sum the actual amount of the product(s)
             $cart_amount = $cart->sum('total_amount');
-
+            // sum the total product cost and the extras cost
             $total_cart_amount = $cart_amount + $extras_amount;
 
             $transaction = DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
@@ -79,6 +79,7 @@ class OrderService {
                 $order = $user->orders()->create(
                     array_merge($order_data,
                         [
+                            "carts_id" => $cart_ids,
                             "total_amount" => $total_cart_amount,
                             "reference" => $this->generateReference(12),
                             "delivery_fee" => $order_data['delivery_fee'] ?? NULL,
@@ -108,11 +109,12 @@ class OrderService {
                     "callback_url" => config('services.paystack.callback_url')
                 ];
 
+                //initialize transaction
                 $this->response = $this->initializeTranaction($data);
                 $response_data = json_decode($this->response, false);
 
                  //create transaction
-                return $user->transactions()->create([
+                $user->transactions()->create([
                     "order_id" => $order->id,
                     "reference" => $response_data->data->reference,
                     "access_code" => $response_data->data->access_code,
