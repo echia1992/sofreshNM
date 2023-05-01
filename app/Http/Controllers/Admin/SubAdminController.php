@@ -43,7 +43,7 @@ class SubAdminController extends Controller
     function addSubAdmin(UserFormRequest $request, User $user){
         $sub_admin = $this->subAdminService->addSubAdmin($request->validated(), $user);
         return  Response::createdResponse(
-            "New SubAdmin Added", 
+            "New SubAdmin Added",
             new SubAdminResource($sub_admin)
         );
     }
@@ -59,7 +59,7 @@ class SubAdminController extends Controller
             $user
         );
         return  Response::successResponse(
-            "Data Updated", 
+            "Data Updated",
             new SubAdminResource($sub_admin)
         );
     }
@@ -68,5 +68,5 @@ class SubAdminController extends Controller
 
 
 
-    
+
 }

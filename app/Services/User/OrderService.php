@@ -61,7 +61,7 @@ class OrderService {
             $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
-            $cart = $this->cartService->getCartById($data['order']['carts_id']);
+            $cart = $this->cartService->getCartById($cart_ids);
 
             $extras = $cart->pluck('extras')->flatten(1);
 
@@ -73,7 +73,7 @@ class OrderService {
             // sum the total product cost and the extras cost
             $total_cart_amount = $cart_amount + $extras_amount;
 
-            $transaction = DB::transaction(function () use($data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
+            $transaction = DB::transaction(function () use($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
 
                 // create Order
                 $order = $user->orders()->create(
@@ -122,17 +122,20 @@ class OrderService {
                     "status" => Transaction::PENDING
                 ]);
 
+                UserEmailForNewOrder::dispatch($user, $order);
             });
+
+            return $this->response;
 
             if($transaction){
                 //send mail
                 Bus::chain([
+                    UserEmailForNewOrder::dispatch( $user, $this->order),
                     AdminEmailForNewOrder::dispatch( $user, $this->order),
                     SubAdminEmailForNewOrder::dispatch( $this->order->store->user, $this->order),
-                    UserEmailForNewOrder::dispatch( $user, $this->order),
                 ])->dispatch();
 
-                return $this->response;
+
             }
 
         } catch (\Throwable $th) {

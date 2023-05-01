@@ -9,12 +9,6 @@ use Illuminate\Validation\Rule;
 class AddOrderRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
-    private $cartFormRequest;
-
-    function __construct(){
-        $this->cartFormRequest = new CartFormRequest();
-    }
-
     /**
      * Determine if the user is authorized to make this request.
      *
