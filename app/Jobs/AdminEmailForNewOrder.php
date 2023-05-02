@@ -18,16 +18,14 @@ class AdminEmailForNewOrder implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public $order;
-    public $user;
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct(User $user, Order $order)
+    public function __construct(Order $order)
     {
         $this->order = $order;
-        $this->user = $user;
     }
 
     /**
@@ -37,9 +35,10 @@ class AdminEmailForNewOrder implements ShouldQueue
      */
     public function handle()
     {
-        Mail::to($this->user->email)->later(
+        $admin = User::admin()->first();
+        Mail::to($admin->email)->later(
             now()->addSeconds(4),
-            new EmailAdminNewOrder($this->user, $this->order)
+            new EmailAdminNewOrder($admin, $this->order)
         );
     }
 }

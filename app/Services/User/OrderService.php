@@ -24,7 +24,6 @@ use Illuminate\Support\Str;
 
 class OrderService {
 
-    private $response;
     private $order;
     private $cartService;
     private $productStore;
@@ -32,10 +31,10 @@ class OrderService {
 
     function __construct()
     {
-        $this->order = new Order();
-        $this->cartService = new CartService();
-        $this->productStore = new ProductStore();
-        $this->product = new Product();
+        $this->order = new Order;
+        $this->cartService = new CartService;
+        $this->productStore = new ProductStore;
+        $this->product = new Product;
     }
 
     function generateReference($length)
@@ -73,7 +72,7 @@ class OrderService {
             // sum the total product cost and the extras cost
             $total_cart_amount = $cart_amount + $extras_amount;
 
-            $transaction = DB::transaction(function () use($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
+            $payment_url = DB::transaction(function () use($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
 
                 // create Order
                 $order = $user->orders()->create(
@@ -110,8 +109,8 @@ class OrderService {
                 ];
 
                 //initialize transaction
-                $this->response = $this->initializeTranaction($data);
-                $response_data = json_decode($this->response, false);
+                $response = $this->initializeTranaction($data);
+                $response_data = json_decode($response, false);
 
                  //create transaction
                 $user->transactions()->create([
@@ -122,21 +121,18 @@ class OrderService {
                     "status" => Transaction::PENDING
                 ]);
 
-                UserEmailForNewOrder::dispatch($user, $order);
-            });
-
-            return $this->response;
-
-            if($transaction){
-                //send mail
                 Bus::chain([
-                    UserEmailForNewOrder::dispatch( $user, $this->order),
-                    AdminEmailForNewOrder::dispatch( $user, $this->order),
-                    SubAdminEmailForNewOrder::dispatch( $this->order->store->user, $this->order),
+                    new UserEmailForNewOrder($user, $order),
+                    new AdminEmailForNewOrder($order),
+                    new SubAdminEmailForNewOrder($order->store->user, $order),
                 ])->dispatch();
 
+                return $response;
 
-            }
+            });
+
+            return $payment_url;
+
 
         } catch (\Throwable $th) {
             throw $th;

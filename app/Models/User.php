@@ -77,6 +77,10 @@ class User extends Authenticatable
                     ->where('role', Constants::SUB_ADMIN);
     }
 
+    function scopeAdmin($query){
+        return $query->where('role', Constants::ADMIN);
+    }
+
     // function scopeSubAdminofOrder(Builder $query, Order $order)
     // {
     //     return $query->where('role', Constants::SUB_ADMIN)
