@@ -34,7 +34,7 @@ class SubAdminService {
                 $data
             );
             if(!$user->id){
-                Mail::to($data['email'])->send(new WelcomeSubAdminMessage($sub_admin, $password));
+                Mail::to($data['email'])->later(now()->addSecond(10),new WelcomeSubAdminMessage($sub_admin, $password));
             }
             return $sub_admin;
         } catch (\Throwable $th) {
