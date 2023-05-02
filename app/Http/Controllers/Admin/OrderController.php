@@ -13,8 +13,7 @@ use Illuminate\Validation\Rule;
 class OrderController extends Controller
 {
     private $orderService;
-    function __construct()
-    {
+    function __construct(){
         $this->orderService = new OrderService;
     }
    

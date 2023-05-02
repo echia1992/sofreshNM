@@ -199,7 +199,7 @@ class OrderService {
     function getUserOrders(Request $request){
         try {
             $user = auth()->user();
-            return $user->orders()->where('order_status', $request->order_status)->get();
+            return $user->orders()->where('order_status', $request->order_status)->paginate(10);
         } catch (\Throwable $th) {
             throw $th;
         }

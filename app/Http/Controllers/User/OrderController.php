@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\User\AddOrderRequest;
 use App\Http\Requests\User\CartFormRequest;
 use App\Http\Resources\Admin\OrderResource;
+use App\Models\Order;
 use App\Models\Store;
 use App\Models\Transaction;
 use App\Models\User;
@@ -37,7 +38,11 @@ class OrderController extends Controller
 
     function userOrders(Request $request){
         $user_orders = $this->orderService->getUserOrders($request);
-        return OrderResource::collection($user_orders); 
+        return $user_orders;
+    }
+
+    function singleOrder(Order $order){
+        return OrderResource::make($order);
     }
 
 
