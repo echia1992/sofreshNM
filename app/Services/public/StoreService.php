@@ -14,7 +14,10 @@ class StoreService {
 
     function getAllActiveStore(){
         try {
-            return $this->store->select(['name', 'slug', 'id'])->where('is_active', true)->get();
+            return $this->store->select(['name', 'slug', 'id'])
+                ->where('is_active', true)
+                ->whereNotNull('sub_admin')
+                ->get();
         } catch (\Throwable $th) {
             throw $th;
         }

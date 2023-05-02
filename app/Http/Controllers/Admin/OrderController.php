@@ -12,9 +12,10 @@ use Illuminate\Validation\Rule;
 
 class OrderController extends Controller
 {
-    function __construct(OrderService $orderService)
+    private $orderService;
+    function __construct()
     {
-        $this->orderService = $orderService;
+        $this->orderService = new OrderService;
     }
    
     function getAllOrders(Request $request){

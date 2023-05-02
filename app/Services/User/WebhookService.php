@@ -12,14 +12,11 @@ use Illuminate\Support\Facades\Log;
 class WebhookService {
 
     private $orderService;
-    private $transaction;
-    function __construct(
-        OrderService $orderService,
-        Transaction $transaction,
-    )
+    private $transactionService;
+    function __construct()
     {
-        $this->orderService = new OrderService();
-        $this->transaction = new Transaction();
+        $this->orderService = new OrderService;
+        $this->transactionService = new TransactionService;
     }
 
     function verifyPaystackWebhook(){
@@ -44,16 +41,11 @@ class WebhookService {
         
     }
 
-    // function verifyShiipWebhook(){
-    //     $input = @file_get_contents("php://input");
-    //     $data = json_decode($input, false);
-    //     $this->courierService->trackShipment($data);
-    // }
-
 
     function verifyTransactionStatus($event){
+        Log::info($event->event);
         if($event->event == "charge.success"){
-            $this->chargeEvent($event->data);
+            $this->successfulChargeEvent($event->data);
         }
     }
 
@@ -62,19 +54,14 @@ class WebhookService {
       
     }
 
-    function chargeEvent($data){
-        $courierService = App::make(CourierService::class);
-    
+    function successfulChargeEvent($data){    
         if($data->status == "success"){
-            Log::info('it got here');
-            Log::info($data->reference);
-            $transaction = $this->checkTransactionByReference($data->reference);
+
+            $transaction = $this->transactionService->checkTransactionByReference($data->reference);
+            
             if(is_null($transaction)){
-                Log::info($data->amount);
-                Log::info('no transaction found');
                 return;
             }
-
            
             $amount = $data->amount / 100;
 
@@ -82,9 +69,7 @@ class WebhookService {
                 return;
             }
 
-            $order = $this->orderService->getOrderById(
-                $transaction->order_id
-            );
+            $order = $this->orderService->getOrderById($transaction->order_id);
 
             DB::transaction(function () use($order, $transaction) {
 
@@ -93,28 +78,15 @@ class WebhookService {
                 ]);
 
                 $order->update([
-                    "payment_status" => Order::PAID
+                    "payment_status" => Order::COMPLETED
                 ]);
 
             });
 
-            if($order->delivery_type === Order::DELIVERY){
-                $courierService->initiateDelivery($order->id);
-            }
-
         }
     }
 
-    function checkTransactionByReference($reference){
-        try {
-            return $this->transaction->where('reference', $reference)
-                                     ->where('status', Transaction::PENDING)->first();
-
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-
-    }
+ 
 
     
 }

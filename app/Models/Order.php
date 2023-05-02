@@ -10,12 +10,12 @@ class Order extends Model
 {
     use HasFactory, PaginateCollection;
 
-    const PAID = "paid";
-    const UNPAID = "unpaid";
-
     const PICKUP = "pickup";
     const DELIVERY = "delivery";
 
+    const CANCELLED = "cancelled";
+    const COMPLETED = "completed";
+ 
     protected $fillable = [
         "user_id",
         "store_id",
