@@ -28,6 +28,7 @@ class OrderService {
     private $cartService;
     private $productStore;
     private $product;
+    private $transactionService;
 
     function __construct()
     {
@@ -35,6 +36,7 @@ class OrderService {
         $this->cartService = new CartService;
         $this->productStore = new ProductStore;
         $this->product = new Product;
+        $this->transactionService = new TransactionService;
     }
 
     function generateReference($length)
@@ -51,11 +53,15 @@ class OrderService {
         }
     }
 
+    private function addOrder($user, $order_data){
+        return $user->orders()->create($order_data);
+    }
+
 
     function createOrder($data, $cart_ids){
         try {
             $order_data = $data['order'];
-            // $courier_data = $data['courier'] ?? '';
+
             $customer_data = $data['customer_data'] ?? '';
             $user = auth()->user();
 
@@ -69,23 +75,21 @@ class OrderService {
 
             // sum the actual amount of the product(s)
             $cart_amount = $cart->sum('total_amount');
+
             // sum the total product cost and the extras cost
             $total_cart_amount = $cart_amount + $extras_amount;
 
             $payment_url = DB::transaction(function () use($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
 
                 // create Order
-                $order = $user->orders()->create(
-                    array_merge($order_data,
-                        [
-                            "carts_id" => $cart_ids,
-                            "total_amount" => $total_cart_amount,
-                            "reference" => $this->generateReference(12),
-                            "delivery_fee" => $order_data['delivery_fee'] ?? NULL,
-                            "delivery_address" => $order_data['delivery_address'] ?? NULL
-                        ]
-                    )
-                );
+                $other_order_data = [
+                    "carts_id" => $cart_ids,
+                    "total_amount" => $total_cart_amount,
+                    "reference" => $this->generateReference(12),
+                    "delivery_fee" => $order_data['delivery_fee'] ?? NULL,
+                    "delivery_address" => $order_data['delivery_address'] ?? NULL
+                ];
+                $order = $this->addOrder($user, array_merge($order_data, $other_order_data));
 
                 //update customer info
                 if(! empty($customer_data)){
@@ -99,9 +103,8 @@ class OrderService {
 
                 $delivery_fee = $order_data['delivery_fee'] ?? 0;
 
-                //initialize transaction
+                //transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
-
                 $data = [
                     "email" => Auth::user()->email,
                     "amount" => $total_amount,
@@ -112,15 +115,17 @@ class OrderService {
                 $response = $this->initializeTranaction($data);
                 $response_data = json_decode($response, false);
 
-                 //create transaction
-                $user->transactions()->create([
+                //create transaction
+                $transaction_data = [
                     "order_id" => $order->id,
                     "reference" => $response_data->data->reference,
                     "access_code" => $response_data->data->access_code,
                     "amount" => $total_cart_amount + $delivery_fee,
                     "status" => Transaction::PENDING
-                ]);
+                ];
+                $this->transactionService->addTransaction($user, $transaction_data);
 
+                // chain jobs to send after order is placed 
                 Bus::chain([
                     new UserEmailForNewOrder($user, $order),
                     new AdminEmailForNewOrder($order),
@@ -132,8 +137,6 @@ class OrderService {
             });
 
             return $payment_url;
-
-
         } catch (\Throwable $th) {
             throw $th;
         }
