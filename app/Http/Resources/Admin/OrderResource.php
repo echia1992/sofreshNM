@@ -19,13 +19,13 @@ class OrderResource extends JsonResource
     public function toArray($request)
     {
         $cartService = App::make(CartService::class);
-        $users = $this->whenLoaded('users');
+        $user = $this->whenLoaded('user');
         $store = $this->whenLoaded('store');
         $transaction = $this->whenLoaded('transaction');
         return [
             "id" => $this->id, 
             "reference" => $this->reference,
-            "user" => GenericNamedResource::make($users),
+            "user" => GenericNamedResource::make($user),
             "store" => $store,
             "carts" => CartResource::collection($cartService->getCartById($this->carts_id)),
             "total_amount" => $this->total_amount,
