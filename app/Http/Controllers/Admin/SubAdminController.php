@@ -48,21 +48,21 @@ class SubAdminController extends Controller
         );
     }
 
-    function updateSubAdmin(UpdateUserRequest $request, User $user){
-        $user = $user->subAdmin($user->id)->first();
-        if(is_null($user)) {
-            return Response::notFoundResponse("Not a sub admin");
-        }
+    // function updateSubAdmin(UpdateUserRequest $request, User $user){
+    //     $user = $user->subAdmin($user->id)->first();
+    //     if(is_null($user)) {
+    //         return Response::notFoundResponse("Not a sub admin");
+    //     }
 
-        $sub_admin = $this->subAdminService->updateSubAdmin(
-            $request->validated(),
-            $user
-        );
-        return  Response::successResponse(
-            "Data Updated",
-            new SubAdminResource($sub_admin)
-        );
-    }
+    //     $sub_admin = $this->subAdminService->updateSubAdmin(
+    //         $request->validated(),
+    //         $user
+    //     );
+    //     return  Response::successResponse(
+    //         "Data Updated",
+    //         new SubAdminResource($sub_admin)
+    //     );
+    // }
 
 
 

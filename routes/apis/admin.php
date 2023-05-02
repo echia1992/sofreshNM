@@ -46,7 +46,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::prefix('subadmins')->controller(SubAdminController::class)->group(function(){
             Route::get('', 'getAllSubAdmin')->name('all.subadmin');
             Route::post('', 'addSubAdmin')->name('create.subadmin');
-            Route::put('{user}', 'updateSubAdmin')->name('update.subadmin');
+            Route::put('{user?}', 'addSubAdmin')->name('update.subadmin');
             Route::get('{user}', 'getSingleSubAdmin')->name('get.subadmin');
         });
 

@@ -29,8 +29,18 @@ class UserFormRequest extends FormRequest
     {
         return [
             "name" => ['bail', 'required', 'string', 'max:256'],
-            "email" => ['bail', 'required', 'email:filter', 'unique:users'],
-            "phone_no" => ['bail', 'required', 'digits:11', 'unique:users'],
+            "email" => [
+                'bail', 
+                'required', 
+                'email:filter', 
+                Rule::unique('users', 'email')->ignore($this->user?->id)
+            ],
+            "phone_no" => [
+                'bail', 
+                'required', 
+                'digits:11', 
+                Rule::unique('users', 'phone_no')->ignore($this->user?->id)
+            ],
             "address" => ['bail', 'nullable', 'max:200'],
             "is_active" => ['bail', 'nullable', Rule::in([true, false])],
             "password" => ["sometimes", "required", Password::default()]
