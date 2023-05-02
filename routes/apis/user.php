@@ -31,8 +31,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         // Orders
         Route::prefix('orders')->controller(OrderController::class)->group(function(){
-            Route::post('', 'addOrder')->name('user.Order');
-            // Route::post('', 'addOrder')->name('user.Order')->middleware('check.store');
+            Route::post('', 'addOrder')->name('user.order');
+            Route::get('', 'userOrders')->name('user.orders');
         });
 
     }); 

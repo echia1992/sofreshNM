@@ -13,7 +13,7 @@ class StoreService {
     private $request;
     public function __construct()
     {
-        $this->store = new Store();
+        $this->store = new Store;
         $this->request = new Request();
     }
 
@@ -36,7 +36,7 @@ class StoreService {
 
     function viewOrders(){
         try {
-            return $this->authStore()->Orders;
+            return $this->authStore()->orders;
         } catch (\Throwable $th) {
             throw $th;
         }

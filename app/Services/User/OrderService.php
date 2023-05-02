@@ -14,6 +14,7 @@ use App\Models\Product;
 use App\Models\ProductStore;
 use App\Models\Transaction;
 use App\Services\Integration\PaystackService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Bus;
@@ -190,6 +191,15 @@ class OrderService {
     function getOrderByReference($reference){
         try {
             return $this->order->where('reference', $reference)->first();
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    function getUserOrders(Request $request){
+        try {
+            $user = auth()->user();
+            return $user->orders()->where('order_status', $request->order_status)->get();
         } catch (\Throwable $th) {
             throw $th;
         }

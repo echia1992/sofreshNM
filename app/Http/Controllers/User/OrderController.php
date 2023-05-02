@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\AddOrderRequest;
 use App\Http\Requests\User\CartFormRequest;
+use App\Http\Resources\Admin\OrderResource;
 use App\Models\Store;
 use App\Models\Transaction;
 use App\Models\User;
@@ -22,18 +23,21 @@ class OrderController extends Controller
 {
     private $orderService;
     private $cartService;
-    function __construct(
-
-    )
+    function __construct()
     {
-        $this->orderService = new OrderService();
-        $this->cartService = new CartService();
+        $this->orderService = new OrderService;
+        $this->cartService = new CartService;
     }
 
     function addOrder(AddOrderRequest $orderRequest, CartFormRequest $cartFormRequest){  
         $cart = $this->cartService->addToCart($cartFormRequest->validated());
         $cart_ids = $cart->pluck('id');
         return $this->orderService->createOrder($orderRequest->validated(), $cart_ids);
+    }
+
+    function userOrders(Request $request){
+        $user_orders = $this->orderService->getUserOrders($request);
+        return OrderResource::collection($user_orders); 
     }
 
 
