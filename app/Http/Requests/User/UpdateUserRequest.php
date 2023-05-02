@@ -27,10 +27,10 @@ class UpdateUserRequest extends FormRequest
     {
         return [
             "name" => ['bail', 'required', 'string', 'max:40'],
-            "email" => ['bail', 'required', 'email:filter', Rule::unique('users')->ignore($this->user->id)],
-            "phone_no" => ['bail', 'required', 'digits:11', Rule::unique('users')->ignore($this->user->id)],
+            "email" => ['bail', 'required', 'email:rfc,dns' ,'exists:users,email'],
+            "phone_no" => ['bail', 'required', 'digits:11','exists:users,phone_no'],
             "is_active" => ['bail', 'nullable', Rule::in([true, false])],
-            "password" => ['bail', 'nullable', Password::default()],
+            "password" => ['bail', 'required'],
             "address" => ['bail', 'nullable', "max:200"]
         ];
 

@@ -45,11 +45,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         // subadmin endpoint
         Route::prefix('subadmins')->controller(SubAdminController::class)->group(function(){
             Route::get('', 'getAllSubAdmin')->name('all.subadmin');
-            Route::match(['post', 'put'], '{user?}', 'addSubAdmin')->name('create.subadmin');
-            Route::get('{user}', 'getSingleSubAdmin')->name('get.subadmin');
+            Route::post('', 'addSubAdmin')->name('create.subadmin');
             Route::put('{user}', 'updateSubAdmin')->name('update.subadmin');
+            Route::get('{user}', 'getSingleSubAdmin')->name('get.subadmin');
         });
-      
+
         // products endpoint
         Route::prefix('products')->controller(ProductController::class)->group(function(){
             Route::put('{product}', 'updateProductToStore')->name('update.store.product');
@@ -110,8 +110,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{deliveryPoint}', 'addDeliveryPoint')->name('update.deliveryPoint');
 
             Route::get('', 'allDeliveryPoints');
-        }); 
-        
+        });
+
     });
 
 });

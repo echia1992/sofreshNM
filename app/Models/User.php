@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Constants\Constants;
 use App\Traits\PaginateCollection;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -18,7 +19,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, PaginateCollection;
-    
+
     /**
      * The attributes that are mass assignable.
      *
@@ -53,7 +54,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'meta' => "array",
-        "is_active" => 'boolean' 
+        "is_active" => 'boolean'
     ];
 
     protected function password(): Attribute {
@@ -75,6 +76,17 @@ class User extends Authenticatable
         return $query->where('id', $value)
                     ->where('role', Constants::SUB_ADMIN);
     }
+
+    function scopeAdmin($query){
+        return $query->where('role', Constants::ADMIN);
+    }
+
+    // function scopeSubAdminofOrder(Builder $query, Order $order)
+    // {
+    //     return $query->where('role', Constants::SUB_ADMIN)
+    //                 ->where()
+    // }
+
 
     function carts(){
         return $this->hasMany(Cart::class)->orderBy('created_at', 'desc');
@@ -101,6 +113,8 @@ class User extends Authenticatable
     function shipments(){
         return $this->hasMany(Shipment::class);
     }
+
+
 
 
 

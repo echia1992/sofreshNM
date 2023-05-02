@@ -7,6 +7,7 @@ use App\Http\Requests\User\AddOrderRequest;
 use App\Http\Requests\User\CartFormRequest;
 use App\Models\Store;
 use App\Models\Transaction;
+use App\Models\User;
 use App\Services\Integration\PaystackService;
 use App\Services\Integration\ShiipService;
 use App\Services\User\CartService;

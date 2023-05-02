@@ -31,7 +31,7 @@ class UserFormRequest extends FormRequest
             "name" => ['bail', 'required', 'string', 'max:256'],
             "email" => ['bail', 'required', 'email:filter', 'unique:users'],
             "phone_no" => ['bail', 'required', 'digits:11', 'unique:users'],
-            "address" => ['bail', 'nullable'],
+            "address" => ['bail', 'nullable', 'max:200'],
             "is_active" => ['bail', 'nullable', Rule::in([true, false])],
             "password" => ["sometimes", "required", Password::default()]
         ];

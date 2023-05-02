@@ -21,7 +21,7 @@ class SubAdminService {
         try {
             $password = Str::random(10);
             $data = array_merge(
-                $data, 
+                $data,
                 [
                     "password" => $password,
                     "role" => Constants::SUB_ADMIN
@@ -44,7 +44,8 @@ class SubAdminService {
 
     public function updateSubAdmin($data, $user): User{
         try {
-            return tap($user->update($data));
+            $user->update($data);
+            return $user;
         } catch (\Throwable $th) {
             throw $th;
         }

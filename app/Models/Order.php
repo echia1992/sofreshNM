@@ -36,7 +36,7 @@ class Order extends Model
         "carts_id" => "array"
     ];
 
-    function users(){
+    function user(){
         return $this->belongsTo(User::class, 'user_id');
     }
 
