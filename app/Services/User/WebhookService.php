@@ -78,7 +78,7 @@ class WebhookService {
                 ]);
 
                 $order->update([
-                    "payment_status" => Order::COMPLETED
+                    "order_status" => Order::COMPLETED
                 ]);
 
             });
