@@ -36,7 +36,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         // Stores endpoint
         Route::prefix('stores')->controller(StoreController::class)->group(function(){
             Route::post('', 'createStore')->name('create.store');
-            Route::put('{store}', 'createStore')->name('update.store');
+            Route::put('{store:slug}', 'createStore')->name('update.store');
             Route::get('', 'getAllStores')->name('all.stores');
             Route::get('{store}', 'getSingleStore')->name('get.store');
             Route::get('{store}/products', 'getStoreProduct')->name('store.product');
