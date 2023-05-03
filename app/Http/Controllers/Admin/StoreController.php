@@ -15,13 +15,15 @@ use Illuminate\Support\Facades\Response;
 
 class StoreController extends Controller
 {
-    public function __construct(StoreService $storeService)
-    {
+    public function __construct(StoreService $storeService){
         $this->storeService = $storeService;
     }
 
     function createStore(StoreRequest $request, Store $store){
-      $new_store = $this->storeService->createStore($request->validated(), $store);
+      $new_store = $this->storeService->createStore(
+        array_merge($request->validated(), ['name' => $request->store_name]), 
+        $store
+    );
       return Response::createdResponse("New Store Created", new StoreResource($new_store));
     }
 

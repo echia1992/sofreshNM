@@ -26,9 +26,9 @@ class StoreRequest extends FormRequest
      */
     public function rules()
     {
-        
+
         return [
-            'name' =>[
+            'store_name' =>[
                 'bail', 
                 'required', 
                 Rule::unique('stores', 'name')->ignore($this->store?->id),
@@ -77,4 +77,6 @@ class StoreRequest extends FormRequest
             'sub_admin.unique' => "This subadmin has been assigned to a store"
         ];
     }
+
+
 }
