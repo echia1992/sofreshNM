@@ -35,10 +35,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::group(['middleware' => ['role:admin'], 'prefix' => 'admin', 'as' => 'admin.'], function(){
         // Stores endpoint
         Route::prefix('stores')->controller(StoreController::class)->group(function(){
-            Route::match(['post', 'put'], '{store?}', 'createStore')->name('create.store');
+            Route::post('', 'createStore')->name('create.store');
+            Route::put('{store}', 'createStore')->name('update.store');
             Route::get('', 'getAllStores')->name('all.stores');
             Route::get('{store}', 'getSingleStore')->name('get.store');
-            Route::put('{store}', 'updateStore')->name('update.store');
             Route::get('{store}/products', 'getStoreProduct')->name('store.product');
             Route::get('{store}/extras', 'getStoreExtras')->name('store.extra');
         });

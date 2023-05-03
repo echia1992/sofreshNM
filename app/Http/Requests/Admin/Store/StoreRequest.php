@@ -26,8 +26,7 @@ class StoreRequest extends FormRequest
      */
     public function rules()
     {
-        $store_id = $this->store->id ?? '';
-
+        
         return [
             'name' =>[
                 'bail', 
