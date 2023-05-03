@@ -19,7 +19,7 @@ class StoreResource extends JsonResource
         return [
             "id" => $this->id,
             "slug" => $this->slug,
-            "store_name" => $this->name,
+            "name" => $this->name,
             "email" => $this->email,
             "phone_no" => $this->phone_no,
             "image" => $this->image,
