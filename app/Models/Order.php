@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\PaginateCollection;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -15,6 +16,7 @@ class Order extends Model
 
     const CANCELLED = "cancelled";
     const COMPLETED = "completed";
+
  
     protected $fillable = [
         "user_id",
@@ -28,7 +30,7 @@ class Order extends Model
         "reference",
         "payment_status",
         "order_status",
-        "meta"
+        "meta",
     ];
 
     protected $casts = [
@@ -51,4 +53,10 @@ class Order extends Model
     function transaction(){
         return $this->hasOne(Transaction::class);
     }
+
+    function getCreatedAtAttribute($value){
+        return Carbon::create($value)->diffForHumans();
+    }
+
+
 }

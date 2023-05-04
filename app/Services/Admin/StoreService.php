@@ -33,7 +33,7 @@ class StoreService {
 
     function getAllStores(){
         try {
-            return $this->store->paginateData($this->request);
+            return $this->store->with('user')->paginateData($this->request);
         } catch (\Throwable $th) {
             throw $th;
         }

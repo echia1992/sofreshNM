@@ -33,7 +33,7 @@ class StoreController extends Controller
     }
 
     function getSingleStore(Store $store){
-        return Response::successResponse("Store Found", new StoreResource($store));
+        return Response::successResponse("Store Found", new StoreResource($store->loadMissing('user')));
     }
 
     function updateStore(UpdateStoreRequest $request, Store $store){
