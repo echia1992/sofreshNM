@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\UpdateOrderStatusRequest;
+use App\Http\Requests\UpdateOrderStoreRequest;
 use App\Http\Resources\Admin\OrderResource;
 use App\Models\Order;
 use App\Services\BaseService\OrderService;
@@ -23,11 +23,10 @@ class OrderController extends Controller
     }
 
     function getSingleorder(Order $order){
-        return OrderResource::make($order);
+        return OrderResource::make($order->load(['user', 'store']));
     }
 
-    function changeOrderStatus(Order $order, UpdateOrderStatusRequest $request){
+    function changeOrderStore(Order $order, UpdateOrderStoreRequest $request){
         $order = $this->orderService->updateOrderOrderStatus($order, $request->validated());
-        return OrderResource::make($order);
     }
 }

@@ -2,22 +2,16 @@
 
 
 namespace App\Services\BaseService;
-use App\Models\Order;
+
+use App\Mail\OrderStoreChangeMail;
+use Illuminate\Support\Facades\Mail;
 
 class OrderService {
 
-    private $order;
-    function __construct()
-    {
-        $this->order = new Order();
-    }
-
-
     function updateOrderOrderStatus($order, $data){
         try {
-            $order->update([
-                "order_status" => $data['order_status']
-            ]);
+            $order->update($data);
+             Mail::to($order->user->email)->later(now()->addSecond(10), new OrderStoreChangeMail($order->store, $order->user));
             return $order;
         } catch (\Throwable $th) {
             throw $th;

@@ -33,9 +33,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{extra}', 'updateExtra')->name('update.extra');
         });
 
-        Route::prefix('users')->controller(OrderController::class)->group(function(){
-            Route::put('orders/{order}', 'changeOrderStatus')->name('change.order.status');
-        });
 
         Route::prefix('plans')->controller(PlanController::class)->group(function(){
             Route::get('', 'getAllPlans')->name('all.plan');

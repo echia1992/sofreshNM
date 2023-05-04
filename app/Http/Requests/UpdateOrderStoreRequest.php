@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
-class UpdateOrderStatusRequest extends FormRequest
+class UpdateOrderStoreRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -30,13 +30,11 @@ class UpdateOrderStatusRequest extends FormRequest
     public function rules()
     {
         return [
-            "order_status" => ['bail', 'required', Rule::in([
-                "order_placed",
-                "order_in_progress",
-                "shipped",
-                "out_for_delivery",
-                "delivered"
-            ])]
+            "store_id" => [
+                'bail',
+                'required',
+                Rule::exists('stores', 'id')
+            ]
         ];
     }
 }
