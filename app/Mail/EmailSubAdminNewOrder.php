@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Order;
+use App\Models\Store;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -13,7 +14,7 @@ class EmailSubAdminNewOrder extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $user;
+    public $store;
     public $order;
 
     /**
@@ -21,9 +22,9 @@ class EmailSubAdminNewOrder extends Mailable
      *
      * @return void
      */
-    public function __construct(User $user, Order $order)
+    public function __construct(Store $store, Order $order)
     {
-        $this->user = $user;
+        $this->store = $store;
         $this->order = $order;
     }
 
@@ -35,7 +36,7 @@ class EmailSubAdminNewOrder extends Mailable
     public function build()
     {
         return $this
-        ->subject("New order was made by {$this->user->name}")
+        ->subject("New order was made to your store: {$this->store->name}")
         ->view('emails.new-order');
     }
 }

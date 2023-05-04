@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Mail\EmailSubAdminNewOrder;
 use App\Models\Order;
+use App\Models\Store;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
@@ -18,15 +19,15 @@ class SubAdminEmailForNewOrder implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public $order;
-    public $user;
+    public $store;
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct(User $user, Order $order)
+    public function __construct(Store $store, Order $order)
     {
-        $this->user = $user;
+        $this->store = $store;
         $this->order = $order;
     }
 
@@ -37,9 +38,9 @@ class SubAdminEmailForNewOrder implements ShouldQueue
      */
     public function handle()
     {
-        Mail::to($this->user->email)->later(
+        Mail::to($this->store->email)->later(
             now()->addSeconds(4),
-            new EmailSubAdminNewOrder($this->user, $this->order)
+            new EmailSubAdminNewOrder($this->store, $this->order)
         );
     }
 }
