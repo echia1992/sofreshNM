@@ -38,7 +38,7 @@ class OrderResource extends JsonResource
             "meta" => $this->meta,
             // "courier" => $this->when($this->delivery_type == "delivery", $this->courier),
             "transaction" => $transaction,
-            "created_at" => $this->created_at->diffForHumans(),
+            "created_at" => $this->created_at,
         ];
     }
 }
