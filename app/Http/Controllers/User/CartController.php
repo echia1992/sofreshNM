@@ -11,21 +11,24 @@ use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-    function __construct(CartService $cartService)
+    public function __construct(CartService $cartService)
     {
         $this->cartService = $cartService;
     }
 
-    function getUserActiveCarts(){
+    public function getUserActiveCarts()
+    {
         try {
             $carts = auth()->user()->carts->where('is_active', true);
+
             return CartResource::collection($carts);
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    function getACart(Cart $cart){
+    public function getACart(Cart $cart)
+    {
         try {
             return new CartResource($cart);
         } catch (\Throwable $th) {
@@ -33,12 +36,15 @@ class CartController extends Controller
         }
     }
 
-    function addToCart(CartFormRequest $request){
+    public function addToCart(CartFormRequest $request)
+    {
         $new_carts = $this->cartService->addToCart($request->validated());
+
         return CartResource::collection($new_carts);
     }
 
-    function removeCart(Cart $cart){
+    public function removeCart(Cart $cart)
+    {
         try {
             return $cart->delete();
         } catch (\Throwable $th) {
@@ -46,27 +52,31 @@ class CartController extends Controller
         }
     }
 
-    function decreaseQuantity(Request $request, Cart $cart){
+    public function decreaseQuantity(Request $request, Cart $cart)
+    {
         $data = $request->validate([
-            'quantity' => ['bail', 'nullable', 'numeric']
+            'quantity' => ['bail', 'nullable', 'numeric'],
         ]);
+
         return $this->cartService->decreaseQuantity($data, $cart);
     }
 
-    function increaseQuantity(Request $request, Cart $cart){
+    public function increaseQuantity(Request $request, Cart $cart)
+    {
         $data = $request->validate([
-            'quantity' => ['bail', 'nullable', 'numeric']
+            'quantity' => ['bail', 'nullable', 'numeric'],
         ]);
+
         return $this->cartService->increaseQuantity($data, $cart);
     }
 
-    function checkProductQuantityInStore(Cart $cart){
+    public function checkProductQuantityInStore(Cart $cart)
+    {
         return $this->cartService->checkProductQuantityInStore($cart);
     }
 
-    function checkMealPlanQuantityInStore(Cart $cart){
+    public function checkMealPlanQuantityInStore(Cart $cart)
+    {
         return $this->cartService->checkMealPlanQuantityInStores($cart);
     }
-
-    
 }

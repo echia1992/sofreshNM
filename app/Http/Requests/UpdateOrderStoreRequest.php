@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class UpdateOrderStoreRequest extends FormRequest
@@ -16,9 +15,10 @@ class UpdateOrderStoreRequest extends FormRequest
      */
     public function authorize()
     {
-        if(Auth::user()->role === "admin" || Auth::user()->store->id == $this->order->store_id){
+        if (Auth::user()->role === 'admin' || Auth::user()->store->id == $this->order->store_id) {
             return true;
         }
+
         return false;
     }
 
@@ -30,11 +30,11 @@ class UpdateOrderStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            "store_id" => [
+            'store_id' => [
                 'bail',
                 'required',
-                Rule::exists('stores', 'id')
-            ]
+                Rule::exists('stores', 'id'),
+            ],
         ];
     }
 }

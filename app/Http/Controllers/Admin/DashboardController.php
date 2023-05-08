@@ -8,20 +8,23 @@ use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    function __construct(DashboardService $dashboardService)
+    public function __construct(DashboardService $dashboardService)
     {
         $this->dashboardService = $dashboardService;
     }
 
-    function storeCount(Request $request){
+    public function storeCount(Request $request)
+    {
         return $this->dashboardService->getStoreCount($request);
     }
 
-    function orderCount(Request $request){
+    public function orderCount(Request $request)
+    {
         return $this->dashboardService->getOrderCount($request);
     }
 
-    function totalOrder(Request  $request){
+    public function totalOrder(Request $request)
+    {
         return $this->dashboardService->getTotalOrderAmount();
     }
 }

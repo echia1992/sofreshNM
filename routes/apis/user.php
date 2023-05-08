@@ -9,16 +9,14 @@ use Illuminate\Support\Facades\Route;
 Route::post('sofresh/paystack-webhook', [WebhookController::class, 'paystackWebhook']);
 Route::post('sofresh/shiip-webhook', [WebhookController::class, 'shiipWebhook']);
 
-
 Route::post('register', RegisterController::class)->name('user.register');
 
 Route::post('book', [OrderController::class, 'bookShipment']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
-
-    Route::group(['middleware' => ['role:user'], 'prefix' => 'user', 'as' => 'user.'], function(){
+    Route::group(['middleware' => ['role:user'], 'prefix' => 'user', 'as' => 'user.'], function () {
         // carts
-        Route::prefix('carts')->controller(CartController::class)->group(function(){
+        Route::prefix('carts')->controller(CartController::class)->group(function () {
             Route::post('', 'addToCart')->name('carts');
             Route::get('', 'getUserActiveCarts')->name('user.carts');
             Route::get('{cart:id}', 'getACart')->name('single.cart');
@@ -30,13 +28,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         // Orders
-        Route::prefix('orders')->controller(OrderController::class)->group(function(){
+        Route::prefix('orders')->controller(OrderController::class)->group(function () {
             Route::post('', 'addOrder')->name('add.order');
             Route::get('', 'userOrders')->name('orders');
             Route::get('{order:reference}', 'singleOrder')->name('get.order');
-
         });
-
-    }); 
-
-}); 
+    });
+});

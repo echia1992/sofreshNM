@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Constants\Constants;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Database\Seeder;
 
@@ -22,13 +21,13 @@ class UserSeeder extends Seeder
                         ->state(new Sequence(
                             [
                                 'name' => 'User',
-                                'email' => "user@example.com",
-                                "role" => Constants::USER
+                                'email' => 'user@example.com',
+                                'role' => Constants::USER,
                             ],
                             [
                                 'name' => 'admin',
-                                'email' => "superadmin@example.com",
-                                'role' => Constants::ADMIN
+                                'email' => 'superadmin@example.com',
+                                'role' => Constants::ADMIN,
                             ],
                         ))
                         ->create();

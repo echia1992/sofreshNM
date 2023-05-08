@@ -19,17 +19,18 @@ class PlanType extends Model
         'image',
         'is_active',
         'meta',
-        'duration'
+        'duration',
     ];
 
     protected $casts = [
-        "image" => "array",
-        "meta" => "array",
-        "is_active" => "boolean",
-        "duration"  => 'array'
+        'image' => 'array',
+        'meta' => 'array',
+        'is_active' => 'boolean',
+        'duration' => 'array',
     ];
 
-    function plan(){
+    public function plan()
+    {
         return $this->belongsTo(Plan::class, 'plan_id');
     }
 
@@ -37,5 +38,4 @@ class PlanType extends Model
     {
         return $this->belongsToMany(Store::class)->using(PlanTypeStore::class);
     }
-
 }

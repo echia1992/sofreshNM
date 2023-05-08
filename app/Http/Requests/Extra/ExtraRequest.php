@@ -4,12 +4,13 @@ namespace App\Http\Requests\Extra;
 
 use App\Constants\Constants;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ExtraRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
+
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -28,15 +29,15 @@ class ExtraRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            "name" => ["bail", "required", "unique:extras,name"],
-            "description" => ["bail", "nullable"],
-            "price" => ["bail", "required", "numeric"],
-            "image" => ['bail', 'required', 'array'],
-            "discount" => ["bail", "nullable", "numeric"],
-            "quantity" => ['bail', 'nullable', 'numeric'],
+            'name' => ['bail', 'required', 'unique:extras,name'],
+            'description' => ['bail', 'nullable'],
+            'price' => ['bail', 'required', 'numeric'],
+            'image' => ['bail', 'required', 'array'],
+            'discount' => ['bail', 'nullable', 'numeric'],
+            'quantity' => ['bail', 'nullable', 'numeric'],
             // "product_id" => ["bail", "nullable", "numeric", "exists:products,id"],
             // "store_id" => ["bail", 'nullable', 'numeric', Rule::requiredIf(auth()->user()->role == Constants::SUB_ADMIN), "exists:stores,id"],
-            "is_active" => ["bail","nullable",  Rule::in([true, false])]
+            'is_active' => ['bail', 'nullable',  Rule::in([true, false])],
         ];
     }
 

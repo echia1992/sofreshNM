@@ -15,27 +15,27 @@ class Product extends Model
     // protected $hidden = ['pivot'];
 
     protected $fillable = [
-        "name",
-        "image",
-        "slug",
-        "is_active",
-        "price",
-        "discount",
-        "meta",
-        "description",
-        "deleted_at",
-        "created_by"
+        'name',
+        'image',
+        'slug',
+        'is_active',
+        'price',
+        'discount',
+        'meta',
+        'description',
+        'deleted_at',
+        'created_by',
     ];
 
     protected $casts = [
-        "meta" => "array",
-        "image" => "array",
+        'meta' => 'array',
+        'image' => 'array',
     ];
 
-    public function categories(){
-        return $this->belongsToMany(Category::class, 'category_product')->withTimestamps();;
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_product')->withTimestamps();
     }
-
 
     // public function stores(){
     //     return $this->belongsToMany(Store::class, 'product_store')
@@ -44,7 +44,8 @@ class Product extends Model
     //                  ->orderBy('created_at', 'desc');
     // }
 
-    function getActiveExtraProduct(){
+    public function getActiveExtraProduct()
+    {
         return $this->belongsToMany(Extra::class, ExtraProduct::class)
         ->with('products')
                 ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
@@ -52,7 +53,8 @@ class Product extends Model
                 ->orderBy('created_at', 'desc');
     }
 
-    function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class, 'created_by');
     }
 
@@ -61,7 +63,8 @@ class Product extends Model
         return $this->belongsToMany(Store::class)->using(ProductStore::class);
     }
 
-    function carts(){
+    public function carts()
+    {
         return $this->hasMany(Cart::class);
     }
 
@@ -71,5 +74,4 @@ class Product extends Model
         ->withPivot(['id', 'is_active', 'name', 'price'])
         ->withTimestamps();
     }
-
 }

@@ -4,30 +4,33 @@ namespace App\Services\Admin;
 
 use App\Models\DeliveryPoint;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Throwable;
 
-class DeliveryPointService {
-
+class DeliveryPointService
+{
     private $deliveryPoint;
-    function __construct(){
+
+    public function __construct()
+    {
         $this->deliveryPoint = new DeliveryPoint();
     }
 
-    function addDeliveryPoint(array $data, DeliveryPoint $deliveryPoint){
-       try {
-        return $this->deliveryPoint->updateOrCreate(
-            [
-                'id' => $deliveryPoint?->id
-            ],
-            $data
-        );
-       } catch (\Throwable $th) {
-        throw $th;
-       }            
+    public function addDeliveryPoint(array $data, DeliveryPoint $deliveryPoint)
+    {
+        try {
+            return $this->deliveryPoint->updateOrCreate(
+                [
+                    'id' => $deliveryPoint?->id,
+                ],
+                $data
+            );
+        } catch (\Throwable $th) {
+            throw $th;
+        }
     }
 
-    function allDeliveryPoints(Request $request){
+    public function allDeliveryPoints(Request $request)
+    {
         try {
             return $this->deliveryPoint->with('store')->paginateData($request);
         } catch (\Throwable $th) {
@@ -35,16 +38,17 @@ class DeliveryPointService {
         }
     }
 
-    private function usingHaversineFormula($lat1, $lon1, $lat2, $lon2){
+    private function usingHaversineFormula($lat1, $lon1, $lat2, $lon2)
+    {
         // distance between latitudes
         // and longitudes
         $dLat = ($lat2 - $lat1) * M_PI / 180.0;
         $dLon = ($lon2 - $lon1) * M_PI / 180.0;
-    
+
         // convert to radians
         $lat1 = ($lat1) * M_PI / 180.0;
         $lat2 = ($lat2) * M_PI / 180.0;
-    
+
         // apply formulae
         $a = pow(sin($dLat / 2), 2) + pow(sin($dLon / 2), 2) * cos($lat1) * cos($lat2);
 
@@ -54,35 +58,32 @@ class DeliveryPointService {
         return $rad * $c;
     }
 
-
-    function getDeliveryPointByLatAndLon(Request $request){
+    public function getDeliveryPointByLatAndLon(Request $request)
+    {
         try {
-            
             $deliveryPoints = $this->deliveryPoint
                 ->where('is_active', true)
                 ->with('store')->get();
 
-            
-            $deliveryDetails = $deliveryPoints->map(function($points) use($request){
-               $distance = $this->usingHaversineFormula(
-                $request->latitude, $request->longitude,
-                $points->latitude, $points->longitude
-               );
+            $deliveryDetails = $deliveryPoints->map(function ($points) use ($request) {
+                $distance = $this->usingHaversineFormula(
+                    $request->latitude, $request->longitude,
+                    $points->latitude, $points->longitude
+                );
+
                 return [
-                    "id" => $points->id,
-                    "name" => $points->name,
-                    "slug" => $points->slug,
-                    "price" => $points->price,
-                    "store_name" => $points->store->name ?? '',
-                    "distance" => $distance
+                    'id' => $points->id,
+                    'name' => $points->name,
+                    'slug' => $points->slug,
+                    'price' => $points->price,
+                    'store_name' => $points->store->name ?? '',
+                    'distance' => $distance,
                 ];
             })->sortBy('distance')->first();
 
             return $deliveryDetails;
-
         } catch (Throwable $th) {
             throw $th;
         }
     }
-
 }

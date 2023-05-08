@@ -2,13 +2,12 @@
 
 namespace App\Services\Integration;
 
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 
-class ShiipService {
-
-    function getShipmentRates($data){
+class ShiipService
+{
+    public function getShipmentRates($data)
+    {
         try {
             return Http::shiip()->post('/tariffs/allprice');
         } catch (\Throwable $th) {
@@ -16,7 +15,8 @@ class ShiipService {
         }
     }
 
-    function getSingleShipmentRates($carrier){
+    public function getSingleShipmentRates($carrier)
+    {
         try {
             return Http::shiip()->post("/tariffs/getpricesingle/$carrier");
         } catch (\Throwable $th) {
@@ -24,17 +24,20 @@ class ShiipService {
         }
     }
 
-    function bookShipment($shipment_data){
+    public function bookShipment($shipment_data)
+    {
         try {
-            $shiipAuthService = new ShiipAuthService; 
+            $shiipAuthService = new ShiipAuthService;
             $authorization_key = $shiipAuthService();
-            return Http::shiip($authorization_key)->post("/shipments", $shipment_data);
+
+            return Http::shiip($authorization_key)->post('/shipments', $shipment_data);
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    function assignShipment($shipment_id){
+    public function assignShipment($shipment_id)
+    {
         try {
             return Http::shiip()->post(
                 "/shipments/externalAssignment/$shipment_id");
@@ -43,41 +46,46 @@ class ShiipService {
         }
     }
 
-    function cancelShipment($id){
+    public function cancelShipment($id)
+    {
         try {
-            $shiipAuthService = new ShiipAuthService; 
+            $shiipAuthService = new ShiipAuthService;
             $authorization_key = $shiipAuthService();
+
             return Http::shiip($authorization_key)->get(
                 "/shipments/externalCancelOrder/$id");
         } catch (\Throwable $th) {
             throw $th;
-        }   
+        }
     }
 
-    function trackShipment($reference){
+    public function trackShipment($reference)
+    {
         try {
-            $shiipAuthService = new ShiipAuthService; 
+            $shiipAuthService = new ShiipAuthService;
             $authorization_key = $shiipAuthService();
+
             return Http::shiip($authorization_key)->get("/shipments/track?reference=$reference");
         } catch (\Throwable $th) {
             throw $th;
-        }   
+        }
     }
 
-    function allBookedShipment(){
+    public function allBookedShipment()
+    {
         try {
-            return Http::shiip()->get("/all/orders");
+            return Http::shiip()->get('/all/orders');
         } catch (\Throwable $th) {
             throw $th;
-        } 
+        }
     }
 
-    function addressValidation($address){
+    public function addressValidation($address)
+    {
         try {
             return Http::shiip()->get("/geoaddress/$address");
         } catch (\Throwable $th) {
             throw $th;
-        } 
+        }
     }
-
 }

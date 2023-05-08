@@ -17,11 +17,11 @@ class SliderFactory extends Factory
     public function definition()
     {
         return [
-            "name" => fake()->name(),
-            "type" => fake()->randomElement(['image', 'video']),
-            "image" => [fake()->url()],
-            "video" => fake()->url(),
-            "is_active" => fake()->boolean()
+            'name' => fake()->name(),
+            'type' => fake()->randomElement(['image', 'video']),
+            'image' => [fake()->url()],
+            'video' => fake()->url(),
+            'is_active' => fake()->boolean(),
         ];
     }
 }

@@ -15,15 +15,16 @@ class SubAdminResource extends JsonResource
     public function toArray($request)
     {
         $store = $this->whenLoaded('store');
+
         return [
-            "id" => $this->id,
-            "name" => $this->name,
-            "phone_no" => $this->phone_no,
-            "email" => $this->email,
-            "role" => $this->role,
-            "is_active" => $this->is_active,
-            "store_name" => $store->name ?? '',
-            "meta" => $this->meta ?? ""
+            'id' => $this->id,
+            'name' => $this->name,
+            'phone_no' => $this->phone_no,
+            'email' => $this->email,
+            'role' => $this->role,
+            'is_active' => $this->is_active,
+            'store_name' => $store->name ?? '',
+            'meta' => $this->meta ?? '',
         ];
     }
 }

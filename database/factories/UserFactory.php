@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Constants\Constants;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
@@ -24,7 +23,7 @@ class UserFactory extends Factory
             'phone_no' => fake()->phoneNumber(),
             'role' => Constants::SUB_ADMIN,
             'is_active' => true,
-            'password' => 'password'
+            'password' => 'password',
         ];
     }
 

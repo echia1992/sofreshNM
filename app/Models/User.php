@@ -10,11 +10,9 @@ use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Http\Request;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
@@ -31,9 +29,9 @@ class User extends Authenticatable
         'password',
         'phone_no',
         'meta',
-        "is_active",
+        'is_active',
         'role',
-        'address'
+        'address',
     ];
 
     /**
@@ -53,31 +51,35 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'meta' => "array",
-        "is_active" => 'boolean'
+        'meta' => 'array',
+        'is_active' => 'boolean',
     ];
 
-    protected function password(): Attribute {
+    protected function password(): Attribute
+    {
         return Attribute::make(
-            set: fn($value) => bcrypt($value)
+            set: fn ($value) => bcrypt($value)
         );
     }
 
-    public function store(){
+    public function store()
+    {
         return $this->hasOne(Store::class, 'sub_admin');
     }
 
-    function hasRole(string $role): bool
+    public function hasRole(string $role): bool
     {
         return $this->user->role = $role;
     }
 
-    function scopeSubAdmin($query, $value){
+    public function scopeSubAdmin($query, $value)
+    {
         return $query->where('id', $value)
                     ->where('role', Constants::SUB_ADMIN);
     }
 
-    function scopeAdmin($query){
+    public function scopeAdmin($query)
+    {
         return $query->where('role', Constants::ADMIN);
     }
 
@@ -87,35 +89,35 @@ class User extends Authenticatable
     //                 ->where()
     // }
 
-
-    function carts(){
+    public function carts()
+    {
         return $this->hasMany(Cart::class)->orderBy('created_at', 'desc');
     }
 
-    function activeCarts(){
+    public function activeCarts()
+    {
         return $this->hasMany(Cart::class)
                     ->where('is_active', true)
                     ->orderBy('created_at', 'desc');
     }
 
-    function orders(){
+    public function orders()
+    {
         return $this->hasMany(Order::class);
     }
 
-    function couriers(){
+    public function couriers()
+    {
         return $this->hasMany(Courier::class);
     }
 
-    function transactions(){
+    public function transactions()
+    {
         return $this->hasMany(Transaction::class);
     }
 
-    function shipments(){
+    public function shipments()
+    {
         return $this->hasMany(Shipment::class);
     }
-
-
-
-
-
 }

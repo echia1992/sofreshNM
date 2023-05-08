@@ -1,14 +1,10 @@
 <?php
 
-
 namespace App\Services\User;
 
 use App\Jobs\AdminEmailForNewOrder;
 use App\Jobs\SubAdminEmailForNewOrder;
 use App\Jobs\UserEmailForNewOrder;
-use App\Mail\EmailAdminNewOrder;
-use App\Mail\EmailCustomerNewOrder;
-use App\Mail\EmailSubAdminNewOrder;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductStore;
@@ -19,19 +15,21 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
-
-class OrderService {
-
+class OrderService
+{
     private $order;
+
     private $cartService;
+
     private $productStore;
+
     private $product;
+
     private $transactionService;
 
-    function __construct()
+    public function __construct()
     {
         $this->order = new Order;
         $this->cartService = new CartService;
@@ -40,26 +38,28 @@ class OrderService {
         $this->transactionService = new TransactionService;
     }
 
-    function generateReference($length)
+    public function generateReference($length)
     {
         try {
             $reference = Str::random($length);
             $check_referenece = $this->getOrderByReference($reference);
-            if($check_referenece){
+            if ($check_referenece) {
                 return $this->generateReference($length);
             }
+
             return Str::upper($reference);
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    private function addOrder($user, $order_data){
+    private function addOrder($user, $order_data)
+    {
         return $user->orders()->create($order_data);
     }
 
-
-    function createOrder($data, $cart_ids){
+    public function createOrder($data, $cart_ids)
+    {
         try {
             $order_data = $data['order'];
 
@@ -80,36 +80,35 @@ class OrderService {
             // sum the total product cost and the extras cost
             $total_cart_amount = $cart_amount + $extras_amount;
 
-            $payment_url = DB::transaction(function () use($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
-
+            $payment_url = DB::transaction(function () use ($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
                 // create Order
                 $other_order_data = [
-                    "carts_id" => $cart_ids,
-                    "total_amount" => $total_cart_amount,
-                    "reference" => $this->generateReference(12),
-                    "delivery_fee" => $order_data['delivery_fee'] ?? NULL,
-                    "delivery_address" => $order_data['delivery_address'] ?? NULL
+                    'carts_id' => $cart_ids,
+                    'total_amount' => $total_cart_amount,
+                    'reference' => $this->generateReference(12),
+                    'delivery_fee' => $order_data['delivery_fee'] ?? null,
+                    'delivery_address' => $order_data['delivery_address'] ?? null,
                 ];
                 $order = $this->addOrder($user, array_merge($order_data, $other_order_data));
 
                 //update customer info
-                if(! empty($customer_data)){
+                if (! empty($customer_data)) {
                     $user->update([
-                        "meta" => $customer_data
+                        'meta' => $customer_data,
                     ]);
                 }
 
                 //update cart to inactive
-                $cart->each(fn($item) => $item->update(["is_active" => false]));
+                $cart->each(fn ($item) => $item->update(['is_active' => false]));
 
                 $delivery_fee = $order_data['delivery_fee'] ?? 0;
 
                 //transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
                 $data = [
-                    "email" => Auth::user()->email,
-                    "amount" => $total_amount,
-                    "callback_url" => config('services.paystack.callback_url')
+                    'email' => Auth::user()->email,
+                    'amount' => $total_amount,
+                    'callback_url' => config('services.paystack.callback_url'),
                 ];
 
                 //initialize transaction
@@ -118,15 +117,15 @@ class OrderService {
 
                 //create transaction
                 $transaction_data = [
-                    "order_id" => $order->id,
-                    "reference" => $response_data->data->reference,
-                    "access_code" => $response_data->data->access_code,
-                    "amount" => $total_cart_amount + $delivery_fee,
-                    "status" => Transaction::PENDING
+                    'order_id' => $order->id,
+                    'reference' => $response_data->data->reference,
+                    'access_code' => $response_data->data->access_code,
+                    'amount' => $total_cart_amount + $delivery_fee,
+                    'status' => Transaction::PENDING,
                 ];
                 $this->transactionService->addTransaction($user, $transaction_data);
 
-                // chain jobs to send after order is placed 
+                // chain jobs to send after order is placed
                 Bus::chain([
                     new UserEmailForNewOrder($user, $order),
                     new AdminEmailForNewOrder($order),
@@ -134,7 +133,6 @@ class OrderService {
                 ])->dispatch();
 
                 return $response;
-
             });
 
             return $payment_url;
@@ -143,12 +141,11 @@ class OrderService {
         }
     }
 
-
-    function checkIfStoreHasProduct($cart_ids, $store){
+    public function checkIfStoreHasProduct($cart_ids, $store)
+    {
         try {
-
             $carts = $this->cartService->getCartById($cart_ids);
-            foreach($carts as $cart){
+            foreach ($carts as $cart) {
                 $check_product = $this->productStore->where('store_id', $store)
                                     ->where('product_id', $cart['product_id'])
                                     ->first();
@@ -156,16 +153,17 @@ class OrderService {
                 $product = $this->product->where('id', $cart['product_id'])->first();
                 $message = "This store does not have $product->name in stock";
 
-                if(is_null($check_product)){
+                if (is_null($check_product)) {
                     return [
-                        "message" => $message
+                        'message' => $message,
                     ];
                 }
 
-                if($cart['quantity'] > $check_product->quantity){
+                if ($cart['quantity'] > $check_product->quantity) {
                     $message = "This store does not have $product->name of this quantity in stock";
+
                     return [
-                        "message" => $message
+                        'message' => $message,
                     ];
                 }
             }
@@ -174,7 +172,8 @@ class OrderService {
         }
     }
 
-    function getOrderById($id){
+    public function getOrderById($id)
+    {
         try {
             return $this->order->where('id', $id)->first();
         } catch (\Throwable $th) {
@@ -182,13 +181,15 @@ class OrderService {
         }
     }
 
-    function initializeTranaction($data){
+    public function initializeTranaction($data)
+    {
         $paystack = App::make(PaystackService::class);
+
         return $paystack->initializeTransaction($data);
     }
 
-
-    function getOrderByReference($reference){
+    public function getOrderByReference($reference)
+    {
         try {
             return $this->order->where('reference', $reference)->first();
         } catch (\Throwable $th) {
@@ -196,14 +197,14 @@ class OrderService {
         }
     }
 
-    function getUserOrders(Request $request){
+    public function getUserOrders(Request $request)
+    {
         try {
             $user = auth()->user();
+
             return $user->orders()->where('order_status', $request->order_status)->latest()->paginate(10);
         } catch (\Throwable $th) {
             throw $th;
         }
     }
-
-
 }

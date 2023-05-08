@@ -27,9 +27,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-         // Implicitly grant "Super-Admin" role all permission checks using can()
-       Gate::before(function ($user, $ability) {
-        Log::info(auth()->user());
+        // Implicitly grant "Super-Admin" role all permission checks using can()
+        Gate::before(function ($user, $ability) {
+            Log::info(auth()->user());
             if ($user->hasRole('super-admin')) {
                 return true;
             }

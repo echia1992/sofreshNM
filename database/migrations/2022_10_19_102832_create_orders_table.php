@@ -1,8 +1,5 @@
 <?php
 
-use App\Models\Cart;
-use App\Models\MealPlan;
-use App\Models\Product;
 use App\Models\Store;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;

@@ -16,14 +16,15 @@ class BlogCategoryResource extends JsonResource
     public function toArray($request)
     {
         $blogs = $this->whenLoaded('blogs');
+
         return [
-            "id" => $this->id,
-            "name" => $this->name,
-            "slug" => $this->slug,
-            "images" => $this->images,
-            "is_active" => $this->is_active,
-            "meta" => $this->meta,
-            "blogs" => GenericNamedResource::collection($blogs),
+            'id' => $this->id,
+            'name' => $this->name,
+            'slug' => $this->slug,
+            'images' => $this->images,
+            'is_active' => $this->is_active,
+            'meta' => $this->meta,
+            'blogs' => GenericNamedResource::collection($blogs),
         ];
     }
 }

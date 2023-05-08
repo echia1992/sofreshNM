@@ -26,11 +26,11 @@ class UpdateExtraToProductRequest extends FormRequest
     {
         return [
             'is_active' => ['bail', 'required', Rule::in([false, true])],
-            "price" => ['bail', 'nullable', 'numeric'],
-            "discount" => ['bail', 'nullable', 'numeric'],
+            'price' => ['bail', 'nullable', 'numeric'],
+            'discount' => ['bail', 'nullable', 'numeric'],
             'quantity' => ['bail', 'required', 'numeric'],
-            "product_id" => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:products,id'],
-            "image" => ['bail', 'nullable', 'array']
+            'product_id' => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:products,id'],
+            'image' => ['bail', 'nullable', 'array'],
         ];
     }
 }

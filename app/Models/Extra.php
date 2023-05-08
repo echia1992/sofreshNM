@@ -13,21 +13,21 @@ class Extra extends Model
     use HasFactory, SlugTrait, SoftDeletes, PaginateCollection;
 
     protected $fillable = [
-        "name",
-        "image",
-        "slug",
-        "is_active",
-        "price",
-        "discount",
-        "quantity",
-        "meta",
-        "description",
-        "created_by"
+        'name',
+        'image',
+        'slug',
+        'is_active',
+        'price',
+        'discount',
+        'quantity',
+        'meta',
+        'description',
+        'created_by',
     ];
 
     protected $casts = [
-        "meta" => "array",
-        "image" => "array"
+        'meta' => 'array',
+        'image' => 'array',
     ];
 
     public function products()
@@ -35,7 +35,7 @@ class Extra extends Model
         return $this->belongsToMany(Product::class, 'extra_product')
                     ->withTimestamps();
     }
-    
+
     public function stores()
     {
         return $this->belongsToMany(Store::class, 'extra_product_store');

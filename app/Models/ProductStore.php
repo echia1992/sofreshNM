@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class ProductStore extends Pivot
@@ -11,11 +10,11 @@ class ProductStore extends Pivot
 
     protected $casts = [
         'image' => 'array',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
     ];
-    
-    
-    function product(){
+
+    public function product()
+    {
         return $this->belongsTo(Product::class);
     }
 }

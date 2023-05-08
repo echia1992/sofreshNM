@@ -4,8 +4,6 @@ namespace App\Builder;
 
 use Illuminate\Database\Eloquent\Builder;
 
-class PaginateBuilder extends Builder {
-
-
-    
+class PaginateBuilder extends Builder
+{
 }

@@ -17,17 +17,17 @@ class BlogCategory extends Model
         'images',
         'description',
         'is_active',
-        'meta'
+        'meta',
     ];
 
     protected $casts = [
-        "is_active" => 'boolean',
-        "images" => 'array',
-        "meta" => 'array'
+        'is_active' => 'boolean',
+        'images' => 'array',
+        'meta' => 'array',
     ];
 
-    function blogs(){
+    public function blogs()
+    {
         return $this->hasMany(Blog::class);
     }
-
 }

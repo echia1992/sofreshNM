@@ -15,15 +15,16 @@ class BlogResource extends JsonResource
     public function toArray($request)
     {
         $blog_categories = $this->whenLoaded('blogCategories');
+
         return [
-            "id" => $this->id,
-            "name" => $this->name,
-            "article" => $this->article,
-            "slug" => $this->slug,
-            "images" => $this->images,
-            "is_active" => $this->is_active,
-            "meta" => $this->meta,
-            "category" => $blog_categories
+            'id' => $this->id,
+            'name' => $this->name,
+            'article' => $this->article,
+            'slug' => $this->slug,
+            'images' => $this->images,
+            'is_active' => $this->is_active,
+            'meta' => $this->meta,
+            'category' => $blog_categories,
         ];
     }
 }

@@ -17,12 +17,12 @@ class PlanFactory extends Factory
     public function definition()
     {
         return [
-            "name" => fake()->text,
-            "email" => fake()->email(),
-            "description" => fake()->text,
-            "image" => [fake()->url()],
-            "is_active" => true,
-            
+            'name' => fake()->text,
+            'email' => fake()->email(),
+            'description' => fake()->text,
+            'image' => [fake()->url()],
+            'is_active' => true,
+
         ];
     }
 }

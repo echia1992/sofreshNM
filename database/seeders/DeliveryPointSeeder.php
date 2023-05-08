@@ -3,9 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\DeliveryPoint;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Log;
 
 class DeliveryPointSeeder extends Seeder
 {
@@ -16,16 +14,15 @@ class DeliveryPointSeeder extends Seeder
      */
     public function run()
     {
-        $json = file_get_contents(base_path("deliverypoints.json"));
+        $json = file_get_contents(base_path('deliverypoints.json'));
         $delivery_points = json_decode($json);
 
-
-        foreach($delivery_points as $delivery_point){
+        foreach ($delivery_points as $delivery_point) {
             DeliveryPoint::create([
-                "name" => $delivery_point->name,
-                "latitude" => $delivery_point->lat,
-                "longitude" => $delivery_point->lon,
-                "price" => $delivery_point->price
+                'name' => $delivery_point->name,
+                'latitude' => $delivery_point->lat,
+                'longitude' => $delivery_point->lon,
+                'price' => $delivery_point->price,
             ]);
         }
     }

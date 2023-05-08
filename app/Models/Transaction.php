@@ -9,29 +9,33 @@ class Transaction extends Model
 {
     use HasFactory;
 
-    const SUCCESSFUL = "successful";
-    const PENDING = "pending";
-    const FAILED = "failed";
+    const SUCCESSFUL = 'successful';
+
+    const PENDING = 'pending';
+
+    const FAILED = 'failed';
 
     protected $fillable = [
-        "user_id",
-        "order_id",
-        "access_code",
-        "reference",
-        "amount",
-        "customer",
-        "status"
+        'user_id',
+        'order_id',
+        'access_code',
+        'reference',
+        'amount',
+        'customer',
+        'status',
     ];
 
     protected $casts = [
-        "customer" => 'array'
+        'customer' => 'array',
     ];
 
-    function users(){
+    public function users()
+    {
         return $this->belongsTo(User::class);
     }
 
-    function order(){
+    public function order()
+    {
         return $this->belongsTo(Order::class);
     }
 }

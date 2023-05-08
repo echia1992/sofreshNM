@@ -18,16 +18,16 @@ class Role
      */
     public function handle(Request $request, Closure $next, $role)
     {
-        $roles = explode("|", $role);
-        
-        if(Auth::check()) {
-            if(in_array(Auth::user()->role, $roles) && Auth::user()->is_active === true) {
-                 return $next($request);
-            }
-            else {
-             return Response::unauthorizedResponse();
+        $roles = explode('|', $role);
+
+        if (Auth::check()) {
+            if (in_array(Auth::user()->role, $roles) && Auth::user()->is_active === true) {
+                return $next($request);
+            } else {
+                return Response::unauthorizedResponse();
             }
         }
+
         return $next($request);
     }
 }

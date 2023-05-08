@@ -11,8 +11,8 @@ class ProductOnDiscount extends Model
 
     protected $fillable = [
         'discount_id',
-        'product_id', 
+        'product_id',
         'plan_type_id',
-        'percentage'
+        'percentage',
     ];
 }

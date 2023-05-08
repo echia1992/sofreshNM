@@ -15,13 +15,11 @@ class Complaint extends Model
         'phone_no',
         'subject',
         'meta',
-        'content'
+        'content',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
-        'meta' => 'object'
+        'meta' => 'object',
     ];
-
-
 }
