@@ -16,8 +16,7 @@ class ExtraRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -26,8 +25,7 @@ class ExtraRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules(Request $request)
-    {
+    public function rules(Request $request) {
         return [
             'name' => ['bail', 'required', 'unique:extras,name'],
             'description' => ['bail', 'nullable'],

@@ -6,8 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 class ShiipAuthService
 {
-    public function __invoke()
-    {
+    public function __invoke() {
         try {
             $data = [
                 'email_phone' => config('services.shiip.email_phone'),

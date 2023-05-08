@@ -8,14 +8,12 @@ class ProductService extends BaseService
 {
     private $storeService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->storeService = new StoreService();
         parent::__construct();
     }
 
-    public function updateProductToStore($product, $data)
-    {
+    public function updateProductToStore($product, $data) {
         try {
             $store = $product->stores()->where('store_id', $data['store_id'])->first();
             if (empty($store)) {

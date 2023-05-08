@@ -33,8 +33,7 @@ class Discount extends Model
         'to' => 'date:Y-m-d',
     ];
 
-    public function productOnDiscount()
-    {
+    public function productOnDiscount() {
         return $this->hasMany(ProductOnDiscount::class);
     }
 }

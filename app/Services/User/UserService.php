@@ -9,13 +9,11 @@ class UserService
 {
     private $user;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->user = new User();
     }
 
-    public function getAllUsers(Request $request, $role)
-    {
+    public function getAllUsers(Request $request, $role) {
         return $this->user->query()
         ->when($request->is_active, fn ($query) => $query->where('is_active', $request->boolean('is_active')))
         ->when($role, fn ($query) => $query->where('role', $role))
@@ -23,8 +21,7 @@ class UserService
         ->get();
     }
 
-    public function addUser($data)
-    {
+    public function addUser($data) {
         try {
             return $this->user->create($data);
         } catch (\Throwable $th) {
@@ -32,7 +29,6 @@ class UserService
         }
     }
 
-    public function updateUser()
-    {
+    public function updateUser() {
     }
 }

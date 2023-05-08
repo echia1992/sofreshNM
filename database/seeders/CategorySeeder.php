@@ -14,8 +14,7 @@ class CategorySeeder extends Seeder
      *
      * @return void
      */
-    public function run()
-    {
+    public function run() {
         $categories = Category::factory()
                                 ->count(10)
                                 ->has(

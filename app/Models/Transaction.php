@@ -29,13 +29,11 @@ class Transaction extends Model
         'customer' => 'array',
     ];
 
-    public function users()
-    {
+    public function users() {
         return $this->belongsTo(User::class);
     }
 
-    public function order()
-    {
+    public function order() {
         return $this->belongsTo(Order::class);
     }
 }

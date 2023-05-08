@@ -14,8 +14,7 @@ class UserSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
-    {
+    public function run() {
         $users = User::factory()
                         ->count(2)
                         ->state(new Sequence(

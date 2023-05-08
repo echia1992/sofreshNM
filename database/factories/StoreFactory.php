@@ -14,8 +14,7 @@ class StoreFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition()
-    {
+    public function definition() {
         return [
             'name' => 'Store'.fake()->randomNumber(),
             'email' => fake()->email(),

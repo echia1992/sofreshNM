@@ -18,8 +18,7 @@ class WebhookController extends Controller
         $this->shiipService = $shiipService;
     }
 
-    public function paystackWebhook()
-    {
+    public function paystackWebhook() {
         Log::info('paystack webhook');
         $this->webhookService->verifyPaystackWebhook();
 
@@ -28,8 +27,7 @@ class WebhookController extends Controller
         ], 200);
     }
 
-    public function shiipWebhook(Request $request)
-    {
+    public function shiipWebhook(Request $request) {
         Log::info('paystack webhook');
         $this->webhookService->verifyShiipWebhook();
 

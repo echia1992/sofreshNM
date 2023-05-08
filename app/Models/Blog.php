@@ -27,8 +27,7 @@ class Blog extends Model
         'meta' => 'array',
     ];
 
-    public function blogCategories()
-    {
+    public function blogCategories() {
         return $this->belongsTo(BlogCategory::class);
     }
 }

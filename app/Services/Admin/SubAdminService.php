@@ -12,13 +12,11 @@ class SubAdminService
 {
     private $user;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->user = new User();
     }
 
-    public function addSubAdmin(array $data, User $user): User
-    {
+    public function addSubAdmin(array $data, User $user): User {
         try {
             $password = Str::random(10);
             $data = array_merge(
@@ -44,8 +42,7 @@ class SubAdminService
         }
     }
 
-    public function updateSubAdmin($data, $user): User
-    {
+    public function updateSubAdmin($data, $user): User {
         try {
             $user->update($data);
 

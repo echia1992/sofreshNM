@@ -12,8 +12,7 @@ class PlanTypeResource extends JsonResource
      * @param  \Illuminate\Http\Request  $request
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
-    public function toArray($request)
-    {
+    public function toArray($request) {
         $plan = $this->whenLoaded('plan');
 
         return [

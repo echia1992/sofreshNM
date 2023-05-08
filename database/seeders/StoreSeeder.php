@@ -15,8 +15,7 @@ class StoreSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
-    {
+    public function run() {
         $stores = Store::factory()
                         ->forUser([
                             'email' => 'subadmin@example.com',

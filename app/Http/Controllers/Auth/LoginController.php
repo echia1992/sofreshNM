@@ -16,8 +16,7 @@ class LoginController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke(Request $request)
-    {
+    public function __invoke(Request $request) {
         $credentials = $request->validate([
             'email' => ['bail', 'required', 'email', 'max:256'],
             'password' => ['bail', 'required', Password::default()],

@@ -14,8 +14,7 @@ class FreeDeliveryFormRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -24,8 +23,7 @@ class FreeDeliveryFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'store_id' => ['bail', 'nullable', 'exists:stores,id'],
             'is_active' => ['bail', 'required',
@@ -42,8 +40,7 @@ class FreeDeliveryFormRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return[
             'is_active.unique' => 'There is an existing active free delivery',
         ];

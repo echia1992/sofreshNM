@@ -55,31 +55,26 @@ class User extends Authenticatable
         'is_active' => 'boolean',
     ];
 
-    protected function password(): Attribute
-    {
+    protected function password(): Attribute {
         return Attribute::make(
             set: fn ($value) => bcrypt($value)
         );
     }
 
-    public function store()
-    {
+    public function store() {
         return $this->hasOne(Store::class, 'sub_admin');
     }
 
-    public function hasRole(string $role): bool
-    {
+    public function hasRole(string $role): bool {
         return $this->user->role = $role;
     }
 
-    public function scopeSubAdmin($query, $value)
-    {
+    public function scopeSubAdmin($query, $value) {
         return $query->where('id', $value)
                     ->where('role', Constants::SUB_ADMIN);
     }
 
-    public function scopeAdmin($query)
-    {
+    public function scopeAdmin($query) {
         return $query->where('role', Constants::ADMIN);
     }
 
@@ -89,35 +84,29 @@ class User extends Authenticatable
     //                 ->where()
     // }
 
-    public function carts()
-    {
+    public function carts() {
         return $this->hasMany(Cart::class)->orderBy('created_at', 'desc');
     }
 
-    public function activeCarts()
-    {
+    public function activeCarts() {
         return $this->hasMany(Cart::class)
                     ->where('is_active', true)
                     ->orderBy('created_at', 'desc');
     }
 
-    public function orders()
-    {
+    public function orders() {
         return $this->hasMany(Order::class);
     }
 
-    public function couriers()
-    {
+    public function couriers() {
         return $this->hasMany(Courier::class);
     }
 
-    public function transactions()
-    {
+    public function transactions() {
         return $this->hasMany(Transaction::class);
     }
 
-    public function shipments()
-    {
+    public function shipments() {
         return $this->hasMany(Shipment::class);
     }
 }

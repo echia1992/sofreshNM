@@ -26,8 +26,7 @@ class ExtraProduct extends Model
         'image' => 'array',
     ];
 
-    public function extra()
-    {
+    public function extra() {
         return $this->belongsTo(Extra::class);
     }
 }

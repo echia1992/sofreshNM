@@ -25,8 +25,7 @@ class DeliveryPoint extends Model
         'is_active' => 'boolean',
     ];
 
-    public function store()
-    {
+    public function store() {
         return $this->belongsTo(Store::class, 'store_id');
     }
 }

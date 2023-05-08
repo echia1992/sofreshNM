@@ -38,8 +38,7 @@ class SettingService
         $this->productOnDiscount = new ProductOnDiscount();
     }
 
-    public function addSticker($data, $sticker)
-    {
+    public function addSticker($data, $sticker) {
         try {
             return $this->sticker->updateOrCreate(
                 [
@@ -52,8 +51,7 @@ class SettingService
         }
     }
 
-    public function addSlider($data)
-    {
+    public function addSlider($data) {
         try {
             return $this->slider->updateOrCreate(
                 ['name' => $data['name']],
@@ -64,8 +62,7 @@ class SettingService
         }
     }
 
-    public function addWebsiteContact($data)
-    {
+    public function addWebsiteContact($data) {
         try {
             return $this->contact->updateOrCreate(
                 ['is_active' => $data['is_active']],
@@ -76,8 +73,7 @@ class SettingService
         }
     }
 
-    public function getWebsiteContact()
-    {
+    public function getWebsiteContact() {
         try {
             return $this->contact->first();
         } catch (\Throwable $th) {
@@ -85,8 +81,7 @@ class SettingService
         }
     }
 
-    public function getSticker()
-    {
+    public function getSticker() {
         try {
             return $this->sticker->where('is_active', true)->first();
         } catch (\Throwable $th) {
@@ -94,8 +89,7 @@ class SettingService
         }
     }
 
-    public function getSlider()
-    {
+    public function getSlider() {
         try {
             return $this->slider->where('is_active', true)->first();
         } catch (\Throwable $th) {
@@ -103,8 +97,7 @@ class SettingService
         }
     }
 
-    public function addFreeDelivery($data)
-    {
+    public function addFreeDelivery($data) {
         try {
             return $this->freeDelivery->create($data);
         } catch (\Throwable $th) {
@@ -112,8 +105,7 @@ class SettingService
         }
     }
 
-    public function addDiscount($data)
-    {
+    public function addDiscount($data) {
         try {
             DB::transaction(function () use ($data) {
                 $discount = $this->discount->create($data);
@@ -134,16 +126,14 @@ class SettingService
         }
     }
 
-    private function calculatePercentage($percentage, $price)
-    {
+    private function calculatePercentage($percentage, $price) {
         $percentage_price = ($percentage / 100) * $price;
         $discount_price = $price - $percentage_price;
 
         return $discount_price;
     }
 
-    private function getDiscountOfPlanDurations($decode, $percentage)
-    {
+    private function getDiscountOfPlanDurations($decode, $percentage) {
         $updated_duration = collect($decode)->map(function ($duration) use ($percentage) {
             $discount_price = $this->calculatePercentage($percentage, $duration['price']);
             $duration = [
@@ -159,8 +149,7 @@ class SettingService
         return $updated_duration->all();
     }
 
-    public function addDiscountToAllProduct($percentage)
-    {
+    public function addDiscountToAllProduct($percentage) {
         try {
             DB::table('products')->where('is_active', true)
                 ->lazyById()->each(function ($product) use ($percentage) {
@@ -174,8 +163,7 @@ class SettingService
         }
     }
 
-    public function addDiscountToAllPlanType($percentage)
-    {
+    public function addDiscountToAllPlanType($percentage) {
         try {
             DB::table('plan_types')->where('is_active', true)
                 ->lazyById()->each(function ($plan_type) use ($percentage) {
@@ -190,8 +178,7 @@ class SettingService
         }
     }
 
-    public function addDiscountToSelectedProduct($discount, $discount_data)
-    {
+    public function addDiscountToSelectedProduct($discount, $discount_data) {
         DB::transaction(function () use ($discount, $discount_data) {
             $discount->productOnDiscount()->createMany($discount_data);
 

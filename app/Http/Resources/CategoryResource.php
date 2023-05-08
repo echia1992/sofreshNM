@@ -13,8 +13,7 @@ class CategoryResource extends JsonResource
      * @param  \Illuminate\Http\Request  $request
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
-    public function toArray($request)
-    {
+    public function toArray($request) {
         $no_of_product = $this->products->count();
         $products = $this->whenLoaded('products');
 

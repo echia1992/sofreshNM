@@ -11,19 +11,16 @@ class StoreService
 
     private $request;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->store = new Store;
         $this->request = new Request();
     }
 
-    public function authStore()
-    {
+    public function authStore() {
         return auth()->user()->store;
     }
 
-    public function updateProductToStore($store, $product, $data)
-    {
+    public function updateProductToStore($store, $product, $data) {
         try {
             $store_id = $this->authStore()->id;
             $product->stores()->sync([
@@ -36,8 +33,7 @@ class StoreService
         }
     }
 
-    public function viewOrders()
-    {
+    public function viewOrders() {
         try {
             return $this->authStore()->orders;
         } catch (\Throwable $th) {

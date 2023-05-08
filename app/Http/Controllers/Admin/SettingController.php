@@ -21,80 +21,67 @@ use Illuminate\Support\Facades\Response;
 
 class SettingController extends Controller
 {
-    public function __construct(SettingService $settingService)
-    {
+    public function __construct(SettingService $settingService) {
         $this->settingService = $settingService;
     }
 
-    public function allStickers(Request $request)
-    {
+    public function allStickers(Request $request) {
         return StickerResource::collection(Sticker::paginateData($request));
     }
 
-    public function addSticker(AddStickerRequest $request, Sticker $sticker)
-    {
+    public function addSticker(AddStickerRequest $request, Sticker $sticker) {
         $add_sticker = $this->settingService->addSticker($request->validated(), $sticker);
 
         return Response::createdResponse('Sticker Added', new StickerResource($add_sticker));
     }
 
-    public function getSticker(Sticker $sticker)
-    {
+    public function getSticker(Sticker $sticker) {
         return new StickerResource($sticker);
     }
 
-    public function addSlider(SliderFormRequest $request)
-    {
+    public function addSlider(SliderFormRequest $request) {
         $add_slider = $this->settingService->addSlider($request->validated());
 
         return Response::createdResponse('New Slider Added', new SliderResource($add_slider));
     }
 
-    public function allSliders(Request $request)
-    {
+    public function allSliders(Request $request) {
         return SliderResource::collection(Slider::paginateData($request));
     }
 
-    public function getSlider(Slider $slider)
-    {
+    public function getSlider(Slider $slider) {
         return new SliderResource($slider);
     }
 
-    public function addWebsiteContact(ContactFormRequest $request)
-    {
+    public function addWebsiteContact(ContactFormRequest $request) {
         $add_web_contact = $this->settingService->addWebsiteContact($request->validated());
 
         return Response::createdResponse('Contact Data Addedd', new ContactResource($add_web_contact));
     }
 
-    public function getWebsiteContact()
-    {
+    public function getWebsiteContact() {
         $get_web_contact = $this->settingService->getWebsiteContact();
 
         return new ContactResource($get_web_contact);
     }
 
-    public function addFreeDelivery(FreeDeliveryFormRequest $request)
-    {
+    public function addFreeDelivery(FreeDeliveryFormRequest $request) {
         $free_delivery = $this->settingService->addFreeDelivery($request->validated());
 
         return Response::createdResponse('Free Delivery Added', $free_delivery);
     }
 
-    public function getFreeDelivery(Request $request)
-    {
+    public function getFreeDelivery(Request $request) {
         return FreeDelivery::paginateData($request);
     }
 
-    public function addDiscount(DiscountFormRequest $request)
-    {
+    public function addDiscount(DiscountFormRequest $request) {
         $discount = $this->settingService->addDiscount($request->validated());
 
         return Response::createdResponse('Discount added', $discount);
     }
 
-    public function getDiscount(Request $request)
-    {
+    public function getDiscount(Request $request) {
         return  Discount::with('productOnDiscount')->paginateData($request);
     }
 }

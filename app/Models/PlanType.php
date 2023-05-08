@@ -29,13 +29,11 @@ class PlanType extends Model
         'duration' => 'array',
     ];
 
-    public function plan()
-    {
+    public function plan() {
         return $this->belongsTo(Plan::class, 'plan_id');
     }
 
-    public function stores()
-    {
+    public function stores() {
         return $this->belongsToMany(Store::class)->using(PlanTypeStore::class);
     }
 }

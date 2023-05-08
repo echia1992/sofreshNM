@@ -22,8 +22,7 @@ class CartService
 
     private $extraService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->product = new Product();
         $this->user = new User();
         $this->cart = new Cart();
@@ -31,8 +30,7 @@ class CartService
         $this->extraService = new ExtraService();
     }
 
-    public function getExtraProductData($extras)
-    {
+    public function getExtraProductData($extras) {
         $extra_data = collect($extras)->map(function ($data) {
             $extra = $this->extraService->getExtraById($data['extra_id']);
             $extra_amount = (int) $extra->price * $data['quantity'];
@@ -47,8 +45,7 @@ class CartService
         return $extra_data->all();
     }
 
-    public function reformCartData($data)
-    {
+    public function reformCartData($data) {
         $cart_data = collect($data)->map(function ($data) {
             $product = $this->productService->getProductById($data['product_id']);
             $product_total_amount = (int) $product->price * $data['quantity'];
@@ -68,8 +65,7 @@ class CartService
         return $cart_data->all();
     }
 
-    public function addToCart($data)
-    {
+    public function addToCart($data) {
         try {
             $user = Auth::user();
 
@@ -95,8 +91,7 @@ class CartService
         }
     }
 
-    public function getCartById($ids)
-    {
+    public function getCartById($ids) {
         try {
             return $this->cart->whereIn('id', $ids)->get();
         } catch (\Throwable $th) {
@@ -104,8 +99,7 @@ class CartService
         }
     }
 
-    public function viewCarts()
-    {
+    public function viewCarts() {
         try {
             $user = Auth::user();
 
@@ -115,8 +109,7 @@ class CartService
         }
     }
 
-    public function decreaseQuantity($data, $cart)
-    {
+    public function decreaseQuantity($data, $cart) {
         try {
             $user = Auth::user();
             $cart_data = $user->carts()->where('id', $cart->id)->first();
@@ -130,8 +123,7 @@ class CartService
         }
     }
 
-    public function increaseQuantity($data, $cart)
-    {
+    public function increaseQuantity($data, $cart) {
         try {
             $user = Auth::user();
 
@@ -143,8 +135,7 @@ class CartService
         }
     }
 
-    public function checkProductQuantityInStore($cart)
-    {
+    public function checkProductQuantityInStore($cart) {
         try {
             $product = $cart->store->products->where('pivot.product_id', $cart->product_id)->first();
             if ($product->pivot->quantity == $cart->quantity || $product->pivot->quantity < $cart->quantity) {
@@ -161,8 +152,7 @@ class CartService
         }
     }
 
-    public function checkPlanQuantityInStore($cart)
-    {
+    public function checkPlanQuantityInStore($cart) {
         try {
             $plan_type = $cart->store->planTypes->where('pivot.meal_plan_id', $cart->plan_type_id)->first();
             if ($plan_type->pivot->quantity == $cart->quantity || $plan_type->pivot->quantity < $cart->quantity) {

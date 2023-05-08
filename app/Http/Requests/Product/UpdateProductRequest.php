@@ -15,8 +15,7 @@ class UpdateProductRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -25,8 +24,7 @@ class UpdateProductRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules(Request $request)
-    {
+    public function rules(Request $request) {
         return [
             'name' => ['bail', 'required', Rule::unique('products')->ignore($this->product->id)],
             'description' => ['bail', 'nullable', 'max:256'],
@@ -42,8 +40,7 @@ class UpdateProductRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return [
             'category_id.required' => 'A product needs to belong to a category',
             'category.exists' => 'The selected category does not exists',

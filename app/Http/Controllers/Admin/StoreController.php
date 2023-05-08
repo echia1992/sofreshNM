@@ -13,13 +13,11 @@ use Illuminate\Support\Facades\Response;
 
 class StoreController extends Controller
 {
-    public function __construct(StoreService $storeService)
-    {
+    public function __construct(StoreService $storeService) {
         $this->storeService = $storeService;
     }
 
-    public function createStore(StoreRequest $request, Store $store)
-    {
+    public function createStore(StoreRequest $request, Store $store) {
         $new_store = $this->storeService->createStore(
             array_merge($request->validated(), ['name' => $request->store_name]),
             $store
@@ -28,37 +26,31 @@ class StoreController extends Controller
         return Response::createdResponse('New Store Created', new StoreResource($new_store));
     }
 
-    public function getAllStores()
-    {
+    public function getAllStores() {
         $all_stores = $this->storeService->getAllStores();
 
         return Response::successResponse('Stores Fetched', StoreResource::collection($all_stores));
     }
 
-    public function getSingleStore(Store $store)
-    {
+    public function getSingleStore(Store $store) {
         return Response::successResponse('Store Found', new StoreResource($store->loadMissing('user')));
     }
 
-    public function updateStore(UpdateStoreRequest $request, Store $store)
-    {
+    public function updateStore(UpdateStoreRequest $request, Store $store) {
         $updated_store = $this->storeService->updateStore($store, $request->validated());
 
         return Response::successResponse('Store Updated', new StoreResource($updated_store));
     }
 
-    public function getStoreProduct(Store $store)
-    {
+    public function getStoreProduct(Store $store) {
         return GenericPivotResource::collection($store->getActiveProducts);
     }
 
-    public function getStoreMealPlan(Store $store)
-    {
+    public function getStoreMealPlan(Store $store) {
         return GenericPivotResource::collection($store->getActiveMealPlans);
     }
 
-    public function getStoreExtras(Store $store)
-    {
+    public function getStoreExtras(Store $store) {
         return GenericPivotResource::collection($store->getActiveExtras);
     }
 }

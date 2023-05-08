@@ -13,8 +13,7 @@ class ContactFormRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -23,8 +22,7 @@ class ContactFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'social_media_address' => ['bail', 'required'],
             'main_address' => ['bail', 'required'],

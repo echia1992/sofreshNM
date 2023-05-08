@@ -25,8 +25,7 @@ class UserEmailForNewOrder implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(User $user, Order $order)
-    {
+    public function __construct(User $user, Order $order) {
         $this->user = $user;
         $this->order = $order;
     }
@@ -36,8 +35,7 @@ class UserEmailForNewOrder implements ShouldQueue
      *
      * @return void
      */
-    public function handle()
-    {
+    public function handle() {
         Mail::to($this->user->email)->send(
             new EmailCustomerNewOrder($this->user, $this->order)
         );

@@ -16,8 +16,7 @@ class ProductFormRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -26,8 +25,7 @@ class ProductFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules(Request $request)
-    {
+    public function rules(Request $request) {
         return [
             'name' => [
                 'bail',
@@ -50,8 +48,7 @@ class ProductFormRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return [
             'extra_id.required' => 'An extra needs to belong to a product',
             'extra.exists' => 'The selected extra does not exist',

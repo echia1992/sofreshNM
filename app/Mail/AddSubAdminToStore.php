@@ -18,8 +18,7 @@ class AddSubAdminToStore extends Mailable
      *
      * @return void
      */
-    public function __construct(Store $store)
-    {
+    public function __construct(Store $store) {
         $this->store = $store;
     }
 
@@ -28,8 +27,7 @@ class AddSubAdminToStore extends Mailable
      *
      * @return $this
      */
-    public function build()
-    {
+    public function build() {
         return $this->subject('Add To Store')->view('emails.add-to-store');
     }
 }

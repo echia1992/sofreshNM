@@ -29,8 +29,7 @@ class OrderService
 
     private $transactionService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->order = new Order;
         $this->cartService = new CartService;
         $this->productStore = new ProductStore;
@@ -38,8 +37,7 @@ class OrderService
         $this->transactionService = new TransactionService;
     }
 
-    public function generateReference($length)
-    {
+    public function generateReference($length) {
         try {
             $reference = Str::random($length);
             $check_referenece = $this->getOrderByReference($reference);
@@ -53,13 +51,11 @@ class OrderService
         }
     }
 
-    private function addOrder($user, $order_data)
-    {
+    private function addOrder($user, $order_data) {
         return $user->orders()->create($order_data);
     }
 
-    public function createOrder($data, $cart_ids)
-    {
+    public function createOrder($data, $cart_ids) {
         try {
             $order_data = $data['order'];
 
@@ -141,8 +137,7 @@ class OrderService
         }
     }
 
-    public function checkIfStoreHasProduct($cart_ids, $store)
-    {
+    public function checkIfStoreHasProduct($cart_ids, $store) {
         try {
             $carts = $this->cartService->getCartById($cart_ids);
             foreach ($carts as $cart) {
@@ -172,8 +167,7 @@ class OrderService
         }
     }
 
-    public function getOrderById($id)
-    {
+    public function getOrderById($id) {
         try {
             return $this->order->where('id', $id)->first();
         } catch (\Throwable $th) {
@@ -181,15 +175,13 @@ class OrderService
         }
     }
 
-    public function initializeTranaction($data)
-    {
+    public function initializeTranaction($data) {
         $paystack = App::make(PaystackService::class);
 
         return $paystack->initializeTransaction($data);
     }
 
-    public function getOrderByReference($reference)
-    {
+    public function getOrderByReference($reference) {
         try {
             return $this->order->where('reference', $reference)->first();
         } catch (\Throwable $th) {
@@ -197,8 +189,7 @@ class OrderService
         }
     }
 
-    public function getUserOrders(Request $request)
-    {
+    public function getUserOrders(Request $request) {
         try {
             $user = auth()->user();
 

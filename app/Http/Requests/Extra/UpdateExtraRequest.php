@@ -12,8 +12,7 @@ class UpdateExtraRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -22,8 +21,7 @@ class UpdateExtraRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'name' => ['bail', 'required', Rule::unique('extras')->ignore($this->extra)],
             'description' => ['bail', 'nullable', 'max:256'],

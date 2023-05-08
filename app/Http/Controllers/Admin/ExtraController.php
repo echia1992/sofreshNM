@@ -18,25 +18,21 @@ class ExtraController extends Controller
 {
     protected $extraService;
 
-    public function __construct(ExtraService $extraService)
-    {
+    public function __construct(ExtraService $extraService) {
         $this->extraService = $extraService;
     }
 
-    public function createExtra(ExtraRequest $request)
-    {
+    public function createExtra(ExtraRequest $request) {
         $new_extra = $this->extraService->addExtra($request->validated());
 
         return  new ExtraResource($new_extra);
     }
 
-    public function getAllExtra(Request $request)
-    {
+    public function getAllExtra(Request $request) {
         return ExtraResource::collection(Extra::paginateData($request));
     }
 
-    public function getExtra(Extra $extra)
-    {
+    public function getExtra(Extra $extra) {
         try {
             return new ExtraResource($extra);
         } catch (\Throwable $th) {
@@ -44,8 +40,7 @@ class ExtraController extends Controller
         }
     }
 
-    public function updateExtraProductToStore(Extra $extra, UpdateExtraToStoreProductRequest $request)
-    {
+    public function updateExtraProductToStore(Extra $extra, UpdateExtraToStoreProductRequest $request) {
         $updated_product = $this->extraService->updateExtraProductToStore(
             $extra,
             $request->validated()
@@ -54,8 +49,7 @@ class ExtraController extends Controller
         return Response::successResponse('Extra Updated To Store', GenericPivotResource::collection($updated_product));
     }
 
-    public function updateExtra(UpdateExtraRequest $request, Extra $extra)
-    {
+    public function updateExtra(UpdateExtraRequest $request, Extra $extra) {
         try {
             $extra->update($request->validated());
 

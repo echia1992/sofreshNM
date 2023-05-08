@@ -17,8 +17,7 @@ class PlanTypeStore extends Pivot
         'is_active' => 'boolean',
     ];
 
-    public function planTypes()
-    {
+    public function planTypes() {
         return $this->belongsTo(PlanType::class);
     }
 }

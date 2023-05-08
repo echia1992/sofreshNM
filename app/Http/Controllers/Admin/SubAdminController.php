@@ -23,15 +23,13 @@ class SubAdminController extends Controller
         $this->userService = $userService;
     }
 
-    public function getAllSubAdmin(Request $request)
-    {
+    public function getAllSubAdmin(Request $request) {
         $sub_admins = $this->userService->getAllUsers($request, Constants::SUB_ADMIN);
 
         return SubAdminResource::collection($sub_admins);
     }
 
-    public function getSingleSubAdmin(User $user)
-    {
+    public function getSingleSubAdmin(User $user) {
         $user = $user->subAdmin($user->id)->first();
         if (is_null($user)) {
             return Response::notFoundResponse('Not a sub admin');
@@ -40,8 +38,7 @@ class SubAdminController extends Controller
         return Response::successResponse('SubAdmin Found', new SubAdminResource($user));
     }
 
-    public function addSubAdmin(UserFormRequest $request, User $user)
-    {
+    public function addSubAdmin(UserFormRequest $request, User $user) {
         $sub_admin = $this->subAdminService->addSubAdmin($request->validated(), $user);
 
         return  Response::createdResponse(

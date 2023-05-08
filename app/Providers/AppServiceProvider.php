@@ -15,8 +15,7 @@ class AppServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    public function register()
-    {
+    public function register() {
     }
 
     /**
@@ -24,8 +23,7 @@ class AppServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    public function boot()
-    {
+    public function boot() {
         // Model::preventLazyLoading(! app()->isProduction());
 
         ResponseFactory::mixin(new ResponseMixin());

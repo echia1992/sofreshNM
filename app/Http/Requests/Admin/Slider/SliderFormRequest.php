@@ -14,8 +14,7 @@ class SliderFormRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -24,8 +23,7 @@ class SliderFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'name' => ['bail', 'required'],
             'type' => ['bail', 'required', Rule::in(['image', 'video'])],
@@ -40,8 +38,7 @@ class SliderFormRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return [
             'is_active.unique' => 'There is an existing active slider',
         ];

@@ -6,13 +6,11 @@ use App\Services\BaseService\BaseService;
 
 class ProductService extends BaseService
 {
-    public function authStore()
-    {
+    public function authStore() {
         return auth()->user()->store;
     }
 
-    public function getProductByStore($status = null)
-    {
+    public function getProductByStore($status = null) {
         try {
             $products = $this->authStore()->products;
             if (! is_null($status)) {
@@ -25,8 +23,7 @@ class ProductService extends BaseService
         }
     }
 
-    public function updateProductToStore($data, $product)
-    {
+    public function updateProductToStore($data, $product) {
         try {
             $store = $this->authStore();
 

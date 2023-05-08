@@ -17,25 +17,21 @@ class ProductController extends Controller
 {
     private $productService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->productService = new ProductService;
     }
 
-    public function createProduct(ProductFormRequest $request, Product $product)
-    {
+    public function createProduct(ProductFormRequest $request, Product $product) {
         $new_product = $this->productService->addProduct($request, $product);
 
         return Response::createdResponse('New Product Added', new ProductResource($new_product));
     }
 
-    public function getAllProducts(Request $request)
-    {
+    public function getAllProducts(Request $request) {
         return ProductResource::collection(Product::paginateData($request));
     }
 
-    public function getProduct(Product $product)
-    {
+    public function getProduct(Product $product) {
         try {
             return new ProductResource($product);
         } catch (\Throwable $th) {
@@ -43,8 +39,7 @@ class ProductController extends Controller
         }
     }
 
-    public function updateProduct(UpdateProductRequest $request, Product $product)
-    {
+    public function updateProduct(UpdateProductRequest $request, Product $product) {
         try {
             $updated_product = $product->update($request->validated());
 
@@ -54,8 +49,7 @@ class ProductController extends Controller
         }
     }
 
-    public function updateProductToStore(Product $product, AddProductToStoreRequest $request)
-    {
+    public function updateProductToStore(Product $product, AddProductToStoreRequest $request) {
         $updated_store = $this->productService->updateProductToStore(
             $product,
             $request->validated()
@@ -64,8 +58,7 @@ class ProductController extends Controller
         return Response::successResponse('Product Updated To Store', GenericPivotResource::collection($updated_store));
     }
 
-    public function getProductExtras(Product $product)
-    {
+    public function getProductExtras(Product $product) {
         return GenericPivotResource::collection($product->getActiveExtraProduct);
     }
 }

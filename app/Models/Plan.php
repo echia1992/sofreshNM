@@ -28,8 +28,7 @@ class Plan extends Model
         'is_active' => 'boolean',
     ];
 
-    public function planTypes()
-    {
+    public function planTypes() {
         return $this->hasMany(PlanType::class);
     }
 }

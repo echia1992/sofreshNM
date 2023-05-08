@@ -8,13 +8,11 @@ class PublicService
 {
     private $complaint;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->complaint = new Complaint;
     }
 
-    public function addComplain($data): Complaint
-    {
+    public function addComplain($data): Complaint {
         try {
             return $this->complaint->create($data);
         } catch (\Throwable $th) {

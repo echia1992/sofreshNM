@@ -14,8 +14,7 @@ class CartResource extends JsonResource
      * @param  \Illuminate\Http\Request  $request
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
-    public function toArray($request)
-    {
+    public function toArray($request) {
         return [
             'cart_id' => $this->id,
             'quantity' => $this->quantity,

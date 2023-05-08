@@ -12,8 +12,7 @@ class DeliveryPointSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
-    {
+    public function run() {
         $json = file_get_contents(base_path('deliverypoints.json'));
         $delivery_points = json_decode($json);
 

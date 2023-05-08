@@ -23,8 +23,7 @@ class AdminEmailForNewOrder implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(Order $order)
-    {
+    public function __construct(Order $order) {
         $this->order = $order;
     }
 
@@ -33,8 +32,7 @@ class AdminEmailForNewOrder implements ShouldQueue
      *
      * @return void
      */
-    public function handle()
-    {
+    public function handle() {
         $admin = User::admin()->first();
         Mail::to($admin->email)->later(
             now()->addSeconds(4),

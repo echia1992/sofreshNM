@@ -15,8 +15,7 @@ class CheckExtraInProduct implements InvokableRule
      * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString  $fail
      * @return void
      */
-    public function __invoke($attribute, $value, $fail)
-    {
+    public function __invoke($attribute, $value, $fail) {
         Log::info(request()->cart);
     }
 }

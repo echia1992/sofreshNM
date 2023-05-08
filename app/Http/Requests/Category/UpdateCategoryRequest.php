@@ -15,8 +15,7 @@ class UpdateCategoryRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -25,8 +24,7 @@ class UpdateCategoryRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules(Request $request)
-    {
+    public function rules(Request $request) {
         return [
             'name' => ['bail', 'required', Rule::unique('categories')->ignore($this->category->id)],
             'description' => ['bail', 'required'],

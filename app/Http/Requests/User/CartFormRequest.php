@@ -15,8 +15,7 @@ class CartFormRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -25,8 +24,7 @@ class CartFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'cart' => ['bail', 'required', 'array'],
             'cart.*.product_id' => [
@@ -56,8 +54,7 @@ class CartFormRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return [
             'cart.*.product_id.exists' => 'This product cannot be found',
             'cart.*.plan_type_id.exists' => 'This plan cannot be found',

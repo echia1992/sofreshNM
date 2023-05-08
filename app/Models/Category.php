@@ -27,8 +27,7 @@ class Category extends Model
         'meta' => 'array',
     ];
 
-    public function products()
-    {
+    public function products() {
         return $this->belongsToMany(Product::class, 'category_product')->withTimestamps();
     }
 }

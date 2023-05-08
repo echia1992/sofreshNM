@@ -16,8 +16,7 @@ class CheckSubAdmin implements InvokableRule
      * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString  $fail
      * @return void
      */
-    public function __invoke($attribute, $value, $fail)
-    {
+    public function __invoke($attribute, $value, $fail) {
         $user = User::where('id', $value)->first();
         if ($user->role !== Constants::SUB_ADMIN) {
             $fail('This user must be a subadmin.');

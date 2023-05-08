@@ -6,17 +6,14 @@ use Illuminate\Support\Facades\Auth;
 
 class PlanService
 {
-    public function __construct()
-    {
+    public function __construct() {
     }
 
-    public function authStore()
-    {
+    public function authStore() {
         return auth()->user()->store;
     }
 
-    public function getPlanTypeByStore($status)
-    {
+    public function getPlanTypeByStore($status) {
         try {
             $plan_types = $this->authStore()->planTypes;
 
@@ -31,8 +28,7 @@ class PlanService
         }
     }
 
-    public function activatePlanTypeToStore($plan_type)
-    {
+    public function activatePlanTypeToStore($plan_type) {
         try {
             $store = $this->authStore();
             $check_if_plan_type_exists = $store->planTypes->where('pivot.store_id', $store->id)
@@ -58,8 +54,7 @@ class PlanService
         }
     }
 
-    public function updatePlanTypeToStore($data, $plan_type)
-    {
+    public function updatePlanTypeToStore($data, $plan_type) {
         try {
             $store = $this->authStore();
 

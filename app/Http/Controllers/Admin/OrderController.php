@@ -13,25 +13,21 @@ class OrderController extends Controller
 {
     private $orderService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->orderService = new OrderService;
     }
 
-    public function getAllOrders(Request $request)
-    {
+    public function getAllOrders(Request $request) {
         $orders = Order::with(['user', 'store'])->paginateData($request);
 
         return OrderResource::collection($orders);
     }
 
-    public function getSingleorder(Order $order)
-    {
+    public function getSingleorder(Order $order) {
         return OrderResource::make($order->load(['user', 'store']));
     }
 
-    public function changeOrderStore(Order $order, UpdateOrderStoreRequest $request)
-    {
+    public function changeOrderStore(Order $order, UpdateOrderStoreRequest $request) {
         $order = $this->orderService->updateOrderOrderStatus($order, $request->validated());
     }
 }

@@ -22,8 +22,7 @@ class ExtraService extends BaseService
 
     protected $productService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->categories = new Category();
         $this->extra = new Extra();
         $this->product = new Product();
@@ -32,8 +31,7 @@ class ExtraService extends BaseService
         $this->productService = new ProductService();
     }
 
-    public function getExtraByProduct($extra, $status = null)
-    {
+    public function getExtraByProduct($extra, $status = null) {
         try {
             $extras = $extra->products()->get();
 
@@ -43,8 +41,7 @@ class ExtraService extends BaseService
         }
     }
 
-    public function updateExtraProductToStore($extra, $data)
-    {
+    public function updateExtraProductToStore($extra, $data) {
         try {
             $store = $extra->stores()->where('store_id', $data['store_id'])->first();
             if (empty($store)) {
@@ -76,8 +73,7 @@ class ExtraService extends BaseService
         }
     }
 
-    public function getExtraById($id)
-    {
+    public function getExtraById($id) {
         try {
             return $this->extra->where('id', $id)->first();
         } catch (\Throwable $th) {

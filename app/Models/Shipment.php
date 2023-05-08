@@ -24,13 +24,11 @@ class Shipment extends Model
         'meta' => 'array',
     ];
 
-    public function users()
-    {
+    public function users() {
         return $this->belongsTo(User::class);
     }
 
-    public function courier()
-    {
+    public function courier() {
         return $this->belongsTo(Courier::class);
     }
 }

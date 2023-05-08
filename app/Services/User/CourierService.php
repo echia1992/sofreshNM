@@ -19,8 +19,7 @@ class CourierService
         $this->shipment = $shipment;
     }
 
-    public function createCourier($data)
-    {
+    public function createCourier($data) {
         try {
             return $this->courier->create($data);
         } catch (\Throwable $th) {
@@ -28,8 +27,7 @@ class CourierService
         }
     }
 
-    public function getCourierByOrderId($order_id)
-    {
+    public function getCourierByOrderId($order_id) {
         try {
             return $this->courier->where('order_id', $order_id)
                                     ->where('is_active', true)
@@ -39,8 +37,7 @@ class CourierService
         }
     }
 
-    public function initiateDelivery($order_id)
-    {
+    public function initiateDelivery($order_id) {
         try {
             $courier_data = $this->getCourierByOrderId($order_id);
             $shiipment_data = [
@@ -68,8 +65,7 @@ class CourierService
         }
     }
 
-    public function createShiipment($data)
-    {
+    public function createShiipment($data) {
         try {
             return $this->shipment->create($data);
         } catch (\Throwable $th) {
@@ -77,8 +73,7 @@ class CourierService
         }
     }
 
-    public function trackShipment($data)
-    {
+    public function trackShipment($data) {
         try {
             $reference = $data->shipment->data->reference;
             Log::info($reference);

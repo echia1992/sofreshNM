@@ -13,8 +13,7 @@ class ExtraResource extends JsonResource
      * @param  \Illuminate\Http\Request  $request
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
-    public function toArray($request)
-    {
+    public function toArray($request) {
         $products = $this->whenLoaded('products');
 
         return [

@@ -13,8 +13,7 @@ class ProductStore extends Pivot
         'is_active' => 'boolean',
     ];
 
-    public function product()
-    {
+    public function product() {
         return $this->belongsTo(Product::class);
     }
 }

@@ -12,19 +12,16 @@ class DashboardService
 
     private $order;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->store = new Store();
         $this->order = new Order();
     }
 
-    public function authStore()
-    {
+    public function authStore() {
         return auth()->user()?->store;
     }
 
-    public function getStoreCount(Request $data): int
-    {
+    public function getStoreCount(Request $data): int {
         try {
             return $this->store->where('is_active', true)->count();
         } catch (\Throwable $th) {
@@ -32,8 +29,7 @@ class DashboardService
         }
     }
 
-    public function getOrderCount(Request $data)
-    {
+    public function getOrderCount(Request $data) {
         try {
             if (is_null($this->authStore())) {
                 return $this->order->whereNotNull('reference')
@@ -46,8 +42,7 @@ class DashboardService
         }
     }
 
-    public function getTotalOrderAmount()
-    {
+    public function getTotalOrderAmount() {
         try {
             if (is_null($this->authStore())) {
                 return $this->order->where('payment_status', Order::PAID)->sum('total_amount');

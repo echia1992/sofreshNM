@@ -14,8 +14,7 @@ class PlanFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition()
-    {
+    public function definition() {
         return [
             'name' => fake()->text,
             'email' => fake()->email(),

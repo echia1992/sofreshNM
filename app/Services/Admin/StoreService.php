@@ -11,14 +11,12 @@ class StoreService
 
     private $request;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->store = new Store();
         $this->request = new Request();
     }
 
-    public function createStore(array $data, $store): Store
-    {
+    public function createStore(array $data, $store): Store {
         try {
             $store = $this->store->updateOrCreate(
                 [
@@ -33,8 +31,7 @@ class StoreService
         }
     }
 
-    public function getAllStores()
-    {
+    public function getAllStores() {
         try {
             return $this->store->with('user')->paginateData($this->request);
         } catch (\Throwable $th) {
@@ -42,8 +39,7 @@ class StoreService
         }
     }
 
-    public function updateStore($store, $data): Store
-    {
+    public function updateStore($store, $data): Store {
         try {
             $store->update($data);
 
@@ -53,8 +49,7 @@ class StoreService
         }
     }
 
-    public function getStoreById($id)
-    {
+    public function getStoreById($id) {
         try {
             return $this->store->where('id', $id)->first();
         } catch (\Throwable $th) {

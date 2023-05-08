@@ -30,19 +30,16 @@ class Extra extends Model
         'image' => 'array',
     ];
 
-    public function products()
-    {
+    public function products() {
         return $this->belongsToMany(Product::class, 'extra_product')
                     ->withTimestamps();
     }
 
-    public function stores()
-    {
+    public function stores() {
         return $this->belongsToMany(Store::class, 'extra_product_store');
     }
 
-    public function user()
-    {
+    public function user() {
         return $this->belongsTo(User::class, 'created_by');
     }
 }

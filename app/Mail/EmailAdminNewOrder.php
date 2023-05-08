@@ -21,8 +21,7 @@ class EmailAdminNewOrder extends Mailable
      *
      * @return void
      */
-    public function __construct(User $user, Order $order)
-    {
+    public function __construct(User $user, Order $order) {
         $this->user = $user;
         $this->order = $order;
     }
@@ -32,8 +31,7 @@ class EmailAdminNewOrder extends Mailable
      *
      * @return $this
      */
-    public function build()
-    {
+    public function build() {
         return $this
         ->subject("New order was made by {$this->user->name}")
         ->view('emails.new-order');

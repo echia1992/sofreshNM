@@ -4,8 +4,7 @@ namespace App\Mixins;
 
 class ResponseMixin
 {
-    public function createdResponse()
-    {
+    public function createdResponse() {
         return function (string $message, $data) {
             return response()->json([
                 'success' => true,
@@ -15,8 +14,7 @@ class ResponseMixin
         };
     }
 
-    public function successResponse()
-    {
+    public function successResponse() {
         return function (string $message, $data) {
             return response()->json([
                 'success' => true,
@@ -26,8 +24,7 @@ class ResponseMixin
         };
     }
 
-    public function notFoundResponse()
-    {
+    public function notFoundResponse() {
         return function (string $message = '', ?int $status_code = 404) {
             return response()->json([
                 'success' => false,
@@ -37,8 +34,7 @@ class ResponseMixin
         };
     }
 
-    public function unauthenticatedResponse()
-    {
+    public function unauthenticatedResponse() {
         return function (bool $status = false, string $message = 'Incorrect Login credentials') {
             return response()->json([
                 'success' => $status,
@@ -47,8 +43,7 @@ class ResponseMixin
         };
     }
 
-    public function unauthorizedResponse()
-    {
+    public function unauthorizedResponse() {
         return function (bool $status = false, string $message = 'Unauthorized') {
             return response()->json([
                 'success' => $status,
@@ -57,8 +52,7 @@ class ResponseMixin
         };
     }
 
-    public function serverErrorResponse()
-    {
+    public function serverErrorResponse() {
         return function (bool $status = false, string $message = 'Something went wrong') {
             return response()->json([
                 'success' => $status,

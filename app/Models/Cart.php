@@ -28,28 +28,23 @@ class Cart extends Model
         'is_active' => 'boolean',
     ];
 
-    public function users()
-    {
+    public function users() {
         return $this->belongsTo(User::class);
     }
 
-    public function store()
-    {
+    public function store() {
         return $this->belongsTo(Store::class);
     }
 
-    public function product()
-    {
+    public function product() {
         return $this->belongsTo(Product::class);
     }
 
-    public function mealPlan()
-    {
+    public function mealPlan() {
         return $this->belongsTo(MealPlan::class);
     }
 
-    public function planType()
-    {
+    public function planType() {
         return $this->belongsTo(PlanType::class);
     }
 }

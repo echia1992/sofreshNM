@@ -15,8 +15,7 @@ class StoreRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -25,8 +24,7 @@ class StoreRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'store_name' => [
                 'bail',
@@ -72,8 +70,7 @@ class StoreRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return [
             'sub_admin.unique' => 'This subadmin has been assigned to a store',
         ];

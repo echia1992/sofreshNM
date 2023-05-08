@@ -11,14 +11,12 @@ class PlanService
 
     private $planType;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->plan = new Plan();
         $this->planType = new PlanType();
     }
 
-    public function createPlan($data, $plan)
-    {
+    public function createPlan($data, $plan) {
         try {
             return $this->plan->updateOrCreate(
                 ['id' => $plan->id ?? ''],
@@ -29,8 +27,7 @@ class PlanService
         }
     }
 
-    public function createPlanType($data, $plan_type)
-    {
+    public function createPlanType($data, $plan_type) {
         try {
             return $this->planType->updateOrCreate(
                 ['id' => $plan_type?->id],
@@ -41,7 +38,6 @@ class PlanService
         }
     }
 
-    public function addPlanToStore($data)
-    {
+    public function addPlanToStore($data) {
     }
 }

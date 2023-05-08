@@ -14,8 +14,7 @@ class DiscountFormRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -24,8 +23,7 @@ class DiscountFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'store_id' => ['bail', 'nullable', 'exists:stores,id'],
             'type' => ['bail', 'required', Rule::in(['product', 'plan', 'selection'])],
@@ -48,8 +46,7 @@ class DiscountFormRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return [
             'is_active.unique' => 'There is active discount for this type',
             'selection.*.product_id.unique' => 'One of the selected product / plan is already on discount',

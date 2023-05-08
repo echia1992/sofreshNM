@@ -20,29 +20,25 @@ class BlogController extends Controller
         $this->blogService = $blogService;
     }
 
-    public function createBlogCategory(BlogCategoryFormRequest $request)
-    {
+    public function createBlogCategory(BlogCategoryFormRequest $request) {
         $new_blog_category = $this->blogService->createBlogCategory($request->validated());
 
         return new BlogCategoryResource($new_blog_category);
     }
 
-    public function createBlog(BlogFormRequest $request)
-    {
+    public function createBlog(BlogFormRequest $request) {
         $new_blog = $this->blogService->createBlog($request->validated());
 
         return new BlogResource($new_blog);
     }
 
-    public function allBlogCategories(Request $request)
-    {
+    public function allBlogCategories(Request $request) {
         $blog_categories = BlogCategory::PaginateData($request);
 
         return BlogCategoryResource::collection($blog_categories);
     }
 
-    public function allBlogs(Request $request)
-    {
+    public function allBlogs(Request $request) {
         $blogs = Blog::PaginateData($request);
 
         return BlogResource::collection($blogs);

@@ -28,8 +28,7 @@ class RemoveDiscount extends Command
      *
      * @return int
      */
-    public function handle(SettingService $settingService)
-    {
+    public function handle(SettingService $settingService) {
         $check_active_discount_for_product = Discount::where('type', Discount::PRODUCT)
             ->where('is_active', true)
             ->whereDay('to', now())

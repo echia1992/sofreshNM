@@ -13,8 +13,7 @@ class PlanSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
-    {
+    public function run() {
         $plan_type = Plan::factory()
                             ->count(2)
                             ->state(new Sequence(

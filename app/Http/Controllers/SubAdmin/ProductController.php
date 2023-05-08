@@ -12,20 +12,17 @@ use Illuminate\Support\Facades\Response;
 
 class ProductController extends Controller
 {
-    public function __construct(ProductService $productService)
-    {
+    public function __construct(ProductService $productService) {
         $this->productService = $productService;
     }
 
-    public function getStoreProducts(Request $request)
-    {
+    public function getStoreProducts(Request $request) {
         $store_products = $this->productService->getProductByStore($request->input('is_active'));
 
         return ProductResource::collection($store_products);
     }
 
-    public function updateProductToStore(AddProductToStoreRequest $request, Product $product)
-    {
+    public function updateProductToStore(AddProductToStoreRequest $request, Product $product) {
         $update_product_to_store = $this->productService->updateProductToStore($request->validated(), $product);
 
         return Response::successResponse(

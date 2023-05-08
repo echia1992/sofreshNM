@@ -32,8 +32,7 @@ class Product extends Model
         'image' => 'array',
     ];
 
-    public function categories()
-    {
+    public function categories() {
         return $this->belongsToMany(Category::class, 'category_product')->withTimestamps();
     }
 
@@ -44,8 +43,7 @@ class Product extends Model
     //                  ->orderBy('created_at', 'desc');
     // }
 
-    public function getActiveExtraProduct()
-    {
+    public function getActiveExtraProduct() {
         return $this->belongsToMany(Extra::class, ExtraProduct::class)
         ->with('products')
                 ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
@@ -53,23 +51,19 @@ class Product extends Model
                 ->orderBy('created_at', 'desc');
     }
 
-    public function user()
-    {
+    public function user() {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function stores()
-    {
+    public function stores() {
         return $this->belongsToMany(Store::class)->using(ProductStore::class);
     }
 
-    public function carts()
-    {
+    public function carts() {
         return $this->hasMany(Cart::class);
     }
 
-    public function extras()
-    {
+    public function extras() {
         return $this->belongsToMany(Extra::class, 'extra_product')
         ->withPivot(['id', 'is_active', 'name', 'price'])
         ->withTimestamps();

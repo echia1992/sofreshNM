@@ -14,8 +14,7 @@ class ContactFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition()
-    {
+    public function definition() {
         return [
             'social_media_address' => fake()->address(),
             'main_address' => fake()->address(),

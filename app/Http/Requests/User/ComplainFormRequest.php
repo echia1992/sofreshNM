@@ -14,8 +14,7 @@ class ComplainFormRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -24,8 +23,7 @@ class ComplainFormRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'name' => ['bail', 'required', 'max:256'],
             'email' => ['bail', 'required', 'email:filter', 'max:256'],

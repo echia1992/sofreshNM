@@ -11,13 +11,11 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    public function __construct(UserService $userService)
-    {
+    public function __construct(UserService $userService) {
         $this->userService = $userService;
     }
 
-    public function getAllUsers(Request $request)
-    {
+    public function getAllUsers(Request $request) {
         $users = User::query()
         ->when($request->is_active, fn ($query) => $query->where('is_active', $request->boolean('is_active')))
         ->when($request->role, fn ($query) => $query->where('role', $request->role))
@@ -27,8 +25,7 @@ class UserController extends Controller
         return UserResource::collection($users);
     }
 
-    public function addUser(UserFormRequest $request)
-    {
+    public function addUser(UserFormRequest $request) {
         return $this->userService->addUser($request);
     }
 }

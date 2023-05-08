@@ -39,28 +39,23 @@ class Order extends Model
         'carts_id' => 'array',
     ];
 
-    public function user()
-    {
+    public function user() {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function store()
-    {
+    public function store() {
         return $this->belongsTo(Store::class, 'store_id');
     }
 
-    public function courier()
-    {
+    public function courier() {
         return $this->hasOne(Courier::class);
     }
 
-    public function transaction()
-    {
+    public function transaction() {
         return $this->hasOne(Transaction::class);
     }
 
-    public function getCreatedAtAttribute($value)
-    {
+    public function getCreatedAtAttribute($value) {
         return Carbon::create($value)->diffForHumans();
     }
 }

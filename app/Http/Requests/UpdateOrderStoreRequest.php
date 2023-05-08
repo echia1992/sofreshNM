@@ -13,8 +13,7 @@ class UpdateOrderStoreRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         if (Auth::user()->role === 'admin' || Auth::user()->store->id == $this->order->store_id) {
             return true;
         }
@@ -27,8 +26,7 @@ class UpdateOrderStoreRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'store_id' => [
                 'bail',

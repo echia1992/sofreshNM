@@ -15,8 +15,7 @@ class IfStoreHasProduct implements InvokableRule
      * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString  $fail
      * @return void
      */
-    public function __invoke($attribute, $value, $fail)
-    {
+    public function __invoke($attribute, $value, $fail) {
         $carts = request()->cart;
         collect($carts)->each(function ($item, $key) use ($fail, $value) {
             $items = (object) $item;

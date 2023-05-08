@@ -8,13 +8,11 @@ class StoreService
 {
     private $store;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->store = new Store();
     }
 
-    public function getAllActiveStore()
-    {
+    public function getAllActiveStore() {
         try {
             return $this->store->select(['name', 'slug', 'id'])
                 ->where('is_active', true)
@@ -25,8 +23,7 @@ class StoreService
         }
     }
 
-    public function getStoreBySlug($slug)
-    {
+    public function getStoreBySlug($slug) {
         try {
             return $this->store->with('getActiveProducts')->where('slug', $slug)->first();
         } catch (\Throwable $th) {

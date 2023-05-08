@@ -19,16 +19,14 @@ class BaseService
 
     protected $request;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->category = new Category;
         $this->product = new Product;
         $this->extra = new Extra;
         $this->request = new Request;
     }
 
-    public function addProduct(Request $request)
-    {
+    public function addProduct(Request $request) {
         try {
             $data = $request->validated();
             $product = DB::transaction(function () use ($data, $request) {
@@ -66,8 +64,7 @@ class BaseService
         }
     }
 
-    public function addExtra($data)
-    {
+    public function addExtra($data) {
         try {
             $this->extra = $this->extra->create(
                 array_merge(
@@ -82,8 +79,7 @@ class BaseService
         }
     }
 
-    public function getAllCategories($request)
-    {
+    public function getAllCategories($request) {
         try {
             return $this->category->paginateData($request);
         } catch (\Throwable $th) {
@@ -91,8 +87,7 @@ class BaseService
         }
     }
 
-    public function getAllProducts($request)
-    {
+    public function getAllProducts($request) {
         try {
             return $this->product->paginateData($request);
         } catch (\Throwable $th) {
@@ -100,8 +95,7 @@ class BaseService
         }
     }
 
-    public function getProductById($id)
-    {
+    public function getProductById($id) {
         try {
             return $this->product->where('id', $id)->first();
         } catch (\Throwable $th) {

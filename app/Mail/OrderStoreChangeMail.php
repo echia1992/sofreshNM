@@ -22,8 +22,7 @@ class OrderStoreChangeMail extends Mailable implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(Store $store, User $user)
-    {
+    public function __construct(Store $store, User $user) {
         $this->store = $store;
         $this->user = $user;
     }
@@ -33,8 +32,7 @@ class OrderStoreChangeMail extends Mailable implements ShouldQueue
      *
      * @return $this
      */
-    public function build()
-    {
+    public function build() {
         return $this->subject('Store changed')->view('emails.new-order');
     }
 }

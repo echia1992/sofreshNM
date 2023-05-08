@@ -10,13 +10,11 @@ class DeliveryPointService
 {
     private $deliveryPoint;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->deliveryPoint = new DeliveryPoint();
     }
 
-    public function addDeliveryPoint(array $data, DeliveryPoint $deliveryPoint)
-    {
+    public function addDeliveryPoint(array $data, DeliveryPoint $deliveryPoint) {
         try {
             return $this->deliveryPoint->updateOrCreate(
                 [
@@ -29,8 +27,7 @@ class DeliveryPointService
         }
     }
 
-    public function allDeliveryPoints(Request $request)
-    {
+    public function allDeliveryPoints(Request $request) {
         try {
             return $this->deliveryPoint->with('store')->paginateData($request);
         } catch (\Throwable $th) {
@@ -38,8 +35,7 @@ class DeliveryPointService
         }
     }
 
-    private function usingHaversineFormula($lat1, $lon1, $lat2, $lon2)
-    {
+    private function usingHaversineFormula($lat1, $lon1, $lat2, $lon2) {
         // distance between latitudes
         // and longitudes
         $dLat = ($lat2 - $lat1) * M_PI / 180.0;
@@ -58,8 +54,7 @@ class DeliveryPointService
         return $rad * $c;
     }
 
-    public function getDeliveryPointByLatAndLon(Request $request)
-    {
+    public function getDeliveryPointByLatAndLon(Request $request) {
         try {
             $deliveryPoints = $this->deliveryPoint
                 ->where('is_active', true)

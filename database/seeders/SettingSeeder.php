@@ -14,8 +14,7 @@ class SettingSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
-    {
+    public function run() {
         $contact = Contact::factory()->count(1)->create();
 
         $slider = Slider::factory()->count(1)->create();

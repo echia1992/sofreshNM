@@ -13,14 +13,12 @@ class WebhookService
 
     private $transactionService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->orderService = new OrderService;
         $this->transactionService = new TransactionService;
     }
 
-    public function verifyPaystackWebhook()
-    {
+    public function verifyPaystackWebhook() {
         // if ((strtoupper($_SERVER['REQUEST_METHOD']) != 'POST' ) || !array_key_exists('x-paystack-signature', $_SERVER) )
         //     exit();
         // // Retrieve the request's body
@@ -40,20 +38,17 @@ class WebhookService
         $this->verifyTransactionStatus($event);
     }
 
-    public function verifyTransactionStatus($event)
-    {
+    public function verifyTransactionStatus($event) {
         Log::info($event->event);
         if ($event->event == 'charge.success') {
             $this->successfulChargeEvent($event->data);
         }
     }
 
-    public function transferEvent($data)
-    {
+    public function transferEvent($data) {
     }
 
-    public function successfulChargeEvent($data)
-    {
+    public function successfulChargeEvent($data) {
         if ($data->status == 'success') {
             $transaction = $this->transactionService->checkTransactionByReference($data->reference);
 

@@ -36,8 +36,7 @@ class WelcomeSubAdminMessage extends Mailable implements ShouldQueue
      *
      * @return $this
      */
-    public function build()
-    {
+    public function build() {
         return $this->subject('Welcome To Sofresh')->view('emails.welcome-subadmin');
     }
 }

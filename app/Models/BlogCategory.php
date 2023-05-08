@@ -26,8 +26,7 @@ class BlogCategory extends Model
         'meta' => 'array',
     ];
 
-    public function blogs()
-    {
+    public function blogs() {
         return $this->hasMany(Blog::class);
     }
 }

@@ -14,8 +14,7 @@ class CategoryFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition()
-    {
+    public function definition() {
         return [
             'name' => fake()->name(),
             'description' => fake()->text(),

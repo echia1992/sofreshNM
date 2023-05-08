@@ -14,8 +14,7 @@ class UpdatePlanTypeToStoreRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -24,8 +23,7 @@ class UpdatePlanTypeToStoreRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'is_active' => ['bail', 'nullable', Rule::in([false, true])],
             'duration' => ['bail', 'required', 'array'],

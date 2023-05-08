@@ -27,8 +27,7 @@ class DeactivateFreeDelivery extends Command
      *
      * @return int
      */
-    public function handle()
-    {
+    public function handle() {
         $check_store_active_free_delivery = FreeDelivery::where('is_active', true)
             ->whereNotNull('store_id')
             ->whereDay('to', now())

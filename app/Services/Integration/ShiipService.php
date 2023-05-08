@@ -6,8 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 class ShiipService
 {
-    public function getShipmentRates($data)
-    {
+    public function getShipmentRates($data) {
         try {
             return Http::shiip()->post('/tariffs/allprice');
         } catch (\Throwable $th) {
@@ -15,8 +14,7 @@ class ShiipService
         }
     }
 
-    public function getSingleShipmentRates($carrier)
-    {
+    public function getSingleShipmentRates($carrier) {
         try {
             return Http::shiip()->post("/tariffs/getpricesingle/$carrier");
         } catch (\Throwable $th) {
@@ -24,8 +22,7 @@ class ShiipService
         }
     }
 
-    public function bookShipment($shipment_data)
-    {
+    public function bookShipment($shipment_data) {
         try {
             $shiipAuthService = new ShiipAuthService;
             $authorization_key = $shiipAuthService();
@@ -36,8 +33,7 @@ class ShiipService
         }
     }
 
-    public function assignShipment($shipment_id)
-    {
+    public function assignShipment($shipment_id) {
         try {
             return Http::shiip()->post(
                 "/shipments/externalAssignment/$shipment_id");
@@ -46,8 +42,7 @@ class ShiipService
         }
     }
 
-    public function cancelShipment($id)
-    {
+    public function cancelShipment($id) {
         try {
             $shiipAuthService = new ShiipAuthService;
             $authorization_key = $shiipAuthService();
@@ -59,8 +54,7 @@ class ShiipService
         }
     }
 
-    public function trackShipment($reference)
-    {
+    public function trackShipment($reference) {
         try {
             $shiipAuthService = new ShiipAuthService;
             $authorization_key = $shiipAuthService();
@@ -71,8 +65,7 @@ class ShiipService
         }
     }
 
-    public function allBookedShipment()
-    {
+    public function allBookedShipment() {
         try {
             return Http::shiip()->get('/all/orders');
         } catch (\Throwable $th) {
@@ -80,8 +73,7 @@ class ShiipService
         }
     }
 
-    public function addressValidation($address)
-    {
+    public function addressValidation($address) {
         try {
             return Http::shiip()->get("/geoaddress/$address");
         } catch (\Throwable $th) {

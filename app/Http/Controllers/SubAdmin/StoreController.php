@@ -9,20 +9,17 @@ use App\Services\SubAdmin\StoreService;
 
 class StoreController extends Controller
 {
-    public function __construct(StoreService $storeService)
-    {
+    public function __construct(StoreService $storeService) {
         $this->storeService = $storeService;
     }
 
-    public function viewOrders()
-    {
+    public function viewOrders() {
         $orders = $this->storeService->viewOrders();
 
         return OrderResource::collection($orders);
     }
 
-    public function singleOrder(Order $order)
-    {
+    public function singleOrder(Order $order) {
         return OrderResource::make($order);
     }
 }

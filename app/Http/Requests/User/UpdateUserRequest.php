@@ -12,8 +12,7 @@ class UpdateUserRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -22,8 +21,7 @@ class UpdateUserRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'name' => ['bail', 'required', 'string', 'max:40'],
             'email' => ['bail', 'required', 'email:rfc,dns', 'exists:users,email'],

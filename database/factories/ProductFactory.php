@@ -14,8 +14,7 @@ class ProductFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition()
-    {
+    public function definition() {
         return [
             'name' => 'product'.fake()->randomNumber,
             'description' => fake()->text,

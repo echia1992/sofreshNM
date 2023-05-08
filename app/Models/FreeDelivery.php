@@ -30,8 +30,7 @@ class FreeDelivery extends Model
         'to' => 'date:Y-m-d',
     ];
 
-    public function store()
-    {
+    public function store() {
         return $this->belongsTo(Store::class)
                 ->where('is_active', true);
     }

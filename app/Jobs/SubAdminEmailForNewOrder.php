@@ -25,8 +25,7 @@ class SubAdminEmailForNewOrder implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(Store $store, Order $order)
-    {
+    public function __construct(Store $store, Order $order) {
         $this->store = $store;
         $this->order = $order;
     }
@@ -36,8 +35,7 @@ class SubAdminEmailForNewOrder implements ShouldQueue
      *
      * @return void
      */
-    public function handle()
-    {
+    public function handle() {
         Mail::to($this->store->email)->later(
             now()->addSeconds(4),
             new EmailSubAdminNewOrder($this->store, $this->order)

@@ -28,18 +28,15 @@ class Courier extends Model
         'is_active' => 'boolean',
     ];
 
-    public function order()
-    {
+    public function order() {
         return $this->belongsTo(Order::class);
     }
 
-    public function users()
-    {
+    public function users() {
         return $this->belongsTo(User::class);
     }
 
-    public function shipment()
-    {
+    public function shipment() {
         return $this->hasOne(Shipment::class);
     }
 }

@@ -17,29 +17,25 @@ class OrderController extends Controller
 
     private $cartService;
 
-    public function __construct()
-    {
+    public function __construct() {
         $this->orderService = new OrderService;
         $this->cartService = new CartService;
     }
 
-    public function addOrder(AddOrderRequest $orderRequest, CartFormRequest $cartFormRequest)
-    {
+    public function addOrder(AddOrderRequest $orderRequest, CartFormRequest $cartFormRequest) {
         $cart = $this->cartService->addToCart($cartFormRequest->validated());
         $cart_ids = $cart->pluck('id');
 
         return $this->orderService->createOrder($orderRequest->validated(), $cart_ids);
     }
 
-    public function userOrders(Request $request)
-    {
+    public function userOrders(Request $request) {
         $user_orders = $this->orderService->getUserOrders($request);
 
         return $user_orders;
     }
 
-    public function singleOrder(Order $order)
-    {
+    public function singleOrder(Order $order) {
         return OrderResource::make($order);
     }
 }

@@ -14,8 +14,7 @@ class AddProductToStoreRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -24,8 +23,7 @@ class AddProductToStoreRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             'is_active' => ['bail', 'required', Rule::in([false, true])],
             'price' => ['bail', 'nullable', 'numeric'],

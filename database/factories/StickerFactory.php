@@ -14,8 +14,7 @@ class StickerFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition()
-    {
+    public function definition() {
         return [
             'name' => fake()->name(),
             'content' => fake()->text(),

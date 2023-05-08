@@ -16,8 +16,7 @@ class UpdateStoreRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -26,8 +25,7 @@ class UpdateStoreRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules(Request $request)
-    {
+    public function rules(Request $request) {
         return [
             'name' => ['bail', 'required', Rule::unique('stores')->ignore($this->store->id), 'max:256'],
             'email' => ['bail', 'required', 'email:filter', Rule::unique('stores')->ignore($this->store->id), 'max:256'],

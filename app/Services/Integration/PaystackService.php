@@ -6,8 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 class PaystackService
 {
-    public function initializeTransaction($data)
-    {
+    public function initializeTransaction($data) {
         try {
             return Http::paystack()->post('/transaction/initialize', $data);
         } catch (\Throwable $th) {

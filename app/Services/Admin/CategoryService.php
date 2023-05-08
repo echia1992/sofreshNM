@@ -7,13 +7,11 @@ use App\Services\BaseService\BaseService;
 
 class CategoryService extends BaseService
 {
-    public function __construct()
-    {
+    public function __construct() {
         parent::__construct();
     }
 
-    public function createCategory($data, $category): Category
-    {
+    public function createCategory($data, $category): Category {
         try {
             return $this->category->updateOrCreate(
                 ['id' => $category?->id],
@@ -24,8 +22,7 @@ class CategoryService extends BaseService
         }
     }
 
-    public function getCategory($slug): Category
-    {
+    public function getCategory($slug): Category {
         try {
             return $this->category->where('slug', $slug)->first();
         } catch (\Throwable $th) {
@@ -33,8 +30,7 @@ class CategoryService extends BaseService
         }
     }
 
-    public function updateCategory($category, array $data): Category
-    {
+    public function updateCategory($category, array $data): Category {
         try {
             $update_category = $category->update($data);
 

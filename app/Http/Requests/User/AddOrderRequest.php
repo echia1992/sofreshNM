@@ -15,8 +15,7 @@ class AddOrderRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize() {
         return true;
     }
 
@@ -25,8 +24,7 @@ class AddOrderRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
-    {
+    public function rules() {
         // Log::info($cartFormRequest->validated());
         return [
             'order.store_id' => ['bail', 'required', 'exists:stores,id'],
@@ -41,8 +39,7 @@ class AddOrderRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages() {
         return [
             'order.carts_id.exists' => 'This Cart is not active',
             'order.delivery_address.required_if' => 'The delivery address is required if order type is delivery',
