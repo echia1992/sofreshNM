@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\MealPlan;
 use App\Models\PlanType;
 use App\Models\Product;
 use App\Models\Store;

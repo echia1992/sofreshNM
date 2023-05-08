@@ -17,13 +17,13 @@ class StoreFactory extends Factory
     public function definition()
     {
         return [
-            "name" => "Store".fake()->randomNumber(),
-            "email" => fake()->email(),
-            "phone_no" => fake()->phoneNumber(),
-            "image" => fake()->url(),
-            "is_active" => true,
-            "longitude" => fake()->randomNumber(),
-            "latitude" => fake()->randomNumber(),
+            'name' => 'Store'.fake()->randomNumber(),
+            'email' => fake()->email(),
+            'phone_no' => fake()->phoneNumber(),
+            'image' => fake()->url(),
+            'is_active' => true,
+            'longitude' => fake()->randomNumber(),
+            'latitude' => fake()->randomNumber(),
         ];
     }
 }

@@ -10,31 +10,31 @@ use Illuminate\Support\Facades\Log;
 
 class WebhookController extends Controller
 {
-
-    function __construct(
+    public function __construct(
         WebhookService $webhookService,
         ShiipService $shiipService
-    )
-    {
+    ) {
         $this->webhookService = $webhookService;
         $this->shiipService = $shiipService;
     }
 
-    function paystackWebhook(){
+    public function paystackWebhook()
+    {
         Log::info('paystack webhook');
         $this->webhookService->verifyPaystackWebhook();
+
         return response()->json([
-            "success" => true
-        ] ,200);
+            'success' => true,
+        ], 200);
     }
 
-    function shiipWebhook(Request $request){
+    public function shiipWebhook(Request $request)
+    {
         Log::info('paystack webhook');
         $this->webhookService->verifyShiipWebhook();
+
         return response()->json([
-            "success" => true
-        ] ,200);
-
+            'success' => true,
+        ], 200);
     }
-
 }

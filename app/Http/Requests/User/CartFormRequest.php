@@ -2,17 +2,14 @@
 
 namespace App\Http\Requests\User;
 
-use App\Rules\CheckExtraInProduct;
 use App\Rules\IfStoreHasMealPlan;
 use App\Rules\IfStoreHasProduct;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\Rule;
 
 class CartFormRequest extends FormRequest
 {
-
     protected $stopOnFirstFailure = true;
+
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -31,40 +28,40 @@ class CartFormRequest extends FormRequest
     public function rules()
     {
         return [
-            "cart" => ['bail','required', 'array'],
-            "cart.*.product_id" => [
-                'bail', 
+            'cart' => ['bail', 'required', 'array'],
+            'cart.*.product_id' => [
+                'bail',
                 'nullable',
-                'exists:products,id'
+                'exists:products,id',
                 // new IfStoreHasProduct
             ],
-            "cart.*.plan_type_id" => [
-                'bail', 
-                'nullable', 
-                'exists:plan_types,id'
+            'cart.*.plan_type_id' => [
+                'bail',
+                'nullable',
+                'exists:plan_types,id',
 
                 // new IfStoreHasMealPlan
             ],
-            "cart.*.quantity" => ['bail', 'required', 'numeric'],
-            "cart.*.total_amount" => ['bail', 'required', 'numeric'],
-            "cart.*.extras" => [
-                'bail', 
+            'cart.*.quantity' => ['bail', 'required', 'numeric'],
+            'cart.*.total_amount' => ['bail', 'required', 'numeric'],
+            'cart.*.extras' => [
+                'bail',
                 'array',
-                'nullable'
+                'nullable',
             ],
-            "cart.*.store_id" => ['bail', 'nullable', 'exists:stores,id'],
-            "cart.*.cart_id" => ['bail', 'nullable', 'exists:carts,id'],
-           
-            "cart.*.meta" => ['bail', 'nullable', 'array']
+            'cart.*.store_id' => ['bail', 'nullable', 'exists:stores,id'],
+            'cart.*.cart_id' => ['bail', 'nullable', 'exists:carts,id'],
+
+            'cart.*.meta' => ['bail', 'nullable', 'array'],
         ];
     }
 
-    function messages()
+    public function messages()
     {
         return [
             'cart.*.product_id.exists' => 'This product cannot be found',
             'cart.*.plan_type_id.exists' => 'This plan cannot be found',
-            'cart.*.store_id.exists' => 'This store cannot be found'
+            'cart.*.store_id.exists' => 'This store cannot be found',
         ];
     }
 }

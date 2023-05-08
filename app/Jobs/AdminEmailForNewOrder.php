@@ -6,7 +6,6 @@ use App\Mail\EmailAdminNewOrder;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -18,6 +17,7 @@ class AdminEmailForNewOrder implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public $order;
+
     /**
      * Create a new job instance.
      *

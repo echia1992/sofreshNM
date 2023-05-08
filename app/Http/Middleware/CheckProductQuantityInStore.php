@@ -19,18 +19,19 @@ class CheckProductQuantityInStore
     public function handle(Request $request, Closure $next)
     {
         $cartService = App::make(CartService::class);
-        if(! is_null($request->cart->product_id)) {
+        if (! is_null($request->cart->product_id)) {
             $quantity = $cartService->checkProductQuantityInStore($request->cart);
-            if($quantity['quantity'] == 0){
+            if ($quantity['quantity'] == 0) {
                 return response()->json([
-                    "success" => false,
-                    "message" => "Product Not in Store",
-                    "data" => []
+                    'success' => false,
+                    'message' => 'Product Not in Store',
+                    'data' => [],
                 ]);
             }
+
             return $next($request);
         }
-        return $next($request);
 
+        return $next($request);
     }
 }

@@ -6,7 +6,6 @@ use App\Services\Integration\ShiipAuthService;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
-
 class Kernel extends ConsoleKernel
 {
     /**
@@ -17,11 +16,9 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-
         $schedule->call(new ShiipAuthService)->daily();
         $schedule->command('deactivate-free-delivery')->daily();
         $schedule->command('remove-discount')->daily();
-
     }
 
     /**

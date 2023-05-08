@@ -16,21 +16,21 @@ class GenericNamedResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id" => $this->id,
-            "name" => $this->when($this->name, $this->name, new MissingValue()),
-            "phone_no" => $this->when($this->phone_no, $this->phone_no, new MissingValue()),
-            "address" => $this->when($this->address, $this->address, new MissingValue()),
-            "article" => $this->when($this->article, $this->article, new MissingValue()),
-            "description" => $this->when($this->description, $this->description),
-            "slug" => $this->when($this->slug, $this->slug, new MissingValue()),
-            "email" => $this->when($this->email, $this->email),
-            "is_active" => $this->when($this->is_active, $this->is_active),
-            "price" => $this->when($this->price, $this->price),
-            "discount" => $this->when($this->discount, $this->discount),
-            "image" => $this->when($this->image, $this->image),
-            "meta" => $this->when($this->meta, $this->meta),
-            "extras" => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('getActiveExtraProduct', $this->getActiveExtraProduct))) ,
-            "categories" => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('categories', $this->categories))) ,
+            'id' => $this->id,
+            'name' => $this->when($this->name, $this->name, new MissingValue()),
+            'phone_no' => $this->when($this->phone_no, $this->phone_no, new MissingValue()),
+            'address' => $this->when($this->address, $this->address, new MissingValue()),
+            'article' => $this->when($this->article, $this->article, new MissingValue()),
+            'description' => $this->when($this->description, $this->description),
+            'slug' => $this->when($this->slug, $this->slug, new MissingValue()),
+            'email' => $this->when($this->email, $this->email),
+            'is_active' => $this->when($this->is_active, $this->is_active),
+            'price' => $this->when($this->price, $this->price),
+            'discount' => $this->when($this->discount, $this->discount),
+            'image' => $this->when($this->image, $this->image),
+            'meta' => $this->when($this->meta, $this->meta),
+            'extras' => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('getActiveExtraProduct', $this->getActiveExtraProduct))),
+            'categories' => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('categories', $this->categories))),
 
         ];
     }

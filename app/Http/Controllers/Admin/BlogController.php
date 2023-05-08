@@ -14,33 +14,37 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-    function __construct(
+    public function __construct(
         BlogService $blogService
-    )
-    {
+    ) {
         $this->blogService = $blogService;
     }
 
-    function createBlogCategory(BlogCategoryFormRequest $request){
+    public function createBlogCategory(BlogCategoryFormRequest $request)
+    {
         $new_blog_category = $this->blogService->createBlogCategory($request->validated());
+
         return new BlogCategoryResource($new_blog_category);
     }
 
-    function createBlog(BlogFormRequest $request){
+    public function createBlog(BlogFormRequest $request)
+    {
         $new_blog = $this->blogService->createBlog($request->validated());
+
         return new BlogResource($new_blog);
     }
 
-    function allBlogCategories(Request $request){
+    public function allBlogCategories(Request $request)
+    {
         $blog_categories = BlogCategory::PaginateData($request);
+
         return BlogCategoryResource::collection($blog_categories);
     }
 
-    function allBlogs(Request $request){
+    public function allBlogs(Request $request)
+    {
         $blogs = Blog::PaginateData($request);
+
         return BlogResource::collection($blogs);
     }
-
-
 }
-

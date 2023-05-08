@@ -7,6 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class BlogCategoryFormRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
+
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -25,11 +26,11 @@ class BlogCategoryFormRequest extends FormRequest
     public function rules()
     {
         return [
-            "name" => ['bail', 'required'],
-            "images" => ['bail', 'nullable', 'array'],
-            "description" => ['bail', 'nullable'],
-            "is_active" => ['bail', 'nullable', 'boolean'],
-            "meta" => ['bail', 'nullable', 'array']
+            'name' => ['bail', 'required'],
+            'images' => ['bail', 'nullable', 'array'],
+            'description' => ['bail', 'nullable'],
+            'is_active' => ['bail', 'nullable', 'boolean'],
+            'meta' => ['bail', 'nullable', 'array'],
         ];
     }
 }

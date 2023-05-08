@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\BlogController;
-use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryPointController;
 use App\Http\Controllers\Admin\ExtraController;
@@ -12,11 +11,6 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StoreController;
 use App\Http\Controllers\Admin\SubAdminController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Middleware\Role;
-use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -30,11 +24,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-
 Route::group(['middleware' => ['auth:sanctum']], function () {
-    Route::group(['middleware' => ['role:admin'], 'prefix' => 'admin', 'as' => 'admin.'], function(){
+    Route::group(['middleware' => ['role:admin'], 'prefix' => 'admin', 'as' => 'admin.'], function () {
         // Stores endpoint
-        Route::prefix('stores')->controller(StoreController::class)->group(function(){
+        Route::prefix('stores')->controller(StoreController::class)->group(function () {
             Route::post('', 'createStore')->name('create.store');
             Route::put('{store:slug}', 'createStore')->name('update.store');
             Route::get('', 'getAllStores')->name('all.stores');
@@ -43,7 +36,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('{store}/extras', 'getStoreExtras')->name('store.extra');
         });
         // subadmin endpoint
-        Route::prefix('subadmins')->controller(SubAdminController::class)->group(function(){
+        Route::prefix('subadmins')->controller(SubAdminController::class)->group(function () {
             Route::get('', 'getAllSubAdmin')->name('all.subadmin');
             Route::post('', 'addSubAdmin')->name('create.subadmin');
             Route::put('{user?}', 'addSubAdmin')->name('update.subadmin');
@@ -51,25 +44,25 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         // products endpoint
-        Route::prefix('products')->controller(ProductController::class)->group(function(){
+        Route::prefix('products')->controller(ProductController::class)->group(function () {
             Route::put('{product}', 'updateProductToStore')->name('update.store.product');
         });
 
         //extras
-        Route::prefix('extras')->controller(ExtraController::class)->group(function(){
+        Route::prefix('extras')->controller(ExtraController::class)->group(function () {
             Route::put('{extra}', 'updateExtraProductToStore')->name('update.extra.store');
         });
 
-        Route::prefix('plans')->controller(PlanController::class)->group(function(){
+        Route::prefix('plans')->controller(PlanController::class)->group(function () {
             Route::post('{plan?}', 'createPlan')->name('create.plan');
             Route::get('plan-types', 'getAllPlanType')->name('all.plan.type');
         });
 
-        Route::prefix('plan-types')->controller(PlanController::class)->group(function(){
+        Route::prefix('plan-types')->controller(PlanController::class)->group(function () {
             Route::post('{planType?}', 'createPlanType')->name('create.plan.type');
         });
 
-        Route::prefix('settings')->controller(SettingController::class)->group(function(){
+        Route::prefix('settings')->controller(SettingController::class)->group(function () {
             Route::match(['post', 'put'], 'stickers/{sticker?}', 'addSticker')->name('create.sticker');
             Route::get('stickers', 'allStickers')->name('all.sticker');
             Route::get('stickers/{sticker}', 'getSticker')->name('get.sticker');
@@ -84,36 +77,33 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('discounts', 'getDiscount')->name('get.discount');
         });
 
-        Route::prefix('users')->controller(OrderController::class)->group(function(){
+        Route::prefix('users')->controller(OrderController::class)->group(function () {
             Route::get('orders', 'getAllOrders')->name('admin.orders');
             Route::get('orders/{order:reference}', 'getSingleOrder')->name('admin.single.order');
             Route::put('orders/{order:reference}', 'changeOrderStore')->name('change.order.store');
-
         });
 
-        Route::prefix('users')->controller(UserController::class)->group(function(){
+        Route::prefix('users')->controller(UserController::class)->group(function () {
             Route::get('', 'getAllUsers')->name('users');
             Route::post('', 'addUser')->name('create.user');
         });
 
-        Route::prefix('blogs')->controller(BlogController::class)->group(function(){
+        Route::prefix('blogs')->controller(BlogController::class)->group(function () {
             Route::post('categories', 'createBlogCategory')->name('create.blog.category');
             Route::post('', 'createBlog')->name('create.blog');
             Route::get('categories', 'allBlogCategories')->name('all.blog.category');
             Route::get('', 'allBlogs')->name('all.blog');
         });
 
-        Route::prefix('dashboard')->controller(DashboardController::class)->group(function(){
+        Route::prefix('dashboard')->controller(DashboardController::class)->group(function () {
             Route::get('stores/count', 'storeCount')->name('store.count');
         });
 
-        Route::prefix('delivery-points')->controller(DeliveryPointController::class)->group(function(){
+        Route::prefix('delivery-points')->controller(DeliveryPointController::class)->group(function () {
             Route::post('', 'addDeliveryPoint')->name('store.deliveryPoint');
             Route::put('{deliveryPoint}', 'addDeliveryPoint')->name('update.deliveryPoint');
 
             Route::get('', 'allDeliveryPoints');
         });
-
     });
-
 });

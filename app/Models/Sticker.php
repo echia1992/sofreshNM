@@ -12,18 +12,18 @@ class Sticker extends Model
     use HasFactory, SlugTrait, PaginateCollection;
 
     protected $fillable = [
-        "name",
+        'name',
         'content',
         'is_active',
         'type',
         'image',
         'meta',
-        
+
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
         'image' => 'array',
-        'meta' => 'array'
+        'meta' => 'array',
     ];
 }

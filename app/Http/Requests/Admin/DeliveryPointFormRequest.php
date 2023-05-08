@@ -8,6 +8,7 @@ use Illuminate\Validation\Rule;
 class DeliveryPointFormRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
+
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -29,31 +30,31 @@ class DeliveryPointFormRequest extends FormRequest
             'name' => [
                 'bail',
                 'required',
-                Rule::unique('delivery_points')->ignore($this->deliveryPoint?->id)
+                Rule::unique('delivery_points')->ignore($this->deliveryPoint?->id),
             ],
             'store_id' => [
                 'bail',
                 'required',
                 'numeric',
-                Rule::exists('stores', 'id')
+                Rule::exists('stores', 'id'),
             ],
             'latitude' => [
                 'bail',
-                'required'
+                'required',
             ],
             'longitude' => [
                 'bail',
-                'required'
+                'required',
             ],
             'price' => [
                 'bail',
-                'required'
+                'required',
             ],
             'is_active' => [
                 'bail',
                 'nullable',
-                'boolean'
-            ]
+                'boolean',
+            ],
         ];
     }
 }

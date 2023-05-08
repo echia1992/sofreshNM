@@ -18,14 +18,15 @@ class DeliveryPoint extends Model
         'price',
         'longitude',
         'latitude',
-        'is_active'
+        'is_active',
     ];
 
     protected $casts = [
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
     ];
 
-    function store(){
+    public function store()
+    {
         return $this->belongsTo(Store::class, 'store_id');
     }
 }

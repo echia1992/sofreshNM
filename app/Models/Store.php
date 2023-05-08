@@ -7,7 +7,6 @@ use App\Traits\SlugTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Http\Request;
 
 class Store extends Model
 {
@@ -16,36 +15,39 @@ class Store extends Model
     protected $hidden = ['pivot'];
 
     protected $fillable = [
-        "name",
-        "email",
-        "image",
-        "sub_admin",
-        "slug",
-        "phone_no",
-        "store_map_url",
-        "is_active",
-        "delivery_status"
+        'name',
+        'email',
+        'image',
+        'sub_admin',
+        'slug',
+        'phone_no',
+        'store_map_url',
+        'is_active',
+        'delivery_status',
     ];
 
     protected $casts = [
         'meta' => 'object',
-        "image" => 'array',
-        "is_active" => 'boolean',
-        "delivery_status" => 'boolean'
+        'image' => 'array',
+        'is_active' => 'boolean',
+        'delivery_status' => 'boolean',
     ];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class, 'sub_admin');
     }
 
-    function getActiveProducts(){
+    public function getActiveProducts()
+    {
         return $this->belongsToMany(Product::class, ProductStore::class)
                 ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
                 ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'free_delivery', 'image'])
                 ->orderBy('created_at', 'desc');
     }
 
-    function getActiveExtras(){
+    public function getActiveExtras()
+    {
         return $this->belongsToMany(Extra::class, ExtraProductStore::class)
                 ->wherePivot('is_active', true)->orderBy('created_at', 'desc')
                 ->withPivot(['id', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
@@ -56,14 +58,14 @@ class Store extends Model
     {
         return $this->belongsToMany(Product::class)
                     ->using(ProductStore::class)
-                    ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
+                    ->withPivot(['id', 'is_active', 'price', 'discount', 'assigned_by', 'free_delivery', 'quantity', 'image'])
                     ->orderBy('created_at', 'desc');
     }
 
     public function extras()
     {
         return $this->belongsToMany(Extra::class, 'extra_product_store')
-                    ->withPivot(['id','is_active', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
+                    ->withPivot(['id', 'is_active', 'price', 'discount', 'assigned_by', 'quantity', 'image'])
                     ->orderBy('created_at', 'desc');
     }
 
@@ -75,19 +77,18 @@ class Store extends Model
                     ->orderBy('created_at', 'desc');
     }
 
-    function carts(){
+    public function carts()
+    {
         return $this->hasMany(Cart::class);
     }
 
-    function orders(){
+    public function orders()
+    {
         return $this->hasMany(Order::class)->latest();
     }
 
-    function deliveryPoints(){
+    public function deliveryPoints()
+    {
         return $this->hasMany(DeliveryPoint::class);
     }
-
-    
-
-
 }

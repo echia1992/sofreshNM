@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class PlanTypeStore extends Pivot
@@ -14,11 +13,12 @@ class PlanTypeStore extends Pivot
 
     protected $casts = [
         'image' => 'array',
-        "duration" => 'array',
-        'is_active' => 'boolean'
+        'duration' => 'array',
+        'is_active' => 'boolean',
     ];
 
-    function planTypes(){
+    public function planTypes()
+    {
         return $this->belongsTo(PlanType::class);
     }
 }

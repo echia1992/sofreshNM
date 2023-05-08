@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class ExtraProductStore extends Pivot
@@ -12,8 +11,8 @@ class ExtraProductStore extends Pivot
 
     protected $casts = [
         'is_active' => 'boolean',
-        "meta" => "array",
-        "image" => "array"
+        'meta' => 'array',
+        'image' => 'array',
     ];
 
     protected $table = 'extra_product_store';

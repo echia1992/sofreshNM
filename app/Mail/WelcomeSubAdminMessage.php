@@ -2,7 +2,6 @@
 
 namespace App\Mail;
 
-use App\Models\Store;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -13,7 +12,11 @@ class WelcomeSubAdminMessage extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
-    public $user, $password, $img_url;
+    public $user;
+
+    public $password;
+
+    public $img_url;
 
     /**
      * Create a new message instance.
@@ -22,11 +25,10 @@ class WelcomeSubAdminMessage extends Mailable implements ShouldQueue
      */
     public function __construct(
      User $user,
-     String $password
-    )
-    {
-       $this->user = $user;
-       $this->password = $password;
+     string $password
+    ) {
+        $this->user = $user;
+        $this->password = $password;
     }
 
     /**

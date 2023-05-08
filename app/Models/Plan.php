@@ -19,17 +19,17 @@ class Plan extends Model
         'image',
         'is_active',
         'discout',
-        'meta'
+        'meta',
     ];
 
     protected $casts = [
-        "image" => "array",
-        "meta" => "array",
-        "is_active" => "boolean"
+        'image' => 'array',
+        'meta' => 'array',
+        'is_active' => 'boolean',
     ];
 
-
-    function planTypes(){
+    public function planTypes()
+    {
         return $this->hasMany(PlanType::class);
     }
 }

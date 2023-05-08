@@ -4,22 +4,24 @@ namespace App\Services\Admin;
 
 use App\Models\Plan;
 use App\Models\PlanType;
-use Illuminate\Support\Facades\DB;
 
-class PlanService {
+class PlanService
+{
     private $plan;
+
     private $planType;
-    function __construct()
+
+    public function __construct()
     {
         $this->plan = new Plan();
         $this->planType = new PlanType();
     }
 
-
-    function createPlan($data, $plan){
+    public function createPlan($data, $plan)
+    {
         try {
             return $this->plan->updateOrCreate(
-                ['id' => $plan->id ?? ''],    
+                ['id' => $plan->id ?? ''],
                 $data
             );
         } catch (\Throwable $th) {
@@ -27,10 +29,11 @@ class PlanService {
         }
     }
 
-    function createPlanType($data, $plan_type){
+    public function createPlanType($data, $plan_type)
+    {
         try {
             return $this->planType->updateOrCreate(
-                ['id' => $plan_type?->id ],    
+                ['id' => $plan_type?->id],
                 $data
             );
         } catch (\Throwable $th) {
@@ -38,8 +41,7 @@ class PlanService {
         }
     }
 
-
-    function addPlanToStore($data){
-        
+    public function addPlanToStore($data)
+    {
     }
 }

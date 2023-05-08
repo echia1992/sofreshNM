@@ -17,9 +17,9 @@ class CategoryFactory extends Factory
     public function definition()
     {
         return [
-            "name" => fake()->name(),
-            "description" => fake()->text(),
-            "is_active" => fake()->boolean()
+            'name' => fake()->name(),
+            'description' => fake()->text(),
+            'is_active' => fake()->boolean(),
         ];
     }
 }

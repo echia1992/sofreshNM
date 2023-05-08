@@ -6,21 +6,25 @@ use App\Models\Order;
 use App\Models\Store;
 use Illuminate\Http\Request;
 
-class DashboardService {    
-
+class DashboardService
+{
     private $store;
+
     private $order;
-    function __construct()
+
+    public function __construct()
     {
         $this->store = new Store();
         $this->order = new Order();
     }
 
-    function authStore(){
+    public function authStore()
+    {
         return auth()->user()?->store;
     }
 
-    function getStoreCount(Request $data): int{
+    public function getStoreCount(Request $data): int
+    {
         try {
             return $this->store->where('is_active', true)->count();
         } catch (\Throwable $th) {
@@ -28,28 +32,28 @@ class DashboardService {
         }
     }
 
-    function getOrderCount(Request $data){
+    public function getOrderCount(Request $data)
+    {
         try {
-            
-            if(is_null($this->authStore())){
+            if (is_null($this->authStore())) {
                 return $this->order->whereNotNull('reference')
                     ->orWhereMonth('')->count();
             }
-            return $this->authStore()->orders->count();
 
+            return $this->authStore()->orders->count();
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    function getTotalOrderAmount(){
+    public function getTotalOrderAmount()
+    {
         try {
-            
-            if(is_null($this->authStore())){
+            if (is_null($this->authStore())) {
                 return $this->order->where('payment_status', Order::PAID)->sum('total_amount');
             }
-            return $this->authStore()->orders->where('payment_status', Order::PAID)->sum('total_amount');
 
+            return $this->authStore()->orders->where('payment_status', Order::PAID)->sum('total_amount');
         } catch (\Throwable $th) {
             throw $th;
         }

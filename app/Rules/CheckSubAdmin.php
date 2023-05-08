@@ -5,7 +5,6 @@ namespace App\Rules;
 use App\Constants\Constants;
 use App\Models\User;
 use Illuminate\Contracts\Validation\InvokableRule;
-use Illuminate\Support\Facades\Auth;
 
 class CheckSubAdmin implements InvokableRule
 {
@@ -20,7 +19,7 @@ class CheckSubAdmin implements InvokableRule
     public function __invoke($attribute, $value, $fail)
     {
         $user = User::where('id', $value)->first();
-        if($user->role !== Constants::SUB_ADMIN){
+        if ($user->role !== Constants::SUB_ADMIN) {
             $fail('This user must be a subadmin.');
         }
     }

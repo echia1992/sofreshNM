@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Contact;
 use App\Models\Slider;
 use App\Models\Sticker;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SettingSeeder extends Seeder

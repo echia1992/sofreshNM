@@ -19,17 +19,19 @@ class CheckMealPlanQuantityInStore
     public function handle(Request $request, Closure $next)
     {
         $cartService = App::make(CartService::class);
-        if(! is_null($request->cart->plan_type_id)) {
+        if (! is_null($request->cart->plan_type_id)) {
             $quantity = $cartService->checkPlanQuantityInStore($request->cart);
-            if($quantity['quantity'] == 0){
+            if ($quantity['quantity'] == 0) {
                 return response()->json([
-                    "success" => false,
-                    "message" => "MealPlan Not in Store",
-                    "data" => []
+                    'success' => false,
+                    'message' => 'MealPlan Not in Store',
+                    'data' => [],
                 ]);
             }
+
             return $next($request);
         }
+
         return $next($request);
     }
 }

@@ -4,40 +4,32 @@ namespace App\Http\Controllers\public;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\ComplainFormRequest;
-use App\Http\Resources\Admin\MealPlanResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
-use App\Http\Resources\CategoryResource;
 use App\Http\Resources\GenericNamedResource;
 use App\Http\Resources\Plan\PlanResource;
 use App\Models\Category;
 use App\Models\FreeDelivery;
-use App\Models\MealPlan;
 use App\Models\Plan;
 use App\Models\Product;
 use App\Models\Store;
 use App\Services\Admin\DeliveryPointService;
-use App\Services\Admin\MealPlanService;
 use App\Services\Admin\PlanService;
 use App\Services\Admin\SettingService;
 use App\Services\public\PublicService;
 use App\Services\public\StoreService;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\ResourceResponse;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\Rule;
 
 class PublicController extends Controller
 {
-    function __construct(
+    public function __construct(
         SettingService $settingService,
         StoreService $storeService,
         PlanService $planService,
         PublicService $publicService,
         Category $category,
         DeliveryPointService $deliveryPointService
-    )
-    {
+    ) {
         $this->settingService = $settingService;
         $this->storeService = $storeService;
         $this->planService = $planService;
@@ -46,42 +38,52 @@ class PublicController extends Controller
         $this->deliveryPointService = $deliveryPointService;
     }
 
-    function displayCollection($query, $request){
+    public function displayCollection($query, $request)
+    {
         $query->where('is_active', true)
-        ->when($request->slug, function($query) use($request){
+        ->when($request->slug, function ($query) use ($request) {
             $query->where('slug', $request->input('slug'));
-        })->when($request->search, function($query) use($request){
-            $query->where('name', 'like', '%' . $request->search . '%');
+        })->when($request->search, function ($query) use ($request) {
+            $query->where('name', 'like', '%'.$request->search.'%');
         });
 
         return $query->inRandomOrder()->paginate($request->page_size ?? 10);
     }
 
-    function getSlider(){
+    public function getSlider()
+    {
         $slider = $this->settingService->getSlider();
+
         return new SliderResource($slider);
     }
 
-    function getSticker(){
+    public function getSticker()
+    {
         $sticker = $this->settingService->getSticker();
+
         return new StickerResource($sticker);
     }
 
-    function getActiveFreeDelivery(Request $request){
+    public function getActiveFreeDelivery(Request $request)
+    {
         return FreeDelivery::where('is_active', true)
                             ->where('store_id', $request->get('store_id'))->first();
     }
 
-    function getStores(){
+    public function getStores()
+    {
         $stores = $this->storeService->getAllActiveStore();
+
         return $stores;
     }
 
-    function getStoreProducts(Store $store){
+    public function getStoreProducts(Store $store)
+    {
         return $store->getActiveProducts;
     }
 
-    function getAllProducts(Request $request){
+    public function getAllProducts(Request $request)
+    {
         $query = Product::query();
 
         $result = $this->displayCollection($query, $request);
@@ -89,7 +91,8 @@ class PublicController extends Controller
         return GenericNamedResource::collection($result);
     }
 
-    function getPlan(Request $request){
+    public function getPlan(Request $request)
+    {
         try {
             return Plan::select(['id', 'name', 'slug'])->where('is_active', true)
                     ->inRandomOrder()
@@ -98,11 +101,11 @@ class PublicController extends Controller
             throw $th;
         }
     }
-    
-    function getPlanType(Request $request, Plan $plan){
-        try {
 
-            $response = Plan::where('slug', $plan->slug)->with(['planTypes' => function($query) use($request){
+    public function getPlanType(Request $request, Plan $plan)
+    {
+        try {
+            $response = Plan::where('slug', $plan->slug)->with(['planTypes' => function ($query) use ($request) {
                 $this->displayCollection($query, $request);
             }])->get();
 
@@ -112,28 +115,32 @@ class PublicController extends Controller
         }
     }
 
-    function addComplain(ComplainFormRequest $request){
+    public function addComplain(ComplainFormRequest $request)
+    {
         return $this->publicService->addComplain($request->validated());
     }
 
-    function categories(Request $request){
-       try {
-        if($request->has('slug')){
-            $category = $this->category->where('slug', $request->slug)->first();
-            return $category->load(['products' => function ($query) {
-                $query->where('is_active', true);
-            }]);
+    public function categories(Request $request)
+    {
+        try {
+            if ($request->has('slug')) {
+                $category = $this->category->where('slug', $request->slug)->first();
+
+                return $category->load(['products' => function ($query) {
+                    $query->where('is_active', true);
+                }]);
+            }
+
+            return $this->category->inRandomOrder()->paginate($request->page_size ?? 10);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'message' => 'Something went wrong',
+            ]);
         }
-        return $this->category->inRandomOrder()->paginate($request->page_size ?? 10);
-       } catch (\Throwable $th) {
-        return response()->json([
-            'message' => "Something went wrong"
-        ]);
-       }
     }
 
-    function getDeliveryPoint(Request $request){  
+    public function getDeliveryPoint(Request $request)
+    {
         return $this->deliveryPointService->getDeliveryPointByLatAndLon($request);
     }
-    
 }
