@@ -64,7 +64,7 @@ class DashboardService
             $end_of_week = now()->endOfWeek();
 
             $order = match($request->query('time')) {
-                "day" => $order->whereDay('created_at', now())->sum('total_amount'),
+                "today" => $order->whereDay('created_at', now())->sum('total_amount'),
                 "month" => $order->whereMonth('created_at', now())->sum('total_amount'),
                 "year" => $order->whereYear('created_at', now())->sum('total_amount'),
                 "week" => $order->whereBetween('created_at', [$start_of_week, $end_of_week])->sum('total_amount'),
