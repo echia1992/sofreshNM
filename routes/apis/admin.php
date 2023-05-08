@@ -97,12 +97,12 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::prefix('dashboard')->controller(DashboardController::class)->group(function () {
             Route::get('stores/count', 'storeCount')->name('store.count');
+            Route::get('total-order', 'getTotalOrderByTime');
         });
 
         Route::prefix('delivery-points')->controller(DeliveryPointController::class)->group(function () {
             Route::post('', 'addDeliveryPoint')->name('store.deliveryPoint');
             Route::put('{deliveryPoint}', 'addDeliveryPoint')->name('update.deliveryPoint');
-
             Route::get('', 'allDeliveryPoints');
         });
     });

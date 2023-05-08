@@ -5,6 +5,7 @@ namespace App\Services\Admin;
 use App\Models\Order;
 use App\Models\Store;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class DashboardService
 {
@@ -13,8 +14,8 @@ class DashboardService
     private $order;
 
     public function __construct() {
-        $this->store = new Store();
-        $this->order = new Order();
+        $this->store = new Store;
+        $this->order = new Order;
     }
 
     public function authStore() {
@@ -45,10 +46,33 @@ class DashboardService
     public function getTotalOrderAmount() {
         try {
             if (is_null($this->authStore())) {
-                return $this->order->where('payment_status', Order::PAID)->sum('total_amount');
+                return $this->order->where('order_status', Order::COMPLETED)->sum('total_amount');
             }
 
-            return $this->authStore()->orders->where('payment_status', Order::PAID)->sum('total_amount');
+            return $this->authStore()->orders->where('order_status', Order::COMPLETED)->sum('total_amount');
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    public function getCompletedOrderByTime(Request $request){
+        try {
+
+            $order = $this->order->where('order_status', Order::COMPLETED);
+
+            $start_of_week = now()->startOfWeek();
+            $end_of_week = now()->endOfWeek();
+
+            $order = match($request->query('time')) {
+                "day" => $order->whereDay('created_at', now())->sum('total_amount'),
+                "month" => $order->whereMonth('created_at', now())->sum('total_amount'),
+                "year" => $order->whereYear('created_at', now())->sum('total_amount'),
+                "week" => $order->whereBetween('created_at', [$start_of_week, $end_of_week])->sum('total_amount'),
+                default => $order->sum('total_amount')
+            };
+
+            return $order;         
+           
         } catch (\Throwable $th) {
             throw $th;
         }
