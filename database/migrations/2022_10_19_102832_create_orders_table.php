@@ -28,6 +28,7 @@ return new class extends Migration {
             $table->string('reference')->unique();
             $table->json('meta')->nullable();
             $table->timestamps();
+            $table->index(['created_at']);
         });
     }
 
