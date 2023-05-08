@@ -25,15 +25,15 @@ class StoreSeeder extends Seeder
                             Product::factory()
                                     ->count(10)
                                     ->forUser([
-                                        'role' => Constants::ADMIN,
+                                        "role" => Constants::ADMIN 
                                     ]),
-                            [
-                                'price' => fake()->numberBetween(1, 4),
-                                'discount' => fake()->numberBetween(1, 3),
-                                'free_delivery' => fake()->boolean(),
-                                'assigned_by' => 1,
-                                'quantity' => fake()->numberBetween(1, 5),
-                            ]
+                                    [
+                                        "price" => fake()->numberBetween(1, 4),
+                                        "discount" => fake()->numberBetween(1, 3),
+                                        "free_delivery" => fake()->boolean(),
+                                        "assigned_by" => 1,
+                                        "quantity" => fake()->numberBetween(1, 5)
+                                    ]
                         )
                         // ->hasAttached(
                         //     MealPlan::factory()

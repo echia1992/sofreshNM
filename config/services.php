@@ -34,13 +34,13 @@ return [
     'shiip' => [
         'base_url' => env('SHIIP_BASE_URL'),
         'email_phone' => env('SHIIP_AUTH_EMAIL_PHONE'),
-        'password' => env('SHIIP_AUTH_PASSWORD'),
+        "password" => env('SHIIP_AUTH_PASSWORD')
     ],
 
     'paystack' => [
         'secret_key' => env('PAYSTACK_SECRET_KEY'),
         'base_url' => env('PAYSTACK_BASE_URL'),
-        'callback_url' => env('PAYSTACK_CALLBACK_URL'),
+        'callback_url' => env('PAYSTACK_CALLBACK_URL')
     ],
 
 ];

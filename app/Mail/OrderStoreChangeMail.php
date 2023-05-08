@@ -13,10 +13,7 @@ class OrderStoreChangeMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
-    public $store;
-
-    public $user;
-
+    public $store, $user;
     /**
      * Create a new message instance.
      *
@@ -35,6 +32,6 @@ class OrderStoreChangeMail extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        return $this->subject('Store changed')->view('emails.new-order');
+        return $this->subject("Store changed")->view('emails.new-order');
     }
 }

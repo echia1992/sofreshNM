@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Product;
 use App\Models\Store;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

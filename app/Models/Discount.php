@@ -10,31 +10,28 @@ class Discount extends Model
 {
     use HasFactory, PaginateCollection;
 
-    const PRODUCT = 'product';
-
-    const PLAN = 'plan';
-
-    const SELECTION = 'selection';
+    const PRODUCT = "product";
+    const PLAN = "plan";
+    const SELECTION = "selection";
 
     protected $fillable = [
-        'store_id',
-        'type',
-        'percentage',
-        'is_active',
-        'from',
-        'to',
-        'meta',
+        "store_id",
+        "type",
+        "percentage",
+        "is_active",
+        "from",
+        "to",
+        "meta"
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
-        'meta' => 'array',
-        'from' => 'date:Y-m-d',
-        'to' => 'date:Y-m-d',
+        "is_active" => 'boolean',
+        "meta" => 'array',
+        "from" => 'date:Y-m-d',
+        "to" => 'date:Y-m-d'
     ];
 
-    public function productOnDiscount()
-    {
+    function productOnDiscount(){
         return $this->hasMany(ProductOnDiscount::class);
     }
 }

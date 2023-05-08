@@ -12,23 +12,23 @@ class Category extends Model
     use HasFactory, SlugTrait, PaginateCollection;
 
     protected $hidden = ['pivot'];
-
+    
     protected $fillable = [
-        'name',
-        'description',
-        'slug',
-        'is_active',
-        'meta',
-        'minimum_price',
-        'image',
+        "name",
+        "description",
+        "slug",
+        "is_active",
+        "meta",
+        "minimum_price",
+        "image"
     ];
 
     protected $casts = [
-        'meta' => 'array',
+        "meta" => "array"
     ];
 
-    public function products()
-    {
+    public function products(){
         return $this->belongsToMany(Product::class, 'category_product')->withTimestamps();
     }
+
 }

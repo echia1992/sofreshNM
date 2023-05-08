@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 class CategoryFormRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -27,14 +26,14 @@ class CategoryFormRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => [
-                'bail',
+            "name" => [
+                'bail', 
                 'required',
-                Rule::unique('categories', 'name')->ignore($this->category?->id),
+                Rule::unique('categories', 'name')->ignore($this->category?->id)
             ],
             'description' => ['bail', 'required'],
-            'image' => ['bail', 'required', 'url'],
-            'minimum_price' => ['bail', 'required', 'numeric'],
+            "image" => ['bail', 'required', 'url'],
+            "minimum_price" => ['bail', 'required', 'numeric']
         ];
     }
 }

@@ -4,12 +4,13 @@ namespace App\Http\Requests\Category;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class UpdateCategoryRequest extends FormRequest
 {
-    protected $stopOnFirstFailure = true;
 
+    protected $stopOnFirstFailure = true;
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -28,8 +29,8 @@ class UpdateCategoryRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            'name' => ['bail', 'required', Rule::unique('categories')->ignore($this->category->id)],
-            'description' => ['bail', 'required'],
+            "name" => ['bail', 'required', Rule::unique('categories')->ignore($this->category->id)],
+            'description' => ['bail', 'required']
         ];
     }
 }

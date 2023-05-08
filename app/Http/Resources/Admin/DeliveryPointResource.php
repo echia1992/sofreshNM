@@ -15,7 +15,6 @@ class DeliveryPointResource extends JsonResource
     public function toArray($request)
     {
         $store = $this->whenLoaded('store');
-
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -24,7 +23,7 @@ class DeliveryPointResource extends JsonResource
             'longitude' => $this->longitude,
             'price' => $this->price,
             'store_name' => $this->store->name ?? '',
-            'is_active' => $this->is_active,
+            'is_active' => $this->is_active
         ];
     }
 }

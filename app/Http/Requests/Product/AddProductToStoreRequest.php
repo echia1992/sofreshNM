@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 class AddProductToStoreRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -28,12 +27,12 @@ class AddProductToStoreRequest extends FormRequest
     {
         return [
             'is_active' => ['bail', 'required', Rule::in([false, true])],
-            'price' => ['bail', 'nullable', 'numeric'],
-            'discount' => ['bail', 'nullable', 'numeric'],
+            "price" => ['bail', 'nullable', 'numeric'],
+            "discount" => ['bail', 'nullable', 'numeric'],
             'quantity' => ['bail', 'required', 'numeric'],
-            'store_id' => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:stores,id'],
-            'free_delivery' => ['bail', 'nullable', Rule::in([false, true])],
-            'image' => ['bail', 'nullable', 'array'],
+            "store_id" => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:stores,id'],
+            "free_delivery" => ["bail", "nullable", Rule::in([false, true])],
+            "image" => ['bail', 'nullable', 'array']
         ];
     }
 }

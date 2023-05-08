@@ -50,6 +50,7 @@ class Handler extends ExceptionHandler
             //
         });
     }
+    
 
     public function render($request, Throwable $e)
     {
@@ -57,25 +58,26 @@ class Handler extends ExceptionHandler
             //custom response
             $response = [
                 'success' => false,
-                'message' => 'Validation Error',
-                'error' => $e->errors(),
+                'message' => "Validation Error",
+                'error' =>$e->errors()
             ];
-
+    
             return response()->json($response, 422);
         }
 
+       
         if ($e instanceof ModelNotFoundException) {
             $model_name = class_basename($e->getModel());
             //custom response
             $response = [
                 'success' => false,
                 'message' => "$model_name not found",
-                'data' => [],
+                'data' => []
             ];
-
+    
             return response()->json($response, 404);
         }
-
         return parent::render($request, $e);
     }
+
 }

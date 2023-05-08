@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 class PlanFormRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -27,17 +26,16 @@ class PlanFormRequest extends FormRequest
     public function rules()
     {
         $plan_id = $this->plan->id ?? '';
-
         return [
-            'name' => [
-                'bail',
-                'required',
-                Rule::unique('plans', 'name')->ignore($this->plan?->id), ],
-            'email' => ['bail', 'required', 'email:filter'],
-            'description' => ['bail', 'nullable'],
-            'image' => ['bail', 'nullable', 'array'],
-            'is_active' => ['bail', 'nullable', Rule::in([true, false])],
-            'meta' => ['bail', 'nullable', 'array'],
+            "name" => [
+                'bail', 
+                'required', 
+                Rule::unique('plans', 'name')->ignore($this->plan?->id)],
+            "email" => ['bail', 'required', 'email:filter'],
+            "description" => ['bail', 'nullable'],
+            "image" => ['bail', 'nullable', 'array'],
+            "is_active" => ['bail', 'nullable', Rule::in([true, false])],
+            "meta" => ['bail', 'nullable', 'array'],
         ];
     }
 }

@@ -4,17 +4,15 @@ namespace App\Services\public;
 
 use App\Models\Store;
 
-class StoreService
-{
-    private $store;
+class StoreService {
 
-    public function __construct()
+    private $store;
+    function __construct()
     {
         $this->store = new Store();
     }
 
-    public function getAllActiveStore()
-    {
+    function getAllActiveStore(){
         try {
             return $this->store->select(['name', 'slug', 'id'])
                 ->where('is_active', true)
@@ -25,12 +23,13 @@ class StoreService
         }
     }
 
-    public function getStoreBySlug($slug)
-    {
+    function getStoreBySlug($slug){
         try {
             return $this->store->with('getActiveProducts')->where('slug', $slug)->first();
         } catch (\Throwable $th) {
             throw $th;
         }
     }
+
+
 }

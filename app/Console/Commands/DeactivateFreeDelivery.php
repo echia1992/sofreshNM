@@ -33,28 +33,26 @@ class DeactivateFreeDelivery extends Command
             ->whereNotNull('store_id')
             ->whereDay('to', now())
             ->first();
-
+        
         $check_active_free_delivery = FreeDelivery::where('is_active', true)
             ->whereDay('to', now())
             ->first();
 
-        if (is_null($check_store_active_free_delivery)
-        && is_null($check_active_free_delivery)) {
+        if(is_null($check_store_active_free_delivery)
+        && is_null($check_active_free_delivery)){
             Log::info('no free delivery found for both store and general');
-
             return;
         }
 
-        if (! is_null($check_store_active_free_delivery)) {
+        if(! is_null($check_store_active_free_delivery)){
             $check_store_active_free_delivery->delete();
-
             return;
         }
 
-        if (! is_null($check_active_free_delivery)) {
+        if(! is_null($check_active_free_delivery)){
             $check_active_free_delivery->delete();
-
             return;
         }
+
     }
 }

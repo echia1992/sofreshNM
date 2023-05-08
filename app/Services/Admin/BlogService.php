@@ -6,20 +6,17 @@ use App\Models\Blog;
 use App\Models\BlogCategory;
 use Illuminate\Support\Arr;
 
-class BlogService
-{
+class BlogService {
+
     private $blog;
-
     private $blogCategory;
-
-    public function __construct()
+    function __construct()
     {
         $this->blog = new Blog();
         $this->blogCategory = new BlogCategory();
     }
 
-    public function createBlog($data)
-    {
+    function createBlog($data){
         try {
             return $this->blog->updateOrCreate(
                 ['name' => $data['name']],
@@ -30,8 +27,7 @@ class BlogService
         }
     }
 
-    public function createBlogCategory($data)
-    {
+    function createBlogCategory($data){
         try {
             return $this->blogCategory->updateOrCreate(
                 ['name' => $data['name']],

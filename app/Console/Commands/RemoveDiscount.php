@@ -30,6 +30,7 @@ class RemoveDiscount extends Command
      */
     public function handle(SettingService $settingService)
     {
+
         $check_active_discount_for_product = Discount::where('type', Discount::PRODUCT)
             ->where('is_active', true)
             ->whereDay('to', now())
@@ -40,23 +41,31 @@ class RemoveDiscount extends Command
             ->whereDay('to', now())
             ->first();
 
-        if (is_null($check_active_discount_for_product)
-        && is_null($check_active_discount_for_plan_type)) {
-            Log::info('no discount found for product and plan type');
 
+        if(is_null($check_active_discount_for_product)
+        && is_null($check_active_discount_for_plan_type)){
+            Log::info('no discount found for product and plan type');
             return;
         }
 
-        if (! is_null($check_active_discount_for_product)) {
+        if(!is_null($check_active_discount_for_product)){
             //set discount to 0 and remove discount in all products
-            $settingService->addDiscountToAllProduct(0);
-            $check_active_discount_for_product->delete();
+           $settingService->addDiscountToAllProduct(0);
+           $check_active_discount_for_product->delete();
         }
 
-        if (! is_null($check_active_discount_for_plan_type)) {
+        if(!is_null($check_active_discount_for_plan_type)){
             //set discount to 0 and remove discount in all plan tpe
-            $settingService->addDiscountToAllPlanType(0);
-            $check_active_discount_for_plan_type->delete();
+           $settingService->addDiscountToAllPlanType(0);
+           $check_active_discount_for_plan_type->delete();
         }
+
+      
+           
+   
+        
+     
+
+
     }
 }

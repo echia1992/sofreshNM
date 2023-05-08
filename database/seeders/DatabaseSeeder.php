@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             PlanSeeder::class,
             // StoreSeeder::class,
             CategorySeeder::class,
-            SettingSeeder::class,
+            SettingSeeder::class
         ]);
     }
 }

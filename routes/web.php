@@ -1,7 +1,10 @@
 <?php
 
+use App\Mail\WelcomeSubAdminMessage;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +20,6 @@ use Illuminate\Support\Str;
 Route::get('/', function () {
     // return base_path() . '/public/img/hi.png';
     $invoice = App\Models\User::find(1);
-
+ 
     return new App\Mail\WelcomeSubAdminMessage($invoice, Str::random(10));
 });

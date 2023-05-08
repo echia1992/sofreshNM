@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -25,7 +26,7 @@ return new class extends Migration
             $table->string('store_map_url');
             // $table->string('longitude');
             // $table->string('latitude');
-            $table->json('meta')->nullable();
+            $table->json('meta')->nullable();    
             $table->timestamp('deleted_at')->nullable();
             $table->timestamps();
         });

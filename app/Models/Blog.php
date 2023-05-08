@@ -18,17 +18,18 @@ class Blog extends Model
         'images',
         'article',
         'is_active',
-        'meta',
+        'meta'
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
-        'images' => 'array',
-        'meta' => 'array',
+        "is_active" => 'boolean',
+        "images" => 'array',
+        "meta" => 'array'
     ];
 
-    public function blogCategories()
-    {
+    function blogCategories(){
         return $this->belongsTo(BlogCategory::class);
     }
+    
+
 }

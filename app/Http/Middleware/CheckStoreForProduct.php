@@ -23,7 +23,7 @@ class CheckStoreForProduct
             $request->order['carts_id'],
             $request->order['store_id']
         );
-        if (! is_null($response)) {
+        if(! is_null($response)){
             return response()->json($response);
         }
 

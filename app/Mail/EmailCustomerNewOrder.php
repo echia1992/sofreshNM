@@ -5,15 +5,14 @@ namespace App\Mail;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-class EmailCustomerNewOrder extends Mailable
+class EmailCustomerNewOrder extends Mailable 
 {
     use Queueable, SerializesModels;
-
     public $user;
-
     public $order;
 
     /**
@@ -35,7 +34,7 @@ class EmailCustomerNewOrder extends Mailable
     public function build()
     {
         return $this
-        ->subject('New order was successful.')
+        ->subject("New order was successful.")
         ->view('emails.new-order');
     }
 }

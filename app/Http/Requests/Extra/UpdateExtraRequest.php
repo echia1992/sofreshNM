@@ -25,17 +25,17 @@ class UpdateExtraRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => ['bail', 'required', Rule::unique('extras')->ignore($this->extra)],
-            'description' => ['bail', 'nullable', 'max:256'],
-            'image' => ['bail', 'required', 'array'],
-            'product_id' => ['bail', 'nullable', 'exists:products,id'],
-            'price' => ['bail', 'required', 'numeric'],
-            'discount' => ['bail', 'nullable', 'numeric'],
-            'is_active' => [
-                'bail',
-                'nullable',
-                Rule::in([true, false]),
-            ],
+            "name" => ['bail', 'required', Rule::unique('extras')->ignore($this->extra)],
+            "description" => ['bail', 'nullable', 'max:256'],
+            "image" => ['bail', 'required', 'array'],
+            "product_id" => ["bail", 'nullable', "exists:products,id"],
+            "price" => ['bail', 'required', 'numeric'],
+            "discount" => ["bail", "nullable", "numeric"],
+            "is_active" => [
+                'bail', 
+                'nullable', 
+                Rule::in([true, false])
+            ]
         ];
     }
 }

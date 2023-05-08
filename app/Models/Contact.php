@@ -16,11 +16,11 @@ class Contact extends Model
         'contact_us_email_address',
         'inquiry_email_address',
         'is_active',
-        'meta',
+        'meta'
     ];
 
     protected $casts = [
         'meta' => 'array',
-        'is_active' => 'boolean',
+        'is_active' => 'boolean'
     ];
 }

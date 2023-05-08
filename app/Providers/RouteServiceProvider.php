@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Store;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
@@ -29,7 +30,8 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->routes(function () {
-            foreach (array_diff(scandir(base_path('routes/apis')), ['..', '.']) as $routeFile) {
+
+            foreach(array_diff(scandir(base_path('routes/apis')), array('..', '.')) as $routeFile){
                 Route::middleware('api')
                 ->prefix('api/v1/')
                 ->group(base_path("routes/apis/$routeFile"));

@@ -10,36 +10,36 @@ class Courier extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'user_id',
-        'order_id',
-        'redis_key',
-        'rate_id',
-        'to_address',
-        'estimated_days',
-        'delivery_fee',
-        'is_active',
-        'meta',
+        "name",
+        "user_id",
+        "order_id",
+        "redis_key",
+        "rate_id",
+        "to_address",
+        "estimated_days",
+        "delivery_fee",
+        "is_active",
+        "meta"
     ];
 
     protected $casts = [
-        'meta' => 'array',
-        'to_address' => 'array',
-        'is_active' => 'boolean',
+        "meta" => "array",
+        "to_address" => "array",
+        "is_active" => 'boolean'
     ];
 
-    public function order()
-    {
+
+    function order(){
         return $this->belongsTo(Order::class);
     }
 
-    public function users()
-    {
+    function users(){
         return $this->belongsTo(User::class);
     }
 
-    public function shipment()
-    {
+    function shipment(){
         return $this->hasOne(Shipment::class);
     }
+
+
 }

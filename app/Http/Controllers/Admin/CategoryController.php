@@ -13,38 +13,33 @@ use Illuminate\Support\Facades\Response;
 
 class CategoryController extends Controller
 {
+    
     private $categoryService;
-
-    public function __construct()
+    function __construct()
     {
         $this->categoryService = new CategoryService;
     }
 
-    public function createCategory(CategoryFormRequest $request, Category $category)
-    {
-        $new_category = $this->categoryService->createCategory($request->validated(), $category);
-
-        return Response::createdResponse('Category Created', new CategoryResource($new_category));
+    function createCategory(CategoryFormRequest $request, Category $category){
+       $new_category = $this->categoryService->createCategory($request->validated(), $category);
+       return Response::createdResponse("Category Created", new CategoryResource($new_category));
     }
 
-    public function getAllCategories(Request $request)
-    {
-        return CategoryResource::collection(Category::paginateData($request));
+    function getAllCategories(Request $request){
+        return CategoryResource::collection(Category::paginateData($request)); 
     }
 
-    public function getCategory(Category $category)
-    {
-        return Response::successResponse('Category Found', new CategoryResource($category));
+
+    function getCategory(Category $category){
+        return Response::successResponse("Category Found", new CategoryResource($category));
     }
 
-    public function updateCategory(UpdateCategoryRequest $request, Category $category)
-    {
-        try {
+    function updateCategory(UpdateCategoryRequest $request, Category $category){
+       try {
             $updated_category = tap($category)->update($request->validated());
-
-            return Response::successResponse('Category Updated', new CategoryResource($updated_category));
-        } catch (\Throwable $th) {
-            throw $th;
-        }
+            return Response::successResponse("Category Updated", new CategoryResource($updated_category));
+       } catch (\Throwable $th) {
+        throw $th;
+       }
     }
 }

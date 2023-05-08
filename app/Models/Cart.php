@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\PaginateCollection;
+use App\Traits\SlugTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -19,37 +20,32 @@ class Cart extends Model
         'meta',
         'is_active',
         'extras',
-        'total_amount',
+        "total_amount"
     ];
 
     protected $casts = [
         'meta' => 'array',
         'extras' => 'array',
-        'is_active' => 'boolean',
+        'is_active' => 'boolean'
     ];
 
-    public function users()
-    {
+    function users(){
         return $this->belongsTo(User::class);
     }
 
-    public function store()
-    {
+    function store(){
         return $this->belongsTo(Store::class);
     }
 
-    public function product()
-    {
+    function product(){
         return $this->belongsTo(Product::class);
     }
 
-    public function mealPlan()
-    {
+    function mealPlan(){
         return $this->belongsTo(MealPlan::class);
     }
 
-    public function planType()
-    {
+    function planType(){
         return $this->belongsTo(PlanType::class);
     }
 }

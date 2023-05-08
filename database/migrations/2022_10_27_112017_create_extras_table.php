@@ -21,7 +21,7 @@ return new class extends Migration
             $table->decimal('price', 10, 2)->nullable();
             $table->foreignId('created_by')->constrained('users');
             $table->json('image');
-            $table->json('meta')->nullable();
+            $table->json("meta")->nullable();
             $table->decimal('discount', 10, 2)->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamp('deleted_at')->nullable();

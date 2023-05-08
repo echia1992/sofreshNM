@@ -11,56 +11,52 @@ class Order extends Model
 {
     use HasFactory, PaginateCollection;
 
-    const PICKUP = 'pickup';
+    const PICKUP = "pickup";
+    const DELIVERY = "delivery";
 
-    const DELIVERY = 'delivery';
+    const CANCELLED = "cancelled";
+    const COMPLETED = "completed";
 
-    const CANCELLED = 'cancelled';
-
-    const COMPLETED = 'completed';
-
+ 
     protected $fillable = [
-        'user_id',
-        'store_id',
-        'carts_id',
-        'total_amount',
-        'delivery_type',
-        'delivery_fee',
-        'delivery_address',
-        'status',
-        'reference',
-        'payment_status',
-        'order_status',
-        'meta',
+        "user_id",
+        "store_id",
+        "carts_id",
+        "total_amount",
+        "delivery_type",
+        "delivery_fee",
+        "delivery_address",
+        "status",
+        "reference",
+        "payment_status",
+        "order_status",
+        "meta",
     ];
 
     protected $casts = [
-        'meta' => 'array',
-        'carts_id' => 'array',
+        "meta" => "array",
+        "carts_id" => "array"
     ];
 
-    public function user()
-    {
+    function user(){
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function store()
-    {
+    function store(){
         return $this->belongsTo(Store::class, 'store_id');
     }
 
-    public function courier()
-    {
+    function courier(){
         return $this->hasOne(Courier::class);
     }
 
-    public function transaction()
-    {
+    function transaction(){
         return $this->hasOne(Transaction::class);
     }
 
-    public function getCreatedAtAttribute($value)
-    {
+    function getCreatedAtAttribute($value){
         return Carbon::create($value)->diffForHumans();
     }
+
+
 }

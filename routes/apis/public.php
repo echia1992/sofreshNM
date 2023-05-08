@@ -1,41 +1,47 @@
 <?php
 
 use App\Http\Controllers\public\PublicController;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('public')->controller(PublicController::class)->group(function () {
-    Route::get('sticker', 'getSticker');
-    Route::get('slider', 'getSlider');
 
-    Route::prefix('stores')->group(function () {
-        Route::get('', 'getStores');
-        Route::get('{store}', 'getStoreProducts');
-    });
 
-    Route::prefix('meal_plans')->group(function () {
-        Route::get('', 'getMealPlans')->name('public.meal_plans');
-        Route::get('{meal_plan}', 'getMealPlan');
-    });
+Route::prefix('public')->controller(PublicController::class)->group(function(){
 
-    Route::prefix('products')->group(function () {
-        Route::get('', 'getAllProducts')->name('public.products');
-        Route::get('{product}', 'getAproduct');
-    });
+  Route::get('sticker', 'getSticker');
+  Route::get('slider', 'getSlider');
 
-    Route::prefix('categories')->group(function () {
-        Route::get('', 'categories')->name('public.categories');
-    });
+  Route::prefix('stores')->group(function () {
+    Route::get('', 'getStores');
+    Route::get('{store}', 'getStoreProducts');
+  });
 
-    Route::prefix('plans')->group(function () {
-        Route::get('', 'getPlan')->name('public.plan');
-        Route::get('{plan}/plan-type', 'getPlanType')->name('public.plan.type');
-    });
+  Route::prefix('meal_plans')->group(function () {
+    Route::get('', 'getMealPlans')->name('public.meal_plans');
+    Route::get('{meal_plan}', 'getMealPlan');
+  });
 
-    Route::prefix('free-deliveries')->group(function () {
-        Route::get('', 'getActiveFreeDelivery')->name('free-delivery');
-    });
+  Route::prefix('products')->group(function () {
+    Route::get('', 'getAllProducts')->name('public.products');
+    Route::get('{product}', 'getAproduct');
+  });
 
-    Route::post('complains', [PublicController::class, 'addComplain'])->name('add.complain');
+  Route::prefix('categories')->group(function(){
+    Route::get('', 'categories')->name('public.categories');
+  });
 
-    Route::get('delivery-point', [PublicController::class, 'getDeliveryPoint']);
+  Route::prefix('plans')->group(function(){
+    Route::get('', 'getPlan')->name('public.plan');
+    Route::get('{plan}/plan-type', 'getPlanType')->name('public.plan.type');
+  });
+
+  Route::prefix('free-deliveries')->group(function(){
+    Route::get('', 'getActiveFreeDelivery')->name('free-delivery');
+  });
+
+  Route::post('complains', [PublicController::class, 'addComplain'])->name('add.complain');
+
+  Route::get('delivery-point', [PublicController::class, 'getDeliveryPoint']);
+
 });

@@ -14,32 +14,27 @@ use Illuminate\Http\Request;
 
 class PlanController extends Controller
 {
-    public function __construct(PlanService $planService)
+    function __construct(PlanService $planService)
     {
         $this->planService = $planService;
     }
 
-    public function getAllPlans(Request $request)
-    {
+    function getAllPlans(Request $request){
         return PlanResource::collection(Plan::with('planTypes')->withCount('planTypes')->paginateData($request));
     }
 
-    public function getAllPlanType(Request $request)
-    {
+    function getAllPlanType(Request $request){
         return PlanTypeResource::collection(PlanType::with('plan')->paginateData($request));
     }
 
-    public function createPlan(PlanFormRequest $request, Plan $plan)
-    {
+    function createPlan(PlanFormRequest $request, Plan $plan){
         $new_plan = $this->planService->createPlan($request->validated(), $plan);
-
         return PlanResource::make($new_plan);
     }
 
-    public function createPlanType(PlanTypeFormRequest $request, PlanType $planType)
-    {
+    function createPlanType(PlanTypeFormRequest $request, PlanType $planType){
         $new_plan_type = $this->planService->createPlanType($request->validated(), $planType);
-
         return new PlanTypeResource($new_plan_type);
     }
+
 }

@@ -12,18 +12,18 @@ class Slider extends Model
     use HasFactory, SlugTrait, PaginateCollection;
 
     protected $fillable = [
-        'name',
-        'is_active',
-        'type',
-        'image',
-        'video',
-        'text_on_image',
-        'meta',
+        "name",
+        "is_active",
+        "type",
+        "image",
+        "video",
+        "text_on_image",
+        "meta"
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
-        'image' => 'array',
-        'meta' => 'array',
+        "image" => "array",
+        "meta" => "array"
     ];
 }

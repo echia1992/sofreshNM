@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 class UpdatePlanTypeToStoreRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -29,9 +28,9 @@ class UpdatePlanTypeToStoreRequest extends FormRequest
         return [
             'is_active' => ['bail', 'nullable', Rule::in([false, true])],
             'duration' => ['bail', 'required', 'array'],
-            'store_id' => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:stores,id'],
-            'free_delivery' => ['bail', 'nullable', Rule::in([false, true])],
-            'image' => ['bail', 'nullable', 'array'],
+            "store_id" => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:stores,id'],
+            "free_delivery" => ["bail", "nullable", Rule::in([false, true])],
+            "image" => ['bail', 'nullable', 'array']
         ];
     }
 }

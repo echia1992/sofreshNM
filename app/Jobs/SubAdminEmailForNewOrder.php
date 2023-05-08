@@ -5,7 +5,9 @@ namespace App\Jobs;
 use App\Mail\EmailSubAdminNewOrder;
 use App\Models\Order;
 use App\Models\Store;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -17,9 +19,7 @@ class SubAdminEmailForNewOrder implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public $order;
-
     public $store;
-
     /**
      * Create a new job instance.
      *

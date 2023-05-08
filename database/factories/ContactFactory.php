@@ -22,7 +22,7 @@ class ContactFactory extends Factory
             'main_phone' => fake()->phoneNumber(),
             'contact_us_email_address' => fake()->email(),
             'inquiry_email_address' => fake()->email(),
-            'is_active' => fake()->boolean(),
+            "is_active" => fake()->boolean()
         ];
     }
 }

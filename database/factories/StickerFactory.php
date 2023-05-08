@@ -17,9 +17,9 @@ class StickerFactory extends Factory
     public function definition()
     {
         return [
-            'name' => fake()->name(),
-            'content' => fake()->text(),
-            'is_active' => fake()->boolean(),
+            "name" => fake()->name(),
+            "content" => fake()->text(),
+            "is_active" => fake()->boolean()
         ];
     }
 }

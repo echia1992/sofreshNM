@@ -1,30 +1,29 @@
 <?php
 
+
 namespace App\Services\User;
 
 use App\Models\User;
 use Illuminate\Http\Request;
 
-class UserService
-{
-    private $user;
+class UserService {
 
-    public function __construct()
+    private $user;
+    function __construct()
     {
         $this->user = new User();
     }
 
-    public function getAllUsers(Request $request, $role)
-    {
+    function getAllUsers(Request $request, $role){
         return $this->user->query()
-        ->when($request->is_active, fn ($query) => $query->where('is_active', $request->boolean('is_active')))
-        ->when($role, fn ($query) => $query->where('role', $role))
+        ->when($request->is_active, fn($query) => $query->where('is_active', $request->boolean('is_active')))
+        ->when($role, fn($query) => $query->where('role', $role))
         ->latest()
         ->get();
     }
 
-    public function addUser($data)
-    {
+
+    function addUser($data) {
         try {
             return $this->user->create($data);
         } catch (\Throwable $th) {
@@ -32,7 +31,8 @@ class UserService
         }
     }
 
-    public function updateUser()
-    {
+    function updateUser(){
+
     }
+
 }

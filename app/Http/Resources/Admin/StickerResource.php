@@ -15,13 +15,13 @@ class StickerResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'content' => $this->content,
-            'image' => $this->image,
-            'type' => $this->type,
-            'slug' => $this->slug,
-            'is_active' => $this->is_active,
+            "id" => $this->id,
+            "name" => $this->name,
+            "content" => $this->content,
+            "image" => $this->image,
+            "type" => $this->type,
+            "slug" => $this->slug,
+            "is_active" => $this->is_active
         ];
     }
 }

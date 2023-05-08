@@ -15,13 +15,13 @@ class ContactResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'social_media_address' => $this->social_media_address,
+            "id" => $this->id,
+            'social_media_address' =>  $this->social_media_address,
             'main_address' => $this->main_address,
             'main_phone' => $this->main_phone,
             'contact_us_email_address' => $this->contact_us_email_address,
             'inquiry_email_address' => $this->inquiry_email_address,
-            'is_active' => $this->is_active,
+            "is_active" => $this->is_active
         ];
     }
 }

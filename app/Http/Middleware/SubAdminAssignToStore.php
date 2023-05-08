@@ -16,14 +16,13 @@ class SubAdminAssignToStore
      */
     public function handle(Request $request, Closure $next)
     {
-        if (is_null(auth()->user()->store)) {
+        if(is_null(auth()->user()->store)){
             return response()->json([
-                'success' => false,
-                'message' => 'You have not been assigned to a store yet',
-                'data' => [],
+                "success" => false,
+                "message" => "You have not been assigned to a store yet",
+                "data" => []   
             ]);
         }
-
         return $next($request);
     }
 }

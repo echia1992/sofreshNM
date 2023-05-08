@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 class FreeDeliveryFormRequest extends FormRequest
 {
     protected $stopOnFirstFailure = true;
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -27,25 +26,24 @@ class FreeDeliveryFormRequest extends FormRequest
     public function rules()
     {
         return [
-            'store_id' => ['bail', 'nullable', 'exists:stores,id'],
-            'is_active' => ['bail', 'required',
-                Rule::in([true, false]),
-                Rule::unique('free_deliveries')->where(function ($query) {
-                    $query->where('store_id', request()->input('store_id'))
-                            ->where('is_active', true);
-                }),
+            "store_id" => ['bail', 'nullable', 'exists:stores,id'],
+            "is_active" => ['bail', 'required', 
+                            Rule::in([true, false]),
+                            Rule::unique('free_deliveries')->where(function ($query) {
+                                $query->where('store_id', request()->input('store_id'))
+                                        ->where('is_active', true);
+                            })
 
             ],
-            'from' => ['bail', 'required', 'date'],
-            'to' => ['bail', 'required', 'date'],
+            "from" => ['bail', 'required', 'date'],
+            "to" => ['bail', 'required', 'date']
 
         ];
     }
 
-    public function messages()
-    {
+    function messages(){
         return[
-            'is_active.unique' => 'There is an existing active free delivery',
+            "is_active.unique" => "There is an existing active free delivery"
         ];
     }
 }

@@ -22,22 +22,21 @@ class OrderResource extends JsonResource
         $user = $this->whenLoaded('user');
         $store = $this->whenLoaded('store');
         $transaction = $this->whenLoaded('transaction');
-
         return [
-            'id' => $this->id,
-            'reference' => $this->reference,
-            'user' => GenericNamedResource::make($user),
-            'store' => $store,
-            'carts' => CartResource::collection($cartService->getCartById($this->carts_id)),
-            'total_amount' => $this->total_amount,
-            'delivery_type' => $this->delivery_type,
-            'delivery_fee' => $this->delivery_fee ?? '',
-            'delivery_address' => $this->delivery_address,
-            'order_status' => $this->order_status,
-            'reference' => $this->reference,
-            'meta' => $this->meta,
-            'transaction' => $transaction,
-            'created_at' => $this->created_at,
+            "id" => $this->id, 
+            "reference" => $this->reference,
+            "user" => GenericNamedResource::make($user),
+            "store" => $store,
+            "carts" => CartResource::collection($cartService->getCartById($this->carts_id)),
+            "total_amount" => $this->total_amount,
+            "delivery_type" => $this->delivery_type,
+            "delivery_fee" => $this->delivery_fee ?? '', 
+            "delivery_address" => $this->delivery_address,                 
+            "order_status" => $this->order_status,
+            "reference" => $this->reference,
+            "meta" => $this->meta,
+            "transaction" => $transaction,
+            "created_at" => $this->created_at,
         ];
     }
 }
