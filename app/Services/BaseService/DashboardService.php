@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Admin;
+namespace App\Services\BaseService;
 
 use App\Models\Order;
 use App\Models\Store;
@@ -58,7 +58,7 @@ class DashboardService
     public function getCompletedOrderByTime(Request $request){
         try {
             $order = $this->order->where('order_status', Order::COMPLETED);
-            $total_order_amount = $this->getOrderTime($request, $order);   
+            $total_order_amount = $this->getOrderByTime($request, $order);   
 
            return $total_order_amount;
         } catch (\Throwable $th) {
@@ -66,7 +66,7 @@ class DashboardService
         }
     }
 
-    public function getOrderTime(Request $request, $order){
+    public function getOrderByTime(Request $request, $order){
         $start_of_week = now()->startOfWeek();
         $end_of_week = now()->endOfWeek();
         $order = match($request->query('time')) {
@@ -77,5 +77,16 @@ class DashboardService
             default => $order->sum('total_amount')
         };
         return $order;
+    }
+
+    public function getStoreCompletedOrderByTime(Request $request){
+        try {
+            $order = $this->authStore()->order->where('order_status', Order::COMPLETED);
+            $total_order_amount = $this->getOrderByTime($request, $order);   
+
+           return $total_order_amount;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
     }
 }

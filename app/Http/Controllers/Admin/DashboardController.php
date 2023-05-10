@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Services\Admin\DashboardService;
+use App\Services\BaseService\DashboardService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -30,6 +30,13 @@ class DashboardController extends Controller
 
     public function getTotalOrderByTime(Request $request){
         $total_order_amount = $this->dashboardService->getCompletedOrderByTime($request);
+        return response()->json([
+            'total' => $total_order_amount
+        ]);
+    }
+
+    public function getStoreCompletedOrderByTime(Request $request){
+        $total_order_amount = $this->dashboardService->getStoreCompletedOrderByTime($request);
         return response()->json([
             'total' => $total_order_amount
         ]);
