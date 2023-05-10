@@ -35,7 +35,7 @@ class StoreService
 
     public function viewOrders() {
         try {
-            return $this->authStore()->orders;
+            return $this->authStore()->orders->load(['user', 'store', 'transaction']);
         } catch (\Throwable $th) {
             throw $th;
         }

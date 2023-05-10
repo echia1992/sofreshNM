@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 
 class PlanController extends Controller
 {
+    private $planService;
     public function __construct(PlanService $planService) {
         $this->planService = $planService;
     }

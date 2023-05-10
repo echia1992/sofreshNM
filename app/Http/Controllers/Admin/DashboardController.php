@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Response;
 
 class DashboardController extends Controller
 {
+    private $dashboardService;
     public function __construct(DashboardService $dashboardService) {
         $this->dashboardService = $dashboardService;
     }

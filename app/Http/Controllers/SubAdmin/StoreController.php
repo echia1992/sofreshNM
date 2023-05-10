@@ -9,6 +9,7 @@ use App\Services\SubAdmin\StoreService;
 
 class StoreController extends Controller
 {
+    private $storeService;
     public function __construct(StoreService $storeService) {
         $this->storeService = $storeService;
     }

@@ -57,24 +57,25 @@ class DashboardService
 
     public function getCompletedOrderByTime(Request $request){
         try {
-
             $order = $this->order->where('order_status', Order::COMPLETED);
+            $total_order_amount = $this->getOrderTime($request, $order);   
 
-            $start_of_week = now()->startOfWeek();
-            $end_of_week = now()->endOfWeek();
-
-            $order = match($request->query('time')) {
-                "today" => $order->whereDay('created_at', now())->sum('total_amount'),
-                "month" => $order->whereMonth('created_at', now())->sum('total_amount'),
-                "year" => $order->whereYear('created_at', now())->sum('total_amount'),
-                "week" => $order->whereBetween('created_at', [$start_of_week, $end_of_week])->sum('total_amount'),
-                default => $order->sum('total_amount')
-            };
-
-            return $order;         
-           
+           return $total_order_amount;
         } catch (\Throwable $th) {
             throw $th;
         }
+    }
+
+    public function getOrderTime(Request $request, $order){
+        $start_of_week = now()->startOfWeek();
+        $end_of_week = now()->endOfWeek();
+        $order = match($request->query('time')) {
+            "today" => $order->whereDay('created_at', now())->sum('total_amount'),
+            "month" => $order->whereMonth('created_at', now())->sum('total_amount'),
+            "year" => $order->whereYear('created_at', now())->sum('total_amount'),
+            "week" => $order->whereBetween('created_at', [$start_of_week, $end_of_week])->sum('total_amount'),
+            default => $order->sum('total_amount')
+        };
+        return $order;
     }
 }
