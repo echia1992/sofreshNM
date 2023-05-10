@@ -57,8 +57,20 @@ class DashboardService
 
     public function getCompletedOrderByTime(Request $request){
         try {
-            $order = $this->order->where('order_status', Order::COMPLETED);
-            $total_order_amount = $this->getOrderByTime($request, $order);   
+            $orders = $this->order->where('order_status', Order::COMPLETED);
+            $total_order_amount = $this->getOrderByTime($request, $orders);   
+
+           return $total_order_amount;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    public function getStoreCompletedOrderByTime(Request $request){
+        try {
+            $orders = $this->authStore()->orders()->where('order_status', Order::COMPLETED);
+          
+            $total_order_amount = $this->getOrderByTime($request, $orders);   
 
            return $total_order_amount;
         } catch (\Throwable $th) {
@@ -79,14 +91,4 @@ class DashboardService
         return $order;
     }
 
-    public function getStoreCompletedOrderByTime(Request $request){
-        try {
-            $order = $this->authStore()->order->where('order_status', Order::COMPLETED);
-            $total_order_amount = $this->getOrderByTime($request, $order);   
-
-           return $total_order_amount;
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
 }
