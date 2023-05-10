@@ -57,7 +57,7 @@ class CartService
                 'product_id' => $data['product_id'],
                 'total_amount' => $product_total_amount,
                 'quantity' => $data['quantity'],
-                'extras' => $extras ?? '',
+                'extras' => $extras ?? NULL,
                 'cart_id' => $data['cart_id'] ?? '',
             ];
         });

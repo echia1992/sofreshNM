@@ -23,12 +23,12 @@ class ExtraService extends BaseService
     protected $productService;
 
     public function __construct() {
-        $this->categories = new Category();
-        $this->extra = new Extra();
-        $this->product = new Product();
-        $this->request = new Request();
-        $this->storeService = new StoreService();
-        $this->productService = new ProductService();
+        $this->categories = new Category;
+        $this->extra = new Extra;
+        $this->product = new Product;
+        $this->request = new Request;
+        $this->storeService = new StoreService;
+        $this->productService = new ProductService;
     }
 
     public function getExtraByProduct($extra, $status = null) {
@@ -79,5 +79,19 @@ class ExtraService extends BaseService
         } catch (\Throwable $th) {
             throw $th;
         }
+    }
+
+    public function reformCartExtraData(array $extras){
+        $newExtras = collect($extras)->map(function($extra){
+            $new_extra = $this->getExtraById($extra['extra_id']);
+            return [
+                "id" => $new_extra->id,
+                "name" => $new_extra->name,
+                "price" => $new_extra->price,
+                "quantity" => $extra['quantity'],
+                "total_amount" => $extra['total_amount']
+            ];
+        });
+        return $newExtras->all();
     }
 }
