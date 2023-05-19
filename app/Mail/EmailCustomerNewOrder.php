@@ -2,11 +2,13 @@
 
 namespace App\Mail;
 
+use App\Http\Resources\Admin\OrderResource;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 
 class EmailCustomerNewOrder extends Mailable
 {
@@ -23,7 +25,12 @@ class EmailCustomerNewOrder extends Mailable
      */
     public function __construct(User $user, Order $order) {
         $this->user = $user;
-        $this->order = $order;
+        $this->order = $order->load([
+            'orderDetails' => [
+                'product',
+                'orderDetailExtras.extra'
+            ]
+        ]);
     }
 
     /**

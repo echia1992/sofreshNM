@@ -39,6 +39,7 @@ class CartService
                 'extra_id' => $data['extra_id'],
                 'total_amount' => $extra_amount,
                 'quantity' => $data['quantity'],
+                'extra_cost' => $extra->price
             ];
         });
 
@@ -48,13 +49,19 @@ class CartService
     public function reformCartData($data) {
         $cart_data = collect($data)->map(function ($data) {
             $product = $this->productService->getProductById($data['product_id']);
-            $product_total_amount = (int) $product->price * $data['quantity'];
+            $product_cost = is_null($product->discount) 
+            ? (int) $product->price
+            : (int) $product->discount;
+
+            $product_total_amount = $product_cost * $data['quantity'];
+
             if (Arr::exists($data, 'extras')) {
                 $extras = $this->getExtraProductData(($data['extras']));
             }
 
             return [
                 'product_id' => $data['product_id'],
+                'product_cost' => $product_cost,
                 'total_amount' => $product_total_amount,
                 'quantity' => $data['quantity'],
                 'extras' => $extras ?? NULL,
@@ -77,15 +84,6 @@ class CartService
 
             return $carts;
 
-            // foreach($carts as $cart){
-            //     $user->carts()->updateOrCreate(
-            //         [
-            //             "id" => $cart['cart_id'] ?? ''
-            //         ],
-            //         Arr::except($cart, $cart['cart_id'] ?? '')
-            //     );
-            // }
-            // return $user->activeCarts;
         } catch (\Throwable $th) {
             throw $th;
         }

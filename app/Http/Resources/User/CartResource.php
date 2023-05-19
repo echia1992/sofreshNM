@@ -16,15 +16,16 @@ class CartResource extends JsonResource
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
     public function toArray($request) {
-        $extraService = new ExtraService;
+        $orderDetailExtras = $this->whenLoaded('orderDetailExtras');
         return [
-            'cart_id' => $this->id,
+            'id' => $this->id,
+            'product_cost' => $this->product_cost,
             'quantity' => $this->quantity,
             'total_amount' => $this->total_amount,
             'product' => $this->when($this->product_id, GenericNamedResource::make($this->product), new MissingValue()),
             'plan_type' => $this->when($this->plan_type_id, $this->planType, new MissingValue()),
             'meta' => $this->when($this->meta, $this->meta, new MissingValue()),
-            'extras' => $this->extras == NULL ? [] : $extraService->reformCartExtraData($this->extras) 
+            'extras' =>  $orderDetailExtras
             // 'store' => $this->when($this->store, $this->store->name, new MissingValue()),
             // 'store_product' => $this->when(
             //     $this->store_id,

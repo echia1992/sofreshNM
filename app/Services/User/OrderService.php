@@ -11,10 +11,12 @@ use App\Models\ProductStore;
 use App\Models\Transaction;
 use App\Services\Integration\PaystackService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class OrderService
@@ -45,7 +47,7 @@ class OrderService
                 return $this->generateReference($length);
             }
 
-            return Str::upper($reference);
+            return $reference;
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -87,6 +89,15 @@ class OrderService
                 ];
                 $order = $this->addOrder($user, array_merge($order_data, $other_order_data));
 
+                // create order details and order details extras if theres any
+                $order_details = $order->orderDetails()->createMany($cart->toArray());
+                $order_details->each(function($order_detail){
+                    if (Arr::exists($order_detail, 'extras')) {
+                        $extras = $order_detail['extras'];
+                        $order_detail->orderDetailExtras()->createMany($extras);
+                    }
+                });
+
                 //update customer info
                 if (! empty($customer_data)) {
                     $user->update([
@@ -121,7 +132,7 @@ class OrderService
                 ];
                 $this->transactionService->addTransaction($user, $transaction_data);
 
-                // chain jobs to send after order is placed
+                // chain jobs to dispatch after order is placed
                 Bus::chain([
                     new UserEmailForNewOrder($user, $order),
                     new AdminEmailForNewOrder($order),
