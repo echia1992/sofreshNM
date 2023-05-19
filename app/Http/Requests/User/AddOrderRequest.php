@@ -27,7 +27,7 @@ class AddOrderRequest extends FormRequest
     public function rules() {
         // Log::info($cartFormRequest->validated());
         return [
-            'order.store_id' => ['bail', 'required', 'exists:stores,id'],
+            'order.store_id' => ['bail', 'required_if:order.delivery_type,delivery', 'exists:stores,id'],
             // "order.carts_id" => ['bail','required', 'array', Rule::exists('carts', 'id')->where(function($query){
             //     return $query->where('is_active', true);
             // })],
