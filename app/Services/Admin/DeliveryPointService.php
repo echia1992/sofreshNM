@@ -71,7 +71,7 @@ class DeliveryPointService
                     'name' => $points->name,
                     'slug' => $points->slug,
                     'price' => $points->price,
-                    'store_name' => $points->store->name ?? '',
+                    'store_name' => $points->store->id ?? '',
                     'distance' => $distance,
                 ];
             })->sortBy('distance')->first();
