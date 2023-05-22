@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Resources\Admin;
+namespace App\Http\Resources\Order;
 
+use App\Http\Resources\Admin\StoreResource;
 use App\Http\Resources\GenericNamedResource;
 use App\Http\Resources\Order\OrderDetailResource;
 use App\Http\Resources\User\CartResource;
@@ -28,7 +29,7 @@ class OrderResource extends JsonResource
             'id' => $this->id,
             'reference' => $this->reference,
             'user' => GenericNamedResource::make($user),
-            'store' => $store,
+            'store' => StoreResource::make($store),
             'order_details' => OrderDetailResource::collection($orderDetails),
             // 'carts' => CartResource::collection($cartService->getCartById($this->carts_id)),
             'total_amount' => $this->total_amount,

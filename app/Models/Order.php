@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\User\CartService;
 use App\Traits\PaginateCollection;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -56,7 +57,7 @@ class Order extends Model
     }
 
     public function orderDetails(){
-        return $this->hasMany(orderDetails::class);
+        return $this->hasMany(OrderDetails::class);
     }
 
     public function getCreatedAtAttribute($value) {

@@ -22,6 +22,12 @@ use Illuminate\Http\Request;
 
 class PublicController extends Controller
 {
+    private $settingService; 
+    private $storeService; 
+    private $planService;
+    private $publicService;
+    private $category;
+    private $deliveryPointService;
     public function __construct(
         SettingService $settingService,
         StoreService $storeService,

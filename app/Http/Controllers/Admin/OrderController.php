@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateOrderStoreRequest;
-use App\Http\Resources\Admin\OrderResource;
+use App\Http\Resources\Order\OrderResource;
 use App\Models\Order;
 use App\Services\BaseService\OrderService;
 use Illuminate\Http\Request;
@@ -18,7 +18,9 @@ class OrderController extends Controller
     }
 
     public function getAllOrders(Request $request) {
-        $orders = Order::with(['user', 'store', 'orderDetails'])->paginateData($request);
+        $orders = Order::with(
+            ['user', 'store', 'orderDetails.extraOrders.extra']
+        )->paginateData($request);
 
         return OrderResource::collection($orders);
     }

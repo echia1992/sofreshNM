@@ -5,6 +5,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="http://fonts.cdnfonts.com/css/br-firma" rel="stylesheet">
+
   <title>New Order - Sofresh</title>
   <style>
     @media (min-width: 992px){
@@ -17,6 +18,91 @@
       border: 1px solid #EBF5EB;
       margin-top: 50px;
     }
+    .brn {
+      background: #F6F8FA;
+      border-radius: 5px;
+      padding: 20px;
+    }
+
+    @media (min-width: 992px){
+      .price {
+        display: flex;
+        margin-bottom: 10px;
+      }
+      .date {
+        display: flex;
+        margin-top: 20px;
+      }
+
+
+    }
+    
+    @media (max-width: 767.98px){
+      .price {
+        display: block;
+        margin-bottom: 10px;
+      }
+      .date {
+        display: block;
+        margin-top: 20px;
+      }
+
+
+    }
+
+    .price h3 {
+      font-size: 16px;   
+      font-weight: 600;
+      color: #374935;
+      text-transform: uppercase;   
+      font-family: 'BR Firma', sans-serif;
+    }
+
+    .total {
+      background: #EEF4FA;
+      padding: 10px;
+      margin-top: 20px;
+    }
+
+    .total h4 {
+      font-size: 14px;   
+      font-weight: 500;
+      color: #374935;
+      font-family: 'BR Firma', sans-serif;
+    }
+
+    .date p {
+      font-size: 14px;   
+      font-weight: 400;
+      line-height: 24px;
+      margin: 0;
+      color: #041D0599;
+      font-family: 'BR Firma', sans-serif;
+    }
+
+    .date h6 {
+      font-size: 14px;   
+      font-weight: 500;
+      margin: 0;
+      color: #041D05;
+      font-family: 'BR Firma', sans-serif;
+    }
+
+    .total h3 {
+      font-size: 16px;   
+      font-weight: 600;
+      color: #339E35;
+      font-family: 'BR Firma', sans-serif;
+    }
+
+    .price p {
+      font-size: 12px;   
+      font-weight: 400;
+      color: #374935;
+      font-family: 'BR Firma', sans-serif;
+    }
+
+    
   </style>
 </head>
 <body bgcolor="#fff" style="margin: 90px 20px;">
@@ -28,24 +114,57 @@
   <div class="content">
     <div style="padding: 60px 30px; margin: 30px 10px; border: 1px solid #EBF5EB;">
       <div>
-        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet  consectetur.</p>
-        <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lectus egestas netus arcu adipiscing nisi. Posuere convallis platea sit ac id integer.</p>
+        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Dear </p>
+        <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">We are delighted to inform you that your meal order has been successfully placed
+          and is being processed. Thank you for choosing Sofresh!. Please see below for order
+          details</p>
       </div>
-      <hr class="line">
-      <div style="margin-top: 50px;">
-        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lectus egestas netus arcu adipiscing nisi. Posuere convallis platea sit ac id integer.</p>
-        <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif; margin-top: 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lectus egestas netus arcu adipiscing nisi. Posuere convallis platea sit ac id integer.</p>
+      <div class="brn" style="margin-top: 50px;">
+        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Order Details</p>
+        @foreach ($order->orderDetails as $orderDetail)
+        <div class="price">
+          <div style="padding-right: 70px;">
+              <h3 style="margin-bottom: -1px">{{ $orderDetail->product->name }}</h3>  
+              @foreach ($orderDetail->extraOrders as $extra)
+                <span style="font-size: 14px">
+                  {{ $extra->extra->name }}
+                </span>
+              @endforeach
+          </div>
+          <div style="padding-right: 70px;">
+            <h3>X{{ $orderDetail->quantity }}</h3>
+          </div>
+          <div>
+            <h3>₦{{ $orderDetail->total_amount }}</h3>
+          </div>
+        </div>
+        @endforeach
+        <div class="total">
+          <div style="margin-bottom: 15px;">
+            <h4>Total Amount</h4>
+            <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->total_amount, 2) }}</h3>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <h4>Delivery Fee</h4>
+            <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->delivery_fee ?? 0.00, 2) }}</h3>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <h4>Total</h4>
+            <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->total_amount + $order->delivery_fee, 2) }}</h3>
+          </div>
+        </div>
       </div>
-      <div align="center" style="margin-top: 40px;">
-        <button style="background-color: #FD9F28;
-        border: 1px solid #FD9F28;
-        padding: 16px 60px;
-        font-size: 18px;
-        line-height: 22px;
-        font-weight: 700;
-        color: #fff;
-        border-radius: 30px;">Lorem Ipsum</button>
+      <div class="date">
+        <div style="padding-right: 40px; margin-bottom: 20px;">
+          <p>Date</p>
+          <h6>{{ $order->created_at }}</h6>
+        </div>
+        @if ($order->delivery_type == 'delivery')
+        <div>
+          <p>Delivery Address</p>
+          <h6>{{ $order->delivery_address }}</h6>
+        </div>
+        @endif
       </div>
     </div>
   </div>

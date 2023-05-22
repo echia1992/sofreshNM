@@ -11,7 +11,7 @@ class DeliveryPointService
     private $deliveryPoint;
 
     public function __construct() {
-        $this->deliveryPoint = new DeliveryPoint();
+        $this->deliveryPoint = new DeliveryPoint;
     }
 
     public function addDeliveryPoint(array $data, DeliveryPoint $deliveryPoint) {
@@ -71,7 +71,7 @@ class DeliveryPointService
                     'name' => $points->name,
                     'slug' => $points->slug,
                     'price' => $points->price,
-                    'store_name' => $points->store->id ?? '',
+                    'store_id' => $points->store->id ?? '',
                     'distance' => $distance,
                 ];
             })->sortBy('distance')->first();

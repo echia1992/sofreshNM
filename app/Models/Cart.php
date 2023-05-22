@@ -19,6 +19,7 @@ class Cart extends Model
         'meta',
         'is_active',
         'extras',
+        'product_cost',
         'total_amount',
     ];
 

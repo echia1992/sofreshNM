@@ -23,7 +23,7 @@ class OrderDetailResource extends JsonResource
             'plan_type' => $planType,
             'product_cost' => $this->product_cost,
             'quantity' => $this->quantity,
-            'total_amount' => $this->quantity,
+            'total_amount' => $this->total_amount,
             'extras' => ExtraOrderDetailResource::collection($extras)
         ];
     }

@@ -5,7 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\AddOrderRequest;
 use App\Http\Requests\User\CartFormRequest;
-use App\Http\Resources\Admin\OrderResource;
+use App\Http\Resources\Order\OrderResource;
 use App\Models\Order;
 use App\Services\User\CartService;
 use App\Services\User\OrderService;
@@ -36,6 +36,6 @@ class OrderController extends Controller
     }
 
     public function singleOrder(Order $order) {
-        return OrderResource::make($order);
+        return OrderResource::make($order->load('orderDetails'));
     }
 }
