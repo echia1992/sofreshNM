@@ -19,7 +19,6 @@ class OrderResource extends JsonResource
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
     public function toArray($request) {
-        $cartService = App::make(CartService::class);
         $user = $this->whenLoaded('user');
         $store = $this->whenLoaded('store');
         $transaction = $this->whenLoaded('transaction');
@@ -31,7 +30,6 @@ class OrderResource extends JsonResource
             'user' => GenericNamedResource::make($user),
             'store' => StoreResource::make($store),
             'order_details' => OrderDetailResource::collection($orderDetails),
-            // 'carts' => CartResource::collection($cartService->getCartById($this->carts_id)),
             'total_amount' => $this->total_amount,
             'delivery_type' => $this->delivery_type,
             'delivery_fee' => $this->delivery_fee ?? '',

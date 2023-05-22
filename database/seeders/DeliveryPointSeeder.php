@@ -3,7 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\DeliveryPoint;
+use App\Models\Store;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Log;
 
 class DeliveryPointSeeder extends Seeder
 {
@@ -20,6 +22,7 @@ class DeliveryPointSeeder extends Seeder
             DeliveryPoint::create([
                 'name' => $delivery_point->name,
                 'latitude' => $delivery_point->lat,
+                'store_id' => Store::inRandomOrder()->value('id'),
                 'longitude' => $delivery_point->lon,
                 'price' => $delivery_point->price,
             ]);
