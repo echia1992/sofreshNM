@@ -18,7 +18,7 @@ class OrderController extends Controller
     }
 
     public function getAllOrders(Request $request) {
-        $orders = Order::with(['user', 'store'])->paginateData($request);
+        $orders = Order::with(['user', 'store', 'orderDetails'])->paginateData($request);
 
         return OrderResource::collection($orders);
     }

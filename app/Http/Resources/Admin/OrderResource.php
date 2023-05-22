@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Admin;
 
 use App\Http\Resources\GenericNamedResource;
+use App\Http\Resources\Order\OrderDetailResource;
 use App\Http\Resources\User\CartResource;
 use App\Services\User\CartService;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -21,13 +22,15 @@ class OrderResource extends JsonResource
         $user = $this->whenLoaded('user');
         $store = $this->whenLoaded('store');
         $transaction = $this->whenLoaded('transaction');
+        $orderDetails = $this->whenLoaded('orderDetails');
 
         return [
             'id' => $this->id,
             'reference' => $this->reference,
             'user' => GenericNamedResource::make($user),
             'store' => $store,
-            'carts' => CartResource::collection($cartService->getCartById($this->carts_id)),
+            'order_details' => OrderDetailResource::collection($orderDetails),
+            // 'carts' => CartResource::collection($cartService->getCartById($this->carts_id)),
             'total_amount' => $this->total_amount,
             'delivery_type' => $this->delivery_type,
             'delivery_fee' => $this->delivery_fee ?? '',

@@ -55,6 +55,10 @@ class Order extends Model
         return $this->hasOne(Transaction::class);
     }
 
+    public function orderDetails(){
+        return $this->hasMany(orderDetails::class);
+    }
+
     public function getCreatedAtAttribute($value) {
         return Carbon::create($value)->diffForHumans();
     }
