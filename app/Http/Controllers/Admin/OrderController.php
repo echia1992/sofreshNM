@@ -12,21 +12,32 @@ use Illuminate\Http\Request;
 class OrderController extends Controller
 {
     private $orderService;
-
+    private $relationalModel;
     public function __construct() {
         $this->orderService = new OrderService;
+        $this->relationalModel = [
+            'user',
+            'store',
+            'orderDetails' => [
+                'product',
+                'extraOrders' => [
+                    'extra'
+                ]
+            ]
+        ];
     }
+
 
     public function getAllOrders(Request $request) {
         $orders = Order::with(
-            ['user', 'store', 'orderDetails.extraOrders.extra']
+            $this->relationalModel
         )->paginateData($request);
 
         return OrderResource::collection($orders);
     }
 
     public function getSingleorder(Order $order) {
-        return OrderResource::make($order->load(['user', 'store']));
+        return OrderResource::make($order->load($this->relationalModel));
     }
 
     public function changeOrderStore(Order $order, UpdateOrderStoreRequest $request) {
