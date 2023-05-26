@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Order;
 
+use App\Http\Resources\Admin\ExtraResource;
 use App\Http\Resources\GenericNamedResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,7 +19,7 @@ class ExtraOrderDetailResource extends JsonResource
         $extra = $this->whenLoaded('extra');
         return [
             'id' => $this->id,
-            'extra' => GenericNamedResource::make($extra),
+            'extra' => ExtraResource::make($extra),
             'extra_cost' => $this->extra_cost,
             'quantity' => $this->quantity,
             'total_amount' => $this->total_amount

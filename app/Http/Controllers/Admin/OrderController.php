@@ -18,6 +18,7 @@ class OrderController extends Controller
         $this->relationalModel = [
             'user',
             'store',
+            'transaction',
             'orderDetails' => [
                 'product',
                 'extraOrders' => [

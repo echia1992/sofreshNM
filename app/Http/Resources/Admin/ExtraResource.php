@@ -25,7 +25,7 @@ class ExtraResource extends JsonResource
             'image' => $this->image ?? '',
             'quantity' => $this->quantity,
             'meta' => $this->meta,
-            'products' => GenericNamedResource::collection($products),
+            'products' => ProductResource::collection($products),
         ];
     }
 }

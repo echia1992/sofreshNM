@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Order;
 
+use App\Http\Resources\Admin\ProductResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class OrderDetailResource extends JsonResource
@@ -19,7 +20,7 @@ class OrderDetailResource extends JsonResource
         $extras = $this->whenLoaded('extraOrders');
         return [
             'id' => $this->id,
-            'product' => $product,
+            'product' => ProductResource::make($product),
             'plan_type' => $planType,
             'product_cost' => $this->product_cost,
             'quantity' => $this->quantity,
