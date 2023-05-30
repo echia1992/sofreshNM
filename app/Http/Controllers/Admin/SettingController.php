@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Response;
 
 class SettingController extends Controller
 {
+    private $settingService;
     public function __construct(SettingService $settingService) {
         $this->settingService = $settingService;
     }

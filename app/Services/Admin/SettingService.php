@@ -182,10 +182,10 @@ class SettingService
         DB::transaction(function () use ($discount, $discount_data) {
             $discount->productOnDiscount()->createMany($discount_data);
 
-            collect($discount_data)->each(function ($products) {
+            collect($discount_data)->each(function ($products) use($discount) {
                 if (Arr::exists($products, 'product_id')) {
                     $product = Product::where('id', $products['product_id'])->first();
-                    $discount_price = $this->calculatePercentage($products['percentage'], $product->price);
+                    $discount_price = $this->calculatePercentage($discount->percentage, $product->price);
                     $product->update([
                         'discount' => $discount_price,
                     ]);
@@ -193,7 +193,7 @@ class SettingService
 
                 if (Arr::exists($products, 'plan_type_id')) {
                     $plan_type = PlanType::where('id', $products['plan_type_id'])->first();
-                    $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $products['percentage']);
+                    $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount->percentage);
                     $plan_type->update([
                         'duration' => $updated_duration,
                     ]);

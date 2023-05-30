@@ -42,7 +42,7 @@ class DiscountFormRequest extends FormRequest
             'selection' => ['bail', Rule::excludeIf(in_array(request()->type, ['product', 'plan'])), 'required_if:type,selection', 'array'],
             'selection.*.product_id' => ['bail', 'nullable', 'exists:products,id', 'unique:product_on_discounts'],
             'selection.*.plan_type_id' => ['bail', 'nullable', 'exists:plan_types,id', 'unique:product_on_discounts'],
-            'selection.*.percentage' => ['bail', 'required', 'numeric'],
+            // 'selection.*.percentage' => ['bail', 'required', 'numeric'],
         ];
     }
 
