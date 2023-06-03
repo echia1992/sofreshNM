@@ -135,11 +135,11 @@ class OrderService
                 $this->transactionService->addTransaction($user, $transaction_data);
 
                 // chain jobs to dispatch after order is placed
-                // Bus::chain([
-                //     new UserEmailForNewOrder($user, $order),
-                //     new AdminEmailForNewOrder($order),
-                //     new SubAdminEmailForNewOrder($order->store, $order),
-                // ])->dispatch();
+                Bus::chain([
+                    new UserEmailForNewOrder($user, $order),
+                    new AdminEmailForNewOrder($order),
+                    new SubAdminEmailForNewOrder($order->store, $order),
+                ])->dispatch();
 
                 return $response;
             });
