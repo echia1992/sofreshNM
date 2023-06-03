@@ -6,9 +6,11 @@ use App\Models\Cart;
 use App\Models\Product;
 use App\Models\User;
 use App\Services\Admin\ExtraService;
+use App\Services\Admin\PlanService;
 use App\Services\Admin\ProductService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class CartService
 {
@@ -22,12 +24,15 @@ class CartService
 
     private $extraService;
 
+    private $planService;
+
     public function __construct() {
-        $this->product = new Product();
-        $this->user = new User();
-        $this->cart = new Cart();
-        $this->productService = new ProductService();
-        $this->extraService = new ExtraService();
+        $this->product = new Product;
+        $this->user = new User;
+        $this->cart = new Cart;
+        $this->productService = new ProductService;
+        $this->extraService = new ExtraService;
+        $this->planService = new PlanService;
     }
 
     public function getExtraProductData($extras) {
@@ -46,26 +51,62 @@ class CartService
         return $extra_data->all();
     }
 
+    private function getProductPriceOrDiscountPrice(int $product_id, int $quantity){
+        $product = $this->productService->getProductById($product_id);
+        $product_cost = is_null($product->discount) 
+        ? (int) $product->price
+        : (int) $product->discount;
+
+        $product_total_amount = $product_cost * $quantity;
+        return [
+            "product_cost" => $product_cost,
+            "product_total_amount" => $product_total_amount
+        ];
+    }
+
+    private function getPlanPriceOrDiscountPrice(int $plan_type_id, int $quantity, int $duration){
+        $plan_type = $this->planService->getPlanTypeById($plan_type_id);
+        $cost = collect($plan_type->duration)->map(function($plan_type) use($duration, $quantity){
+            if($plan_type['days'] === $duration){
+                $product_total_amount = $plan_type['price'] * $quantity;
+                return [
+                    "product_cost" => $plan_type['price'],
+                    "product_total_amount" => $product_total_amount
+                ];
+            }
+        });
+        return $cost->all();
+    }   
+
     public function reformCartData($data) {
         $cart_data = collect($data)->map(function ($data) {
-            $product = $this->productService->getProductById($data['product_id']);
-            $product_cost = is_null($product->discount) 
-            ? (int) $product->price
-            : (int) $product->discount;
+            if (Arr::exists($data, 'product_id')) {
+                [
+                    'product_cost' => $product_cost, 
+                    'product_total_amount' => $product_total_amount
+                ] = $this->getProductPriceOrDiscountPrice($data['product_id'], $data['quantity']);
+            }
 
-            $product_total_amount = $product_cost * $data['quantity'];
-
+            if (Arr::exists($data, 'plan_type_id')) {
+                [
+                    'product_cost' => $product_cost, 
+                    'product_total_amount' => $product_total_amount
+                ] = $this->getPlanPriceOrDiscountPrice($data['plan_type_id'], $data['quantity'], $data['duration'])[0];
+            }
+            
             if (Arr::exists($data, 'extras')) {
                 $extras = $this->getExtraProductData(($data['extras']));
             }
 
             return [
-                'product_id' => $data['product_id'],
+                'product_id' => $data['product_id'] ?? NULL,
+                'plan_type_id' => $data['plan_type_id'] ?? NULL,
                 'product_cost' => $product_cost,
                 'total_amount' => $product_total_amount,
                 'quantity' => $data['quantity'],
+                'duration' => $data['duration'] ?? '',
                 'extras' => $extras ?? NULL,
-                'cart_id' => $data['cart_id'] ?? '',
+                "meta" => ["adjustment" => $data['adjustment'] ?? '']
             ];
         });
 

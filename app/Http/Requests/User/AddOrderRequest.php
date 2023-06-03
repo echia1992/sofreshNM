@@ -33,7 +33,7 @@ class AddOrderRequest extends FormRequest
             // })],
             'order.delivery_type' => ['bail', 'required', Rule::in(['pickup', 'delivery'])],
             'order.meta' => ['bail', 'nullable', 'array'],
-            'customer_data' => ['bail', 'nullable', 'array'],
+            'order.customer_data' => ['bail', 'nullable', 'array'],
             'order.delivery_address' => ['bail', 'required_if:order.delivery_type,delivery'],
             'order.delivery_fee' => ['bail', 'required_if:order.delivery_type,delivery'],
         ];

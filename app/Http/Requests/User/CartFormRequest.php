@@ -42,6 +42,8 @@ class CartFormRequest extends FormRequest
             ],
             'cart.*.quantity' => ['bail', 'required', 'numeric'],
             'cart.*.total_amount' => ['bail', 'required', 'numeric'],
+            'cart.*.duration' => ['bail', 'nullable', 'numeric'],
+            'cart.*.adjustment' => ['bail', 'nullable', 'string'],
             'cart.*.extras' => [
                 'bail',
                 'array',

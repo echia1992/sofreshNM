@@ -12,7 +12,8 @@ class OrderDetails extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'extras' => 'array'
+        'extras' => 'array',
+        'meta' => 'array'
     ];
 
     function order(){

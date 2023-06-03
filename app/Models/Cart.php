@@ -20,6 +20,7 @@ class Cart extends Model
         'is_active',
         'extras',
         'product_cost',
+        'duration',
         'total_amount',
     ];
 

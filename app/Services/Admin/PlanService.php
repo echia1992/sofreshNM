@@ -12,8 +12,8 @@ class PlanService
     private $planType;
 
     public function __construct() {
-        $this->plan = new Plan();
-        $this->planType = new PlanType();
+        $this->plan = new Plan;
+        $this->planType = new PlanType;
     }
 
     public function createPlan($data, $plan) {
@@ -38,6 +38,7 @@ class PlanService
         }
     }
 
-    public function addPlanToStore($data) {
+    public function getPlanTypeById($plan_id){
+        return $this->planType->where('id', $plan_id)->first();
     }
 }

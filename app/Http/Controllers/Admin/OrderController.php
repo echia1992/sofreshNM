@@ -21,6 +21,7 @@ class OrderController extends Controller
             'transaction',
             'orderDetails' => [
                 'product',
+                'planType',
                 'extraOrders' => [
                     'extra'
                 ]
