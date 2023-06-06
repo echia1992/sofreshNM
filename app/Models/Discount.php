@@ -16,11 +16,16 @@ class Discount extends Model
 
     const SELECTION = 'selection';
 
+    const PERCENTAGE = 'percentage';
+
+    const FLAT = 'flat';
+
     protected $fillable = [
         'store_id',
         'type',
-        'percentage',
+        'amount',
         'is_active',
+        'discount_type',
         'from',
         'to',
         'meta',
@@ -33,7 +38,7 @@ class Discount extends Model
         'to' => 'date:Y-m-d',
     ];
 
-    public function productOnDiscount() {
+    public function productOnDiscounts() {
         return $this->hasMany(ProductOnDiscount::class);
     }
 }

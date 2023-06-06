@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin\Discount;
 
+use App\Models\Discount;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -27,7 +28,8 @@ class DiscountFormRequest extends FormRequest
         return [
             'store_id' => ['bail', 'nullable', 'exists:stores,id'],
             'type' => ['bail', 'required', Rule::in(['product', 'plan', 'selection'])],
-            'percentage' => ['bail', 'required', 'numeric'],
+            'discount_type' => ['bail', 'required', Rule::in(['percentage', 'flat'])],
+            'amount' => ['bail', 'required', 'numeric'],
             'from' => ['bail', 'required', 'date'],
             'to' => ['bail', 'required', 'date'],
             'is_active' => [
@@ -35,7 +37,8 @@ class DiscountFormRequest extends FormRequest
                 'required',
                 Rule::in([true, false]),
                 Rule::unique('discounts')->where(function ($query) {
-                    $query->where('type', request()->input('type'))
+                    $query->where('type', Discount::PRODUCT)
+                        ->orWhere('type', Discount::PLAN)
                         ->where('is_active', true);
                 }),
             ],

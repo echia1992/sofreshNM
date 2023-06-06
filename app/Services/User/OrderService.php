@@ -63,6 +63,9 @@ class OrderService
 
             $customer_data = $data['order']['customer_data'] ?? '';
 
+            $recipient = $data['order']['recipient'] ?? '';
+
+
             $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
@@ -79,7 +82,9 @@ class OrderService
             // sum the total product cost and the extras cost
             $total_cart_amount = $cart_amount + $extras_amount;
 
-            $payment_url = DB::transaction(function () use ($cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data) {
+            $payment_url = DB::transaction(function () use (
+                $cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data, $recipient) 
+            {
                 // create Order
                 $other_order_data = [
                     'carts_id' => $cart_ids,
@@ -87,6 +92,7 @@ class OrderService
                     'reference' => $this->generateReference(12),
                     'delivery_fee' => $order_data['delivery_fee'] ?? null,
                     'delivery_address' => $order_data['delivery_address'] ?? null,
+                    'meta' =>["recipient" => $recipient] 
                 ];
                 $order = $this->addOrder($user, array_merge($order_data, $other_order_data));
 

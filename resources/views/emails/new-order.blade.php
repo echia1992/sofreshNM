@@ -124,7 +124,7 @@
         @foreach ($order->orderDetails as $orderDetail)
         <div class="price">
           <div style="padding-right: 70px;">
-              <h3 style="margin-bottom: -1px">{{ $orderDetail->product->name }}</h3>  
+              <h3 style="margin-bottom: -1px">{{ $orderDetail->product->name ?? $orderDetail->planType->name  }}</h3>  
               @foreach ($orderDetail->extraOrders as $extra)
                 <span style="font-size: 14px">
                   {{ $extra->extra->name }}

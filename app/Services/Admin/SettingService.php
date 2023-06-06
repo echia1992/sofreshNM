@@ -12,6 +12,7 @@ use App\Models\Slider;
 use App\Models\Sticker;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class SettingService
 {
@@ -30,12 +31,12 @@ class SettingService
     public function __construct(
 
     ) {
-        $this->slider = new Slider();
-        $this->sticker = new Sticker();
-        $this->contact = new Contact();
-        $this->freeDelivery = new FreeDelivery();
-        $this->discount = new Discount();
-        $this->productOnDiscount = new ProductOnDiscount();
+        $this->slider = new Slider;
+        $this->sticker = new Sticker;
+        $this->contact = new Contact;
+        $this->freeDelivery = new FreeDelivery;
+        $this->discount = new Discount;
+        $this->productOnDiscount = new ProductOnDiscount;
     }
 
     public function addSticker($data, $sticker) {
@@ -109,12 +110,13 @@ class SettingService
         try {
             DB::transaction(function () use ($data) {
                 $discount = $this->discount->create($data);
+              
                 if ($data['type'] === Discount::PRODUCT && $data['is_active'] === true) {
-                    $this->addDiscountToAllProduct($data['percentage']);
+                    $this->addDiscountToAllProduct($discount);
                 }
 
                 if ($data['type'] === Discount::PLAN && $data['is_active'] === true) {
-                    $this->addDiscountToAllPlanType($data['percentage']);
+                    $this->addDiscountToAllPlanType($discount);
                 }
 
                 if ($data['type'] === Discount::SELECTION && $data['is_active'] === true) {
@@ -133,14 +135,23 @@ class SettingService
         return $discount_price;
     }
 
-    private function getDiscountOfPlanDurations($decode, $percentage) {
-        $updated_duration = collect($decode)->map(function ($duration) use ($percentage) {
-            $discount_price = $this->calculatePercentage($percentage, $duration['price']);
+    private function getDiscountOfPlanDurations($decode, $discount) {
+        $updated_duration = collect($decode)->map(function ($duration) use ($discount) {
+            if(is_object($discount)){
+                if($discount->discount_type === Discount::PERCENTAGE){
+                    $discount_price = $this->calculatePercentage($discount->amount, $duration['price']);
+                }
+                if($discount->discount_type === Discount::FLAT){
+                    $discount_price = $discount->amount;
+                }
+            }else {
+                $discount_price = 0;
+            }
             $duration = [
                 'days' => $duration['days'],
                 'pdf_url' => $duration['pdf_url'],
                 'price' => $duration['price'],
-                'discount_price' => $percentage != 0 ? $discount_price : 0,
+                'discount_price' => $discount_price,
             ];
 
             return $duration;
@@ -149,26 +160,37 @@ class SettingService
         return $updated_duration->all();
     }
 
-    public function addDiscountToAllProduct($percentage) {
+    public function addDiscountToAllProduct($discount) {
         try {
             DB::table('products')->where('is_active', true)
-                ->lazyById()->each(function ($product) use ($percentage) {
-                    $discount_price = $this->calculatePercentage($percentage, $product->price);
+                ->lazyById()->each(function ($product) use ($discount) {
+
+                    if(is_object($discount)){
+                        if($discount->discount_type === Discount::PERCENTAGE){
+                            $discount_price = $this->calculatePercentage($discount->amount, $product->price);
+                        }
+                        if($discount->discount_type === Discount::FLAT){
+                            $discount_price = $discount->amount;
+                        }
+                    }else {
+                        $discount_price = 0;
+                    }
+                   
                     DB::table('products')
                         ->where('id', $product->id)
-                        ->update(['discount' => $percentage != 0 ? $discount_price : 0]);
+                        ->update(['discount' =>  $discount_price ]);
                 });
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    public function addDiscountToAllPlanType($percentage) {
+    public function addDiscountToAllPlanType($discount) {
         try {
             DB::table('plan_types')->where('is_active', true)
-                ->lazyById()->each(function ($plan_type) use ($percentage) {
+                ->lazyById()->each(function ($plan_type) use ($discount) {
                     $decode = json_decode($plan_type->duration, true);
-                    $updated_duration = $this->getDiscountOfPlanDurations($decode, $percentage);
+                    $updated_duration = $this->getDiscountOfPlanDurations($decode, $discount);
                     DB::table('plan_types')
                         ->where('id', $plan_type->id)
                         ->update(['duration' => $updated_duration]);
@@ -180,12 +202,17 @@ class SettingService
 
     public function addDiscountToSelectedProduct($discount, $discount_data) {
         DB::transaction(function () use ($discount, $discount_data) {
-            $discount->productOnDiscount()->createMany($discount_data);
+            $discount->productOnDiscounts()->createMany($discount_data);
 
             collect($discount_data)->each(function ($products) use($discount) {
                 if (Arr::exists($products, 'product_id')) {
                     $product = Product::where('id', $products['product_id'])->first();
-                    $discount_price = $this->calculatePercentage($discount->percentage, $product->price);
+                    if($discount->discount_type === Discount::PERCENTAGE){
+                        $discount_price = $this->calculatePercentage($discount->amount, $product->price);
+                    }
+                    if($discount->discount_type === Discount::FLAT){
+                        $discount_price = $discount->amount;
+                    }
                     $product->update([
                         'discount' => $discount_price,
                     ]);
@@ -193,7 +220,7 @@ class SettingService
 
                 if (Arr::exists($products, 'plan_type_id')) {
                     $plan_type = PlanType::where('id', $products['plan_type_id'])->first();
-                    $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount->percentage);
+                    $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount);
                     $plan_type->update([
                         'duration' => $updated_duration,
                     ]);

@@ -7,6 +7,7 @@ use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Throwable;
+use Illuminate\Support\Str;
 
 class Handler extends ExceptionHandler
 {
@@ -52,11 +53,18 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e) {
         if ($e instanceof ValidationException) {
+            $key_error = "";
+            $formated_error = "";
+            collect($e->errors())->each(function($error, $key) use(&$key_error, &$formated_error){
+                $key_error = $key;
+                $formated_error = Str::replace('.', ' ', $error[0]);
+             });
+
             //custom response
             $response = [
                 'success' => false,
                 'message' => 'Validation Error',
-                'error' => $e->errors(),
+                'error' => [ $key_error => [$formated_error] ]
             ];
 
             return response()->json($response, 422);
