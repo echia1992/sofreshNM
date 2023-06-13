@@ -20,6 +20,18 @@ class OrderController extends Controller
     public function __construct() {
         $this->orderService = new OrderService;
         $this->cartService = new CartService;
+        $this->relationalModel = [
+            'user',
+            'store',
+            'transaction',
+            'orderDetails' => [
+                'product',
+                'planType',
+                'extraOrders' => [
+                    'extra'
+                ]
+            ]
+        ];
     }
 
     public function addOrder(AddOrderRequest $orderRequest, CartFormRequest $cartFormRequest) {
@@ -36,6 +48,6 @@ class OrderController extends Controller
     }
 
     public function singleOrder(Order $order) {
-        return OrderResource::make($order->load('orderDetails'));
+        return OrderResource::make($order->load($this->relationalModel));
     }
 }
