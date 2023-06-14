@@ -137,4 +137,8 @@ class PublicController extends Controller
     public function getDeliveryPoint(Request $request) {
         return $this->deliveryPointService->getDeliveryPointByLatAndLon($request);
     }
+
+    public function getFavoriteProducts(){
+        return $this->publicService->favoriteProducts();
+    }
 }
