@@ -20,7 +20,7 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'role' => $this->role,
             'is_active' => $this->is_active,
-            'store' => $this->store->name,
+            'store' => $this->store->name ?? '',
             'meta' => $this->meta,
         ];
     }

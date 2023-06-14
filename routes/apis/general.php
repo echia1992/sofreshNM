@@ -41,5 +41,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('orders/count', 'orderCount')->name('order.count');
             Route::get('orders/total', 'totalOrder')->name('order.total');
         });
+
     });
 });

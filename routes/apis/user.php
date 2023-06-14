@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\User\CartController;
 use App\Http\Controllers\User\OrderController;
+use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\RegisterController;
 use App\Http\Controllers\User\WebhookController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,14 @@ Route::post('book', [OrderController::class, 'bookShipment']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::group(['middleware' => ['role:user'], 'prefix' => 'user', 'as' => 'user.'], function () {
+
+        // Profile 
+        Route::controller(ProfileController::class)->group(function(){
+            Route::get('', 'profile');
+            Route::put('update-password', 'updatePassword');
+
+        });
+
         // carts
         Route::prefix('carts')->controller(CartController::class)->group(function () {
             Route::post('', 'addToCart')->name('carts');
