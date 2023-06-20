@@ -65,39 +65,32 @@ class CartService
     }
 
     private function getPlanPriceOrDiscountPrice(int $plan_type_id, int $quantity, int $duration){
-        $plan_type = $this->planService->getPlanTypeById($plan_type_id);
-        $cost = collect($plan_type->duration)->map(function($plan_type) use($duration, $quantity){
-            if($plan_type['days'] === $duration){
-                // $product_cost = $plan_type['price'] == 0 
-                // ? (int) $plan_type['price']
-                // : (int) $plan_type['price'];
-
-                $product_cost = $plan_type['price'];
-
-                $product_total_amount = $product_cost * $quantity;
-                return [
-                    "product_cost" => $product_cost,
-                    "product_total_amount" => $product_total_amount
+        $plan = $this->planService->getPlanTypeById($plan_type_id);
+        $plans = [];
+        foreach($plan->duration as $durations){
+            if($durations['days'] == $duration){
+                $plans = [
+                    "product_cost" => $durations['price'],
+                    "product_total_amount" => $durations['price'],
                 ];
             }
-        });
-        return $cost->all();
+        }
+        return $plans;
+
     }
     
     private function recalculatePlansCartInfo($plans){
+
         $plans = collect($plans)->map(function($plan){
-            [
-                'product_cost' => $product_cost, 
-                'product_total_amount' => $product_total_amount
-            ] = $this->getPlanPriceOrDiscountPrice(
+            $calculated_plan = $this->getPlanPriceOrDiscountPrice(
                 $plan['plan_type_id'], $plan['quantity'], $plan['plan_duration']
-            )[0];
-    
+            );
             return [
                 'plan_type_id' => $plan['plan_type_id'],
-                'product_cost' => $product_cost,
+                'product_cost' => $calculated_plan['product_cost'],
                 'quantity' => $plan['quantity'],
-                'total_amount' => $product_total_amount,
+                'duration' => $plan['plan_duration'],
+                'total_amount' => $calculated_plan['product_cost'],
                 'meta' => ["adjustment" => $plan['plan_preference'] ?? '']
             ];
         }); 
