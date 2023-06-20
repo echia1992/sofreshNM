@@ -50,6 +50,7 @@ class CartFormRequest extends FormRequest
     public function messages() {
         return [
             'cart.products.*.product_id.exists' => 'One of the products in the cart cannot be found',
+            'cart.products.*.extras.*.extra_id.exists' => 'One of the extras in the cart cannot be found',
             'cart.plans.*.plan_type_id.exists' => 'One of the plans in the cart cannot be found',
             'cart.*.store_id.exists' => 'This store cannot be found',
         ];

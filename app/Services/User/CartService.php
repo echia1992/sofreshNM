@@ -68,9 +68,9 @@ class CartService
         $plan_type = $this->planService->getPlanTypeById($plan_type_id);
         $cost = collect($plan_type->duration)->map(function($plan_type) use($duration, $quantity){
             if($plan_type['days'] === $duration){
-                $product_cost = $plan_type['discount_price'] == 0 
+                $product_cost = $plan_type['price'] == 0 
                 ? (int) $plan_type['price']
-                : (int) $plan_type['discount_price'];
+                : (int) $plan_type['price'];
 
                 $product_total_amount = $product_cost * $quantity;
                 return [
