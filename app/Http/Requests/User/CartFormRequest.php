@@ -27,39 +27,30 @@ class CartFormRequest extends FormRequest
     public function rules() {
         return [
             'cart' => ['bail', 'required', 'array'],
-            'cart.*.product_id' => [
-                'bail',
-                'nullable',
-                'exists:products,id',
-                // new IfStoreHasProduct
-            ],
-            'cart.*.plan_type_id' => [
-                'bail',
-                'nullable',
-                'exists:plan_types,id',
+            //cart.products validation
+            'cart.products' => ['bail', 'nullable', 'array'],
+            'cart.products.*.product_id' => ['bail','nullable','exists:products,id'],
+            'cart.products.*.quantity' => ['bail','required','numeric'],
+            'cart.products.*.total_amount' => ['bail', 'required', 'numeric'],
+            'cart.products.*.extras' => ['bail','array','nullable'],
+            'cart.products.*.extras.*.extra_id' => ['bail','required','exists:extras,id'],
+            'cart.products.*.extras.*.quantity' => ['bail','required','numeric'],
+            'cart.products.*.extras.*.total_amount' => ['bail','required','numeric'],
+            //cart.plans validation
+            'cart.plans' => ['bail', 'nullable', 'array'],
+            'cart.plans.*.plan_type_id' => ['bail','required','exists:plan_types,id'],
+            'cart.plans.*.quantity' => ['bail','required','numeric'],
+            'cart.plans.*.total_amount' => ['bail', 'required', 'numeric'],
+            'cart.plans.*.plan_duration' => ['bail', 'required', 'numeric'],
+            'cart.plans.*.plan_preference' => ['bail', 'required', 'string'],
 
-                // new IfStoreHasMealPlan
-            ],
-            'cart.*.quantity' => ['bail', 'required', 'numeric'],
-            'cart.*.total_amount' => ['bail', 'required', 'numeric'],
-            'cart.*.duration' => ['bail', 'nullable', 'numeric'],
-            'cart.*.adjustment' => ['bail', 'nullable', 'string'],
-            'cart.*.extras' => [
-                'bail',
-                'array',
-                'nullable',
-            ],
-            'cart.*.store_id' => ['bail', 'nullable', 'exists:stores,id'],
-            'cart.*.cart_id' => ['bail', 'nullable', 'exists:carts,id'],
-
-            'cart.*.meta' => ['bail', 'nullable', 'array'],
         ];
     }
 
     public function messages() {
         return [
-            'cart.*.product_id.exists' => 'This product cannot be found',
-            'cart.*.plan_type_id.exists' => 'This plan cannot be found',
+            'cart.products.*.product_id.exists' => 'One of the products in the cart cannot be found',
+            'cart.plans.*.plan_type_id.exists' => 'One of the plans in the cart cannot be found',
             'cart.*.store_id.exists' => 'This store cannot be found',
         ];
     }

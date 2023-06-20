@@ -17,6 +17,8 @@ class OrderController extends Controller
 
     private $cartService;
 
+    private $relationalModel;
+
     public function __construct() {
         $this->orderService = new OrderService;
         $this->cartService = new CartService;
@@ -37,13 +39,11 @@ class OrderController extends Controller
     public function addOrder(AddOrderRequest $orderRequest, CartFormRequest $cartFormRequest) {
         $cart = $this->cartService->addToCart($cartFormRequest->validated());
         $cart_ids = $cart->pluck('id');
-
         return $this->orderService->createOrder($orderRequest->validated(), $cart_ids);
     }
 
     public function userOrders(Request $request) {
         $user_orders = $this->orderService->getUserOrders($request);
-
         return $user_orders;
     }
 
