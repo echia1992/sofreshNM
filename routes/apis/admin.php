@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryPointController;
 use App\Http\Controllers\Admin\ExtraController;
+use App\Http\Controllers\Admin\MarketingItemController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\ProductController;
@@ -105,5 +106,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{deliveryPoint}', 'addDeliveryPoint')->name('update.deliveryPoint');
             Route::get('', 'allDeliveryPoints');
         });
+
+        Route::apiResource('marketing-items', MarketingItemController::class);
     });
 });
