@@ -33,6 +33,7 @@ class CategoryFormRequest extends FormRequest
             'description' => ['bail', 'required'],
             'image' => ['bail', 'required', 'url'],
             'minimum_price' => ['bail', 'required', 'numeric'],
+            'is_active' => ['bail', 'nullable', 'boolean']
         ];
     }
 }
