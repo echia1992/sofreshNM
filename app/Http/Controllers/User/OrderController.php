@@ -10,6 +10,8 @@ use App\Models\Order;
 use App\Services\User\CartService;
 use App\Services\User\OrderService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 
 class OrderController extends Controller
 {
@@ -48,6 +50,7 @@ class OrderController extends Controller
     }
 
     public function singleOrder(Order $order) {
+        throw new BadRequestException("fjdjfjdfd");
         return OrderResource::make($order->load($this->relationalModel));
     }
 }

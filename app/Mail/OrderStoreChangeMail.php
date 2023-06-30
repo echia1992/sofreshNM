@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Order;
 use App\Models\Store;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
@@ -13,7 +14,7 @@ class OrderStoreChangeMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
-    public $store;
+    public $order;
 
     public $user;
 
@@ -22,8 +23,8 @@ class OrderStoreChangeMail extends Mailable implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(Store $store, User $user) {
-        $this->store = $store;
+    public function __construct(Order $order, User $user) {
+        $this->order = $order;
         $this->user = $user;
     }
 

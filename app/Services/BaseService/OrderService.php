@@ -10,7 +10,7 @@ class OrderService
     public function updateOrderOrderStatus($order, $data) {
         try {
             $order->update($data);
-            Mail::to($order->user->email)->later(now()->addSecond(10), new OrderStoreChangeMail($order->store, $order->user));
+            Mail::to($order->user->email)->later(now()->addSecond(10), new OrderStoreChangeMail($order, $order->user));
 
             return $order;
         } catch (\Throwable $th) {
