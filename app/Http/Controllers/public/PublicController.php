@@ -19,6 +19,7 @@ use App\Services\Admin\SettingService;
 use App\Services\public\PublicService;
 use App\Services\public\StoreService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PublicController extends Controller
 {
@@ -61,10 +62,17 @@ class PublicController extends Controller
         return new SliderResource($slider);
     }
 
-    public function getSticker() {
-        $sticker = $this->settingService->getSticker();
+    public function getSticker(Request $request) {
+        $request->validate([
+            'type' => [
+                'required',
+                Rule::in(['popup', 'sticker'])
+            ]
+        ]);
+        $sticker = $this->settingService->getSticker($request);
+        abort_if(!$sticker, 400, "There is no active $request->type");
 
-        return new StickerResource($sticker);
+        return StickerResource::make($sticker);
     }
 
     public function getActiveFreeDelivery(Request $request) {

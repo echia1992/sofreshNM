@@ -82,9 +82,10 @@ class SettingService
         }
     }
 
-    public function getSticker() {
+    public function getSticker($request) {
         try {
-            return $this->sticker->where('is_active', true)->first();
+            return $this->sticker->where('is_active', true)
+                    ->where('type', $request->type)->first();
         } catch (\Throwable $th) {
             throw $th;
         }
