@@ -50,7 +50,6 @@ class OrderController extends Controller
     }
 
     public function singleOrder(Order $order) {
-        throw new BadRequestException("fjdjfjdfd");
         return OrderResource::make($order->load($this->relationalModel));
     }
 }

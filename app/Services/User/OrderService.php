@@ -92,7 +92,7 @@ class OrderService
                     'reference' => $this->generateReference(12),
                     'delivery_fee' => $order_data['delivery_fee'] ?? null,
                     'delivery_address' => $order_data['delivery_address'] ?? null,
-                    'meta' =>["recipient" => $recipient] 
+                    'meta' => ["recipient" => $recipient] 
                 ];
                 $order = $this->addOrder($user, array_merge($order_data, $other_order_data));
 
