@@ -64,7 +64,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('settings')->controller(SettingController::class)->group(function () {
-            Route::match(['post', 'put'], 'stickers/{sticker?}', 'addSticker')->name('create.sticker');
+            Route::post('stickers', 'addSticker')->name('create.sticker');
+            Route::put('stickers/{sticker}', 'addSticker')->name('update.sticker');
             Route::get('stickers', 'allStickers')->name('all.sticker');
             Route::get('stickers/{sticker}', 'getSticker')->name('get.sticker');
             Route::post('sliders', 'addSlider')->name('create.slider');

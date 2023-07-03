@@ -40,7 +40,7 @@ class AddStickerRequest extends FormRequest
 
     public function messages() {
         return [
-            'is_active.unique' => 'There is an existing active'.request()->input('type'),
+            'is_active.unique' => 'There is an existing active '.request()->input('type'),
         ];
     }
 }
