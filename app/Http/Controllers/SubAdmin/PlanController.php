@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Response;
 class PlanController extends Controller
 {
     private $planService;
+    
     public function __construct(PlanService $planService) {
         $this->planService = $planService;
     }

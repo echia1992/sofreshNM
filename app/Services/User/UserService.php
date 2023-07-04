@@ -14,7 +14,7 @@ class UserService
     }
 
     public function getAllUsers(Request $request, $role) {
-        return $this->user->query()
+        return $this->user->query()->with('store')
         ->when($request->is_active, fn ($query) => $query->where('is_active', $request->boolean('is_active')))
         ->when($role, fn ($query) => $query->where('role', $role))
         ->latest()
