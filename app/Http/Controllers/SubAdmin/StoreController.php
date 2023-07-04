@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\SubAdmin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Admin\OrderResource;
+use App\Http\Resources\Order\OrderResource;
 use App\Models\Order;
 use App\Services\SubAdmin\StoreService;
 
