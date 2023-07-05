@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Product\AddProductToStoreRequest;
 use App\Http\Resources\SubAdmin\ProductResource;
 use App\Models\Product;
+use App\Models\ProductStore;
 use App\Services\SubAdmin\ProductService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;

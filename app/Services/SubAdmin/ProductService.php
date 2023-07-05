@@ -14,13 +14,13 @@ class ProductService extends BaseService
 
     public function getProductByStore(Request $request) {
         try {
-            $products = $this->authStore()->products;
+            $products = $this->authStore()->products();
 
             if($request->has('is_active')){
-                return collect($products)->where('pivot.is_active', $request->boolean('is_active'))->all();
+                return $products->wherePivot('is_active', $request->boolean('is_active'))->paginate(10);
             }
 
-            return $products;
+            return $products->paginate(10);
         } catch (\Throwable $th) {
             throw $th;
         }

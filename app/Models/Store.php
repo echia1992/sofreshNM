@@ -12,7 +12,7 @@ class Store extends Model
 {
     use HasFactory, SoftDeletes, SlugTrait, PaginateCollection;
 
-    protected $hidden = ['pivot'];
+    // protected $hidden = ['pivot'];
 
     protected $fillable = [
         'name',
