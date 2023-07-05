@@ -25,13 +25,22 @@ class AddProductToStoreRequest extends FormRequest
      */
     public function rules() {
         return [
-            'is_active' => ['bail', 'required', Rule::in([false, true])],
+            'is_active' => ['bail', 'required', 'boolean'],
             'price' => ['bail', 'nullable', 'numeric'],
             'discount' => ['bail', 'nullable', 'numeric'],
-            'quantity' => ['bail', 'required', 'numeric'],
+            'quantity' => ['bail', 'nullable', 'numeric'],
             'store_id' => ['bail', Rule::requiredIf(auth()->user()->role == 'admin'), 'exists:stores,id'],
-            'free_delivery' => ['bail', 'nullable', Rule::in([false, true])],
+            'free_delivery' => ['bail', 'nullable', 'boolean'],
             'image' => ['bail', 'nullable', 'array'],
         ];
+    }
+
+
+    function validated($key = null, $default = null)
+    {
+        $product_price = $this->product->price;
+        return array_merge(parent::validated(), [
+            "price" => $product_price
+        ]);
     }
 }

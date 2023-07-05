@@ -57,8 +57,10 @@ class PlanService
     public function updatePlanTypeToStore($data, $plan_type) {
         try {
             $store = $this->authStore();
-
-            $plan_type->stores()->updateExistingPivot($store->id, $data);
+            
+            $plan_type->stores()->updateExistingPivot($store->id, [
+                "is_active" => $data
+            ]);
 
             return $store->planTypes;
         } catch (\Throwable $th) {

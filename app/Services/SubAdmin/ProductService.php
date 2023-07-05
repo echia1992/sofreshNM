@@ -14,7 +14,7 @@ class ProductService extends BaseService
         try {
             $products = $this->authStore()->products;
             if (! is_null($status)) {
-                return collect($products)->where('pivot.is_active', (bool) $status)->all();
+                return collect($products)->where('pivot.is_active', $status)->all();
             }
 
             return $products;
@@ -36,11 +36,12 @@ class ProductService extends BaseService
 
                 return $store->products;
             }
-            $product->stores()->updateExistingPivot($store->id,
+            
+            return $product->stores()->updateExistingPivot($store->id,
                 array_merge($data, ['assigned_by' => auth()->user()->id])
             );
 
-            return $store->products;
+            
         } catch (\Throwable $th) {
             throw $th;
         }

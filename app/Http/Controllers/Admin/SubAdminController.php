@@ -15,6 +15,11 @@ use Illuminate\Support\Facades\Response;
 
 class SubAdminController extends Controller
 {
+    private $subAdminService;
+
+    private $userService;
+
+    
     public function __construct(
         SubAdminService $subAdminService,
         UserService $userService

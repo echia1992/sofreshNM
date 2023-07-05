@@ -4,7 +4,7 @@ namespace App\Http\Controllers\SubAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PlanType;
-use App\Services\Admin\PlanService;
+use App\Services\SubAdmin\PlanService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
@@ -26,13 +26,17 @@ class PlanController extends Controller
         return $this->planService->activatePlanTypeToStore($plan_type);
     }
 
-    public function updatePlanTypeToStore(UpdatePlanTypeToStoreRequest $request, PlanType $planType) {
-        $update_plan_type_to_store = $this->planService->updatePlanTypeToStore($request->validated(), $product);
+    public function updatePlanTypeToStore(Request $request, PlanType $planType) {
+        $request->validate([
+            'is_active' => [
+                'bail',
+                'required',
+                'boolean'
+            ]
+        ]);
+        $update_plan_type_to_store = $this->planService->updatePlanTypeToStore($request->is_active, $planType);
 
         return $update_plan_type_to_store;
-        // return Response::successResponse(
-        //     "Product Updated",
-        //     ProductResource::collection($update_product_to_store)
-        // );
+
     }
 }
