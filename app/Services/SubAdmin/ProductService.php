@@ -3,6 +3,8 @@
 namespace App\Services\SubAdmin;
 
 use App\Services\BaseService\BaseService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ProductService extends BaseService
 {
@@ -10,11 +12,12 @@ class ProductService extends BaseService
         return auth()->user()->store;
     }
 
-    public function getProductByStore($status = null) {
+    public function getProductByStore(Request $request) {
         try {
             $products = $this->authStore()->products;
-            if (! is_null($status)) {
-                return collect($products)->where('pivot.is_active', $status)->all();
+
+            if($request->has('is_active')){
+                return collect($products)->where('pivot.is_active', $request->boolean('is_active'))->all();
             }
 
             return $products;

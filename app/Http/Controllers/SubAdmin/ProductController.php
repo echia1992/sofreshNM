@@ -19,7 +19,7 @@ class ProductController extends Controller
     }
 
     public function getStoreProducts(Request $request) {
-        $store_products = $this->productService->getProductByStore($request->boolean('is_active'));
+        $store_products = $this->productService->getProductByStore($request);
         return ProductResource::collection($store_products);
     }
 
