@@ -20,34 +20,39 @@ class ProductController extends Controller
 {
     private $productService;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->productService = new ProductService;
     }
 
-    public function createProduct(ProductFormRequest $request, Product $product) {
+    public function createProduct(ProductFormRequest $request, Product $product)
+    {
         $new_product = $this->productService->addProduct($request, $product);
 
         return Response::createdResponse('New Product Added', new AdminProductResource($new_product));
     }
 
-    public function getAllProducts(Request $request) {
-        
-        if(request()->user()->isAdmin()){
+    public function getAllProducts(Request $request)
+    {
+
+        if (request()->user()->isAdmin()) {
             return AdminProductResource::collection(Product::paginateData($request));
         }
 
-        if(request()->user()->isSubAdmin()){
+        if (request()->user()->isSubAdmin()) {
             $store = auth()->user()->store;
             $products = DB::select(
                 DB::raw(
-                "SELECT products.name, products.slug, products.image, products.price, products.is_active, product_store.is_active as is_available
-                 FROM products LEFT JOIN product_store ON products.id = product_store.product_id AND product_store.store_id = $store->id")
+                    "SELECT products.name, products.slug, products.image, products.price, products.is_active, product_store.is_active as is_available
+                 FROM products LEFT JOIN product_store ON products.id = product_store.product_id AND product_store.store_id = $store->id"
+                )
             );
             return SubAdminProductResource::collection($products);
         }
     }
 
-    public function getProduct(Product $product) {
+    public function getProduct(Product $product)
+    {
         try {
             return new AdminProductResource($product);
         } catch (\Throwable $th) {
@@ -55,7 +60,8 @@ class ProductController extends Controller
         }
     }
 
-    public function updateProduct(UpdateProductRequest $request, Product $product) {
+    public function updateProduct(UpdateProductRequest $request, Product $product)
+    {
         try {
             $updated_product = $product->update($request->validated());
 
@@ -65,7 +71,8 @@ class ProductController extends Controller
         }
     }
 
-    public function updateProductToStore(Product $product, AddProductToStoreRequest $request) {
+    public function updateProductToStore(Product $product, AddProductToStoreRequest $request)
+    {
         $updated_store = $this->productService->updateProductToStore(
             $product,
             $request->validated()
@@ -74,7 +81,8 @@ class ProductController extends Controller
         return Response::successResponse('Product Updated To Store', GenericPivotResource::collection($updated_store));
     }
 
-    public function getProductExtras(Product $product) {
+    public function getProductExtras(Product $product)
+    {
         return GenericPivotResource::collection($product->getActiveExtraProduct);
     }
 }

@@ -20,7 +20,7 @@ class PlanController extends Controller
     }
 
     public function getAllPlans(Request $request) {
-        return PlanResource::collection(Plan::paginateData($request));
+        return PlanResource::collection(Plan::withCount('planTypes')->paginateData($request));
     }
 
     public function getAllPlanType(Request $request) {
