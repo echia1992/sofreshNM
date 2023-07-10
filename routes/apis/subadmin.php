@@ -24,10 +24,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('{extra}', 'updateExtraToStoreProduct')->name('update.products.extra');
         });
 
-        Route::prefix('plans')->controller(PlanController::class)->group(function () {
-            Route::get('plan-type', 'getStorePlanType')->name('plantypes');
-            Route::put('plan-type/{plan_type}', 'updatePlanTypeToStore')->name('update.plantypes');
-            Route::post('plan-type/{plan_type}', 'activatePlanTypeToStore')->name('activate.plan-type');
+        Route::prefix('plan-types')->controller(PlanController::class)->group(function () {
+            Route::get('', 'getStorePlanType')->name('plantypes');
+            Route::put('{planType}', 'updatePlanTypeToStore')->name('update.plantypes');
+            Route::post('{planType}', 'activatePlanTypeToStore')->name('activate.plan-type');
         });
 
         Route::prefix('users')->controller(StoreController::class)->group(function () {

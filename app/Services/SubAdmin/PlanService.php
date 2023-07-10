@@ -2,6 +2,7 @@
 
 namespace App\Services\SubAdmin;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class PlanService
@@ -13,16 +14,16 @@ class PlanService
         return auth()->user()->store;
     }
 
-    public function getPlanTypeByStore($status) {
+    public function getPlanTypeByStore(Request $request) {
         try {
-            $plan_types = $this->authStore()->planTypes;
+            $planTypes = $this->authStore()->planTypes();
 
-            return $plan_types;
-            if (! is_null($status)) {
-                return collect($plan_types)->where('pivot.is_active', (bool) $status)->all();
+            if($request->has('is_active')){
+                return $planTypes->wherePivot('is_active', $request->boolean('is_active'))->paginate(10);
             }
 
-            return $plan_types;
+            return $planTypes->paginate(10);
+
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -31,15 +32,6 @@ class PlanService
     public function activatePlanTypeToStore($plan_type) {
         try {
             $store = $this->authStore();
-            $check_if_plan_type_exists = $store->planTypes->where('pivot.store_id', $store->id)
-                                    ->where('pivot.plan_type_id', $plan_type->id)->first();
-
-            if (! empty($check_if_plan_type_exists)) {
-                return response()->json([
-                    'status' => false,
-                    'message' => 'This Plan has already exists in this store',
-                ]);
-            }
 
             $plan_type_data = [
                 'plan_id' => $plan_type->plan_id,
@@ -48,21 +40,38 @@ class PlanService
                 'image' => $plan_type->image,
             ];
 
-            return $store->planTypes()->attach($plan_type->id, $plan_type_data);
+            $check_if_plan_type_exists = $store->planTypes->where('pivot.store_id', $store->id)
+                                    ->where('pivot.plan_type_id', $plan_type->id)->first();
+
+            if (! empty($check_if_plan_type_exists)) {
+                 return $store->planTypes()->attach($plan_type->id, $plan_type_data);
+            }
+            return $store->planTypes()->updateExistingPivot($plan_type->id, $plan_type_data);
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    public function updatePlanTypeToStore($data, $plan_type) {
+    public function updatePlanTypeToStore(Request $request, $planType) {
         try {
             $store = $this->authStore();
-            
-            $plan_type->stores()->updateExistingPivot($store->id, [
-                "is_active" => $data
-            ]);
 
-            return $store->planTypes;
+            $plan_type_data = [
+                'plan_id' => $planType->plan_id,
+                'duration' => $planType->duration,
+                'assigned_by' => Auth::id(),
+                'image' => $planType->image,
+                'is_active' => $request->is_active
+            ];
+
+            $store_plan = $store->planTypes()->where('plan_type_id', $planType->id)->first();
+
+            if (empty($store_plan)) {
+                $store->planTypes()->attach($planType->id, $plan_type_data);
+            }
+
+            return $store->planTypes()->updateExistingPivot($planType->id, $plan_type_data);
+
         } catch (\Throwable $th) {
             throw $th;
         }

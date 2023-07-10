@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\SubAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Plan\PlanTypeResource;
 use App\Models\PlanType;
 use App\Services\SubAdmin\PlanService;
 use Illuminate\Http\Request;
@@ -17,16 +18,16 @@ class PlanController extends Controller
     }
 
     public function getStorePlanType(Request $request) {
-        $store_plan_types = $this->planService->getPlanTypeByStore($request->input('is_active'));
-
-        return $store_plan_types;
+        $store_plan_types = $this->planService->getPlanTypeByStore($request);
+        return PlanTypeResource::collection($store_plan_types);
     }
 
-    public function activatePlanTypeToStore(PlanType $plan_type) {
-        return $this->planService->activatePlanTypeToStore($plan_type);
+    public function activatePlanTypeToStore(PlanType $planType) {
+        return $this->planService->activatePlanTypeToStore($planType);
     }
 
     public function updatePlanTypeToStore(Request $request, PlanType $planType) {
+
         $request->validate([
             'is_active' => [
                 'bail',
@@ -34,9 +35,12 @@ class PlanController extends Controller
                 'boolean'
             ]
         ]);
-        $update_plan_type_to_store = $this->planService->updatePlanTypeToStore($request->is_active, $planType);
 
-        return $update_plan_type_to_store;
+        $this->planService->updatePlanTypeToStore($request, $planType);
+        return response()->json([
+            "status" => true,
+            "message" => "Plan added to store"
+        ]);
 
     }
 }

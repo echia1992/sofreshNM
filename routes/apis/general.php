@@ -33,8 +33,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('plans')->controller(PlanController::class)->group(function () {
-            Route::get('', 'getAllPlans')->name('all.plan');
-            Route::get('plan-type', 'getAllPlanType')->name('all.plan.type');
+            Route::get('', 'getAllPlans')->name('plan.index');
+            Route::get('plan-type', 'getAllPlanType')->name('planType.index');
         });
 
         Route::prefix('dashboard')->controller(DashboardController::class)->group(function () {
