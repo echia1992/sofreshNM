@@ -7,10 +7,13 @@ use App\Http\Requests\Product\AddProductToStoreRequest;
 use App\Http\Requests\Product\ProductFormRequest;
 use App\Http\Requests\Product\UpdateProductRequest;
 use App\Http\Resources\Admin\GenericPivotResource;
-use App\Http\Resources\Admin\ProductResource;
+use App\Http\Resources\Admin\ProductResource as AdminProductResource;
+use App\Http\Resources\SubAdmin\ProductResource as SubAdminProductResource;
+
 use App\Models\Product;
 use App\Services\Admin\ProductService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Response;
 
 class ProductController extends Controller
@@ -24,16 +27,29 @@ class ProductController extends Controller
     public function createProduct(ProductFormRequest $request, Product $product) {
         $new_product = $this->productService->addProduct($request, $product);
 
-        return Response::createdResponse('New Product Added', new ProductResource($new_product));
+        return Response::createdResponse('New Product Added', new AdminProductResource($new_product));
     }
 
     public function getAllProducts(Request $request) {
-        return ProductResource::collection(Product::paginateData($request));
+        
+        if(request()->user()->isAdmin()){
+            return AdminProductResource::collection(Product::paginateData($request));
+        }
+
+        if(request()->user()->isSubAdmin()){
+            $store = auth()->user()->store;
+            $products = DB::select(
+                DB::raw(
+                "SELECT products.name, products.slug, products.image, products.price, products.is_active, product_store.is_active as is_available
+                 FROM products LEFT JOIN product_store ON products.id = product_store.product_id AND product_store.store_id = $store->id")
+            );
+            return SubAdminProductResource::collection($products);
+        }
     }
 
     public function getProduct(Product $product) {
         try {
-            return new ProductResource($product);
+            return new AdminProductResource($product);
         } catch (\Throwable $th) {
             return Response::serverErrorResponse('Something went wrong');
         }
@@ -43,7 +59,7 @@ class ProductController extends Controller
         try {
             $updated_product = $product->update($request->validated());
 
-            return Response::successResponse('Product Updated', new ProductResource($product));
+            return Response::successResponse('Product Updated', new AdminProductResource($product));
         } catch (\Throwable $th) {
             throw $th;
         }

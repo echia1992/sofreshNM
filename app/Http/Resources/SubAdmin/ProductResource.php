@@ -14,17 +14,12 @@ class ProductResource extends JsonResource
      */
     public function toArray($request) {
         return [
-            'id' => $this->pivot->id,
-            'product_name' => $this->name,
-            'description' => $this->description ?? '',
-            'slug' => $this->slug,
-            'price' => $this->pivot->price,
-            'is_active' => $this->pivot->is_active,
-            'discount' => $this->pivot->discount,
-            'quantity' => $this->pivot->quantity,
-            'free_delivery' => $this->pivot->free_delivery,
-            'image' => $this->when($this->image, $this->image),
-            'store_product_image' => $this->when($this->pivot->image, $this->pivot->image),
+            "name" => $this->name,
+            "image" => $this->image,
+            "slug" => $this->slug,
+            "price" => $this->price,
+            "is_active" => $this->is_active,
+            "is_available" => $this->is_available == null || false ? false : true
         ];
     }
 }
