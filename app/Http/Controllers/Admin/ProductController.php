@@ -42,11 +42,15 @@ class ProductController extends Controller
         if (request()->user()->isSubAdmin()) {
             $store = auth()->user()->store;
             $products = DB::select(
-                DB::raw(
-                    "SELECT products.name, products.slug, products.image, products.price, products.is_active, product_store.is_active as is_available
-                 FROM products LEFT JOIN product_store ON products.id = product_store.product_id AND product_store.store_id = $store->id"
-                )
+                "SELECT products.name, products.slug, products.image, products.price, products.is_active, 
+                        product_store.is_active as is_available
+                FROM 
+                    products LEFT JOIN product_store 
+                ON 
+                    products.id = product_store.product_id AND product_store.store_id = ?",
+                [$store->id]
             );
+
             return SubAdminProductResource::collection($products);
         }
     }
