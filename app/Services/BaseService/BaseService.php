@@ -11,13 +11,13 @@ use Illuminate\Support\Facades\DB;
 
 class BaseService
 {
-    protected $category;
+    private $category;
 
-    protected $product;
+    private $product;
 
-    protected $extra;
+    private $extra;
 
-    protected $request;
+    private $request;
 
     public function __construct() {
         $this->category = new Category;

@@ -10,20 +10,21 @@ use Illuminate\Http\Request;
 
 class ExtraService extends BaseService
 {
-    protected $categories;
 
-    protected $extra;
+    private $category;
+    
+    private $extra;
 
-    protected $product;
+    private $product;
 
-    protected $request;
+    private $request;
 
-    protected $storeService;
+    private $storeService;
 
-    protected $productService;
+    private $productService;
 
     public function __construct() {
-        $this->categories = new Category;
+        $this->category = new Category;
         $this->extra = new Extra;
         $this->product = new Product;
         $this->request = new Request;

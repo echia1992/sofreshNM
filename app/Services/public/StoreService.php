@@ -14,7 +14,7 @@ class StoreService
 
     public function getAllActiveStore() {
         try {
-            return $this->store->select(['name', 'slug', 'id'])
+            return $this->store->select(['id', 'name', 'slug'])
                 ->where('is_active', true)
                 ->whereNotNull('sub_admin')
                 ->get();

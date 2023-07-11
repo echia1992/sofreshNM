@@ -4,6 +4,7 @@ namespace App\Http\Controllers\public;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\ComplainFormRequest;
+use App\Http\Resources\Admin\ProductResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Http\Resources\GenericNamedResource;
@@ -29,6 +30,7 @@ class PublicController extends Controller
     private $publicService;
     private $category;
     private $deliveryPointService;
+
     public function __construct(
         SettingService $settingService,
         StoreService $storeService,
@@ -58,7 +60,6 @@ class PublicController extends Controller
 
     public function getSlider() {
         $slider = $this->settingService->getSlider();
-
         return new SliderResource($slider);
     }
 
@@ -82,26 +83,22 @@ class PublicController extends Controller
 
     public function getStores() {
         $stores = $this->storeService->getAllActiveStore();
-
         return $stores;
     }
 
     public function getStoreProducts(Store $store) {
-        return $store->getActiveProducts;
+        return ProductResource::collection($store->getActiveProducts()->paginate(10));
     }
 
     public function getAllProducts(Request $request) {
         $query = Product::query();
-
         $result = $this->displayCollection($query, $request);
-
         return GenericNamedResource::collection($result);
     }
 
     public function getPlan(Request $request) {
         try {
-            return Plan::select(['id', 'name', 'slug'])->where('is_active', true)
-                    ->inRandomOrder()
+            return Plan::select(['name', 'slug'])->where('is_active', true)
                     ->get();
         } catch (\Throwable $th) {
             throw $th;

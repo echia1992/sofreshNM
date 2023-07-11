@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Product;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class AddProductToStoreRequest extends FormRequest
@@ -39,8 +40,10 @@ class AddProductToStoreRequest extends FormRequest
     function validated($key = null, $default = null)
     {
         $product_price = $this->product->price;
+        $categoryId = $this->product->categories()->first()->id;
         return array_merge(parent::validated(), [
-            "price" => $product_price
+            "price" => $product_price,
+            "category_id" => $categoryId
         ]);
     }
 }
