@@ -16,9 +16,9 @@ class PlanTypeResource extends JsonResource
     {
         return [
             "name" => $this->name,
-            "image" => $this->image,
+            "image" => json_decode($this->image),
             "slug" => $this->slug,
-            "duration" => $this->duration,
+            "duration" => json_decode($this->duration),
             "description" => $this->description,
             "is_active" => $this->is_active,
             "is_available" => $this->is_available == null || false ? false : true

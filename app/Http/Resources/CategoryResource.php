@@ -14,7 +14,7 @@ class CategoryResource extends JsonResource
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
     public function toArray($request) {
-        $no_of_product = $this->products->count();
+        $no_of_product = $this->whenCounted('products');
         $products = $this->whenLoaded('products');
 
         return [
@@ -25,7 +25,7 @@ class CategoryResource extends JsonResource
             'image' => $this->image,
             'minimum_price' => $this->minimum_price,
             'is_active' => $this->is_active,
-            'no_of_products' => $this->whenCounted('products', $no_of_product),
+            'no_of_products' => $no_of_product,
             'products' => ProductResource::collection($products),
         ];
     }
