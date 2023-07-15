@@ -35,13 +35,16 @@ class PlanController extends Controller
 
         if (request()->user()->isSubAdmin()) {
             $store = auth()->user()->store;
-            $planTypes = DB::select("SELECT plan_types.name, plan_types.slug, plan_types.image, plan_types.description,
-            plan_types.duration, plan_types.is_active, plan_type_store.is_active as is_available
-            FROM 
-            plan_types LEFT JOIN plan_type_store 
-            ON
-            plan_types.id = plan_type_store.plan_type_id AND plan_type_store.store_id = ?", [$store->id]);
-
+            $planTypes = DB::select(
+                "SELECT plans.name as plan_name, plan_types.name, plan_types.slug, plan_types.image, plan_types.description,
+                plan_types.duration, plan_types.is_active, plan_type_store.is_active as is_available
+                FROM plan_types
+                JOIN plans
+                ON plan_types.plan_id = plans.id 
+                JOIN plan_type_store 
+                ON
+                plan_types.id = plan_type_store.plan_type_id AND plan_type_store.store_id = ?", [$store->id]
+            );
             return SubAdminPlanTypeResource::collection($planTypes);
         }
     }

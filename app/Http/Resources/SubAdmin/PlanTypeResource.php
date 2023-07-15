@@ -15,6 +15,7 @@ class PlanTypeResource extends JsonResource
     public function toArray($request)
     {
         return [
+            "plan_name" => $this->plan_name,
             "name" => $this->name,
             "image" => json_decode($this->image),
             "slug" => $this->slug,

@@ -80,9 +80,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::prefix('users')->controller(OrderController::class)->group(function () {
-            Route::get('orders', 'getAllOrders')->name('admin.orders');
-            Route::get('orders/{order:reference}', 'getSingleOrder')->name('admin.single.order');
-            Route::put('orders/{order:reference}', 'changeOrderStore')->name('change.order.store');
+            Route::get('orders', 'getAllOrders')->name('orders');
+            Route::get('orders/{order:reference}', 'getSingleOrder')->name('order');
+            Route::put('orders/{order:reference}', 'changeOrderStore')->name('change.order');
         });
 
         Route::prefix('users')->controller(UserController::class)->group(function () {

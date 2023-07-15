@@ -15,7 +15,7 @@ class ProductResource extends JsonResource
     public function toArray($request) {
         return [
             "name" => $this->name,
-            "image" => $this->image,
+            "image" => json_decode($this->image),
             "slug" => $this->slug,
             "price" => $this->price,
             "is_active" => $this->is_active,
