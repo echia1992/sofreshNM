@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Log;
 
 class WebhookController extends Controller
 {
+    private $webhookService;
+    private $shiipService;
+    
     public function __construct(
         WebhookService $webhookService,
         ShiipService $shiipService

@@ -8,26 +8,26 @@ use App\Http\Resources\CategoryResource;
 use App\Http\Resources\GenericNamedResource;
 use App\Models\Category;
 use App\Models\ProductStore;
+use App\Models\Store;
+use App\Services\public\StoreService;
 use Illuminate\Http\Request;
 
 class StoreCategoryController extends Controller
 {
+    private $storeService;
+    function __construct(StoreService $storeService)
+    {
+        $this->storeService = $storeService;
+    }
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
-    {
-        $request->validate([
-            'store_id' => [
-                'bail',
-                'required',
-                'exists:stores,id'
-            ]
-        ]);
+    public function index(Store $store, Request $request) {
+    
         $categories = ProductStore::select(['category_id'])->with('category:id,name,slug')
-            ->where('store_id', $request->store_id)
+            ->where('store_id', $store->id)
             ->distinct()
             ->get();
         return $categories;
@@ -41,7 +41,6 @@ class StoreCategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
     }
 
     /**
@@ -50,19 +49,12 @@ class StoreCategoryController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Request $request, Category $store_category)
+    public function show(Request $request, Store $store, Category $category)
     {
-        $request->validate([
-            'store_id' => [
-                'bail',
-                'required',
-                'exists:stores,id'
-            ]
-        ]);
 
         $store_products = ProductStore::with('product')
-            ->where('category_id', $store_category->id)
-            ->where('store_id', $request->store_id)
+            ->where('category_id', $category->id)
+            ->where('store_id', $store->id)
             ->where('is_active', true)
             ->get()
             ->map(function($store_product){

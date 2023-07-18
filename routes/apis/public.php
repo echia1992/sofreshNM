@@ -85,6 +85,5 @@ Route::prefix('public')->group(function(){
     });
 
     Route::apiResource('stores', StoreController::class);
-    Route::apiResource('store-categories', StoreCategoryController::class)->scoped(['store_category' => 'slug']);
-
+    Route::resource('stores.categories', StoreCategoryController::class);
 });
