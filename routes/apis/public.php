@@ -1,8 +1,9 @@
 <?php
 
 use App\Http\Controllers\public\PublicController;
-use App\Http\Controllers\public\StoreCategoryController;
-use App\Http\Controllers\public\StoreController;
+use App\Http\Controllers\public\store\StoreCategoryController;
+use App\Http\Controllers\public\store\StoreController;
+use App\Http\Controllers\public\store\StoreProductController;
 use Illuminate\Support\Facades\Route;
 
 // Route::prefix('public')->controller(PublicController::class)->group(function () {
@@ -86,4 +87,6 @@ Route::prefix('public')->group(function(){
 
     Route::apiResource('stores', StoreController::class);
     Route::resource('stores.categories', StoreCategoryController::class);
+    Route::resource('stores.products', StoreProductController::class);
+
 });

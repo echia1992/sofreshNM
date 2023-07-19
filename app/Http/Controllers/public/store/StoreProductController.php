@@ -1,29 +1,37 @@
 <?php
 
-namespace App\Http\Controllers\public;
+namespace App\Http\Controllers\public\store;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Admin\StoreResource;
+use App\Http\Resources\SubAdmin\ProductResource;
+use App\Models\ProductStore;
 use App\Models\Store;
-use App\Services\public\StoreService;
 use Illuminate\Http\Request;
 
-class StoreController extends Controller
+class StoreProductController extends Controller
 {
-    private $storeService;
-
-    function __construct(StoreService $storeService)
-    {
-        $this->storeService = $storeService;
-    }
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Store $store)
     {
-        return $this->storeService->getAllActiveStore();
+        $products = ProductStore::with('product')
+            ->where('store_id', $store->id)
+            ->where('is_active', true)
+            ->get()
+            ->map(function($store_product){
+                return [
+                    "product_id" => $store_product->product->id,
+                    "name" => $store_product->product->name,
+                    "description" => $store_product->product->description,
+                    "image" => $store_product->product->image,
+                    "price" => $store_product->product->price,
+                    "discount" => $store_product->product->discount
+                ];
+            });
+        return $products;
     }
 
     /**
@@ -43,9 +51,9 @@ class StoreController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Store $store)
+    public function show($id)
     {
-        return StoreResource::make($store);
+        //
     }
 
     /**
