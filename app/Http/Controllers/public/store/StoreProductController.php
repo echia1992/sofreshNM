@@ -17,18 +17,20 @@ class StoreProductController extends Controller
      */
     public function index(Store $store)
     {
-        $products = ProductStore::with('product')
+        $products = ProductStore::with(['product', 'category'])
             ->where('store_id', $store->id)
             ->where('is_active', true)
             ->get()
             ->map(function($store_product){
                 return [
-                    "product_id" => $store_product->product->id,
+                    "id" => $store_product->product->id,
                     "name" => $store_product->product->name,
+                    "slug" => $store_product->product->slug,
                     "description" => $store_product->product->description,
                     "image" => $store_product->product->image,
                     "price" => $store_product->product->price,
-                    "discount" => $store_product->product->discount
+                    "discount" => $store_product->product->discount,
+                    "categories" => [$store_product->category]
                 ];
             });
         return $products;
