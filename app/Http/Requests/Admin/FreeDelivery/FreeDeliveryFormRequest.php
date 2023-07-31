@@ -25,12 +25,15 @@ class FreeDeliveryFormRequest extends FormRequest
      */
     public function rules() {
         return [
-            'store_id' => ['bail', 'nullable', 'exists:stores,id'],
+            'title' => ['bail', 'required', 'string'],
+            'description' => ['bail', 'nullable', 'string'],
+            'delivery_point_ids' => ['bail', 'required', 'array'],
+            'delivery_point_ids.*' => ['bail', 'required', Rule::exists('delivery_points', 'id')],
             'is_active' => ['bail', 'required',
                 Rule::in([true, false]),
-                Rule::unique('free_deliveries')->where(function ($query) {
-                    $query->where('store_id', request()->input('store_id'))
-                            ->where('is_active', true);
+                Rule::unique('delivery_point_on_free_deliveries')->where(function ($query) {
+                    $query->where('delivery_point_id', request()->input('delivery_point_id'))
+                        ->where('is_active', true);
                 }),
 
             ],

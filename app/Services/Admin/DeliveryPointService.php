@@ -58,7 +58,7 @@ class DeliveryPointService
         try {
             $deliveryPoints = $this->deliveryPoint
                 ->where('is_active', true)
-                ->with('store')->get();
+                ->with(['store', 'deliveryPointOnFreeDelivery'])->get();
 
             $deliveryDetails = $deliveryPoints->map(function ($points) use ($request) {
                 $distance = $this->usingHaversineFormula(
@@ -73,6 +73,7 @@ class DeliveryPointService
                     'price' => $points->price,
                     'store_id' => $points->store->id ?? '',
                     'distance' => $distance,
+                    "free_delivery" => $points->deliveryPointOnFreeDelivery == null ? false : true
                 ];
             })->sortBy('distance')->first();
 

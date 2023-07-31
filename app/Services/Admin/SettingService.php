@@ -101,7 +101,13 @@ class SettingService
 
     public function addFreeDelivery($data) {
         try {
-            return $this->freeDelivery->create($data);
+           DB::transaction(function() use($data){
+                $freeDelivery = $this->freeDelivery->create($data);
+                collect($data['delivery_point_ids'])->each(function($deliveryPointId) use($freeDelivery){
+                    $freeDelivery->deliveryPointsOnFreeDelivery()->create(['delivery_point_id' => $deliveryPointId]);
+                });
+                
+           });
         } catch (\Throwable $th) {
             throw $th;
         }

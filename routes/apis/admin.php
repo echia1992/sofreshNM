@@ -75,6 +75,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('web-contact', 'getWebsiteContact')->name('get.web-contact');
             Route::post('free-deliveries', 'addFreeDelivery')->name('free-delivery.create');
             Route::get('free-deliveries', 'getFreeDelivery')->name('free-delivery.get');
+            Route::get('free-deliveries/{freeDelivery}', 'getSingleFreeDelivery');
             Route::post('discounts', 'addDiscount')->name('add.discount');
             Route::get('discounts', 'getDiscount')->name('get.discount');
         });

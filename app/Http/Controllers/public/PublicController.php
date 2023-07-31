@@ -140,7 +140,8 @@ class PublicController extends Controller
     }
 
     public function getDeliveryPoint(Request $request) {
-        return $this->deliveryPointService->getDeliveryPointByLatAndLon($request);
+        $deliveryPoint = $this->deliveryPointService->getDeliveryPointByLatAndLon($request);
+        return $deliveryPoint;
     }
 
     public function getFavoriteProducts(){

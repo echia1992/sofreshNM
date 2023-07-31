@@ -21,6 +21,9 @@ class FreeDelivery extends Model
         'from',
         'to',
         'meta',
+        'delivery_point_id',
+        'title',
+        'description'
     ];
 
     protected $casts = [
@@ -33,5 +36,13 @@ class FreeDelivery extends Model
     public function store() {
         return $this->belongsTo(Store::class)
                 ->where('is_active', true);
+    }
+
+    public function deliveryPointsOnFreeDelivery(){
+        return $this->hasMany(DeliveryPointOnFreeDelivery::class, 'free_delivery_id', 'id');
+    }
+
+    function toggleStatus(){
+        return $this->is_active = !$this->is_active;
     }
 }

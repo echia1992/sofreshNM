@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\FreeDelivery;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class DeactivateFreeDelivery extends Command
@@ -28,32 +29,36 @@ class DeactivateFreeDelivery extends Command
      * @return int
      */
     public function handle() {
-        $check_store_active_free_delivery = FreeDelivery::where('is_active', true)
-            ->whereNotNull('store_id')
+
+        $deactivateFreeDelivery = FreeDelivery::where('is_active', true)
+            ->with('deliveryPointsOnFreeDelivery')
             ->whereDay('to', now())
             ->first();
 
-        $check_active_free_delivery = FreeDelivery::where('is_active', true)
-            ->whereDay('to', now())
+        
+        $activateFreeDelivery = FreeDelivery::where('is_active', false)
+            ->with('deliveryPointsOnFreeDelivery')
+            ->whereDay('from', now())
             ->first();
 
-        if (is_null($check_store_active_free_delivery)
-        && is_null($check_active_free_delivery)) {
-            Log::info('no free delivery found for both store and general');
 
+        if (is_null($deactivateFreeDelivery)){
             return;
         }
 
-        if (! is_null($check_store_active_free_delivery)) {
-            $check_store_active_free_delivery->delete();
-
+        if (is_null($activateFreeDelivery)){
             return;
         }
 
-        if (! is_null($check_active_free_delivery)) {
-            $check_active_free_delivery->delete();
+        DB::transaction(function () use($deactivateFreeDelivery) {
+            $deactivateFreeDelivery->toggleStatus();
+            $deactivateFreeDelivery->deliveryPointsOnFreeDelivery()->updateMany(['is_active' => false]);
+        });
 
-            return;
-        }
+        DB::transaction(function () use($activateFreeDelivery) {
+            $activateFreeDelivery->toggleStatus();
+            $activateFreeDelivery->deliveryPointsOnFreeDelivery()->updateMany(['is_active' => false]);
+        });
+
     }
 }

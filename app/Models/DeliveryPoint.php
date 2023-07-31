@@ -28,4 +28,8 @@ class DeliveryPoint extends Model
     public function store() {
         return $this->belongsTo(Store::class, 'store_id');
     }
+
+    public function deliveryPointOnFreeDelivery(){
+        return $this->hasOne(DeliveryPointOnFreeDelivery::class, 'delivery_point_id', 'id')->where('is_active', 1);
+    }
 }

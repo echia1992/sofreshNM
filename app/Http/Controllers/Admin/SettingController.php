@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\FreeDelivery\FreeDeliveryFormRequest;
 use App\Http\Requests\Admin\Slider\SliderFormRequest;
 use App\Http\Requests\Admin\Sticker\AddStickerRequest;
 use App\Http\Resources\Admin\ContactResource;
+use App\Http\Resources\Admin\FreeDeliveryResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Models\Discount;
@@ -68,12 +69,17 @@ class SettingController extends Controller
 
     public function addFreeDelivery(FreeDeliveryFormRequest $request) {
         $free_delivery = $this->settingService->addFreeDelivery($request->validated());
-
         return Response::createdResponse('Free Delivery Added', $free_delivery);
     }
 
     public function getFreeDelivery(Request $request) {
-        return FreeDelivery::paginateData($request);
+        $free_delivery = FreeDelivery::withCount('deliveryPointsOnFreeDelivery')->paginateData($request);
+        return FreeDeliveryResource::collection($free_delivery);
+    }
+
+    public function getSingleFreeDelivery(FreeDelivery $freeDelivery) {
+        // return $freeDelivery->load('deliveryPointsOnFreeDelivery.deliveryPoint');
+        return FreeDeliveryResource::make($freeDelivery->load(['deliveryPointsOnFreeDelivery.deliveryPoint']));
     }
 
     public function addDiscount(DiscountFormRequest $request) {
