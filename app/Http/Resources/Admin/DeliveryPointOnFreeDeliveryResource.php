@@ -18,6 +18,7 @@ class DeliveryPointOnFreeDeliveryResource extends JsonResource
         return [
             "id" => $this->id,
             "free_delivery" => $this->free_delivery_id,
+            "is_active" => $this->is_active,
             "delivery_point" => DeliveryPointResource::make($deliveryPoint)
         ];
     }

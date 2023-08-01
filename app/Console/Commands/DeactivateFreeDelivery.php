@@ -33,13 +33,19 @@ class DeactivateFreeDelivery extends Command
         $deactivateFreeDelivery = FreeDelivery::where('is_active', true)
             ->with('deliveryPointsOnFreeDelivery')
             ->whereDay('to', now())
+            ->whereTime('to', now())
             ->first();
+
+        Log::info($deactivateFreeDelivery);
 
         
         $activateFreeDelivery = FreeDelivery::where('is_active', false)
             ->with('deliveryPointsOnFreeDelivery')
             ->whereDay('from', now())
+            ->whereTime('from', now())
             ->first();
+
+        Log::info($activateFreeDelivery);
 
 
         if (is_null($deactivateFreeDelivery)){

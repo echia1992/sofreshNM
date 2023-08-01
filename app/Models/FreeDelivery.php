@@ -29,8 +29,9 @@ class FreeDelivery extends Model
     protected $casts = [
         'is_active' => 'boolean',
         'meta' => 'array',
-        'from' => 'date:Y-m-d',
-        'to' => 'date:Y-m-d',
+        'from' => 'datetime:Y-m-d h:m:i',
+        'to' => 'datetime:Y-m-d h:m:i'
+
     ];
 
     public function store() {

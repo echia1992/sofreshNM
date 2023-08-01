@@ -28,6 +28,7 @@ class OrderDetailResource extends JsonResource
             'total_amount' => $this->total_amount,
             'duration' => $this->duration,
             'meta' => $this->meta,
+            'delivery_start_date' => $this->delivery_start_date,
             'extras' => ExtraOrderDetailResource::collection($extras)
         ];
     }

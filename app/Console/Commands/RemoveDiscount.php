@@ -44,7 +44,7 @@ class RemoveDiscount extends Command
             ->whereDay('to', now())
             ->first();
 
-        Log::info($check_active_discount_for_selected_products->productOnDiscounts);
+        Log::info($check_active_discount_for_selected_products?->productOnDiscounts);
 
         if (is_null($check_active_discount_for_product)
         && is_null($check_active_discount_for_plan_type)) {

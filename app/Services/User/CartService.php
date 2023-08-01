@@ -91,7 +91,8 @@ class CartService
                 'quantity' => $plan['quantity'],
                 'duration' => $plan['plan_duration'],
                 'total_amount' => $calculated_plan['product_cost'],
-                'meta' => ["adjustment" => $plan['plan_preference'] ?? '']
+                'meta' => ["adjustment" => $plan['plan_preference'] ?? ''],
+                'delivery_start_date' => $plan['delivery_start_date'] ?? ''
             ];
         }); 
         return $plans->all();
@@ -128,6 +129,7 @@ class CartService
 
         if(Arr::exists($data, 'plans')){
             $plans = $this->recalculatePlansCartInfo($data['plans']);
+            Log::info($plans);
         }
 
         return array_merge($products, $plans);

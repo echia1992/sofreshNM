@@ -43,6 +43,7 @@ class CartFormRequest extends FormRequest
             'cart.plans.*.total_amount' => ['bail', 'required', 'numeric'],
             'cart.plans.*.plan_duration' => ['bail', 'required', 'numeric'],
             'cart.plans.*.plan_preference' => ['bail', 'required', 'string'],
+            'cart.plans.*.delivery_start_date' => ['bail', 'nullable', 'date'],
 
         ];
     }

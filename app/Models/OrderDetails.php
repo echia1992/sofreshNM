@@ -13,7 +13,8 @@ class OrderDetails extends Model
 
     protected $casts = [
         'extras' => 'array',
-        'meta' => 'array'
+        'meta' => 'array',
+        'delivery_start_date' => 'datetime:Y-m-d h:m:i'
     ];
 
     function order(){

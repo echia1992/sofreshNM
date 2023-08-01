@@ -12,6 +12,7 @@ use App\Http\Resources\Admin\ContactResource;
 use App\Http\Resources\Admin\FreeDeliveryResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
+use App\Models\DeliveryPointOnFreeDelivery;
 use App\Models\Discount;
 use App\Models\FreeDelivery;
 use App\Models\Slider;
@@ -19,6 +20,7 @@ use App\Models\Sticker;
 use App\Services\Admin\SettingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Validation\Rule;
 
 class SettingController extends Controller
 {
@@ -33,7 +35,6 @@ class SettingController extends Controller
 
     public function addSticker(AddStickerRequest $request, Sticker $sticker) {
         $add_sticker = $this->settingService->addSticker($request->validated(), $sticker);
-
         return Response::createdResponse('Sticker Added', new StickerResource($add_sticker));
     }
 
@@ -43,7 +44,6 @@ class SettingController extends Controller
 
     public function addSlider(SliderFormRequest $request) {
         $add_slider = $this->settingService->addSlider($request->validated());
-
         return Response::createdResponse('New Slider Added', new SliderResource($add_slider));
     }
 
@@ -57,13 +57,11 @@ class SettingController extends Controller
 
     public function addWebsiteContact(ContactFormRequest $request) {
         $add_web_contact = $this->settingService->addWebsiteContact($request->validated());
-
         return Response::createdResponse('Contact Data Addedd', new ContactResource($add_web_contact));
     }
 
     public function getWebsiteContact() {
         $get_web_contact = $this->settingService->getWebsiteContact();
-
         return new ContactResource($get_web_contact);
     }
 
@@ -72,13 +70,33 @@ class SettingController extends Controller
         return Response::createdResponse('Free Delivery Added', $free_delivery);
     }
 
+    public function toggleDeliveryPointFreeDeliveryStatus(Request $request){
+        $validated = $request->validate([
+            "delivery_points_on_free_delivery_ids" => ["bail", "required", "array"],
+            "delivery_points_on_free_delivery_ids.*" => [
+                "bail", 
+                "required", 
+                Rule::exists(DeliveryPointOnFreeDelivery::class, 'id')
+            ]
+        ]);
+
+        DeliveryPointOnFreeDelivery::whereIn('id', $validated['delivery_points_on_free_delivery_ids'])->get()
+        ->each(function($deliveryPointOnFreeDelivery){
+            $deliveryPointOnFreeDelivery->update(['is_active' => !$deliveryPointOnFreeDelivery->is_active]);
+        });
+        return response()->json([
+            "status" => true,
+            "message" => "Status Updated"
+        ]);
+    }
+
+
     public function getFreeDelivery(Request $request) {
         $free_delivery = FreeDelivery::withCount('deliveryPointsOnFreeDelivery')->paginateData($request);
         return FreeDeliveryResource::collection($free_delivery);
     }
 
     public function getSingleFreeDelivery(FreeDelivery $freeDelivery) {
-        // return $freeDelivery->load('deliveryPointsOnFreeDelivery.deliveryPoint');
         return FreeDeliveryResource::make($freeDelivery->load(['deliveryPointsOnFreeDelivery.deliveryPoint']));
     }
 

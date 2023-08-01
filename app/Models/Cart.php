@@ -10,24 +10,13 @@ class Cart extends Model
 {
     use HasFactory, PaginateCollection;
 
-    protected $fillable = [
-        'user_id',
-        'product_id',
-        'store_id',
-        'plan_type_id',
-        'quantity',
-        'meta',
-        'is_active',
-        'extras',
-        'product_cost',
-        'duration',
-        'total_amount',
-    ];
+    protected $guarded = [];
 
     protected $casts = [
         'meta' => 'array',
         'extras' => 'array',
         'is_active' => 'boolean',
+        'delivery_start_date' => 'datetime:Y-m-d h:m:i'
     ];
 
     public function users() {

@@ -16,7 +16,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule) {
         // $schedule->call(new ShiipAuthService)->daily();
-        $schedule->command('deactivate-free-delivery')->daily();
+        $schedule->command('deactivate-free-delivery')->everyMinute();
         $schedule->command('remove-discount')->everyMinute();
     }
 
