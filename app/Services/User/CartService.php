@@ -91,7 +91,7 @@ class CartService
                 'quantity' => $plan['quantity'],
                 'duration' => $plan['plan_duration'],
                 'total_amount' => $calculated_plan['product_cost'],
-                'meta' => ["adjustment" => $plan['plan_preference'] ?? ''],
+                'meta' => ["plan_preference" => $plan['plan_preference'] ?? ''],
                 'delivery_start_date' => $plan['delivery_start_date'] ?? ''
             ];
         }); 

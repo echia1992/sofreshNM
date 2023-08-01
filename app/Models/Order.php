@@ -33,11 +33,13 @@ class Order extends Model
         'payment_status',
         'order_status',
         'meta',
+        'free_delivery'
     ];
 
     protected $casts = [
         'meta' => 'array',
         'carts_id' => 'array',
+        'free_delivery' => 'boolean'
     ];
 
     public function user() {
