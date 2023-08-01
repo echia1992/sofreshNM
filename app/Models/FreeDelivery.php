@@ -18,8 +18,8 @@ class FreeDelivery extends Model
     protected $fillable = [
         'store_id',
         'is_active',
-        'from',
-        'to',
+        'start_date',
+        'end_date',
         'meta',
         'delivery_point_id',
         'title',
@@ -29,8 +29,8 @@ class FreeDelivery extends Model
     protected $casts = [
         'is_active' => 'boolean',
         'meta' => 'array',
-        'from' => 'datetime:Y-m-d h:m:i',
-        'to' => 'datetime:Y-m-d h:m:i'
+        'start_date' => 'datetime:Y-m-d h:m:i',
+        'end_date' => 'datetime:Y-m-d h:m:i'
 
     ];
 

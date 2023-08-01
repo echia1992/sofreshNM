@@ -37,8 +37,8 @@ class FreeDeliveryFormRequest extends FormRequest
                 }),
 
             ],
-            'from' => ['bail', 'required', 'date'],
-            'to' => ['bail', 'required', 'date'],
+            'start_date' => ['bail', 'required', 'date'],
+            'end_date' => ['bail', 'required', 'date'],
 
         ];
     }

@@ -23,8 +23,8 @@ class FreeDeliveryResource extends JsonResource
             "is_active" => $this->is_active,
             "title" => $this->title,
             "description" => $this->description,
-            "from" => $this->from,
-            "to" => $this->to,
+            "start_date" => $this->start_date,
+            "end_date" => $this->end_date,
             "delivery_points" => DeliveryPointOnFreeDeliveryResource::collection($deliveryPoints),
             "no_of_delivery_points" => $noOfdeliveryPoints
         ];
