@@ -67,7 +67,10 @@ class SettingController extends Controller
 
     public function addFreeDelivery(FreeDeliveryFormRequest $request) {
         $free_delivery = $this->settingService->addFreeDelivery($request->validated());
-        return Response::createdResponse('Free Delivery Added', $free_delivery);
+        return response()->json([
+            "status" => true,
+            "message" => "Free Delivery Created"
+        ]);
     }
 
     public function toggleDeliveryPointFreeDeliveryStatus(Request $request){
