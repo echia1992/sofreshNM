@@ -22,7 +22,7 @@ class SubAdminService
             $data = array_merge(
                 $data,
                 [
-                    'password' => $password,
+                    'password' => $data['password'] ?? $password,
                     'role' => Constants::SUB_ADMIN,
                 ]
             );
