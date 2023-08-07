@@ -30,7 +30,6 @@ class SubAdminController extends Controller
 
     public function getAllSubAdmin(Request $request) {
         $sub_admins = $this->userService->getAllUsers($request, Constants::SUB_ADMIN);
-
         return SubAdminResource::collection($sub_admins);
     }
 

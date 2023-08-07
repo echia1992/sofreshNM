@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 
 class DeliveryPointController extends Controller
 {
+    private $deliveryPointService;
+    
     public function __construct(
         DeliveryPointService $deliveryPointService
     ) {
