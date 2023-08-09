@@ -4,6 +4,7 @@ namespace App\Http\Controllers\SubAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Product\AddProductToStoreRequest;
+use App\Http\Resources\Admin\ProductResource as AdminProductResource;
 use App\Http\Resources\SubAdmin\ProductResource;
 use App\Models\Product;
 use App\Models\ProductStore;
@@ -21,7 +22,7 @@ class ProductController extends Controller
 
     public function getStoreProducts(Request $request) {
         $store_products = $this->productService->getProductByStore($request);
-        return ProductResource::collection($store_products);
+        return AdminProductResource::collection($store_products);
     }
 
     public function updateProductToStore(AddProductToStoreRequest $request, Product $product) {

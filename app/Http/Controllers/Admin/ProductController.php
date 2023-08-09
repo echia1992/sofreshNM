@@ -20,9 +20,9 @@ class ProductController extends Controller
 {
     private $productService;
 
-    public function __construct()
+    public function __construct(ProductService $productService)
     {
-        $this->productService = new ProductService;
+        $this->productService = $productService;
     }
 
     public function createProduct(ProductFormRequest $request, Product $product)

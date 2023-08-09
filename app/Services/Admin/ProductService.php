@@ -2,17 +2,13 @@
 
 namespace App\Services\Admin;
 
+use App\Models\Product;
 use App\Services\BaseService\BaseService;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ProductService extends BaseService
 {
-    private $storeService;
-
-    public function __construct() {
-        $this->storeService = new StoreService();
-        parent::__construct();
-    }
-
     public function updateProductToStore($product, $data) {
         try {
             $store = $product->stores()->where('store_id', $data['store_id'])->first();

@@ -15,8 +15,8 @@ class CategoryController extends Controller
 {
     private $categoryService;
 
-    public function __construct() {
-        $this->categoryService = new CategoryService;
+    public function __construct(CategoryService $categoryService) {
+        $this->categoryService = $categoryService;
     }
 
     public function createCategory(CategoryFormRequest $request, Category $category) {

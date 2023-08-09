@@ -41,7 +41,7 @@ class UserFormRequest extends FormRequest
             ],
             'address' => ['bail', 'nullable', 'max:200'],
             'is_active' => ['bail', 'nullable', Rule::in([true, false])],
-            'password' => ['sometimes', 'required', Password::default()],
+            'password' => ['sometimes', 'required', 'confirmed', Password::default()],
         ];
     }
 }

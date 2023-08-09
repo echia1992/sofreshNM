@@ -7,10 +7,7 @@ use App\Services\BaseService\BaseService;
 
 class CategoryService extends BaseService
 {
-    public function __construct() {
-        parent::__construct();
-    }
-
+ 
     public function createCategory($data, $category): Category {
         try {
             return $this->category->updateOrCreate(

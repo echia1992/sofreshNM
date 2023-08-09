@@ -5,25 +5,32 @@ namespace App\Services\BaseService;
 use App\Models\Category;
 use App\Models\Extra;
 use App\Models\Product;
+use App\Services\Admin\StoreService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class BaseService
 {
-    private $category;
+    protected $category;
 
-    private $product;
+    protected $product;
 
-    private $extra;
+    protected $extra;
 
-    private $request;
+    protected $storeService;
 
-    public function __construct() {
-        $this->category = new Category;
-        $this->product = new Product;
-        $this->extra = new Extra;
-        $this->request = new Request;
+    public function __construct(
+        Category $category,
+        Product $product,
+        Extra $extra,
+        StoreService $storeService
+
+    ) {
+        $this->category = $category;
+        $this->product = $product;
+        $this->extra = $extra;
+        $this->storeService = $storeService;
     }
 
     public function addProduct(Request $request) {

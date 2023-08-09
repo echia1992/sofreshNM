@@ -11,27 +11,6 @@ use Illuminate\Http\Request;
 class ExtraService extends BaseService
 {
 
-    private $category;
-    
-    private $extra;
-
-    private $product;
-
-    private $request;
-
-    private $storeService;
-
-    private $productService;
-
-    public function __construct() {
-        $this->category = new Category;
-        $this->extra = new Extra;
-        $this->product = new Product;
-        $this->request = new Request;
-        $this->storeService = new StoreService;
-        $this->productService = new ProductService;
-    }
-
     public function getExtraByProduct($extra, $status = null) {
         try {
             $extras = $extra->products()->get();
