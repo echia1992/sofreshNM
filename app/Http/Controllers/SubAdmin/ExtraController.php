@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Response;
 
 class ExtraController extends Controller
 {
+    private $extraService;
+    
     public function __construct(ExtraService $extraService) {
         $this->extraService = $extraService;
     }

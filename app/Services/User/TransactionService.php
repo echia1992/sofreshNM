@@ -9,8 +9,8 @@ class TransactionService
 {
     protected $transaction;
 
-    public function __construct() {
-        $this->transaction = new Transaction;
+    public function __construct(Transaction $transaction) {
+        $this->transaction = $transaction;
     }
 
     public function addTransaction($user, $data) {

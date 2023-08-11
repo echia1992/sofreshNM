@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Response;
 
 class StoreController extends Controller
 {
+    private $storeService;
+    
     public function __construct(StoreService $storeService) {
         $this->storeService = $storeService;
     }

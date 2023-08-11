@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
+    private $cartService;
+    
     public function __construct(CartService $cartService) {
         $this->cartService = $cartService;
     }

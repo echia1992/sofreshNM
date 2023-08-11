@@ -13,8 +13,10 @@ class OrderController extends Controller
 {
     private $orderService;
     private $relationalModel;
-    public function __construct() {
-        $this->orderService = new OrderService;
+    public function __construct(
+        OrderService $orderService
+    ) {
+        $this->orderService = $orderService;
         $this->relationalModel = [
             'user',
             'store',

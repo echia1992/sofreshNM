@@ -13,9 +13,12 @@ class WebhookService
 
     private $transactionService;
 
-    public function __construct() {
-        $this->orderService = new OrderService;
-        $this->transactionService = new TransactionService;
+    public function __construct(
+        OrderService $orderService,
+        TransactionService $transactionService
+    ) {
+        $this->orderService = $orderService;
+        $this->transactionService = $transactionService;
     }
 
     public function verifyPaystackWebhook() {

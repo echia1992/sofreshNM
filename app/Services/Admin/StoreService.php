@@ -11,9 +11,12 @@ class StoreService
 
     private $request;
 
-    public function __construct() {
-        $this->store = new Store();
-        $this->request = new Request();
+    public function __construct(
+        Store $store,
+
+    ) {
+        $this->store = $store;
+        $this->request = new Request;
     }
 
     public function createStore(array $data, $store): Store {

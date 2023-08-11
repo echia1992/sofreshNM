@@ -29,14 +29,19 @@ class SettingService
     private $productOnDiscount;
 
     public function __construct(
-
+        Slider $slider,
+        Sticker $sticker,
+        Contact $contact,
+        FreeDelivery $freeDelivery,
+        Discount $discount,
+        ProductOnDiscount $productOnDiscount
     ) {
-        $this->slider = new Slider;
-        $this->sticker = new Sticker;
-        $this->contact = new Contact;
-        $this->freeDelivery = new FreeDelivery;
-        $this->discount = new Discount;
-        $this->productOnDiscount = new ProductOnDiscount;
+        $this->slider = $slider;
+        $this->sticker = $sticker;
+        $this->contact = $contact;
+        $this->freeDelivery = $freeDelivery;
+        $this->discount = $discount;
+        $this->productOnDiscount = $productOnDiscount;
     }
 
     public function addSticker($data, $sticker) {

@@ -12,8 +12,8 @@ class SubAdminService
 {
     private $user;
 
-    public function __construct() {
-        $this->user = new User();
+    public function __construct(User $user) {
+        $this->user = $user;
     }
 
     public function addSubAdmin(array $data, User $user): User {

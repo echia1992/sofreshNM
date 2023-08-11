@@ -11,9 +11,12 @@ class PlanService
 
     private $planType;
 
-    public function __construct() {
-        $this->plan = new Plan;
-        $this->planType = new PlanType;
+    public function __construct(
+        Plan $plan,
+        PlanType $planType
+    ) {
+        $this->plan = $plan;
+        $this->planType = $planType;
     }
 
     public function createPlan($data, $plan) {

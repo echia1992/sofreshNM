@@ -10,8 +10,8 @@ class PublicService
 {
     private $complaint;
 
-    public function __construct() {
-        $this->complaint = new Complaint;
+    public function __construct(Complaint $complaint) {
+        $this->complaint = $complaint;
     }
 
     public function addComplain($data): Complaint {

@@ -11,8 +11,8 @@ class StoreService
 
     private $request;
 
-    public function __construct() {
-        $this->store = new Store;
+    public function __construct(Store $store) {
+        $this->store = $store;
         $this->request = new Request();
     }
 

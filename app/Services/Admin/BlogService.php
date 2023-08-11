@@ -12,9 +12,12 @@ class BlogService
 
     private $blogCategory;
 
-    public function __construct() {
-        $this->blog = new Blog();
-        $this->blogCategory = new BlogCategory();
+    public function __construct(
+        Blog $blog,
+        BlogCategory $blogCategory
+    ) {
+        $this->blog = $blog;
+        $this->blogCategory = $blogCategory;
     }
 
     public function createBlog($data) {

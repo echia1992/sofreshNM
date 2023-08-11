@@ -13,9 +13,12 @@ class DashboardService
 
     private $order;
 
-    public function __construct() {
-        $this->store = new Store;
-        $this->order = new Order;
+    public function __construct(
+        Store $store,
+        Order $order
+    ) {
+        $this->store = $store;
+        $this->order = $order;
     }
 
     public function authStore() {

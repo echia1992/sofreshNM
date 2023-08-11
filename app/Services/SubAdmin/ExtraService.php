@@ -15,9 +15,12 @@ class ExtraService extends BaseService
 
     private $request;
 
-    public function __construct() {
-        $this->product = new Product;
-        $this->category = new Category;
+    public function __construct(
+        Product $product,
+        Category $category,
+    ) {
+        $this->product = $product;
+        $this->category = $category;
         $this->request = new Request;
     }
 

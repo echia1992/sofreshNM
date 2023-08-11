@@ -26,13 +26,20 @@ class CartService
 
     private $planService;
 
-    public function __construct() {
-        $this->product = new Product;
-        $this->user = new User;
-        $this->cart = new Cart;
-        $this->productService = new ProductService;
-        $this->extraService = new ExtraService;
-        $this->planService = new PlanService;
+    public function __construct(
+        Product $product,
+        Cart $cart,
+        User $user,
+        ProductService $productService,
+        ExtraService $extraService,
+        PlanService $planService
+    ) {
+        $this->product = $product;
+        $this->user = $user;
+        $this->cart = $cart;
+        $this->productService = $productService;
+        $this->extraService =  $extraService;
+        $this->planService = $planService;
     }
 
     public function getExtraProductData($extras) {

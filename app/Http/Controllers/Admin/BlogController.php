@@ -14,6 +14,8 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
+    private $blogService;
+    
     public function __construct(
         BlogService $blogService
     ) {

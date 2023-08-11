@@ -10,8 +10,8 @@ class DeliveryPointService
 {
     private $deliveryPoint;
 
-    public function __construct() {
-        $this->deliveryPoint = new DeliveryPoint;
+    public function __construct(DeliveryPoint $deliveryPoint) {
+        $this->deliveryPoint = $deliveryPoint;
     }
 
     public function addDeliveryPoint(array $data, DeliveryPoint $deliveryPoint) {

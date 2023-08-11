@@ -31,12 +31,18 @@ class OrderService
 
     private $transactionService;
 
-    public function __construct() {
-        $this->order = new Order;
-        $this->cartService = new CartService;
-        $this->productStore = new ProductStore;
-        $this->product = new Product;
-        $this->transactionService = new TransactionService;
+    public function __construct(
+        Order $order,
+        CartService $cartService,
+        ProductStore $productStore,
+        Product $product,
+        TransactionService $transactionService
+    ) {
+        $this->order = $order;
+        $this->cartService = $cartService;
+        $this->productStore = $productStore;
+        $this->product = $product;
+        $this->transactionService = $transactionService;
     }
 
     public function generateReference($length) {
