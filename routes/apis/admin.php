@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\MarketingItemController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StoreController;
 use App\Http\Controllers\Admin\SubAdminController;
@@ -112,5 +113,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         });
 
         Route::apiResource('marketing-items', MarketingItemController::class);
+        Route::apiResource('reviews', ReviewController::class);
     });
 });

@@ -29,6 +29,7 @@ class StoreResource extends JsonResource
             // "longitude" => $this->longitude,
             // "latitude" => $this->latitude,
             'store_map_url' => $this->store_map_url,
+            'address' => $this->address,
             // "no_of_products" => $this->whenLoaded('products', $this->products->count()),
             // "no_of_plans" => $this->whenLoaded("planTypes", $this->planTypes->count()),
             // "products" => $this->when(!$request->routeIs('admin.all.stores'),

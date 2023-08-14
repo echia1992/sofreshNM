@@ -68,4 +68,8 @@ class Product extends Model
         ->withPivot(['id', 'is_active', 'name', 'price'])
         ->withTimestamps();
     }
+
+    public function reviews(){
+        return $this->hasMany(CustomerReview::class);
+    }
 }

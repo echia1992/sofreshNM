@@ -36,4 +36,8 @@ class PlanType extends Model
     public function stores() {
         return $this->belongsToMany(Store::class)->using(PlanTypeStore::class);
     }
+
+    public function reviews(){
+        return $this->hasMany(CustomerReview::class);
+    }
 }

@@ -118,4 +118,8 @@ class User extends Authenticatable
     public function shipments() {
         return $this->hasMany(Shipment::class);
     }
+
+    public function reviews(){
+        return $this->hasMany(CustomerReview::class);
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\public;
 
+use App\Enums\ReviewTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\ComplainFormRequest;
 use App\Http\Resources\Admin\ProductResource;
@@ -91,7 +92,10 @@ class PublicController extends Controller
     }
 
     public function getAllProducts(Request $request) {
-        $query = Product::query();
+        $query = Product::query()->with(['reviews' => function($q){
+            $q->where('review_status', ReviewTypeEnum::APPROVED->value)
+            ->where('is_active', true);
+        }]);
         $result = $this->displayCollection($query, $request);
         return GenericNamedResource::collection($result);
     }

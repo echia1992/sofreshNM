@@ -23,6 +23,7 @@ class Store extends Model
         'phone_no',
         'store_map_url',
         'is_active',
+        'address',
         'delivery_status',
     ];
 
@@ -81,5 +82,9 @@ class Store extends Model
 
     public function deliveryPoints() {
         return $this->hasMany(DeliveryPoint::class);
+    }
+
+    public function reviews(){
+        return $this->hasMany(CustomerReview::class);
     }
 }

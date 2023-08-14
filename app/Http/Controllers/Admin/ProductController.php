@@ -36,7 +36,7 @@ class ProductController extends Controller
     {
 
         if (request()->user()->isAdmin()) {
-            return AdminProductResource::collection(Product::paginateData($request));
+            return AdminProductResource::collection(Product::withCount('reviews')->paginateData($request));
         }
 
         if (request()->user()->isSubAdmin()) {
@@ -58,7 +58,7 @@ class ProductController extends Controller
     public function getProduct(Product $product)
     {
         try {
-            return new AdminProductResource($product);
+            return new AdminProductResource($product->load('reviews'));
         } catch (\Throwable $th) {
             return Response::serverErrorResponse('Something went wrong');
         }

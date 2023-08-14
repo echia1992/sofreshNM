@@ -65,6 +65,10 @@ class StoreRequest extends FormRequest
                 'required',
                 'url',
             ],
+            'address' => [
+                'bail',
+                'nullable'
+            ]
             // 'longitude' => ['bail', 'required'],
             // 'latitude' => ['bail', 'required']
         ];

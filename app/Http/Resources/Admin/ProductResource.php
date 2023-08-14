@@ -15,6 +15,10 @@ class ProductResource extends JsonResource
      */
     public function toArray($request) {
         $categories = $this->whenLoaded('categories');
+        $reviews_count = $this->whenCounted('reviews');
+        $reviews = $this->whenLoaded('reviews');
+
+
 
         return [
             'id' => $this->id,
@@ -27,6 +31,8 @@ class ProductResource extends JsonResource
             'is_active' => $this->is_active,
             'meta' => $this->meta,
             'categories' => CategoryResource::collection($categories),
+            'review_count' => $reviews_count,
+            'reviews' => ReviewResource::collection($reviews)
         ];
     }
 }

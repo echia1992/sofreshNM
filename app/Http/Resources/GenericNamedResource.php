@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Http\Resources\Admin\ReviewResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
 
@@ -30,6 +31,7 @@ class GenericNamedResource extends JsonResource
             'meta' => $this->when($this->meta, $this->meta),
             'extras' => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('getActiveExtraProduct', $this->getActiveExtraProduct))),
             'categories' => $this->when($request->routeIs('public.products'), GenericNamedResource::collection($this->whenLoaded('categories', $this->categories))),
+            'reviews' => $this->when($request->routeIs('public.products'), ReviewResource::collection($this->whenLoaded('reviews', $this->reviews))),
 
         ];
     }

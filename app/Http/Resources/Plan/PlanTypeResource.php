@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Plan;
 
+use App\Http\Resources\Admin\ReviewResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class PlanTypeResource extends JsonResource
@@ -14,6 +15,8 @@ class PlanTypeResource extends JsonResource
      */
     public function toArray($request) {
         $plan = $this->whenLoaded('plan');
+        $reviews_count = $this->whenCounted('reviews');
+        $reviews = $this->whenLoaded('reviews');
 
         return [
             'id' => $this->id,
@@ -24,6 +27,8 @@ class PlanTypeResource extends JsonResource
             'image' => $this->image,
             'is_active' => $this->is_active,
             'plan' => PlanResource::make($plan),
+            'review_count' => $reviews_count,
+            'reviews' => ReviewResource::collection($reviews)
         ];
     }
 }

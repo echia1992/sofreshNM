@@ -4,6 +4,7 @@ use App\Http\Controllers\User\CartController;
 use App\Http\Controllers\User\OrderController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\RegisterController;
+use App\Http\Controllers\User\ReviewController;
 use App\Http\Controllers\User\WebhookController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,7 +24,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('update-password', 'updatePassword');
 
         });
-
         // carts
         Route::prefix('carts')->controller(CartController::class)->group(function () {
             Route::post('', 'addToCart')->name('carts');
@@ -35,12 +35,12 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('product/{cart:id}', 'checkProductQuantityInStore');
             Route::get('meal_plan/{cart:id}', 'checkMealPlanQuantityInStore');
         });
-
         // Orders
         Route::prefix('orders')->controller(OrderController::class)->group(function () {
             Route::post('', 'addOrder')->name('add.order');
             Route::get('', 'userOrders')->name('orders');
             Route::get('{order:reference}', 'singleOrder')->name('get.order');
         });
+        Route::apiResource('reviews', ReviewController::class);
     });
 });

@@ -30,7 +30,7 @@ class PlanController extends Controller
     public function getAllPlanType(Request $request)
     {
         if (request()->user()->isAdmin()) {
-            return PlanTypeResource::collection(PlanType::with('plan')->paginateData($request));
+            return PlanTypeResource::collection(PlanType::with('plan')->withCount('reviews')->paginateData($request));
         }
 
         if (request()->user()->isSubAdmin()) {
