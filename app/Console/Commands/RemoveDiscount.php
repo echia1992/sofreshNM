@@ -31,17 +31,17 @@ class RemoveDiscount extends Command
     public function handle(SettingService $settingService) {
         $check_active_discount_for_product = Discount::where('type', Discount::PRODUCT)
             ->where('is_active', true)
-            ->whereDay('to', now())
+            ->whereDay('end_date', '<=', now())
             ->first();
 
-        $check_active_discount_for_plan_type = Discount::where('type', Discount::PLAN)
+        $check_active_discount_for_plan_type = Discount::where('type', Discount::PLAN_TYPE)
             ->where('is_active', true)
-            ->whereDay('to', now())
+            ->whereDay('end_date', '<=', now())
             ->first();
 
         $check_active_discount_for_selected_products = Discount::where('type', Discount::SELECTION)
             ->where('is_active', true)
-            ->whereDay('to', now())
+            ->whereDay('end_date', '<=', now())
             ->first();
 
         Log::info($check_active_discount_for_selected_products?->productOnDiscounts);

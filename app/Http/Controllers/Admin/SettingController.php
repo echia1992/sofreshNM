@@ -9,12 +9,15 @@ use App\Http\Requests\Admin\FreeDelivery\FreeDeliveryFormRequest;
 use App\Http\Requests\Admin\Slider\SliderFormRequest;
 use App\Http\Requests\Admin\Sticker\AddStickerRequest;
 use App\Http\Resources\Admin\ContactResource;
+use App\Http\Resources\Admin\DiscountResource;
 use App\Http\Resources\Admin\FreeDeliveryResource;
 use App\Http\Resources\Admin\SliderResource;
 use App\Http\Resources\Admin\StickerResource;
 use App\Models\DeliveryPointOnFreeDelivery;
 use App\Models\Discount;
 use App\Models\FreeDelivery;
+use App\Models\PlanType;
+use App\Models\Product;
 use App\Models\Slider;
 use App\Models\Sticker;
 use App\Services\Admin\SettingService;
@@ -105,11 +108,25 @@ class SettingController extends Controller
 
     public function addDiscount(DiscountFormRequest $request) {
         $discount = $this->settingService->addDiscount($request->validated());
-
         return Response::createdResponse('Discount added', $discount);
     }
 
     public function getDiscount(Request $request) {
-        return  Discount::with('productOnDiscount')->paginateData($request);
+        $discount =  Discount::with([
+            'productOnDiscounts' => [
+                'product:id,name',
+                'planType:id,name'
+            ]
+        ])->paginateData($request);
+        return DiscountResource::collection($discount);
+    }
+
+    function productPlanTypes(){
+        $products = Product::select(['id', 'name'])->where('is_active', true)->get();
+        $plan_types = PlanType::select(['id', 'name'])->where('is_active', true)->get();
+        return [
+            "products" => $products,
+            'plan_types' => $plan_types
+        ];
     }
 }

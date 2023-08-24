@@ -80,6 +80,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::patch('free-deliveries/delivery-points/toggle-status', 'toggleDeliveryPointFreeDeliveryStatus');
             Route::post('discounts', 'addDiscount')->name('add.discount');
             Route::get('discounts', 'getDiscount')->name('get.discount');
+            Route::get('products-plan_types', 'productPlanTypes');
         });
 
         Route::prefix('users')->controller(OrderController::class)->group(function () {

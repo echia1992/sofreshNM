@@ -15,4 +15,13 @@ class ProductOnDiscount extends Model
         'plan_type_id',
         'percentage',
     ];
+
+    function product(){
+        return $this->belongsTo(Product::class);
+    }
+
+
+    function planType(){
+        return $this->belongsTo(PlanType::class);
+    }
 }

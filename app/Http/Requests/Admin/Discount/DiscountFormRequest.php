@@ -26,25 +26,40 @@ class DiscountFormRequest extends FormRequest
      */
     public function rules() {
         return [
+            'name' => ['bail', 'required', 'string', 'max:255'],
             'store_id' => ['bail', 'nullable', 'exists:stores,id'],
-            'type' => ['bail', 'required', Rule::in(['product', 'plan', 'selection'])],
-            'discount_type' => ['bail', 'required', Rule::in(['percentage', 'flat'])],
-            'amount' => ['bail', 'required', 'numeric'],
-            'from' => ['bail', 'required', 'date'],
-            'to' => ['bail', 'required', 'date'],
+            'applied_to' => ['bail', 'required', Rule::in(['products', 'plan_types', 'selections'])],
+            'type' => ['bail', 'required', Rule::in(['percentage', 'flat'])],
+            'discount' => ['bail', 'required', 'numeric'],
+            'start_date' => ['bail', 'required', 'date'],
+            'end_date' => ['bail', 'required', 'date'],
             'is_active' => [
                 'bail',
                 'required',
-                Rule::in([true, false]),
-                Rule::unique('discounts')->where(function ($query) {
-                    $query->where('type', Discount::PRODUCT)
-                        ->orWhere('type', Discount::PLAN)
-                        ->where('is_active', true);
-                }),
+                'boolean',
+                // Rule::unique('discounts')->where(function ($query) {
+                //     $query->where('is_active', true)
+                //     ->orWhere('applied_to', Discount::PRODUCT)
+                //         ->orWhere('applied_to', Discount::PLAN_TYPE);
+                        
+                // }),
             ],
-            'selection' => ['bail', Rule::excludeIf(in_array(request()->type, ['product', 'plan'])), 'required_if:type,selection', 'array'],
-            'selection.*.product_id' => ['bail', 'nullable', 'exists:products,id', 'unique:product_on_discounts'],
-            'selection.*.plan_type_id' => ['bail', 'nullable', 'exists:plan_types,id', 'unique:product_on_discounts'],
+            'selections.*' => ['bail', Rule::excludeIf(in_array(request()->type, ['products', 'plans'])), 'required_if:applied_to,selections', 'array'],
+            'selections.products' => [
+                'bail', 
+                'nullable', 
+                'array',
+                'exists:products,id', 
+                Rule::unique('product_on_discounts', 'product_id')->where(fn($q) => $q->where('is_active', true)),
+
+            ],
+            'selections.plan_types' => [
+                'bail', 
+                'nullable', 
+                'array',
+                'exists:plan_types,id', 
+                Rule::unique('product_on_discounts', 'plan_type_id')
+            ],
             // 'selection.*.percentage' => ['bail', 'required', 'numeric'],
         ];
     }
@@ -52,7 +67,9 @@ class DiscountFormRequest extends FormRequest
     public function messages() {
         return [
             'is_active.unique' => 'There is active discount for this type',
-            'selection.*.product_id.unique' => 'One of the selected product / plan is already on discount',
+            'selections.products.unique' => 'One of the selected product is already on discount',
+            'selections.plan_types.unique' => 'One of the selected plan type is already on discount',
+
         ];
     }
 }

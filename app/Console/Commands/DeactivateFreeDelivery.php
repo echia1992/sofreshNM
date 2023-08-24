@@ -32,8 +32,8 @@ class DeactivateFreeDelivery extends Command
 
         $deactivateFreeDelivery = FreeDelivery::where('is_active', true)
             ->with('deliveryPointsOnFreeDelivery')
-            ->whereDay('to', now())
-            ->whereTime('to', now())
+            ->whereDay('end_date', '<=', now())
+            ->whereTime('end_date', '<=',  now())
             ->first();
 
         Log::info($deactivateFreeDelivery);
@@ -41,8 +41,8 @@ class DeactivateFreeDelivery extends Command
         
         $activateFreeDelivery = FreeDelivery::where('is_active', false)
             ->with('deliveryPointsOnFreeDelivery')
-            ->whereDay('from', now())
-            ->whereTime('from', now())
+            ->whereDay('start_date', '>=', now())
+            ->whereTime('start_date', '>=', now())
             ->first();
 
         Log::info($activateFreeDelivery);
@@ -63,7 +63,7 @@ class DeactivateFreeDelivery extends Command
 
         DB::transaction(function () use($activateFreeDelivery) {
             $activateFreeDelivery->toggleStatus();
-            $activateFreeDelivery->deliveryPointsOnFreeDelivery()->updateMany(['is_active' => false]);
+            $activateFreeDelivery->deliveryPointsOnFreeDelivery()->updateMany(['is_active' => true]);
         });
 
     }

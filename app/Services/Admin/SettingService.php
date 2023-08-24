@@ -123,16 +123,16 @@ class SettingService
             DB::transaction(function () use ($data) {
                 $discount = $this->discount->create($data);
               
-                if ($data['type'] === Discount::PRODUCT && $data['is_active'] === true) {
+                if ($data['applied_to'] === Discount::PRODUCT) {
                     $this->addDiscountToAllProduct($discount);
                 }
 
-                if ($data['type'] === Discount::PLAN && $data['is_active'] === true) {
+                if ($data['applied_to'] === Discount::PLAN_TYPE) {
                     $this->addDiscountToAllPlanType($discount);
                 }
 
-                if ($data['type'] === Discount::SELECTION && $data['is_active'] === true) {
-                    $this->addDiscountToSelectedProduct($discount, $data['selection']);
+                if ($data['applied_to'] === Discount::SELECTION) {
+                    $this->addDiscountToSelectedProduct($discount, $data['selections']);
                 }
             });
         } catch (\Throwable $th) {
@@ -150,11 +150,11 @@ class SettingService
     private function getDiscountOfPlanDurations($decode, $discount) {
         $updated_duration = collect($decode)->map(function ($duration) use ($discount) {
             if(is_object($discount)){
-                if($discount->discount_type === Discount::PERCENTAGE){
-                    $discount_price = $this->calculatePercentage($discount->amount, $duration['price']);
+                if($discount->type === Discount::PERCENTAGE){
+                    $discount_price = $this->calculatePercentage($discount->discount, $duration['price']);
                 }
-                if($discount->discount_type === Discount::FLAT){
-                    $discount_price = $discount->amount;
+                if($discount->type === Discount::FLAT){
+                    $discount_price = $discount->discount;
                 }
             }else {
                 $discount_price = 0;
@@ -176,13 +176,12 @@ class SettingService
         try {
             DB::table('products')->where('is_active', true)
                 ->lazyById()->each(function ($product) use ($discount) {
-
                     if(is_object($discount)){
-                        if($discount->discount_type === Discount::PERCENTAGE){
-                            $discount_price = $this->calculatePercentage($discount->amount, $product->price);
+                        if($discount->type === Discount::PERCENTAGE){
+                            $discount_price = $this->calculatePercentage($discount->discount, $product->price);
                         }
-                        if($discount->discount_type === Discount::FLAT){
-                            $discount_price = $discount->amount;
+                        if($discount->type === Discount::FLAT){
+                            $discount_price = $discount->discount;
                         }
                     }else {
                         $discount_price = 0;
@@ -214,30 +213,57 @@ class SettingService
 
     public function addDiscountToSelectedProduct($discount, $discount_data) {
         DB::transaction(function () use ($discount, $discount_data) {
-            $discount->productOnDiscounts()->createMany($discount_data);
 
-            collect($discount_data)->each(function ($products) use($discount) {
-                if (Arr::exists($products, 'product_id')) {
-                    $product = Product::where('id', $products['product_id'])->first();
-                    if($discount->discount_type === Discount::PERCENTAGE){
-                        $discount_price = $this->calculatePercentage($discount->amount, $product->price);
+            if(!empty(request()->input('selections.products'))){
+                request()->collect('selections.products')->each(function ($product) use($discount) {
+                    $discount->productOnDiscounts()->create([
+                        'product_id' => $product
+                    ]);
+
+                    $product = Product::where('id', $product)->firstOrFail();
+                    if($discount->type === Discount::PERCENTAGE){
+                        $discount_price = $this->calculatePercentage($discount->discount, $product->price);
                     }
-                    if($discount->discount_type === Discount::FLAT){
-                        $discount_price = $discount->amount;
+                    if($discount->type === Discount::FLAT){
+                        $discount_price = $discount->discount;
                     }
                     $product->update([
                         'discount' => $discount_price,
                     ]);
-                }
+                });
+            }
 
-                if (Arr::exists($products, 'plan_type_id')) {
-                    $plan_type = PlanType::where('id', $products['plan_type_id'])->first();
+            if(!empty(request()->input('selections.plan_types'))){
+                request()->collect('selections.plan_types')->each(function ($plan_type_id) use($discount) {
+                    $discount->productOnDiscounts()->create([
+                        'plan_type_id' => $plan_type_id
+                    ]);
+
+                    $plan_type = PlanType::where('id', $plan_type_id)->firstOrFail();
                     $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount);
                     $plan_type->update([
                         'duration' => $updated_duration,
                     ]);
-                }
-            });
+
+                });
+
+            }
+
+            // collect($discount_data)->each(function ($products) use($discount) {
+           
+            //     }
+            //     // if (Arr::exists($products, 'products')) {
+                   
+            //     // }
+
+            //     if (Arr::exists($products, 'plan_type_id')) {
+            //         $plan_type = PlanType::where('id', $products['plan_type_id'])->first();
+            //         $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount);
+            //         $plan_type->update([
+            //             'duration' => $updated_duration,
+            //         ]);
+            //     }
+            // });
         });
     }
 }

@@ -10,11 +10,11 @@ class Discount extends Model
 {
     use HasFactory, PaginateCollection;
 
-    const PRODUCT = 'product';
+    const PRODUCT = 'products';
 
-    const PLAN = 'plan';
+    const PLAN_TYPE = 'plan_types';
 
-    const SELECTION = 'selection';
+    const SELECTION = 'selections';
 
     const PERCENTAGE = 'percentage';
 
@@ -22,20 +22,21 @@ class Discount extends Model
 
     protected $fillable = [
         'store_id',
-        'type',
-        'amount',
+        'applied_to',
         'is_active',
-        'discount_type',
-        'from',
-        'to',
-        'meta',
+        'discount',
+        'type',
+        'start_date',
+        'end_date',
+        'name',
+        'meta'
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
         'meta' => 'array',
-        'from' => 'date:Y-m-d',
-        'to' => 'date:Y-m-d',
+        'start_date' => 'date:Y-m-d',
+        'end_date' => 'date:Y-m-d',
     ];
 
     public function productOnDiscounts() {
