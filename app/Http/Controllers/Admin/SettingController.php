@@ -111,7 +111,7 @@ class SettingController extends Controller
         return Response::createdResponse('Discount added', $discount);
     }
 
-    public function getDiscount(Request $request) {
+    public function getDiscounts(Request $request) {
         $discount =  Discount::with([
             'productOnDiscounts' => [
                 'product:id,name',
@@ -119,6 +119,15 @@ class SettingController extends Controller
             ]
         ])->paginateData($request);
         return DiscountResource::collection($discount);
+    }
+
+    public function getDiscount(Discount $discount) {          
+        return DiscountResource::make($discount->load([
+            'productOnDiscounts' => [
+                'product:id,name',
+                'planType:id,name'
+            ]
+        ]));
     }
 
     function productPlanTypes(){
