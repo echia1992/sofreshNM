@@ -78,9 +78,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('free-deliveries', 'getFreeDelivery')->name('free-delivery.get');
             Route::get('free-deliveries/{freeDelivery}', 'getSingleFreeDelivery');
             Route::patch('free-deliveries/delivery-points/toggle-status', 'toggleDeliveryPointFreeDeliveryStatus');
-            Route::post('discounts', 'addDiscount')->name('add.discount');
+            Route::post('discounts', 'addOrUpdateDiscount')->name('add.discount');
             Route::get('discounts', 'getDiscounts')->name('get.discounts');
             Route::get('discounts/{discount}', 'getDiscount')->name('get.discount');
+            Route::put('discounts/{discount}', 'addOrUpdateDiscount')->name('update.discount');
+            Route::patch('discounts/{discount}/product-on-discounts/{productOnDiscount}', 'toggleProductDiscountStatus')->name('toggle.discount');
 
             Route::get('products-plan_types', 'productPlanTypes');
         });

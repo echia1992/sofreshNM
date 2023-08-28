@@ -118,16 +118,22 @@ class SettingService
         }
     }
 
-    public function addDiscount($data) {
+
+    public function addOrUpdateDiscount($data, ?Discount $discount = null) {
         try {
-            DB::transaction(function () use ($data) {
-                $discount = $this->discount->create($data);
+            DB::transaction(function () use ($data, $discount) {
+                $discount = $this->discount->updateOrCreate(
+                    [
+                        'id' => $discount?->id
+                    ],
+                    $data
+                );
               
-                if ($data['applied_to'] === Discount::PRODUCT) {
+                if ($data['applied_to'] === Discount::PRODUCT && $data['is_active'] === true) {
                     $this->addDiscountToAllProduct($discount);
                 }
 
-                if ($data['applied_to'] === Discount::PLAN_TYPE) {
+                if ($data['applied_to'] === Discount::PLAN_TYPE && $data['is_active'] === true) {
                     $this->addDiscountToAllPlanType($discount);
                 }
 
@@ -216,9 +222,16 @@ class SettingService
 
             if(!empty(request()->input('selections.products'))){
                 request()->collect('selections.products')->each(function ($product) use($discount) {
-                    $discount->productOnDiscounts()->create([
-                        'product_id' => $product
-                    ]);
+                    Log::info($discount->id);
+                    $discount->productOnDiscounts()->updateOrcreate(
+                        [
+                            'product_id' => $product
+                        ],
+                        [
+                            // 'product_id' => $product,
+                            'is_active' => $discount->is_active
+                        ]
+                    );
 
                     $product = Product::where('id', $product)->firstOrFail();
                     if($discount->type === Discount::PERCENTAGE){
@@ -227,43 +240,37 @@ class SettingService
                     if($discount->type === Discount::FLAT){
                         $discount_price = $discount->discount;
                     }
-                    $product->update([
-                        'discount' => $discount_price,
-                    ]);
+
+                    if($discount->is_active === true){
+                        $product->update([
+                            'discount' => $discount_price,
+                        ]);
+                    }
                 });
             }
 
             if(!empty(request()->input('selections.plan_types'))){
                 request()->collect('selections.plan_types')->each(function ($plan_type_id) use($discount) {
-                    $discount->productOnDiscounts()->create([
-                        'plan_type_id' => $plan_type_id
-                    ]);
+                    Log::info($discount->id);
+                    $discount->productOnDiscounts()->updateOrcreate(
+                        [
+                            'plan_type_id' => $plan_type_id,
+                        ],
+                        [
+                            // 'plan_type_id' => $plan_type_id,
+                            'is_active' => $discount->is_active
+                        ]
+                    );
 
                     $plan_type = PlanType::where('id', $plan_type_id)->firstOrFail();
                     $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount);
-                    $plan_type->update([
-                        'duration' => $updated_duration,
-                    ]);
-
+                    if($discount->is_active === true){
+                        $plan_type->update([
+                            'duration' => $updated_duration,
+                        ]);
+                    }
                 });
-
             }
-
-            // collect($discount_data)->each(function ($products) use($discount) {
-           
-            //     }
-            //     // if (Arr::exists($products, 'products')) {
-                   
-            //     // }
-
-            //     if (Arr::exists($products, 'plan_type_id')) {
-            //         $plan_type = PlanType::where('id', $products['plan_type_id'])->first();
-            //         $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount);
-            //         $plan_type->update([
-            //             'duration' => $updated_duration,
-            //         ]);
-            //     }
-            // });
         });
     }
 }

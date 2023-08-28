@@ -18,6 +18,7 @@ use App\Models\Discount;
 use App\Models\FreeDelivery;
 use App\Models\PlanType;
 use App\Models\Product;
+use App\Models\ProductOnDiscount;
 use App\Models\Slider;
 use App\Models\Sticker;
 use App\Services\Admin\SettingService;
@@ -96,7 +97,6 @@ class SettingController extends Controller
         ]);
     }
 
-
     public function getFreeDelivery(Request $request) {
         $free_delivery = FreeDelivery::withCount('deliveryPointsOnFreeDelivery')->paginateData($request);
         return FreeDeliveryResource::collection($free_delivery);
@@ -106,8 +106,8 @@ class SettingController extends Controller
         return FreeDeliveryResource::make($freeDelivery->load(['deliveryPointsOnFreeDelivery.deliveryPoint']));
     }
 
-    public function addDiscount(DiscountFormRequest $request) {
-        $discount = $this->settingService->addDiscount($request->validated());
+    public function addOrUpdateDiscount(Discount $discount, DiscountFormRequest $request) {
+        $discount = $this->settingService->addOrUpdateDiscount($request->validated(), $discount);
         return Response::createdResponse('Discount added', $discount);
     }
 
@@ -128,6 +128,14 @@ class SettingController extends Controller
                 'planType:id,name'
             ]
         ]));
+    }
+
+    function toggleProductDiscountStatus(Discount $discount, ProductOnDiscount $productOnDiscount){
+        $productOnDiscount->update(['is_active' => !$productOnDiscount]);
+        return response()->json([
+            "status" => true,
+            "message" => "Status Changed"
+        ]);
     }
 
     function productPlanTypes(){

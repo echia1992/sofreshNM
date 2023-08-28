@@ -14,6 +14,11 @@ class ProductOnDiscount extends Model
         'product_id',
         'plan_type_id',
         'percentage',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean'
     ];
 
     function product(){

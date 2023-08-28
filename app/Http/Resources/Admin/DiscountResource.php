@@ -22,6 +22,7 @@ class DiscountResource extends JsonResource
             'type' => $this->type,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
+            'is_active' => $this->is_active,
             'selections' => $this->when($this->applied_to == 'selections', $this->productOnDiscounts)
         ];
     }
