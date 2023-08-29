@@ -33,7 +33,7 @@ class NewsLetterController extends Controller
         NewsLetter::create($validated);
         return response()->json([
             "status" => true,
-            "messaged" => "You have subscribed for our newsletter"
+            "message" => "You have subscribed for our newsletter"
         ]);
     }
 
