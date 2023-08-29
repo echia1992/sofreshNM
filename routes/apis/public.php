@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\public\NewsLetterController;
 use App\Http\Controllers\public\PublicController;
 use App\Http\Controllers\public\store\StoreCategoryController;
 use App\Http\Controllers\public\store\StoreController;
@@ -88,5 +89,6 @@ Route::prefix('public')->group(function(){
     Route::apiResource('stores', StoreController::class);
     Route::resource('stores.categories', StoreCategoryController::class);
     Route::resource('stores.products', StoreProductController::class);
+    Route::apiResource('news-letters', NewsLetterController::class);
 
 });
