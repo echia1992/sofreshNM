@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryPointController;
 use App\Http\Controllers\Admin\ExtraController;
@@ -84,8 +85,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('discounts/{discount}', 'getDiscount')->name('get.discount');
             Route::put('discounts/{discount}', 'addOrUpdateDiscount')->name('update.discount');
             Route::patch('discounts/{discount}/product-on-discounts/{productOnDiscount}', 'toggleProductDiscountStatus')->name('toggle.discount');
-
             Route::get('products-plan_types', 'productPlanTypes');
+            Route::apiResource('coupons', CouponController::class)->scoped(['coupon' => 'name']);
         });
 
         Route::prefix('users')->controller(OrderController::class)->group(function () {
