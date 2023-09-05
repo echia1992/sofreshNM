@@ -86,7 +86,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('discounts/{discount}', 'addOrUpdateDiscount')->name('update.discount');
             Route::patch('discounts/{discount}/product-on-discounts/{productOnDiscount}', 'toggleProductDiscountStatus')->name('toggle.discount');
             Route::get('products-plan_types', 'productPlanTypes');
-            Route::apiResource('coupons', CouponController::class)->scoped(['coupon' => 'name']);
+            Route::apiResource('coupons', CouponController::class)->scoped(['coupon' => 'code']);
         });
 
         Route::prefix('users')->controller(OrderController::class)->group(function () {

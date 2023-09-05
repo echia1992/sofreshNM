@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('coupons', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->string('code')->unique();
             $table->string('type');
             $table->string('amount_type');
             $table->decimal('amount', 8, 2);

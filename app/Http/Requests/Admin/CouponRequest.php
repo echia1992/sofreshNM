@@ -31,12 +31,12 @@ class CouponRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => [
+            'code' => [
                 'bail',
                 'required',
                 'string',
                 'max:256',
-                Rule::unique(Coupon::class, 'name')->ignore($this->coupon?->id)
+                Rule::unique(Coupon::class)->ignore($this->coupon?->id)
             ],
             'type' => [
                 'bail',

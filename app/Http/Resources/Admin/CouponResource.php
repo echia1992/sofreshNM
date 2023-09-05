@@ -16,7 +16,7 @@ class CouponResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name' => $this->name,
+            'code' => $this->code,
             'type' => $this->type,
             'amount_type' => $this->amount_type,
             'amount' => $this->amount,
