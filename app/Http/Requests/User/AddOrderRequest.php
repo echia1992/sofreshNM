@@ -39,6 +39,7 @@ class AddOrderRequest extends FormRequest
             'order.recipient.recipient_mobile_number' => ['bail', 'nullable', 'digits:11'],
             'order.delivery_address' => ['bail', 'required_if:order.delivery_type,delivery'],
             'order.delivery_fee' => ['bail', 'required_if:order.delivery_type,delivery'],
+            'order.coupon_code' => ['bail', 'nullable', 'string', Rule::exists('coupons', 'code')->where('is_active', true)]
         ];
     }
 
@@ -46,6 +47,7 @@ class AddOrderRequest extends FormRequest
         return [
             'order.delivery_address.required_if' => 'The delivery address is required if order type is delivery',
             'order.delivery_fee.required_if' => 'The delivery fee is required if order type is delivery',
+            'order.coupon_code.exists' => 'The coupon code is not valid'
         ];
     }
 }

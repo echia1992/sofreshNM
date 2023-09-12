@@ -10,12 +10,15 @@ use App\Models\Product;
 use App\Models\ProductOnDiscount;
 use App\Models\Slider;
 use App\Models\Sticker;
+use App\Traits\PercentageCalculation;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class SettingService
 {
+    use PercentageCalculation;
+    
     private $slider;
 
     private $sticker;
@@ -146,12 +149,6 @@ class SettingService
         }
     }
 
-    private function calculatePercentage($percentage, $price) {
-        $percentage_price = ($percentage / 100) * $price;
-        $discount_price = $price - $percentage_price;
-
-        return $discount_price;
-    }
 
     private function getDiscountOfPlanDurations($decode, $discount) {
         $updated_duration = collect($decode)->map(function ($duration) use ($discount) {
@@ -251,7 +248,6 @@ class SettingService
 
             if(!empty(request()->input('selections.plan_types'))){
                 request()->collect('selections.plan_types')->each(function ($plan_type_id) use($discount) {
-                    Log::info($discount->id);
                     $discount->productOnDiscounts()->updateOrcreate(
                         [
                             'plan_type_id' => $plan_type_id,

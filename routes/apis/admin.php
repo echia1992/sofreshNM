@@ -99,6 +99,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('', 'getAllUsers')->name('users');
             Route::get('{user}', 'show')->name('user');
             Route::post('', 'addUser')->name('create.user');
+            Route::put('{user}', 'update')->name('update.user');
+
         });
 
         Route::prefix('blogs')->controller(BlogController::class)->group(function () {

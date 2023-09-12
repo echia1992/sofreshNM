@@ -23,7 +23,8 @@ class CouponResource extends JsonResource
             'no_of_use' => $this->no_of_use,
             'no_of_time_used' => $this->no_of_time_used,
             'start_date' => $this->start_date,
-            'end_date' => $this->end_date
+            'end_date' => $this->end_date,
+            'is_active' => $this->is_active
         ];
     }
 }

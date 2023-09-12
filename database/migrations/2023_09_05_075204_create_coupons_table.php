@@ -19,12 +19,13 @@ return new class extends Migration
             $table->string('type');
             $table->string('amount_type');
             $table->decimal('amount', 8, 2);
-            $table->integer('no_of_use');
-            $table->integer('no_of_time_used')->nullable();
+            $table->integer('no_of_use')->default(0);
+            $table->integer('no_of_time_used')->default(0);
             $table->date('start_date');
             $table->date('end_date');
             $table->boolean('is_active')->default(false);
             $table->timestamps();
+            $table->index(['code', 'is_active']);
         });
     }
 

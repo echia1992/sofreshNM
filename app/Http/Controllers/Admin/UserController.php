@@ -35,4 +35,12 @@ class UserController extends Controller
     public function show(User $user){
         return UserResource::make($user);
     }
+
+    function update(UserFormRequest $request, User $user){
+        $user->update($request->validated());
+        return response()->json([
+            "status" => true,
+            "message" => "Profile Updated"
+        ]);
+    }
 }

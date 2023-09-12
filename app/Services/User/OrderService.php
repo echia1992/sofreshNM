@@ -2,14 +2,18 @@
 
 namespace App\Services\User;
 
+use App\Enums\CouponTypeEnum;
 use App\Jobs\AdminEmailForNewOrder;
 use App\Jobs\SubAdminEmailForNewOrder;
 use App\Jobs\UserEmailForNewOrder;
+use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductStore;
 use App\Models\Transaction;
+use App\Services\Admin\CouponService;
 use App\Services\Integration\PaystackService;
+use App\Traits\PercentageCalculation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
@@ -21,6 +25,8 @@ use Illuminate\Support\Str;
 
 class OrderService
 {
+    use PercentageCalculation;
+
     private $order;
 
     private $cartService;
@@ -31,18 +37,26 @@ class OrderService
 
     private $transactionService;
 
+    private $coupon;
+
+    private $couponService;
+
     public function __construct(
         Order $order,
         CartService $cartService,
         ProductStore $productStore,
         Product $product,
-        TransactionService $transactionService
+        TransactionService $transactionService,
+        Coupon $coupon,
+        CouponService $couponService
     ) {
         $this->order = $order;
         $this->cartService = $cartService;
         $this->productStore = $productStore;
         $this->product = $product;
         $this->transactionService = $transactionService;
+        $this->coupon = $coupon;
+        $this->couponService = $couponService;
     }
 
     public function generateReference($length) {
@@ -91,12 +105,36 @@ class OrderService
             $payment_url = DB::transaction(function () use (
                 $cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data, $recipient) 
             {
-                // create Order
+                $delivery_fee = $order_data['delivery_fee'] ?? null;
+                if(!is_null($order_data['coupon_code'])){
+                    $coupon = $this->coupon->where('code', $order_data['coupon_code'])
+                        ->where('is_active', true)->firstOrFail();
+
+                    if($coupon->type->value == 'order'){
+
+                        $total_cart_amount = $this->couponService->calculateCoupon(
+                            $coupon,
+                            $total_cart_amount
+                        );
+                    }
+
+                    if($coupon->type->value == 'delivery'){
+                        if(!is_null($delivery_fee)){
+                            $delivery_fee = $this->couponService->calculateCoupon(
+                                $coupon,
+                                $order_data['delivery_fee']
+                            );
+                        }
+                    }
+              
+                }
+               
+                // create order
                 $other_order_data = [
                     'carts_id' => $cart_ids,
                     'total_amount' => $total_cart_amount,
-                    'reference' => $this->generateReference(12),
-                    'delivery_fee' => $order_data['delivery_fee'] ?? null,
+                    'reference' => $this->generateReference(20),
+                    'delivery_fee' => $delivery_fee,
                     'delivery_address' => $order_data['delivery_address'] ?? null,
                     'meta' => ["recipient" => $recipient] 
                 ];
@@ -122,7 +160,7 @@ class OrderService
                 //update cart to inactive
                 $cart->each(fn ($item) => $item->update(['is_active' => false]));
 
-                $delivery_fee = $order_data['delivery_fee'] ?? 0;
+                // $delivery_fee = $order_data['delivery_fee'] ?? 0;
 
                 //transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
@@ -160,6 +198,15 @@ class OrderService
         } catch (\Throwable $th) {
             throw $th;
         }
+    }
+
+
+    function calculateCoupon($coupon_code, $amount){
+
+        $coupon = $this->coupon->where('code', $coupon_code)
+        ->where('is_active', true)->firstOrFail();
+      
+
     }
 
     public function checkIfStoreHasProduct($cart_ids, $store) {
