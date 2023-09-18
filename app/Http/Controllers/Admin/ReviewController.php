@@ -13,7 +13,7 @@ class ReviewController extends Controller
 {
     private $relationalModel;
     public function __construct(){
-        $this->relationalModel = ['product:id,name', 'user:id,name', 'plan:id,name'];
+        $this->relationalModel = ['product:id,name', 'user:id,name', 'planType:id,name'];
     }
     /**
      * Display a listing of the resource.

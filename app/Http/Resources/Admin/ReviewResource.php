@@ -22,7 +22,7 @@ class ReviewResource extends JsonResource
 
         $product = $this->whenLoaded('product');
         $store = $this->whenLoaded('store');
-        $plan = $this->whenLoaded('planType');
+        $planType = $this->whenLoaded('planType');
 
 
         return [
@@ -30,8 +30,9 @@ class ReviewResource extends JsonResource
             'user' => $user,
             'product' => $product,
             'store' => $store,
-            'plan_type' => $plan,
+            'plan_type' => $planType,
             'comment' => $this->comment,
+            'star_no' => $this->star_no,
             'review_status' => $this->when(!$request->routeIs('public.products'), ReviewTypeEnum::from($this->review_status->value)),
             'is_active' => $this->is_active
         ];

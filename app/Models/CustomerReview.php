@@ -10,7 +10,7 @@ class CustomerReview extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
+    protected $guarded = ['id'];
 
     protected $casts = [
         'is_active' => 'boolean',
@@ -26,8 +26,8 @@ class CustomerReview extends Model
         return $this->belongsTo(Product::class);
     }
 
-    public function plan(){
-        return $this->belongsTo(PlanType::class);
+    public function planType(){
+        return $this->belongsTo(PlanType::class, 'plan_type_id', 'id');
     }
 
     public function store(){
