@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\ReviewRequest;
+use App\Http\Resources\Admin\ReviewResource;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
@@ -28,7 +29,10 @@ class ReviewController extends Controller
     {
         $user = auth()->user();
         $review = $user->reviews()->create($request->validated());
-        return $review;
+        return response()->json([
+            'status' => true,
+            'message' => 'Review Added'
+        ]);
     }
 
     /**
