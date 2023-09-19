@@ -33,7 +33,7 @@ class ReviewRequest extends FormRequest
             'plan_type_id' => ['bail', 'nullable', Rule::exists(PlanType::class, 'id')],
             'store_id' => ['bail', 'nullable', Rule::exists(Store::class, 'id')],
             'comment' => ['bail', 'string', 'required'],
-            'star_no' => ['bail', 'numeric', 'nullable']
+            'rating' => ['bail', 'numeric', 'nullable']
         ];
     }
 

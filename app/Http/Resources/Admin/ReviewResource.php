@@ -32,7 +32,7 @@ class ReviewResource extends JsonResource
             'store' => $store,
             'plan_type' => $planType,
             'comment' => $this->comment,
-            'star_no' => $this->star_no,
+            'rating' => $this->rating,
             'review_status' => $this->when(!$request->routeIs('public.products'), ReviewTypeEnum::from($this->review_status->value)),
             'is_active' => $this->is_active
         ];
