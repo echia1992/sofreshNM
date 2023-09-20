@@ -18,7 +18,7 @@ class ReviewResource extends JsonResource
      */
     public function toArray($request)
     {
-        $user = $this->whenLoaded('user');
+        // $user = $this->whenLoaded('user');
 
         $product = $this->whenLoaded('product');
         $store = $this->whenLoaded('store');
@@ -27,7 +27,7 @@ class ReviewResource extends JsonResource
 
         return [
             'id' => $this->id,
-            'user' => $user,
+            'user' => $this->user->name,
             'product' => $product,
             'store' => $store,
             'plan_type' => $planType,
