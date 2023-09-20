@@ -49,13 +49,17 @@ class PublicController extends Controller
     }
 
     public function displayCollection($query, $request) {
+
         $query->where('is_active', true)
+        ->withWhereHas('reviews', function($q){
+            $q->where('review_status', ReviewTypeEnum::APPROVED->value);
+        })
         ->when($request->slug, function ($query) use ($request) {
             $query->where('slug', $request->input('slug'));
         })->when($request->search, function ($query) use ($request) {
             $query->where('name', 'like', '%'.$request->search.'%');
         });
-
+     
         return $query->inRandomOrder()->paginate($request->page_size ?? 10);
     }
 
@@ -92,10 +96,7 @@ class PublicController extends Controller
     }
 
     public function getAllProducts(Request $request) {
-        $query = Product::query()->with(['reviews' => function($q){
-            $q->where('review_status', ReviewTypeEnum::APPROVED->value)
-            ->where('is_active', true);
-        }]);
+        $query = Product::query();
         $result = $this->displayCollection($query, $request);
         return GenericNamedResource::collection($result);
     }
