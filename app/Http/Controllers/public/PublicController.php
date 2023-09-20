@@ -51,7 +51,7 @@ class PublicController extends Controller
     public function displayCollection($query, $request) {
 
         $query->where('is_active', true)
-        ->withWhereHas('reviews', function($q){
+        ->with('reviews', function($q){
             $q->where('review_status', ReviewTypeEnum::APPROVED->value);
         })
         ->when($request->slug, function ($query) use ($request) {
