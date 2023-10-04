@@ -13,6 +13,7 @@ class UserResource extends JsonResource
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
     public function toArray($request) {
+        $order_count = $this->whenCounted('orders');
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -23,6 +24,7 @@ class UserResource extends JsonResource
             'is_active' => $this->is_active,
             'store' => $this->store->name ?? '',
             'meta' => $this->meta,
+            'no_of_orders' => $order_count
         ];
     }
 }

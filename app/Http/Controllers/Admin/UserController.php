@@ -19,7 +19,7 @@ class UserController extends Controller
     }
 
     public function getAllUsers(Request $request) {
-        $users = User::query()->where('role', Constants::USER)
+        $users = User::query()->where('role', Constants::USER)->withCount('orders')
         ->when($request->is_active, fn ($query) => $query->where('is_active', $request->boolean('is_active')))
         ->latest()
         ->paginate(10);
@@ -33,7 +33,7 @@ class UserController extends Controller
 
 
     public function show(User $user){
-        return UserResource::make($user);
+        return UserResource::make($user->loadCount('orders'));
     }
 
     function update(UserFormRequest $request, User $user){
