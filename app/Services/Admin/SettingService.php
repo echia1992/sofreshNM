@@ -235,12 +235,12 @@ class SettingService
                         $discount_price = $this->calculatePercentage($discount->discount, $product->price);
                     }
                     if($discount->type === Discount::FLAT){
-                        $discount_price = $discount->discount;
+                        $discount_price = $product->price - $discount->discount;
                     }
 
                     if($discount->is_active === true){
                         $product->update([
-                            'discount' => $product->price - $discount_price,
+                            'discount' => $discount_price,
                         ]);
                     }
                 });
