@@ -30,6 +30,7 @@ class User extends Authenticatable
         'phone_no',
         'meta',
         'is_active',
+        'gender',
         'role',
         'address',
     ];

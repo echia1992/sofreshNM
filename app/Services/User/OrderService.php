@@ -108,7 +108,7 @@ class OrderService
                 $delivery_fee = $order_data['delivery_fee'] ?? null;
 
 
-                if(Arr::exists($order_data, 'coupon_code') && !is_null($order_data['coupon_code'])){
+                if(!is_null($order_data['coupon_code'])){
                     $coupon = $this->coupon->where('code', $order_data['coupon_code'])
                         ->where('is_active', true)->firstOrFail();
 

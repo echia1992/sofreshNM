@@ -39,7 +39,7 @@ class AddOrderRequest extends FormRequest
             'order.recipient.recipient_mobile_number' => ['bail', 'nullable', 'digits:11'],
             'order.delivery_address' => ['bail', 'required_if:order.delivery_type,delivery'],
             'order.delivery_fee' => ['bail', 'required_if:order.delivery_type,delivery'],
-            'order.coupon_code' => ['bail', 'nullable', 'string', Rule::exists('coupons', 'code')->where('is_active', true)]
+            'order.coupon_code' => ['bail', 'required', 'string', Rule::exists('coupons', 'code')->where('is_active', true)]
         ];
     }
 

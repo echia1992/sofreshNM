@@ -39,6 +39,7 @@ class UserFormRequest extends FormRequest
                 'digits:11',
                 Rule::unique('users', 'phone_no')->ignore($this->user?->id),
             ],
+            'gender' => ['bail', 'nullable', Rule::in(['Male', 'Female'])],
             'address' => ['bail', 'nullable', 'max:200'],
             'is_active' => ['bail', 'nullable', Rule::in([true, false])],
             'password' => ['sometimes', 'nullable', 'confirmed', Password::default()],
