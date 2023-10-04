@@ -157,7 +157,7 @@ class SettingService
                     $discount_price = $this->calculatePercentage($discount->discount, $duration['price']);
                 }
                 if($discount->type === Discount::FLAT){
-                    $discount_price = $discount->discount;
+                    $discount_price =  $duration['price'] - $discount->discount;
                 }
             }else {
                 $discount_price = 0;
@@ -184,7 +184,7 @@ class SettingService
                             $discount_price = $this->calculatePercentage($discount->discount, $product->price);
                         }
                         if($discount->type === Discount::FLAT){
-                            $discount_price = $discount->discount;
+                            $discount_price = $product->price - $discount->discount;
                         }
                     }else {
                         $discount_price = 0;
@@ -192,7 +192,7 @@ class SettingService
                    
                     DB::table('products')
                         ->where('id', $product->id)
-                        ->update(['discount' =>  $discount_price ]);
+                        ->update(['discount' => $discount_price ]);
                 });
         } catch (\Throwable $th) {
             throw $th;
@@ -240,7 +240,7 @@ class SettingService
 
                     if($discount->is_active === true){
                         $product->update([
-                            'discount' => $discount_price,
+                            'discount' => $product->price - $discount_price,
                         ]);
                     }
                 });
