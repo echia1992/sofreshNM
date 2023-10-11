@@ -32,7 +32,7 @@ class LoginController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Login Successful',
-                'user' => $user,
+                'user' => $user->load('store'),
                 'token' => $token,
             ]);
         } catch (\Throwable $th) {
