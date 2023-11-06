@@ -136,7 +136,6 @@ class CartService
 
         if(Arr::exists($data, 'plans')){
             $plans = $this->recalculatePlansCartInfo($data['plans']);
-            Log::info($plans);
         }
 
         return array_merge($products, $plans);

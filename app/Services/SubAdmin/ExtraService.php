@@ -9,18 +9,10 @@ use Illuminate\Http\Request;
 
 class ExtraService extends BaseService
 {
-    private $product;
-
-    private $category;
 
     private $request;
 
-    public function __construct(
-        Product $product,
-        Category $category,
-    ) {
-        $this->product = $product;
-        $this->category = $category;
+    public function __construct() {
         $this->request = new Request;
     }
 

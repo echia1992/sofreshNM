@@ -190,7 +190,7 @@ class OrderService
                 Bus::chain([
                     new UserEmailForNewOrder($user, $order),
                     new AdminEmailForNewOrder($order),
-                    new SubAdminEmailForNewOrder($order->store, $order),
+                    // new SubAdminEmailForNewOrder($order->store, $order),
                 ])->dispatch();
 
                 return $response;

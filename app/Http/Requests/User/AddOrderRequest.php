@@ -26,7 +26,7 @@ class AddOrderRequest extends FormRequest
      */
     public function rules() {
         return [
-            'order.store_id' => ['bail', 'required', 'exists:stores,id'],
+            'order.store_id' => ['bail', 'nullable', 'exists:stores,id'],
             'order.delivery_type' => ['bail', 'required', Rule::in(['pickup', 'delivery'])],
             'order.free_delivery' => ['bail', 'required_if:order.delivery_type,delivery', 'boolean'],
             'order.meta' => ['bail', 'nullable', 'array'],
