@@ -28,7 +28,7 @@ class ComplainFormRequest extends FormRequest
             'name' => ['bail', 'required', 'max:256'],
             'email' => ['bail', 'required', 'email:filter', 'max:256'],
             'phone_no' => ['bail', 'required', 'numeric', 'digits:11'],
-            'subject' => ['bail', 'required', Rule::in([])],
+            'subject' => ['bail', 'required', Rule::in(["Complaint", "Inquiry", "Suggestion"])],
             'content' => ['bail', 'required', 'max:256'],
         ];
     }
