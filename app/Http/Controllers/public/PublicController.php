@@ -123,7 +123,11 @@ class PublicController extends Controller
     }
 
     public function addComplain(ComplainFormRequest $request) {
-        return $this->publicService->addComplain($request->validated());
+        $this->publicService->addComplain($request->validated());
+        return response()->json([
+            'status' => true,
+            'message' => "{$request->subject} submitted"
+        ]);
     }
 
     public function categories(Request $request) {
