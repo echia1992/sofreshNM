@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'BR Firma';
+    src: local('BR Firma Extra Light'), local('BR-Firma-Extra-Light'),
+        url('BRFirma-ExtraLight.woff2') format('woff2'),
+        url('BRFirma-ExtraLight.woff') format('woff'),
+        url('BRFirma-ExtraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+  }

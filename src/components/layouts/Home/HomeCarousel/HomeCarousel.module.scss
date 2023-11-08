@@ -1,0 +1,9 @@
+@use '../../../../scss/utils/mixins' as mixins;
+@use '../../../../scss/utils/functions' as fn;
+// @use '../../../../scss/global/colors' as colors;
+// @use '../../../../scss/utils/breakpoints' as screens;
+
+.homeCategoriesSection {
+  width: 100%;
+  padding-block: fn.rem(60);
+}

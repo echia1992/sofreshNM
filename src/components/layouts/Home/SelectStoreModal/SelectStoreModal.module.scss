@@ -1,0 +1,97 @@
+@use '../../../../scss/global/colors' as colors;
+@use '../../../../scss/utils/functions' as fn;
+@use '../../../../scss/utils/mixins' as mixins;
+@use '../../../../scss/utils/variables' as var;
+@use '../../../../scss/utils/breakpoints' as screens;
+
+
+.soFreshStoreSelectionForm {
+  width: 100%;
+  height: fn.rem(300);
+  padding-block-start: fn.rem(32);
+  @include mixins.flex_column;
+  @include mixins.flex_align;
+  @include mixins.flex_justifyBetween;
+
+  .selectField {
+    width: 100%;
+    background: colors.$light;
+    font-family: 'BR Firma';
+    // padding-block: fn.rem(16);
+    padding-inline: fn.rem(16);
+    border-radius: 5px;
+    border: 1px solid #041d0545;
+
+    &:focus {
+      border-radius: var.$borderRadiusSm;
+      border: 1px solid rgba(4, 29, 5, 0.07);
+      outline: transparent;
+    }
+  }
+
+  .selectOption {
+    font-family: 'BR Firma';
+    color: colors.$base-text;
+    // text-indent: fn.rem(16);
+
+    &:hover {
+      color: colors.$alt-bg;
+    }
+
+    &::-webkit-scrollbar {
+      width: fn.rem(6);
+      height: fn.rem(75);
+    }
+
+    /* Track */
+    &::-webkit-scrollbar-track {
+      box-shadow: inset 0 0 5px #555;
+      border-radius: 10px;
+    }
+
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+      background: #FD9F28;
+      border-radius: 4px;
+    }
+
+    /* Handle on hover */
+    &::-webkit-scrollbar-thumb:hover {
+      background: #ff9100;
+    }
+  }
+
+  .soFreshStoreSelectionBtnContainer {
+    width: 100%;
+    margin-block-start: fn.rem(64);
+    @include mixins.flex_alignEnd;
+    @include mixins.flex_justify;
+  }
+
+  .soFreshStoreSelectionBtn {
+    width: 50%;
+    border-radius: var.$borderRadiusRounded;
+    font-family: BR Firma;
+    font-size: fn.rem(14);
+    font-weight: 600;
+    padding-block: fn.rem(14);
+    padding-inline: fn.rem(32);
+  }
+
+
+  .btnActive {
+    cursor: pointer;
+    background: colors.$brandColor;
+    color: colors.$light;
+    transition: var.$nav-transition;
+
+    &:hover {
+      background: colors.$burn;
+    }
+  }
+
+  .btnInActive {
+    background: colors.$btnInactive;
+    color: colors.$base-text;
+  }
+}

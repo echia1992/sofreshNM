@@ -1,0 +1,23 @@
+@use '../../../scss/global/colors' as colors;
+@use '../../../scss/utils/functions' as fn;
+@use '../../../scss/utils/mixins' as mixins;
+@use '../../../scss/utils/breakpoints' as screens;
+
+.promoBanner {
+  background: colors.$mint-alt;
+  padding-block: fn.rem(13);
+  @include mixins.flex_centered;
+
+  .promoBannerCaption {
+    color: colors.$mint;
+    font-weight: 400;
+    font-size: fn.rem(10);
+    line-height: fn.rem(16);
+
+    // SCREENS 768px and LARGER
+    @include screens.breakpoint-up(md) {
+      font-size: fn.rem(13);
+      line-height: fn.rem(16);
+    }
+  }
+}

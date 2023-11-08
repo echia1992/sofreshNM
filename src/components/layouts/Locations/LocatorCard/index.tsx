@@ -1,0 +1,46 @@
+import React from 'react'
+
+interface LocationCardProps {
+  imageSrc: string
+  name: string
+  address: string
+  services: string
+  phone: string
+}
+
+const LocationCard: React.FC<LocationCardProps> = ({
+  imageSrc,
+  name,
+  address,
+  services,
+  phone,
+}) => {
+  return (
+    <div className='flex flex-col sm:flex-row'>
+      <div className='w-full md:w-[152px] h-[114px] flex'>
+        <img
+          src={imageSrc}
+          alt={name}
+          className='w-full object-cover rounded-[7px]'
+        />
+      </div>
+
+      <div className='ms-3 w-full md:w-1/2'>
+        <h4 className='text-[#041D05] text-[20px] leading-[25px] font-[700] mb-2'>
+          {name}
+        </h4>
+        <h3 className='text-[#041D05] text-[14px] leading-[19px] font-[500] mb-1 line-clamp-2 text-ellipsis'>
+          {address}
+        </h3>
+        <p className='text-[#041D05] text-[12px] leading-[16px] font-[400] mb-2'>
+          {services}
+        </p>
+        <p className='text-[#041D05] text-[12px] leading-[16px] font-[400]'>
+          {phone}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+export default LocationCard
