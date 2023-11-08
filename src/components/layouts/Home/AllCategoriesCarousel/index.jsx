@@ -84,7 +84,7 @@ const AllCategoriesCarousel = () => {
               />
             </div>
           ) : (
-            productCategoryData.sort(sortFn).map((productCategory, index) => (
+            productCategoryData?.sort(sortFn)?.map((productCategory, index) => (
               <Card
                 key={productCategory.id}
                 maxWidth={'100%'}
