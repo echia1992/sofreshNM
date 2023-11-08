@@ -84,7 +84,8 @@ const CustomersFavourite = () => {
             <Oval wrapperClass='ml-2' height={50} width={50} strokeWidth={5} />
           </div>
         ) : (
-          favouriteProductsData?.map((favouriteProduct, index) => (
+          favouriteProductsData &&
+          favouriteProductsData.map((favouriteProduct, index) => (
             <Card
               key={favouriteProduct.product_id}
               maxWidth={'100%'}
