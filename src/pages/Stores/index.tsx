@@ -146,7 +146,7 @@ const Stores = () => {
                 </div>
               ) : (
                 <>
-                  {getProductsByCategory(selectedCategory).length < 1 ? (
+                  {getProductsByCategory(selectedCategory)?.length < 1 ? (
                     <p className='w-full text-center px-[16px]'>
                       NO PRODUCT IN THIS CATEGORY, PLEASE CHECK OTHER
                       CATEGORIES.
@@ -156,7 +156,7 @@ const Stores = () => {
                       {/* The util sortFn() is used to sort products/stores in ORDER OF LATEST */}
                       {getProductsByCategory(selectedCategory)
                         ?.sort(sortFn)
-                        .map(
+                        ?.map(
                           (product: TProductType) =>
                             product && (
                               <Card

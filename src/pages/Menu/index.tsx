@@ -114,7 +114,7 @@ const Menu = () => {
             </div>
           ) : (
             <>
-              {getProductsByCategory(selectedCategory).length < 1 ? (
+              {getProductsByCategory(selectedCategory)?.length < 1 ? (
                 <p className='w-full text-center px-[16px]'>
                   NO PRODUCT IN THIS CATEGORY, PLEASE CHECK OTHER CATEGORIES.
                 </p>
@@ -122,8 +122,8 @@ const Menu = () => {
                 <div className={styles.menuCards}>
                   {/* To sort products/menu in ORDER OF LATEST I used the util sortFn() */}
                   {getProductsByCategory(selectedCategory)
-                    .sort(sortFn)
-                    .map((menu: TProductType) => (
+                    ?.sort(sortFn)
+                    ?.map((menu: TProductType) => (
                       <Card
                         key={menu.id}
                         maxWidth={'100%'}
