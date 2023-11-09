@@ -6,7 +6,7 @@ import Layout from '../../components/layouts/Layout'
 import HeroBanner from '../../components/layouts/Home/HeroBanner'
 import HomeCarousel from '../../components/layouts/Home/HomeCarousel'
 import SuperComboBanner from '../../components/layouts/Home/SuperComboBanner'
-// import CustomersFavourite from '../../components/layouts/Home/CustomersFavourite'
+import CustomersFavourite from '../../components/layouts/Home/CustomersFavourite'
 import HomeBlogCards from '../../components/layouts/Home/HomeBlogCards'
 import HomeAboutSection from '../../components/layouts/Home/HomeAboutSection'
 import HomeSubscription from '../../components/layouts/Home/HomeSubscription'
@@ -31,7 +31,7 @@ const Home = () => {
         <HeroBanner />
         <HomeCarousel />
         <SuperComboBanner />
-        {/* <CustomersFavourite /> */}
+        <CustomersFavourite />
         <HomeBlogCards />
         <HomeAboutSection />
         <HomeSubscription />
