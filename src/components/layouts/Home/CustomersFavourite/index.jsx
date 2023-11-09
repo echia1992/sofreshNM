@@ -85,7 +85,7 @@ const CustomersFavourite = () => {
           </div>
         ) : (
           favouriteProductsData &&
-          favouriteProductsData.map((favouriteProduct, index) => (
+          favouriteProductsData?.map((favouriteProduct, index) => (
             <Card
               key={favouriteProduct.product_id}
               maxWidth={'100%'}
