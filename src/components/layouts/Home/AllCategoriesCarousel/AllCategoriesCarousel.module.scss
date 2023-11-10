@@ -1,7 +1,7 @@
-@use '../../../../scss/global/colors' as colors;
-@use '../../../../scss/utils/mixins' as mixins;
-@use '../../../../scss/utils/functions' as fn;
-@use '../../../../scss/utils/variables' as var;
+@use "../../../../scss/global/colors" as colors;
+@use "../../../../scss/utils/mixins" as mixins;
+@use "../../../../scss/utils/functions" as fn;
+@use "../../../../scss/utils/variables" as var;
 
 .categoriesCarousel {
   width: 100%;
@@ -32,7 +32,17 @@
       @include mixins.flex_align;
       gap: fn.rem(16);
       padding-block-end: fn.rem(16);
-      overflow-x: scroll;
+      /* Hide scrollbar for IE, Edge and Firefox */
+      overflow-x: hidden;
+      -ms-overflow-style: none;
+      /* IE and Edge */
+      scrollbar-width: none;
+      /* Firefox */
+
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
   }
 }

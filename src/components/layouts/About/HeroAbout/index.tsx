@@ -4,7 +4,7 @@ const HeroAbout = () => {
       <div className="flex flex-row justify-center">
         <div className="w-2/2 lg:w-2/5 text-center">
           <p className="text-[#041D05] font-[400] text-[18px] leading-[28px]">
-            SoFresh is Nigeria’s pioneer and number one healthy food chain,
+            SoFresh is Nigeria&apos;s pioneer and number one healthy food chain,
             providing fresh, delicious, nutrient-rich healthy meals and
             committed to promoting a healthy lifestyle. FRESH IS BEST and that
             is how we win every day, selling a wide range of fresh salads,

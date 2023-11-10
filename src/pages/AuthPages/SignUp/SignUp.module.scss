@@ -1,8 +1,8 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
-@use '../../../scss/utils/breakpoints' as screens;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
+@use "../../../scss/utils/breakpoints" as screens;
 
 .signUp {
   width: 100%;
@@ -202,7 +202,6 @@
           line-height: 140%;
         }
 
-
         .ratingControls {
           width: 100%;
           @include mixins.flex_align;
@@ -256,7 +255,5 @@
         }
       }
     }
-
   }
-
 }

@@ -1,5 +1,5 @@
 // REACT DEFAULTS
-import { useState, ChangeEvent, FormEvent } from 'react'
+import { useState, ChangeEvent, FormEvent } from "react";
 // import { Link } from 'react-router-dom'
 
 // // COMPONENTS, IMAGES & ICONS
@@ -7,17 +7,17 @@ import { useState, ChangeEvent, FormEvent } from 'react'
 // import Appstore from '../../../../assests/images/HomePage/App-Store.png'
 
 // STYLES
-import styles from './HomeSubscription.module.scss'
-import { useMutation } from '@tanstack/react-query'
-import { subscribeToNewsletter } from '../../../../lib/handlers/newsletterHandler'
-import { toast } from '../../../common/Toast'
+import styles from "./HomeSubscription.module.scss";
+import { useMutation } from "@tanstack/react-query";
+import { subscribeToNewsletter } from "../../../../lib/handlers/newsletterHandler";
+import { toast } from "../../../common/Toast";
 
 const HomeSubscription = () => {
-  const [subscription, setSubscription] = useState('')
+  const [subscription, setSubscription] = useState("");
 
   const handleSubscriptionChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setSubscription(e.target.value)
-  }
+    setSubscription(e.target.value);
+  };
 
   // HANDLE MUTATAE FORM DATA
   const { mutate: subscribeToNewsletterMutation } = useMutation(
@@ -29,24 +29,24 @@ const HomeSubscription = () => {
       }),
     {
       onSuccess: async (res: any) => {
-        const { message, status } = res
+        const { message, status } = res;
 
-        if (message !== '' && status) {
-          toast.success(message)
-          setSubscription('')
+        if (message !== "" && status) {
+          toast.success(message);
+          setSubscription("");
         }
       },
       onError: (e: Error) => {
-        toast.error('Newsletter Subscription Failed, Please try again.')
-        console.error({ e })
+        toast.error("Newsletter Subscription Failed, Please try again.");
+        console.error({ e });
       },
-    }
-  )
+    },
+  );
 
   const handleSubscribeToNewsletter = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    subscribeToNewsletterMutation()
-  }
+    event.preventDefault();
+    subscribeToNewsletterMutation();
+  };
 
   return (
     <section className={styles.homeSubscription}>
@@ -59,18 +59,19 @@ const HomeSubscription = () => {
           </p>
           <form
             className={styles.subscriptionForm}
-            onSubmit={handleSubscribeToNewsletter}>
-            <label className={styles.subscriptionLabel} htmlFor='subscription'>
+            onSubmit={handleSubscribeToNewsletter}
+          >
+            <label className={styles.subscriptionLabel} htmlFor="subscription">
               <input
                 className={styles.subscriptionInput}
-                type='email'
-                name='subscription'
-                id='subscription'
-                placeholder='Enter Email Address'
+                type="email"
+                name="subscription"
+                id="subscription"
+                placeholder="Enter Email Address"
                 value={subscription}
                 onChange={handleSubscriptionChange}
               />
-              <button className={styles.subscriptionBtn} type='submit'>
+              <button className={styles.subscriptionBtn} type="submit">
                 Subscribe
               </button>
             </label>
@@ -95,7 +96,7 @@ const HomeSubscription = () => {
         </article> */}
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default HomeSubscription
+export default HomeSubscription;

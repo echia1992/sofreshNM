@@ -1,9 +1,8 @@
-@use '../../../../scss/global/colors' as colors;
-@use '../../../../scss/utils/functions' as fn;
-@use '../../../../scss/utils/mixins' as mixins;
-@use '../../../../scss/utils/variables' as var;
-@use '../../../../scss/utils/breakpoints' as screens;
-
+@use "../../../../scss/global/colors" as colors;
+@use "../../../../scss/utils/functions" as fn;
+@use "../../../../scss/utils/mixins" as mixins;
+@use "../../../../scss/utils/variables" as var;
+@use "../../../../scss/utils/breakpoints" as screens;
 
 .soFreshStoreSelectionForm {
   width: 100%;
@@ -16,7 +15,7 @@
   .selectField {
     width: 100%;
     background: colors.$light;
-    font-family: 'BR Firma';
+    font-family: "BR Firma";
     // padding-block: fn.rem(16);
     padding-inline: fn.rem(16);
     border-radius: 5px;
@@ -30,7 +29,7 @@
   }
 
   .selectOption {
-    font-family: 'BR Firma';
+    font-family: "BR Firma";
     color: colors.$base-text;
     // text-indent: fn.rem(16);
 
@@ -51,7 +50,7 @@
 
     /* Handle */
     &::-webkit-scrollbar-thumb {
-      background: #FD9F28;
+      background: #fd9f28;
       border-radius: 4px;
     }
 
@@ -77,7 +76,6 @@
     padding-block: fn.rem(14);
     padding-inline: fn.rem(32);
   }
-
 
   .btnActive {
     cursor: pointer;

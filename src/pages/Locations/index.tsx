@@ -1,16 +1,15 @@
 // COMPONENTS, UTILS& EXTERNAL LIBs
-import Layout from '../../components/layouts/Layout'
-import Location from '../../components/layouts/Locations/Location'
-
+import Layout from "../../components/layouts/Layout";
+import Location from "../../components/layouts/Locations/Location";
 
 const Home = () => {
   return (
-    <Layout title={' Locations '} description={'Locations Page'}>
+    <Layout title={" Locations "} description={"Locations Page"}>
       <main>
-        <Location/>
+        <Location />
       </main>
     </Layout>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

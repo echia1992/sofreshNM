@@ -1,14 +1,14 @@
-import { useContext } from 'react'
-import { ProductContext } from '../context/ProductContextProvider'
+import { useContext } from "react";
+import { ProductContext } from "../context/ProductContextProvider";
 
 const useProductContext = (): TUseProductContextType => {
-  const productContextData = useContext<TUseProductContextType>(ProductContext)
+  const productContextData = useContext<TUseProductContextType>(ProductContext);
   if (!productContextData) {
     throw new Error(
-      'useProductContext must be used within a ProductContextProvider'
-    )
+      "useProductContext must be used within a ProductContextProvider",
+    );
   }
-  return productContextData
-}
+  return productContextData;
+};
 
-export default useProductContext
+export default useProductContext;

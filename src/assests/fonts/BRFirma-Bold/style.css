@@ -1,9 +1,11 @@
 @font-face {
-    font-family: 'BR Firma';
-    src: local('BR Firma Bold'), local('BR-Firma-Bold'),
-        url('BRFirma-Bold.woff2') format('woff2'),
-        url('BRFirma-Bold.woff') format('woff'),
-        url('BRFirma-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-  }
+  font-family: "BR Firma";
+  src:
+    local("BR Firma Bold"),
+    local("BR-Firma-Bold"),
+    url("BRFirma-Bold.woff2") format("woff2"),
+    url("BRFirma-Bold.woff") format("woff"),
+    url("BRFirma-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}

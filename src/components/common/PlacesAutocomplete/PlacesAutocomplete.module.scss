@@ -1,9 +1,9 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/breakpoints' as screens;
-@use '../../../scss/global/fonts' as fonts;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/breakpoints" as screens;
+@use "../../../scss/global/fonts" as fonts;
 
 .placesContainer {
   width: 100%;

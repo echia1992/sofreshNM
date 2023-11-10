@@ -1,6 +1,6 @@
-import { ReactElement, createContext, Context } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { getproducts } from '../lib/handlers/productHandler'
+import { ReactElement, createContext, Context } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getproducts } from "../lib/handlers/productHandler";
 
 // export type TProductType = {
 //   id: number
@@ -28,15 +28,15 @@ import { getproducts } from '../lib/handlers/productHandler'
 // }
 
 type TChildrenType = {
-  children?: ReactElement | ReactElement[]
-}
+  children?: ReactElement | ReactElement[];
+};
 
 export const ProductContext: Context<TUseProductContextType> =
   createContext<TUseProductContextType>({
     productsData: [],
     isProductsDataLoading: false,
     isProductsDataError: false,
-  })
+  });
 
 export const ProductContextProvider = ({
   children,
@@ -46,21 +46,21 @@ export const ProductContextProvider = ({
     isLoading: isProductsDataLoading,
     isError: isProductsDataError,
     isSuccess,
-  } = useQuery(['products'], () => getproducts(), {
+  } = useQuery(["products"], () => getproducts(), {
     retry: 1,
     // cacheTime: 600000,
-  })
+  });
 
   const contextValue: TUseProductContextType = {
     productsData: isSuccess && productsData,
     isProductsDataLoading,
     isProductsDataError,
-  }
+  };
   // console.log('contextValue: ', contextValue)
 
   return (
     <ProductContext.Provider value={contextValue}>
       {children}
     </ProductContext.Provider>
-  )
-}
+  );
+};

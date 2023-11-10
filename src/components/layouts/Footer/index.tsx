@@ -1,12 +1,12 @@
 // REACT DEFAULTS
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 // COMPONENTS, LIBs & UTILs
-import { scrollToTop } from '../../../lib/utlis/helper'
-import { FaFacebookF, FaTwitter, FaInstagram } from 'react-icons/fa'
+import { scrollToTop } from "../../../lib/utlis/helper";
+import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
 
 // STYLES
-import styles from './Footer.module.scss'
+import styles from "./Footer.module.scss";
 
 const Footer = () => {
   return (
@@ -38,8 +38,9 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to='/about-us'>
-                  About Us
+                  to="/about-us"
+                >
+                  The So Fresh Story
                 </Link>
               </li>
             </ul>
@@ -53,7 +54,8 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to='/return-policy'>
+                  to="/return-policy"
+                >
                   Return Policy
                 </Link>
               </li>
@@ -61,7 +63,8 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to='/privacy-policy'>
+                  to="/privacy-policy"
+                >
                   Privacy Policy
                 </Link>
               </li>
@@ -76,7 +79,8 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to='/contact-us'>
+                  to="/contact-us"
+                >
                   Contact Us
                 </Link>
               </li>
@@ -84,7 +88,8 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to='/locations'>
+                  to="/locations"
+                >
                   Locations
                 </Link>
               </li>
@@ -99,7 +104,8 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to='/blog'>
+                  to="/blog"
+                >
                   Blog
                 </Link>
               </li>
@@ -108,7 +114,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

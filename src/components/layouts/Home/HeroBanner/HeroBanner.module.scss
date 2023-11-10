@@ -1,15 +1,15 @@
-@use '../../../../scss/global/colors' as colors;
-@use '../../../../scss/utils/mixins' as mixins;
-@use '../../../../scss/utils/functions' as fn;
-@use '../../../../scss/utils/variables' as var;
-@use '../../../../scss/utils/breakpoints' as screens;
+@use "../../../../scss/global/colors" as colors;
+@use "../../../../scss/utils/mixins" as mixins;
+@use "../../../../scss/utils/functions" as fn;
+@use "../../../../scss/utils/variables" as var;
+@use "../../../../scss/utils/breakpoints" as screens;
 
 .homeHeroBanner {
   width: 100%;
 
   // SCREENS 768px and LARGER
   @include screens.breakpoint-up(md) {
-    background-image: url('../../../../assests/images/HomePage/BannerOverlay.webp');
+    background-image: url("../../../../assests/images/HomePage/BannerOverlay.webp");
     background-color: colors.$mint-alt;
     object-fit: cover;
     background-repeat: no-repeat;
@@ -55,7 +55,6 @@
           font-size: fn.rem(28);
           // line-height: 110%;
           animation: slideUp 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
-
 
           // SCREENS 768px and LARGER
           @include screens.breakpoint-up(md) {

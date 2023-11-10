@@ -1,62 +1,62 @@
 // REACT & DEFAUKTS
-import { useState, useEffect, useCallback } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { useCookies } from 'react-cookie'
-import { useQuery } from '@tanstack/react-query'
+import { useState, useEffect, useCallback } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useCookies } from "react-cookie";
+import { useQuery } from "@tanstack/react-query";
 
 // COMPONENTS, UTILS& EXTERNAL LIBs
-import Layout from '../../components/layouts/Layout'
+import Layout from "../../components/layouts/Layout";
 import {
   getCompletedOrderHistory,
   getPendingOrderHistory,
-} from '../../lib/handlers/orderHandler'
+} from "../../lib/handlers/orderHandler";
 
 // STYLES
-import styles from './OrderHistory.module.scss'
-import OrderHistoryCard from '../../components/common/OrderHistoryCard'
-import OrderSuccessModal from '../../components/common/OrderSuccessModal'
-import { Oval } from 'react-loader-spinner'
+import styles from "./OrderHistory.module.scss";
+import OrderHistoryCard from "../../components/common/OrderHistoryCard";
+import OrderSuccessModal from "../../components/common/OrderSuccessModal";
+import { Oval } from "react-loader-spinner";
 
 const OrderHistory = () => {
-  const [cookies] = useCookies<string>(['sofresh-token'])
-  let location = useLocation()
-  let navigate = useNavigate()
+  const [cookies] = useCookies<string>(["sofresh-token"]);
+  let location = useLocation();
+  let navigate = useNavigate();
   // console.log('location', location)
 
   // MODAL
-  const [isOpen, setIsOpen] = useState<boolean>(true)
+  const [isOpen, setIsOpen] = useState<boolean>(true);
   const handleCloseModal = useCallback(() => {
-    setIsOpen(false)
-    navigate('/order-history')
-  }, [navigate])
+    setIsOpen(false);
+    navigate("/order-history");
+  }, [navigate]);
 
   // SET MODAL OPEN WHEN REDIRECTED FROM PAYMENT
   useEffect(() => {
-    if (location.search.includes('?modal=true')) {
-      setIsOpen(true)
+    if (location.search.includes("?modal=true")) {
+      setIsOpen(true);
     } else {
-      handleCloseModal()
-      document.body.style.overflow = 'auto'
+      handleCloseModal();
+      document.body.style.overflow = "auto";
     }
-  }, [handleCloseModal, location.search])
+  }, [handleCloseModal, location.search]);
   // END OF MODAL
 
   // SWITCH TABS
-  const [switchTab, setSwitchTab] = useState<number>(2)
+  const [switchTab, setSwitchTab] = useState<number>(2);
   const handleSwitchTabs = (index: number) => {
-    setSwitchTab(index)
-  }
+    setSwitchTab(index);
+  };
   const getActiveClass = (index: number, className: string) =>
-    switchTab === index ? className : styles.inActiveStatus
+    switchTab === index ? className : styles.inActiveStatus;
   // END OF SWITCH TABS
 
   // GET PENDING ORDER HISTORY DATA
   const { data: pendingOrderHistory, isLoading: isPendingOrderHistoryLoading } =
     useQuery(
       // const { data: pendingOrderHistory } = useQuery(
-      ['pending-order-history'],
-      () => getPendingOrderHistory(cookies['sofresh-token'])
-    )
+      ["pending-order-history"],
+      () => getPendingOrderHistory(cookies["sofresh-token"]),
+    );
   // console.log('pendingOrderHistory: ', pendingOrderHistory)
   // END OF GET PENDING ORDER HISTORY DATA
 
@@ -64,9 +64,9 @@ const OrderHistory = () => {
   const {
     data: completedOrderHistory,
     isLoading: isCompletedOrderHistoryLoading,
-  } = useQuery(['completed-order-history'], () =>
-    getCompletedOrderHistory(cookies['sofresh-token'])
-  )
+  } = useQuery(["completed-order-history"], () =>
+    getCompletedOrderHistory(cookies["sofresh-token"]),
+  );
   // console.log('completedOrderHistory: ', completedOrderHistory)
   // GET COMPLTED ORDER HISTORY DATA
 
@@ -88,8 +88,8 @@ const OrderHistory = () => {
           <p className={styles.emptyOrderHistory}>No Pending Order</p>
         )}
       </>
-    )
-  }
+    );
+  };
 
   const DisplayCompletedOrderHistory = () => {
     return (
@@ -111,8 +111,8 @@ const OrderHistory = () => {
           <p className={styles.emptyOrderHistory}>No Completed Order History</p>
         )}
       </>
-    )
-  }
+    );
+  };
 
   const DisplayOrderHistory = () => {
     return (
@@ -123,11 +123,11 @@ const OrderHistory = () => {
           <DisplayCompletedOrderHistory />
         )}
       </>
-    )
-  }
+    );
+  };
 
   return (
-    <Layout title={' Order History '} description={'Order History Page'}>
+    <Layout title={" Order History "} description={"Order History Page"}>
       <main className={styles.orderHistory}>
         <section className={`container ${styles.orderHistoryContainer}`}>
           <h1 className={styles.orderTitle}>Orders</h1>
@@ -138,18 +138,20 @@ const OrderHistory = () => {
                 onClick={() => handleSwitchTabs(1)}
                 className={`${styles.orderStatusBtn} ${getActiveClass(
                   1,
-                  styles.activeStatus
+                  styles.activeStatus,
                 )}`}
-                type='button'>
+                type="button"
+              >
                 Ongoing Orders
               </button>
               <button
                 onClick={() => handleSwitchTabs(2)}
                 className={`${styles.orderStatusBtn} ${getActiveClass(
                   2,
-                  styles.activeStatus
+                  styles.activeStatus,
                 )}`}
-                type='button'>
+                type="button"
+              >
                 Completed Orders
               </button>
             </div>
@@ -157,7 +159,7 @@ const OrderHistory = () => {
             {isCompletedOrderHistoryLoading || isPendingOrderHistoryLoading ? (
               <div className={styles.modalLoader}>
                 <Oval
-                  wrapperClass='mx-auto'
+                  wrapperClass="mx-auto"
                   height={50}
                   width={50}
                   strokeWidth={5}
@@ -172,7 +174,7 @@ const OrderHistory = () => {
         {isOpen && <OrderSuccessModal isOpen onClose={handleCloseModal} />}
       </main>
     </Layout>
-  )
-}
+  );
+};
 
-export default OrderHistory
+export default OrderHistory;

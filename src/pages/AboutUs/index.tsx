@@ -11,17 +11,17 @@ import Layout from "../../components/layouts/Layout";
 
 const AboutUs = () => {
   return (
-    <Layout title={" About "} description={"About Page"}>
+    <Layout title={" About Us "} description={"The So Fresh Story"}>
       <main>
-        <HeroAbout/>
-        <Tractions/>
-        <FoundedIn/>
-        <SofreshWay/>
-        <Mission/>
-        <Values/>
-        <OurSpaces/>
-        <QualityStatement/>
-        <HomeSubscription/>
+        <HeroAbout />
+        <Tractions />
+        <FoundedIn />
+        <SofreshWay />
+        <Mission />
+        <Values />
+        <OurSpaces />
+        <QualityStatement />
+        <HomeSubscription />
       </main>
     </Layout>
   );

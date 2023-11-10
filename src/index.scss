@@ -1,7 +1,7 @@
-@use './scss/style';
-@use './scss/global/colors' as colors;
-@use './scss/utils/breakpoints' as screens;
-@import './scss/global//fonts';
+@use "./scss/style";
+@use "./scss/global/colors" as colors;
+@use "./scss/utils/breakpoints" as screens;
+@import "./scss/global//fonts";
 
 // TAILWIND CSS
 @tailwind base;

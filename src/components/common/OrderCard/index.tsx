@@ -1,15 +1,15 @@
 // REACT & DEFAULTS
-import { useContext } from 'react'
+import { useContext } from "react";
 
 // COMPONENTS, LIBs & UTILs
-import { formatToNigerianNaira } from '../../../lib/utlis/helper'
+import { formatToNigerianNaira } from "../../../lib/utlis/helper";
 
 // IMAGES & ICONS
-import { HiMinusSmall, HiPlusSmall } from 'react-icons/hi2'
+import { HiMinusSmall, HiPlusSmall } from "react-icons/hi2";
 
 // STYLES
-import styles from './OrderCard.module.scss'
-import { OrderContext } from '../../../context/OrderContext'
+import styles from "./OrderCard.module.scss";
+import { OrderContext } from "../../../context/OrderContext";
 
 const OrderCard = ({
   imgURL,
@@ -19,12 +19,12 @@ const OrderCard = ({
   singleProductsData,
   discountedOrderPrice,
 }: TOrderCard) => {
-  const { cartState, dispatch } = useContext(OrderContext)
+  const { cartState, dispatch } = useContext(OrderContext);
   // console.log('CARTSTATE: ', cartState)
 
   const quantity =
-    cartState?.products.find(item => item.slug === singleProductsData.slug)
-      ?.quantity ?? 0
+    cartState?.products.find((item) => item.slug === singleProductsData.slug)
+      ?.quantity ?? 0;
 
   return (
     <figure className={styles.mainOrder}>
@@ -37,8 +37,9 @@ const OrderCard = ({
           <>
             <span
               className={
-                discountedOrderPrice > 0 ? 'line-through pr-4 text-red-600' : ''
-              }>
+                discountedOrderPrice > 0 ? "line-through pr-4 text-red-600" : ""
+              }
+            >
               {formatToNigerianNaira(orderPrice)}
             </span>
             {discountedOrderPrice > 0 && (
@@ -52,31 +53,33 @@ const OrderCard = ({
             <button
               onClick={() =>
                 dispatch({
-                  type: 'REDUCE_PRODUCT_QTY_IN_CART',
+                  type: "REDUCE_PRODUCT_QTY_IN_CART",
                   payload: singleProductsData.slug,
                 })
               }
               className={styles.quantityMinus}
-              disabled={quantity < 1}>
+              disabled={quantity < 1}
+            >
               <HiMinusSmall />
             </button>
             <span className={styles.quantity}>{quantity}</span>
             <button
               onClick={() =>
                 dispatch({
-                  type: 'INCREASE_PRODUCT_QTY_IN_CART',
+                  type: "INCREASE_PRODUCT_QTY_IN_CART",
                   payload: singleProductsData,
                 })
               }
               className={styles.quantityPlus}
-              disabled={quantity === 50}>
+              disabled={quantity === 50}
+            >
               <HiPlusSmall />
             </button>
           </div>
         </div>
       </figcaption>
     </figure>
-  )
-}
+  );
+};
 
-export default OrderCard
+export default OrderCard;

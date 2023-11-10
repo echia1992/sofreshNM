@@ -1,14 +1,14 @@
-@use '../../scss/global/colors' as colors;
-@use '../../scss/utils/mixins' as mixins;
-@use '../../scss/utils/functions' as fn;
-@use '../../scss/utils/variables' as var;
-@use '../../scss/utils/breakpoints' as screens;
+@use "../../scss/global/colors" as colors;
+@use "../../scss/utils/mixins" as mixins;
+@use "../../scss/utils/functions" as fn;
+@use "../../scss/utils/variables" as var;
+@use "../../scss/utils/breakpoints" as screens;
 
 .singleMenu {
   width: 100%;
   padding-block: fn.rem(32);
 
-  @include screens.breakpoint-up('md') {
+  @include screens.breakpoint-up("md") {
     padding-block: fn.rem(60);
   }
 
@@ -23,7 +23,7 @@
     @include mixins.flex_column;
     // outline: 2px solid red;
 
-    @include screens.breakpoint-up('md') {
+    @include screens.breakpoint-up("md") {
       @include mixins.flex_row;
     }
 
@@ -50,7 +50,7 @@
         @include mixins.flex_align;
         gap: fn.rem(4);
 
-        @include screens.breakpoint-up('md') {
+        @include screens.breakpoint-up("md") {
           padding-block: 10%;
           @include mixins.flex_alignStart;
           gap: fn.rem(10);
@@ -64,7 +64,7 @@
           text-transform: uppercase;
           text-align: center;
 
-          @include screens.breakpoint-up('md') {
+          @include screens.breakpoint-up("md") {
             font-size: fn.rem(30);
             text-align: start;
           }
@@ -88,7 +88,7 @@
           padding-block-start: fn.rem(16);
           padding-block-end: fn.rem(32);
 
-          @include screens.breakpoint-up('md') {
+          @include screens.breakpoint-up("md") {
             padding-block-start: fn.rem(20);
             padding-block-end: fn.rem(48);
           }

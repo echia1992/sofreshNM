@@ -1,27 +1,27 @@
-import { FC, useEffect, useState } from 'react'
-import styles from './OrderSuccessModal.module.scss'
-import OrderSuccessful from '../../../assests/images/OrderHistoryPage/successfull-order.png'
+import { FC, useEffect, useState } from "react";
+import styles from "./OrderSuccessModal.module.scss";
+import OrderSuccessful from "../../../assests/images/OrderHistoryPage/successfull-order.png";
 
 type OrderSuccessModalProps = {
-  isOpen: boolean
-  onClose: () => void
-}
+  isOpen: boolean;
+  onClose: () => void;
+};
 
 const OrderSuccessModal: FC<OrderSuccessModalProps> = ({ isOpen, onClose }) => {
-  const [modalOpen, setModalOpen] = useState<boolean>(isOpen)
+  const [modalOpen, setModalOpen] = useState<boolean>(isOpen);
 
   const closeModal = () => {
-    setModalOpen(false)
-    onClose()
-  }
+    setModalOpen(false);
+    onClose();
+  };
 
   useEffect(() => {
     if (modalOpen) {
-      document.body.style.overflow = 'hidden'
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'auto'
+      document.body.style.overflow = "auto";
     }
-  }, [modalOpen])
+  }, [modalOpen]);
 
   return (
     <>
@@ -43,14 +43,15 @@ const OrderSuccessModal: FC<OrderSuccessModalProps> = ({ isOpen, onClose }) => {
 
             <button
               className={styles.orderSuccessModalCloseBtn}
-              onClick={closeModal}>
+              onClick={closeModal}
+            >
               Back to website
             </button>
           </div>
         </div>
       )}
     </>
-  )
-}
+  );
+};
 
-export default OrderSuccessModal
+export default OrderSuccessModal;

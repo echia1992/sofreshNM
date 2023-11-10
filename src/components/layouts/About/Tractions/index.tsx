@@ -10,7 +10,7 @@ const Tractions = () => {
           <div className="text-center mb-8 md:mb-0">
             <img src={meal} alt="meal" className="mx-auto" />
             <h2 className="text-[#041D05] font-[700] text-3xl md:text-4xl leading-8 md:leading-14 my-4">
-              30,000+
+              5 Million +
             </h2>
             <p className="text-[#041D05] font-[400] text-lg md:text-xl leading-6 md:leading-7">
               Meals sold
@@ -19,7 +19,7 @@ const Tractions = () => {
           <div className="text-center mb-8 md:mb-0">
             <img src={house} alt="house" className="mx-auto" />
             <h2 className="text-[#041D05] font-[700] text-3xl md:text-4xl leading-8 md:leading-14 my-4">
-              30+
+              15+
             </h2>
             <p className="text-[#041D05] font-[400] text-lg md:text-xl leading-6 md:leading-7">
               Stores opened across
@@ -30,7 +30,7 @@ const Tractions = () => {
           <div className="text-center">
             <img src={customer} alt="customer" className="mx-auto" />
             <h2 className="text-[#041D05] font-[700] text-3xl md:text-4xl leading-8 md:leading-14 my-4">
-              5,000+
+              150,000+
             </h2>
             <p className="text-[#041D05] font-[400] text-lg md:text-xl leading-6 md:leading-7">
               Satisfied customers

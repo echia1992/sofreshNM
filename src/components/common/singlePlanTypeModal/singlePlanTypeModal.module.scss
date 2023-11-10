@@ -1,9 +1,9 @@
-@use '../../../scss/global/fonts' as fonts;
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
-@use '../../../scss/utils/breakpoints' as screens;
+@use "../../../scss/global/fonts" as fonts;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
+@use "../../../scss/utils/breakpoints" as screens;
 
 .singlePlanTypeModal {
   background-color: rgba(0, 0, 0, 0.7);
@@ -49,7 +49,9 @@
       &:hover {
         background: colors.$brandColor;
         color: colors.$light;
-        box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+        box-shadow:
+          rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
+          rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
       }
     }
 
@@ -133,7 +135,6 @@
           }
 
           .formFieldSelect {
-
             .formFieldOption {
               background: colors.$light;
               color: colors.$base-text;

@@ -1,8 +1,8 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
-@use '../../../scss/utils/breakpoints' as screens;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
+@use "../../../scss/utils/breakpoints" as screens;
 
 .login {
   --padding-block: fn.rem(30);
@@ -181,7 +181,7 @@
         gap: fn.rem(32);
 
         // SCREENS 1400px and LARGER
-        @include screens.breakpoint-up('2xl') {
+        @include screens.breakpoint-up("2xl") {
           margin-block-end: fn.rem(120);
         }
 
@@ -192,7 +192,6 @@
           font-size: fn.rem(22);
           line-height: 140%;
         }
-
 
         .ratingControls {
           width: 100%;
@@ -247,7 +246,5 @@
         }
       }
     }
-
   }
-
 }

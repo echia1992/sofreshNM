@@ -1,4 +1,3 @@
-
 import BreadCrumb from "../../components/layouts/Contact/BreadCrumb";
 import FormContact from "../../components/layouts/Contact/Form";
 import Hotlines from "../../components/layouts/Contact/Hotlines";
@@ -9,10 +8,10 @@ const ContactUs = () => {
   return (
     <Layout title={" Contact "} description={"Contact Page"}>
       <main>
-        <BreadCrumb/>
-        <FormContact/>
-        <Hotlines/>
-        <SofreshOutlets/>
+        <BreadCrumb />
+        <FormContact />
+        <Hotlines />
+        <SofreshOutlets />
       </main>
     </Layout>
   );

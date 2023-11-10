@@ -1,86 +1,86 @@
 // REACT DEFAULTS
-import { useState, useContext, ChangeEvent, FormEventHandler } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useState, useContext, ChangeEvent, FormEventHandler } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 // LIB & UTILS
-import { registerUser } from '../../../lib/handlers/authhandler'
-import { useMutation } from '@tanstack/react-query'
-import { AuthContext } from '../../../context/AppContext'
+import { registerUser } from "../../../lib/handlers/authhandler";
+import { useMutation } from "@tanstack/react-query";
+import { AuthContext } from "../../../context/AppContext";
 
 // IMAGES & ICONS
-import BrandLogo from '../../../assests/images/sofreshLogo.png'
-import AuthImage from '../../../assests/images/AuthPages/authImage.webp'
-import { FaArrowLeft, FaArrowRight, FaStar } from 'react-icons/fa'
+import BrandLogo from "../../../assests/images/sofreshLogo.png";
+import AuthImage from "../../../assests/images/AuthPages/authImage.webp";
+import { FaArrowLeft, FaArrowRight, FaStar } from "react-icons/fa";
 
 // STYLES
-import styles from './SignUp.module.scss'
-import { Oval } from 'react-loader-spinner'
-import { OrderContext } from '../../../context/OrderContext'
-import { toast } from '../../../components/common/Toast/index'
+import styles from "./SignUp.module.scss";
+import { Oval } from "react-loader-spinner";
+import { OrderContext } from "../../../context/OrderContext";
+import { toast } from "../../../components/common/Toast/index";
 
 interface IUserStateData {
-  name: ''
-  email: ''
-  address: ''
-  phone_no: ''
-  password: ''
-  confirmPassword: ''
+  name: "";
+  email: "";
+  address: "";
+  phone_no: "";
+  password: "";
+  confirmPassword: "";
 }
 interface IUserSignUp {
-  name: ''
-  email: ''
-  address: ''
-  phone_no: ''
-  password: ''
+  name: "";
+  email: "";
+  address: "";
+  phone_no: "";
+  password: "";
 }
 
 const SignUp = () => {
-  const { handleAuthState } = useContext(AuthContext)
-  const { cartState } = useContext(OrderContext)
-  const [searchParams] = useSearchParams()
-  const location = searchParams.get('location')
-  const navigate = useNavigate()
+  const { handleAuthState } = useContext(AuthContext);
+  const { cartState } = useContext(OrderContext);
+  const [searchParams] = useSearchParams();
+  const location = searchParams.get("location");
+  const navigate = useNavigate();
 
   const [userData, setUserData] = useState<IUserStateData>({
-    name: '',
-    email: '',
-    phone_no: '',
-    address: '',
-    password: '',
-    confirmPassword: '',
-  })
+    name: "",
+    email: "",
+    phone_no: "",
+    address: "",
+    password: "",
+    confirmPassword: "",
+  });
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target
-    setUserData(prevState => ({
+    const { name, value } = event.target;
+    setUserData((prevState) => ({
       ...prevState,
       [name]: value,
-    }))
-  }
+    }));
+  };
 
   const { mutate: signUpUserMutation, isLoading } = useMutation({
     mutationFn: registerUser,
 
-    onSuccess: async res => {
-      toast.success('User Registration Successful')
-      handleAuthState(res)
+    onSuccess: async (res) => {
+      toast.success("User Registration Successful");
+      handleAuthState(res);
       if (location) {
-        navigate(`/${location}`)
+        navigate(`/${location}`);
       } else if (cartState.products.length > 0) {
-        navigate('/cart')
+        navigate("/cart");
       } else {
-        navigate('/menu')
+        navigate("/menu");
       }
       // console.log('RQuery_SUCCESS: ', res)
     },
     onError: async (error: any) => {
       // console.error('RQuery_ERROR: ', error)
-      toast.error(error)
+      toast.error(error);
     },
-  })
+  });
 
-  const handleSubmit: FormEventHandler<HTMLFormElement> = event => {
-    event.preventDefault()
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (event) => {
+    event.preventDefault();
 
     if (userData.password.match(/(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}/)) {
       // console.info('Password Passed')
@@ -93,24 +93,24 @@ const SignUp = () => {
           password: userData.password,
           phone_no: userData.phone_no,
           address: userData.address,
-        }
-        signUpUserMutation({ ...IUserSignUpData })
+        };
+        signUpUserMutation({ ...IUserSignUpData });
       } else {
-        toast.error('Password must match with Confirm Password.')
+        toast.error("Password must match with Confirm Password.");
       }
     }
-  }
+  };
 
   return (
     <main className={styles.signUp}>
       <section className={styles.signUpSection}>
         <div className={styles.authFormContainer}>
-          <Link className={styles.brandLogoContainer} to={'/'}>
+          <Link className={styles.brandLogoContainer} to={"/"}>
             <img
               className={styles.brandLogo}
               src={BrandLogo}
-              alt='brand logo'
-              loading='eager'
+              alt="brand logo"
+              loading="eager"
             />
           </Link>
 
@@ -123,15 +123,15 @@ const SignUp = () => {
 
           <form className={styles.authForm} onSubmit={handleSubmit}>
             <div className={styles.formGroup}>
-              <label className={styles.formFieldLabel} htmlFor='name'>
+              <label className={styles.formFieldLabel} htmlFor="name">
                 Full Name
               </label>
               <input
-                type='text'
-                name='name'
-                id='name'
+                type="text"
+                name="name"
+                id="name"
                 className={styles.formInputField}
-                placeholder='Enter your full name'
+                placeholder="Enter your full name"
                 value={userData.name}
                 onChange={handleInputChange}
                 required
@@ -139,15 +139,15 @@ const SignUp = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formFieldLabel} htmlFor='email'>
+              <label className={styles.formFieldLabel} htmlFor="email">
                 Email Address
               </label>
               <input
-                type='email'
-                name='email'
-                id='email'
+                type="email"
+                name="email"
+                id="email"
                 className={styles.formInputField}
-                placeholder='Enter your email address'
+                placeholder="Enter your email address"
                 value={userData.email}
                 onChange={handleInputChange}
                 required
@@ -155,17 +155,17 @@ const SignUp = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formFieldLabel} htmlFor='phone_no'>
+              <label className={styles.formFieldLabel} htmlFor="phone_no">
                 Phone Number
               </label>
               <input
-                type='tel'
-                name='phone_no'
-                id='phone_no'
+                type="tel"
+                name="phone_no"
+                id="phone_no"
                 className={styles.formInputField}
-                placeholder='Enter your phone number'
-                inputMode='numeric'
-                pattern='[0-9]{11}'
+                placeholder="Enter your phone number"
+                inputMode="numeric"
+                pattern="[0-9]{11}"
                 value={userData.phone_no}
                 onChange={handleInputChange}
                 required
@@ -173,17 +173,17 @@ const SignUp = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formFieldLabel} htmlFor='password'>
+              <label className={styles.formFieldLabel} htmlFor="password">
                 Password
               </label>
               <input
-                type='password'
-                name='password'
-                id='password'
+                type="password"
+                name="password"
+                id="password"
                 className={styles.formInputField}
-                pattern='(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}'
-                title='Password must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters'
-                placeholder='Enter your password'
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                title="Password must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+                placeholder="Enter your password"
                 value={userData.password}
                 onChange={handleInputChange}
                 required
@@ -193,17 +193,18 @@ const SignUp = () => {
             <div className={styles.formGroup}>
               <label
                 className={styles.formFieldLabel}
-                htmlFor='confirmPassword'>
+                htmlFor="confirmPassword"
+              >
                 Confirm Password
               </label>
               <input
-                type='password'
-                name='confirmPassword'
-                id='confirmPassword'
+                type="password"
+                name="confirmPassword"
+                id="confirmPassword"
                 className={styles.formInputField}
-                pattern='(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}'
-                title='Password must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters'
-                placeholder='Enter your password'
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                title="Password must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+                placeholder="Enter your password"
                 value={userData.confirmPassword}
                 onChange={handleInputChange}
                 required
@@ -211,15 +212,15 @@ const SignUp = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formFieldLabel} htmlFor='address'>
+              <label className={styles.formFieldLabel} htmlFor="address">
                 Address
               </label>
               <input
-                type='text'
-                name='address'
-                id='address'
+                type="text"
+                name="address"
+                id="address"
                 className={styles.formInputField}
-                placeholder='Enter your addres'
+                placeholder="Enter your addres"
                 value={userData.address}
                 onChange={handleInputChange}
                 required
@@ -232,11 +233,11 @@ const SignUp = () => {
               <small className={styles.formRedirectText}>
                 Already have an account?
                 <span>
-                  <Link to={'/login'} className={styles.formRedirect}>
-                    Sign In{' '}
+                  <Link to={"/login"} className={styles.formRedirect}>
+                    Sign In{" "}
                     {isLoading && (
                       <Oval
-                        color='#FD9F28'
+                        color="#FD9F28"
                         height={20}
                         width={20}
                         strokeWidth={5}
@@ -253,7 +254,7 @@ const SignUp = () => {
           <img
             className={styles.authImage}
             src={AuthImage}
-            alt='smiling customers'
+            alt="smiling customers"
           />
 
           <article className={styles.miniTestimonials}>
@@ -286,7 +287,7 @@ const SignUp = () => {
         </div>
       </section>
     </main>
-  )
-}
+  );
+};
 
-export default SignUp
+export default SignUp;

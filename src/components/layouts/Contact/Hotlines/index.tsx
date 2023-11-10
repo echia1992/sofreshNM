@@ -12,8 +12,12 @@ const Hotlines = () => {
               <img src={call} alt="call" />
             </div>
             <div className="mt-2">
-              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">Whatsapp only</h3>
-              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">08062868430</p>
+              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">
+                Whatsapp only
+              </h3>
+              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">
+                08062868430
+              </p>
             </div>
           </div>
           <div className="flex flex-row">
@@ -21,8 +25,12 @@ const Hotlines = () => {
               <img src={map} alt="call" />
             </div>
             <div className="mt-2">
-              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">Head Office</h3>
-              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">71, Opebi Road, Ikeja, Lagos State</p>
+              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">
+                Head Office
+              </h3>
+              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">
+                71, Opebi Road, Ikeja, Lagos State
+              </p>
             </div>
           </div>
           <div className="flex flex-row">
@@ -30,8 +38,12 @@ const Hotlines = () => {
               <img src={contact} alt="call" />
             </div>
             <div className="mt-2">
-              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">Inquiries</h3>
-              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">info@sofreshng.com</p>
+              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">
+                Inquiries
+              </h3>
+              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">
+                info@sofreshng.com
+              </p>
             </div>
           </div>
           <div className="flex flex-row">
@@ -39,8 +51,12 @@ const Hotlines = () => {
               <img src={contact} alt="call" />
             </div>
             <div className="mt-2">
-              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">Complaints</h3>
-              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">complaints@sofreshng.com</p>
+              <h3 className="text-[#041D05] font-[500] text-[20px] leading-[25px]">
+                Complaints
+              </h3>
+              <p className="text-[#041D05] font-[300] text-[16px] leading-[21px] mt-1">
+                complaints@sofreshng.com
+              </p>
             </div>
           </div>
         </div>

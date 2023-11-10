@@ -1,62 +1,63 @@
 // REACT & DEFAULTS
-import { useQuery } from '@tanstack/react-query'
-import { useCookies } from 'react-cookie'
-import { useParams } from 'react-router-dom'
+import { useQuery } from "@tanstack/react-query";
+import { useCookies } from "react-cookie";
+import { useParams } from "react-router-dom";
 
 // COMPONENTS
-import Layout from '../../components/layouts/Layout'
-import SingleOrderDetailsCard from '../../components/common/SingleOrderDetailsCard'
-import { formatToNigerianNaira } from '../../lib/utlis/helper'
-import { getSingleOrder } from '../../lib/handlers/orderHandler'
+import Layout from "../../components/layouts/Layout";
+import SingleOrderDetailsCard from "../../components/common/SingleOrderDetailsCard";
+import { formatToNigerianNaira } from "../../lib/utlis/helper";
+import { getSingleOrder } from "../../lib/handlers/orderHandler";
 
 // IMAGES & ICONS
-import FoodDelivery from '../../assests/images/OrderHistoryPage/foodDelivery.png'
+import FoodDelivery from "../../assests/images/OrderHistoryPage/foodDelivery.png";
 
 // STYLES
-import styles from './SingleOrderDetails.module.scss'
-import { Oval } from 'react-loader-spinner'
+import styles from "./SingleOrderDetails.module.scss";
+import { Oval } from "react-loader-spinner";
 
 const SingleOrderDetails = () => {
-  let { reference } = useParams()
-  const [cookies] = useCookies<string>(['sofresh-token'])
+  let { reference } = useParams();
+  const [cookies] = useCookies<string>(["sofresh-token"]);
 
   // GET SINGLE MENU/PRODUCT
   const { data: singleOrderData, isLoading: isSingleOrderDataLoading } =
-    useQuery(['single-order'], () =>
+    useQuery(["single-order"], () =>
       getSingleOrder({
-        token: cookies['sofresh-token'],
+        token: cookies["sofresh-token"],
         reference,
-      })
-    )
+      }),
+    );
 
   const convertExtrasPricesToArray = (extras: Array<number>) => {
     return extras
       .map((item: any) => item.total_amount)
       .reduce((accumulator: string, currentValue: string) => {
-        const prevValue = Number(accumulator)
-        const value = Number(currentValue)
-        return prevValue + value
-      }, 0)
-  }
+        const prevValue = Number(accumulator);
+        const value = Number(currentValue);
+        return prevValue + value;
+      }, 0);
+  };
 
   const totalPrice =
     singleOrderData &&
-    Number(singleOrderData.total_amount) + Number(singleOrderData.delivery_fee)
+    Number(singleOrderData.total_amount) + Number(singleOrderData.delivery_fee);
 
   const formattedStartDate = new Date(
-    singleOrderData?.order_details[0]?.delivery_start_date
-  ).toLocaleString()
+    singleOrderData?.order_details[0]?.delivery_start_date,
+  ).toLocaleString();
 
   return (
-    <Layout title={' Order History '} description={'Order History Page'}>
+    <Layout title={" Order History "} description={"Order History Page"}>
       <main className={styles.singleOrderDetails}>
         {isSingleOrderDataLoading ? (
-          <div className='w-full flex items-center justify-center my-32'>
-            <Oval wrapperClass='ml-2' height={50} width={50} strokeWidth={5} />
+          <div className="w-full flex items-center justify-center my-32">
+            <Oval wrapperClass="ml-2" height={50} width={50} strokeWidth={5} />
           </div>
         ) : (
           <section
-            className={`container ${styles.singleOrderDetailsContainer}`}>
+            className={`container ${styles.singleOrderDetailsContainer}`}
+          >
             <div className={styles.orderDetailsCards}>
               <>
                 {singleOrderData.order_details &&
@@ -88,7 +89,7 @@ const SingleOrderDetails = () => {
                         quantity={1}
                         price={order.total_amount}
                       />
-                    )
+                    ),
                   )}
               </>
 
@@ -124,7 +125,7 @@ const SingleOrderDetails = () => {
                   </p>
                   <span className={styles.cardItemDivider}></span>
                   <p className={styles.reciepientsCardItemText}>
-                    {singleOrderData?.delivery_type === 'pickup'
+                    {singleOrderData?.delivery_type === "pickup"
                       ? singleOrderData?.user?.name
                       : singleOrderData?.meta?.recipient?.recipient_name
                       ? singleOrderData?.meta?.recipient?.recipient_name
@@ -196,8 +197,8 @@ const SingleOrderDetails = () => {
                     <span className={styles.cardItemDivider}></span>
                     <p className={styles.reciepientsCardItemText}>
                       {singleOrderData?.user?.meta?.expectant_mum
-                        ? 'Female'
-                        : 'Male'}
+                        ? "Female"
+                        : "Male"}
                     </p>
                   </div>
                 )}
@@ -211,7 +212,7 @@ const SingleOrderDetails = () => {
                     <p className={styles.reciepientsCardItemText}>
                       {singleOrderData?.user?.meta?.expectant_mum
                         ? singleOrderData?.user?.meta?.expectant_mum
-                        : 'No'}
+                        : "No"}
                     </p>
                   </div>
                 )}
@@ -250,20 +251,19 @@ const SingleOrderDetails = () => {
               <img
                 className={styles.orderDetailsIllustration}
                 src={FoodDelivery}
-                alt='delivery'
+                alt="delivery"
               />
 
               <figcaption
-                className={styles.orderDetailsIllustrationTextContainer}>
+                className={styles.orderDetailsIllustrationTextContainer}
+              >
                 <p className={styles.orderDetailsIllustrationText}>
                   {`Meal ${
-                    singleOrderData?.delivery_type === 'delivery'
-                      ? 'delivered to'
-                      : 'picked up at'
+                    singleOrderData?.delivery_type === "delivery"
+                      ? "delivered to"
+                      : "picked up at"
                   } 
-                  ${singleOrderData?.delivery_address}. ${
-                    singleOrderData?.created_at
-                  }`}
+                  ${singleOrderData?.delivery_address}. ${singleOrderData?.created_at}`}
                 </p>
               </figcaption>
             </figure>
@@ -271,7 +271,7 @@ const SingleOrderDetails = () => {
         )}
       </main>
     </Layout>
-  )
-}
+  );
+};
 
-export default SingleOrderDetails
+export default SingleOrderDetails;

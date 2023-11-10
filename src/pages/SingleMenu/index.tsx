@@ -1,67 +1,67 @@
 // REACT & DEFAULTS
-import { useState, useEffect, useCallback, ReactNode, Fragment } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
+import { useState, useEffect, useCallback, ReactNode, Fragment } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 
 // LIBs & UTILs
-import { getSingleProducts } from '../../lib/handlers/productHandler'
-import { formatToNigerianNaira } from '../../lib/utlis/helper'
+import { getSingleProducts } from "../../lib/handlers/productHandler";
+import { formatToNigerianNaira } from "../../lib/utlis/helper";
 
 // COMPONENTS, IMAGES & ICONS
-import Layout from '../../components/layouts/Layout'
-import OrderPlusExtraModal from '../../components/common/OrderPlusExtraModal'
-import { Oval } from 'react-loader-spinner'
-import { toast } from '../../components/common/Toast'
-import { TiStarFullOutline, TiStarOutline } from 'react-icons/ti'
+import Layout from "../../components/layouts/Layout";
+import OrderPlusExtraModal from "../../components/common/OrderPlusExtraModal";
+import { Oval } from "react-loader-spinner";
+import { toast } from "../../components/common/Toast";
+import { TiStarFullOutline, TiStarOutline } from "react-icons/ti";
 
 // STYLES
-import styles from './SingleMenu.module.scss'
+import styles from "./SingleMenu.module.scss";
 
 type Reviews = {
-  id: string | number
-  user: string
-  comment: string
-  rating: number
-  is_active: boolean
-}
+  id: string | number;
+  user: string;
+  comment: string;
+  rating: number;
+  is_active: boolean;
+};
 
 type Extras = {
-  id: number
-  image: Array<string>
-  is_active: boolean
-  name: string
-  price: number
-  slug: string
-}
+  id: number;
+  image: Array<string>;
+  is_active: boolean;
+  name: string;
+  price: number;
+  slug: string;
+};
 
 type Categories = {
-  id: number
-  name: string
-  description: string
-  image: string
-  price: number
-  slug: string
-  is_active: boolean
-}
+  id: number;
+  name: string;
+  description: string;
+  image: string;
+  price: number;
+  slug: string;
+  is_active: boolean;
+};
 
 type SingleProductData = {
-  id: number
-  name: string
-  description: string
-  image: Array<string>
-  slug: string
-  categories: Array<Categories>
-  extras: Array<Extras>
-  price: number
-  discount: number
-  reviews: Array<Reviews>
-  is_active: boolean
-}
+  id: number;
+  name: string;
+  description: string;
+  image: Array<string>;
+  slug: string;
+  categories: Array<Categories>;
+  extras: Array<Extras>;
+  price: number;
+  discount: number;
+  reviews: Array<Reviews>;
+  is_active: boolean;
+};
 
 const SingleMenu = () => {
-  const navigate = useNavigate()
-  let { slug } = useParams()
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
+  const navigate = useNavigate();
+  let { slug } = useParams();
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   // GET SINGLE MENU/PRODUCT
   const {
@@ -69,27 +69,27 @@ const SingleMenu = () => {
     isLoading: isSingleProductsDataLoading,
     isSuccess,
   } = useQuery<SingleProductData>([`single-products-${slug}`], () =>
-    getSingleProducts(`${slug}`)
-  )
+    getSingleProducts(`${slug}`),
+  );
 
   const toggleModal = useCallback(() => {
-    setIsModalOpen(!isModalOpen)
-  }, [isModalOpen])
+    setIsModalOpen(!isModalOpen);
+  }, [isModalOpen]);
 
   // THIS USEEFFECT IS TO FREEZE SCROLLING OF THE BACKGROUND WHILE THE MODAL IS OPEN
   useEffect(() => {
     if (isModalOpen) {
-      window.document.body.style.overflowY = 'hidden'
+      window.document.body.style.overflowY = "hidden";
     } else {
-      window.document.body.style.overflowY = 'scroll'
+      window.document.body.style.overflowY = "scroll";
     }
-  }, [isModalOpen])
+  }, [isModalOpen]);
 
   const handleClick = () => {
-    navigate(-1)
+    navigate(-1);
 
-    toast.success('Item(s) Added to Cart')
-  }
+    toast.success("Item(s) Added to Cart");
+  };
 
   return (
     <Layout title={` ${slug} `} description={`${slug}-order-page`}>
@@ -97,7 +97,7 @@ const SingleMenu = () => {
         {isSingleProductsDataLoading ? (
           <div className={styles.loader}>
             <Oval
-              wrapperClass='mx-auto'
+              wrapperClass="mx-auto"
               height={50}
               width={50}
               strokeWidth={5}
@@ -105,13 +105,13 @@ const SingleMenu = () => {
           </div>
         ) : (
           isSuccess && (
-            <div className='flex flex-col items-start justify-center gap-8 my-8'>
+            <div className="flex flex-col items-start justify-center gap-8 my-8">
               <figure className={`container ${styles.singleMenuCard}`}>
                 <img
                   className={styles.cardImage}
                   src={singleProductsData?.image[0]}
                   alt={singleProductsData.name}
-                  loading='eager'
+                  loading="eager"
                 />
 
                 <figcaption className={`md:container ${styles.cardContent}`}>
@@ -123,9 +123,10 @@ const SingleMenu = () => {
                       <span
                         className={
                           singleProductsData?.discount > 0
-                            ? 'line-through pr-4 text-red-600'
-                            : ''
-                        }>
+                            ? "line-through pr-4 text-red-600"
+                            : ""
+                        }
+                      >
                         {formatToNigerianNaira(singleProductsData?.price)}
                       </span>
                       {singleProductsData?.discount > 0 && (
@@ -141,7 +142,8 @@ const SingleMenu = () => {
 
                     <button
                       className={styles.orderNowBtn}
-                      onClick={toggleModal}>
+                      onClick={toggleModal}
+                    >
                       Order Now
                     </button>
                   </article>
@@ -149,31 +151,32 @@ const SingleMenu = () => {
               </figure>
 
               {singleProductsData?.reviews.length > 0 && (
-                <section className='container'>
-                  <div className='w-full flex items-center justify-between pt-5 my-10'>
-                    <h2 className='text-[#041D05] text-[20px] font-semibold leading-[1.1]'>
+                <section className="container">
+                  <div className="w-full flex items-center justify-between pt-5 my-10">
+                    <h2 className="text-[#041D05] text-[20px] font-semibold leading-[1.1]">
                       Reviews
                     </h2>
 
-                    <button className='text-[#339E35] text-[14px] font-medium leading-[1.1]'>
+                    <button className="text-[#339E35] text-[14px] font-medium leading-[1.1]">
                       View All Reviews
                     </button>
                   </div>
 
-                  <div className='w-full flex flex-wrap items-center justify-between gap-5'>
+                  <div className="w-full flex flex-wrap items-center justify-between gap-5">
                     {singleProductsData.reviews.map((review: Reviews) => (
                       <div
-                        className='w-[45%] py-5 px-6 flex flex-col items-start justify-center rounded-lg outline-transparent hover:outline hover:outline-1 hover:outline-[#fd9f2880] transition-all duration-300 ease-in'
-                        key={review.id}>
-                        <div className='w-full flex items-center justify-between'>
-                          <h1 className='font-semibold text-[20px] text-[#041D05] leading-[1.6]'>
-                            {review?.user ? review?.user : 'Anonymous'}
+                        className="w-[45%] py-5 px-6 flex flex-col items-start justify-center rounded-lg outline-transparent hover:outline hover:outline-1 hover:outline-[#fd9f2880] transition-all duration-300 ease-in"
+                        key={review.id}
+                      >
+                        <div className="w-full flex items-center justify-between">
+                          <h1 className="font-semibold text-[20px] text-[#041D05] leading-[1.6]">
+                            {review?.user ? review?.user : "Anonymous"}
                           </h1>
-                          <div className='flex items-center justify-end'>
+                          <div className="flex items-center justify-end">
                             {review.rating && review.rating === 5 ? (
                               Array(Number(review.rating))
                                 .fill(
-                                  <TiStarFullOutline className='text-2xl text-[#339E35]' />
+                                  <TiStarFullOutline className="text-2xl text-[#339E35]" />,
                                 )
                                 .map((star: ReactNode, index: number) => (
                                   <Fragment key={index}>{star}</Fragment>
@@ -182,7 +185,7 @@ const SingleMenu = () => {
                               <>
                                 {Array(Number(review.rating))
                                   .fill(
-                                    <TiStarFullOutline className='text-2xl text-[#339E35]' />
+                                    <TiStarFullOutline className="text-2xl text-[#339E35]" />,
                                   )
                                   .map((star: ReactNode, index: number) => (
                                     <Fragment key={index}>{star}</Fragment>
@@ -190,7 +193,7 @@ const SingleMenu = () => {
                                 {review.rating < 5 &&
                                   Array(5 - Number(review.rating))
                                     .fill(
-                                      <TiStarOutline className='text-2xl text-[#339E35]' />
+                                      <TiStarOutline className="text-2xl text-[#339E35]" />,
                                     )
                                     .map((star: ReactNode, index: number) => (
                                       <Fragment key={index}>{star}</Fragment>
@@ -200,7 +203,7 @@ const SingleMenu = () => {
                           </div>
                         </div>
 
-                        <p className='w-full pt-3 font-normal text-[14px] text-[#041D05] leading-[1.6] line-clamp-3'>
+                        <p className="w-full pt-3 font-normal text-[14px] text-[#041D05] leading-[1.6] line-clamp-3">
                           {review.comment}
                         </p>
                       </div>
@@ -221,7 +224,7 @@ const SingleMenu = () => {
         )}
       </section>
     </Layout>
-  )
-}
+  );
+};
 
-export default SingleMenu
+export default SingleMenu;

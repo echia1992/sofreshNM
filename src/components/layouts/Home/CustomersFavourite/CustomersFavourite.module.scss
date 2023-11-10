@@ -1,8 +1,8 @@
-@use '../../../../scss/global/colors' as colors;
-@use '../../../../scss/utils/mixins' as mixins;
-@use '../../../../scss/utils/functions' as fn;
-@use '../../../../scss/utils/variables' as var;
-@use '../../../../scss/utils/breakpoints' as screens;
+@use "../../../../scss/global/colors" as colors;
+@use "../../../../scss/utils/mixins" as mixins;
+@use "../../../../scss/utils/functions" as fn;
+@use "../../../../scss/utils/variables" as var;
+@use "../../../../scss/utils/breakpoints" as screens;
 
 .customersFavourite {
   width: 100%;
@@ -79,7 +79,10 @@
       &:hover {
         // box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
         // box-shadow: rgba(10, 37, 64, 0.35) 0px 3px 8px;
-        box-shadow: #F7FEF7 0px 50px 100px -20px, #F7FEF7 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+        box-shadow:
+          #f7fef7 0px 50px 100px -20px,
+          #f7fef7 0px 30px 60px -30px,
+          rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
       }
 
       .faveCarouselImage {

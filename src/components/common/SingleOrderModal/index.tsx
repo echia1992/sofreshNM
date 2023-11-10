@@ -1,12 +1,12 @@
 // REACT DEFAULTS
-import { FC } from 'react'
+import { FC } from "react";
 
 // COMPONENTS
-import OrderCard from '../OrderCard'
-import ExtrasCard from '../ExtrasCard'
+import OrderCard from "../OrderCard";
+import ExtrasCard from "../ExtrasCard";
 
 // STYLES
-import styles from './SingleOrderModal.module.scss'
+import styles from "./SingleOrderModal.module.scss";
 
 const SingleOrderModal: FC<{ singleProductsData: TCartItem }> = ({
   singleProductsData,
@@ -15,10 +15,10 @@ const SingleOrderModal: FC<{ singleProductsData: TCartItem }> = ({
     <>
       <OrderCard
         imgURL={
-          singleProductsData.image?.length ? singleProductsData?.image[0] : ''
+          singleProductsData.image?.length ? singleProductsData?.image[0] : ""
         }
-        orderName={singleProductsData?.name ?? ''}
-        orderDescription={singleProductsData?.description ?? ''}
+        orderName={singleProductsData?.name ?? ""}
+        orderDescription={singleProductsData?.description ?? ""}
         orderPrice={Number(singleProductsData?.price)}
         discountedOrderPrice={Number(singleProductsData?.discount)}
         singleProductsData={singleProductsData}
@@ -35,7 +35,7 @@ const SingleOrderModal: FC<{ singleProductsData: TCartItem }> = ({
           singleProductsData.extras.map(({ quantity, ...rest }, index) => (
             <ExtrasCard
               key={index}
-              imgURL={rest.image?.length ? rest.image[0] : ''}
+              imgURL={rest.image?.length ? rest.image[0] : ""}
               extrasName={rest?.name}
               extraPrice={Number(rest?.price)}
               singleProductsDataSlug={singleProductsData.slug}
@@ -44,7 +44,7 @@ const SingleOrderModal: FC<{ singleProductsData: TCartItem }> = ({
           ))}
       </div>
     </>
-  )
-}
+  );
+};
 
-export default SingleOrderModal
+export default SingleOrderModal;

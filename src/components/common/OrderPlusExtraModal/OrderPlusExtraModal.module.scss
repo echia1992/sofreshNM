@@ -1,8 +1,8 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
-@use '../../../scss/utils/breakpoints' as screens;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
+@use "../../../scss/utils/breakpoints" as screens;
 
 /*==============================================
   =            MODAL SECTION                   =
@@ -36,7 +36,7 @@
       padding-inline: fn.rem(16);
       border-radius: var.$borderRadius;
 
-      @include screens.breakpoint-up('lg') {
+      @include screens.breakpoint-up("lg") {
         width: 50%;
         max-width: 700px;
       }
@@ -80,7 +80,7 @@
           @include mixins.flex_column;
           @include mixins.flex_centered;
 
-          @include screens.breakpoint-up('md') {
+          @include screens.breakpoint-up("md") {
             padding-inline: fn.rem(32);
           }
 
@@ -103,7 +103,7 @@
 
               &:disabled {
                 cursor: not-allowed;
-                background: colors.$brandColor-50
+                background: colors.$brandColor-50;
               }
 
               &:disabled:hover {

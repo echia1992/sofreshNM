@@ -1,6 +1,5 @@
 import value from "../../../../assests/images/AboutPage/values.png";
 
-
 const Values = () => {
   return (
     <section className="bg-[#FFFAF4] px-[20px] py-[100px]">

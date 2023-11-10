@@ -7,7 +7,10 @@ const SofreshWay = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="text-center">
             <img src={bubble} alt="bubble" className="mx-auto" />
-            <h6 style={{ marginTop: '-171px' }} className="text-[#FD9F28] font-[600] text-[20px] leading-[28px]">
+            <h6
+              style={{ marginTop: "-171px" }}
+              className="text-[#FD9F28] font-[600] text-[20px] leading-[28px]"
+            >
               Doing things the
               <br />
               right way

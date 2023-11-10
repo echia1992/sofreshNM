@@ -1,13 +1,13 @@
 // COMPONENTS, LIBs & UTILs
-import { sortFn } from '../../../../lib/utlis/helper'
-import MealPlanCard from '../MealPlanCard'
+import { sortFn } from "../../../../lib/utlis/helper";
+import MealPlanCard from "../MealPlanCard";
 
 // STYLES
-import styles from './MealPlansSection.module.scss'
+import styles from "./MealPlansSection.module.scss";
 
 const MealPlansSection = ({ plansData }: any) => {
   return (
-    <section id='availablePlans' className={`${styles.mealPlansSection}`}>
+    <section id="availablePlans" className={`${styles.mealPlansSection}`}>
       <h2 className={styles.mealPlansSectionTitle}>Available Meal Plans</h2>
 
       <div className={`xxl:container ${styles.mealPlansCardsContainer}`}>
@@ -35,7 +35,7 @@ const MealPlansSection = ({ plansData }: any) => {
           ))}
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default MealPlansSection
+export default MealPlansSection;

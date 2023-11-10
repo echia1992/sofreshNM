@@ -1,8 +1,8 @@
-@use '../../scss/global/colors' as colors;
-@use '../../scss/utils/mixins' as mixins;
-@use '../../scss/utils/functions' as fn;
-@use '../../scss/utils/variables' as var;
-@use '../../scss/utils/breakpoints' as screens;
+@use "../../scss/global/colors" as colors;
+@use "../../scss/utils/mixins" as mixins;
+@use "../../scss/utils/functions" as fn;
+@use "../../scss/utils/variables" as var;
+@use "../../scss/utils/breakpoints" as screens;
 
 .menu {
   width: 100%;
@@ -31,13 +31,13 @@
       row-gap: fn.rem(16);
 
       // SCREENS 768px and LARGER
-      @include screens.breakpoint-up('md') {
+      @include screens.breakpoint-up("md") {
         padding-inline: unset;
         grid-template-columns: repeat(4, 1fr);
       }
 
       // SCREENS 1400px and LARGER
-      @include screens.breakpoint-up('lg') {
+      @include screens.breakpoint-up("lg") {
         grid-template-columns: repeat(6, 1fr);
         column-gap: fn.rem(32);
         row-gap: fn.rem(16);
@@ -55,7 +55,7 @@
         transition: var.$transition;
 
         // SCREENS 768px and LARGER
-        @include screens.breakpoint-up('md') {
+        @include screens.breakpoint-up("md") {
           font-size: fn.rem(14);
         }
       }
@@ -90,12 +90,12 @@
       // flex-wrap: wrap;
 
       // SCREENS 768px and LARGER
-      @include screens.breakpoint-up('md') {
+      @include screens.breakpoint-up("md") {
         grid-template-columns: repeat(3, 1fr);
       }
 
       // SCREENS 1400px and LARGER
-      @include screens.breakpoint-up('lg') {
+      @include screens.breakpoint-up("lg") {
         grid-template-columns: repeat(4, 1fr);
       }
     }

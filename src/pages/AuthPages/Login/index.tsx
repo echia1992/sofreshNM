@@ -1,79 +1,79 @@
 // REACT DEFAULTS
-import { useState, useContext, ChangeEvent, FormEventHandler } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useState, useContext, ChangeEvent, FormEventHandler } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 // LIB & UTILS
-import { loginUser } from '../../../lib/handlers/authhandler'
+import { loginUser } from "../../../lib/handlers/authhandler";
 // import { toast } from '../component/Toast'
-import { useMutation } from '@tanstack/react-query'
-import { AuthContext } from '../../../context/AppContext'
+import { useMutation } from "@tanstack/react-query";
+import { AuthContext } from "../../../context/AppContext";
 
 // IMAGES & ICONS
-import BrandLogo from '../../../assests/images/sofreshLogo.png'
-import AuthImage from '../../../assests/images/AuthPages/authImage.webp'
-import { FaArrowLeft, FaArrowRight, FaStar } from 'react-icons/fa'
+import BrandLogo from "../../../assests/images/sofreshLogo.png";
+import AuthImage from "../../../assests/images/AuthPages/authImage.webp";
+import { FaArrowLeft, FaArrowRight, FaStar } from "react-icons/fa";
 
 // STYLES
-import styles from './Login.module.scss'
-import { OrderContext } from '../../../context/OrderContext'
+import styles from "./Login.module.scss";
+import { OrderContext } from "../../../context/OrderContext";
 
 const Login = () => {
-  const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
-  const location = searchParams.get('location')
-  const { handleAuthState } = useContext(AuthContext)
-  const { cartState } = useContext(OrderContext)
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const location = searchParams.get("location");
+  const { handleAuthState } = useContext(AuthContext);
+  const { cartState } = useContext(OrderContext);
   // console.log('cartState: ', cartState.length === 0)
 
   const [userData, setUserData] = useState<IUserLogin>({
-    email: '',
-    password: '',
-  })
+    email: "",
+    password: "",
+  });
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target
-    setUserData(prevState => ({
+    const { name, value } = event.target;
+    setUserData((prevState) => ({
       ...prevState,
       [name]: value,
-    }))
-  }
+    }));
+  };
 
   const { mutate: loginUserMutation } = useMutation(loginUser, {
     // const { mutate: loginUserMutation, isLoading } = useMutation(loginUser, {
     onSuccess: async (res: any) => {
-      handleAuthState(res)
+      handleAuthState(res);
       if (location) {
-        navigate(`/${location}`)
+        navigate(`/${location}`);
       } else if (cartState.products.length > 0) {
-        navigate('/cart')
+        navigate("/cart");
       } else {
-        navigate('/menu')
+        navigate("/menu");
       }
     },
     onError: (e: any) => {
-      console.error({ e })
+      console.error({ e });
       // toast.error(e)
     },
-  })
+  });
 
-  const handleSubmit: FormEventHandler<HTMLFormElement> = event => {
-    event.preventDefault()
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (event) => {
+    event.preventDefault();
 
-    const values: IUserLogin = userData
-    loginUserMutation(values)
-  }
+    const values: IUserLogin = userData;
+    loginUserMutation(values);
+  };
 
   return (
     <main className={styles.login}>
       <section className={styles.loginSection}>
         <div className={styles.authFormContainer}>
           <div className={styles.brandLogoContainer}>
-            <Link className={styles.brandLogo} to={'/'}>
+            <Link className={styles.brandLogo} to={"/"}>
               <img
                 // className={styles.brandLogo}
                 src={BrandLogo}
-                alt='brand logo'
-                loading='eager'
+                alt="brand logo"
+                loading="eager"
               />
             </Link>
           </div>
@@ -87,15 +87,15 @@ const Login = () => {
 
           <form className={styles.authForm} onSubmit={handleSubmit}>
             <div className={styles.formGroup}>
-              <label className={styles.formFieldLabel} htmlFor='email'>
+              <label className={styles.formFieldLabel} htmlFor="email">
                 Email Address
               </label>
               <input
-                type='email'
-                name='email'
-                id='email'
+                type="email"
+                name="email"
+                id="email"
                 className={styles.formInputField}
-                placeholder='Enter your email address'
+                placeholder="Enter your email address"
                 value={userData.email}
                 onChange={handleInputChange}
                 required
@@ -103,15 +103,15 @@ const Login = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formFieldLabel} htmlFor='password'>
+              <label className={styles.formFieldLabel} htmlFor="password">
                 Password Address
               </label>
               <input
-                type='password'
-                name='password'
-                id='password'
+                type="password"
+                name="password"
+                id="password"
                 className={styles.formInputField}
-                placeholder='Enter your password'
+                placeholder="Enter your password"
                 value={userData.password}
                 onChange={handleInputChange}
                 required
@@ -124,7 +124,7 @@ const Login = () => {
               <small className={styles.formRedirectText}>
                 Don&apos;t have an account?
                 <span>
-                  <Link to={'/sign-up'} className={styles.formRedirect}>
+                  <Link to={"/sign-up"} className={styles.formRedirect}>
                     Create account
                   </Link>
                 </span>
@@ -137,7 +137,7 @@ const Login = () => {
           <img
             className={styles.authImage}
             src={AuthImage}
-            alt='smiling customers'
+            alt="smiling customers"
           />
 
           <article className={styles.miniTestimonials}>
@@ -170,7 +170,7 @@ const Login = () => {
         </div>
       </section>
     </main>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

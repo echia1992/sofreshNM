@@ -1,6 +1,5 @@
 import about from "../../../../assests/images/AboutPage/about.svg";
 
-
 const FoundedIn = () => {
   return (
     <section className="bg-white px-[20px] py-[150px]">
@@ -23,7 +22,7 @@ const FoundedIn = () => {
             </p>
           </div>
           <div>
-            <img src={about} alt="about" className="w-full"/>
+            <img src={about} alt="about" className="w-full" />
           </div>
         </div>
       </div>

@@ -4,21 +4,21 @@ import {
   ReactElement,
   ReactFragment,
   ReactNode,
-} from 'react'
-import { scrollToTop } from '../../../lib/utlis/helper'
-import { IoMdClose } from 'react-icons/io'
+} from "react";
+import { scrollToTop } from "../../../lib/utlis/helper";
+import { IoMdClose } from "react-icons/io";
 
-import styles from './Modal.module.scss'
+import styles from "./Modal.module.scss";
 
 interface ModalProps {
-  width?: string
-  title?: string
-  subTitle?: string
-  isOpen: boolean
-  displayCloseIcon?: boolean
-  onClose: () => void
-  modalClassName?: string
-  children: ReactElement | ReactNode | ReactFragment
+  width?: string;
+  title?: string;
+  subTitle?: string;
+  isOpen: boolean;
+  displayCloseIcon?: boolean;
+  onClose: () => void;
+  modalClassName?: string;
+  children: ReactElement | ReactNode | ReactFragment;
 }
 
 const Modal = ({
@@ -32,38 +32,39 @@ const Modal = ({
   children,
 }: ModalProps) => {
   const closeModal = useCallback(() => {
-    onClose()
-  }, [onClose])
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
-    scrollToTop()
+    scrollToTop();
 
     const handleEscapeKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeModal()
+      if (event.key === "Escape") {
+        closeModal();
       }
-    }
+    };
 
     if (isOpen) {
-      document.body.style.overflow = 'hidden'
-      document.addEventListener('keydown', handleEscapeKey)
+      document.body.style.overflow = "hidden";
+      document.addEventListener("keydown", handleEscapeKey);
     } else {
-      document.body.style.overflow = 'auto'
-      document.removeEventListener('keydown', handleEscapeKey)
+      document.body.style.overflow = "auto";
+      document.removeEventListener("keydown", handleEscapeKey);
     }
 
     return () => {
-      document.body.style.overflow = 'auto'
-      document.removeEventListener('keydown', handleEscapeKey)
-    }
-  }, [isOpen, closeModal])
+      document.body.style.overflow = "auto";
+      document.removeEventListener("keydown", handleEscapeKey);
+    };
+  }, [isOpen, closeModal]);
 
   return (
     <section className={styles.modalOverlay}>
       <div
         className={`${styles.modal} w-[90%] ${width && width}  ${
           modalClassName && modalClassName
-        }`}>
+        }`}
+      >
         <div className={styles.modalHeader}>
           <div className={styles.modalHeaderTop}>
             {title && (
@@ -75,8 +76,9 @@ const Modal = ({
               <button
                 onClick={closeModal}
                 className={`${styles.modalCloseBtn} ${
-                  (title === '' || !title) && 'w-full ml-auto'
-                }`}>
+                  (title === "" || !title) && "w-full ml-auto"
+                }`}
+              >
                 <IoMdClose />
               </button>
             )}
@@ -88,7 +90,7 @@ const Modal = ({
         <div className={styles.modalBody}>{children}</div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Modal
+export default Modal;

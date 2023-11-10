@@ -13,7 +13,7 @@ const OurSpaces = () => {
               Our spaces stay true to what we believe in and stand for; open,
               inviting, warm and comfortable. We provide a serene, conducive and
               hygienic environment for people to have easy access to
-              nutrient-rich, safe and healthy food choices.{' '}
+              nutrient-rich, safe and healthy food choices.{" "}
             </p>
             <p className="text-[#041D05] font-[400] text-[16px] leading-[29px] mt-3">
               Our open kitchens reflect our commitment to transparency and
@@ -30,7 +30,9 @@ const OurSpaces = () => {
               We heartily welcome you into your fresh home, at every of our So
               Fresh outlet.
             </p>
-            <button className="bg-[#FD9F28] py-4 px-10 font-[600] text-[#fff] text-[18px] rounded-[30px]">Find Our Spaces</button>
+            <button className="bg-[#FD9F28] py-4 px-10 font-[600] text-[#fff] text-[18px] rounded-[30px]">
+              Find Our Spaces
+            </button>
           </div>
           <div>
             <img src={about} alt="about" className="w-full" />

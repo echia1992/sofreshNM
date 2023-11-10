@@ -1,5 +1,5 @@
 // REACT & DEFAULTS
-import useOnclickOutside from 'react-cool-onclickoutside'
+import useOnclickOutside from "react-cool-onclickoutside";
 // import { useState } from 'react'
 // import usePlacesAutocomplete, {
 //   getGeocode,
@@ -8,7 +8,7 @@ import useOnclickOutside from 'react-cool-onclickoutside'
 // import usePlacesAutocomplete from 'use-places-autocomplete'
 
 // STYLES
-import styles from './PlacesAutocomplete.module.scss'
+import styles from "./PlacesAutocomplete.module.scss";
 
 const PlacesAutocomplete = ({
   handleLocationSelect,
@@ -39,13 +39,13 @@ const PlacesAutocomplete = ({
   const ref = useOnclickOutside(() => {
     // When user clicks outside of the component,
     // dismiss the searched suggestions
-    clearSuggestions()
-  })
+    clearSuggestions();
+  });
 
-  const handleInput = e => {
+  const handleInput = (e) => {
     // Update the keyword of the input element
-    setValue(e.target.value)
-  }
+    setValue(e.target.value);
+  };
 
   // const handleLocationSelect =
   //   ({ description }) =>
@@ -64,45 +64,46 @@ const PlacesAutocomplete = ({
   //   }
 
   const renderSuggestions = () =>
-    data.map(suggestion => {
+    data.map((suggestion) => {
       const {
         place_id,
         // description,
         structured_formatting: { main_text, secondary_text },
-      } = suggestion
+      } = suggestion;
 
       return (
         <li
           className={styles.placesListItem}
           key={place_id}
-          onClick={handleLocationSelect(suggestion)}>
+          onClick={handleLocationSelect(suggestion)}
+        >
           {/* <span>{description}</span> */}
           <strong>{main_text}</strong> <small>{secondary_text}</small>
         </li>
-      )
-    })
+      );
+    });
 
   return (
     <div ref={ref} className={styles.placesContainer}>
-      <label htmlFor='deliveryLocation' className={styles.placesLabel}>
+      <label htmlFor="deliveryLocation" className={styles.placesLabel}>
         Delivery Location
       </label>
       <input
-        type='text'
-        name='deliveryLocation'
-        id='deliveryLocation'
+        type="text"
+        name="deliveryLocation"
+        id="deliveryLocation"
         className={styles.placesInput}
-        placeholder='Where are you going?'
+        placeholder="Where are you going?"
         value={value}
         onChange={handleInput}
         disabled={!ready}
       />
       {/* Render the dropdown if Status is OK */}
-      {status === 'OK' && (
+      {status === "OK" && (
         <ul className={styles.placesList}>{renderSuggestions()}</ul>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default PlacesAutocomplete
+export default PlacesAutocomplete;

@@ -38,6 +38,11 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "lint": "next lint",
+    "check-types": "tsc --pretty --noEmit",
+    "check-format": "prettier --check .",
+    "check-lint": "eslint . --ext ts --ext tsx --ext js",
+    "format": "prettier --write .",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -62,6 +67,8 @@
   "devDependencies": {
     "@types/google.maps": "^3.52.6",
     "@types/react-router-hash-link": "^2.4.5",
-    "autoprefixer": "^10.4.14"
+    "autoprefixer": "^10.4.14",
+    "eslint-config-prettier": "^9.0.0",
+    "prettier": "^3.0.3"
   }
 }

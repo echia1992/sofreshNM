@@ -1,18 +1,18 @@
 // REACT DEFAULTS
 // import { Fragment } from 'react'
-import { Helmet, HelmetProvider } from 'react-helmet-async'
+import { Helmet, HelmetProvider } from "react-helmet-async";
 
 // COMPONENTS
-import NavBar from '../NavBar'
-import Footer from '../Footer'
-import PromoBanner from '../../common/PromoBanner'
+import NavBar from "../NavBar";
+import Footer from "../Footer";
+import PromoBanner from "../../common/PromoBanner";
 
 const Layout = ({ title, description, children }: ILayout) => {
   return (
     <HelmetProvider>
-      <Helmet htmlAttributes={{ lang: 'en' }}>
+      <Helmet htmlAttributes={{ lang: "en" }}>
         <title>{`So Fresh | ${title}`}</title>
-        <meta name='description' content={description} />
+        <meta name="description" content={description} />
       </Helmet>
 
       <PromoBanner />
@@ -20,7 +20,7 @@ const Layout = ({ title, description, children }: ILayout) => {
       <>{children}</>
       <Footer />
     </HelmetProvider>
-  )
-}
+  );
+};
 
-export default Layout
+export default Layout;

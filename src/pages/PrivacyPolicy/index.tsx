@@ -1,18 +1,18 @@
-import Footer from '../../components/layouts/Footer'
-import Navbar from '../../components/layouts/NavBar'
-import Article from './Article'
-import Aside from './Aside'
+import Footer from "../../components/layouts/Footer";
+import Navbar from "../../components/layouts/NavBar";
+import Article from "./Article";
+import Aside from "./Aside";
 
 const PrivacyPolicy = () => {
   return (
-    <main className='min-h-screen flex flex-col justify-between'>
+    <main className="min-h-screen flex flex-col justify-between">
       <Navbar />
-      <div className='container flex justify-center gap-8 xl:gap-16 my-6 xl:my-8'>
+      <div className="container flex justify-center gap-8 xl:gap-16 my-6 xl:my-8">
         <Aside />
 
-        <section className='w-full sm:w-3/5 xl:w-2/3 self-start flex flex-col justify-center gap-10 mb-2 xl:mb-0 px-6 sm:px-0 pe-7 xl:pe-0'>
+        <section className="w-full sm:w-3/5 xl:w-2/3 self-start flex flex-col justify-center gap-10 mb-2 xl:mb-0 px-6 sm:px-0 pe-7 xl:pe-0">
           <Article
-            title='Introduction'
+            title="Introduction"
             paragraphs={[
               `While ordering, making inquiries, registering, subscribing to our
               newsletter, responding to a survey, filling out a form or entering
@@ -27,7 +27,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Content'
+            title="Content"
             orderedListItems={[
               `How do we use your information?`,
               `How do we protect visitor information?`,
@@ -47,7 +47,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='How do we use your information?'
+            title="How do we use your information?"
             paragraphs={[
               `So Fresh may use information about you for purposes described in
               this Policy or disclosed to you on our Sites or with our Services.
@@ -79,7 +79,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='How do we protect visitor information?'
+            title="How do we protect visitor information?"
             paragraphs={[
               `So Fresh takes reasonable steps to maintain appropriate physical, technical and administrative security to help prevent loss, misuse, unauthorized access, disclosure or modification of personal information.`,
               `While we take these reasonable efforts to safeguard your personal information, no system or transmission of data over the Internet or any other public network can be guaranteed to be 100% secure.`,
@@ -88,7 +88,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Do we use &ldquo;cookies&rdquo;?'
+            title="Do we use &ldquo;cookies&rdquo;?"
             paragraphs={[
               `We do not use cookies for tracking purposes.`,
               `You can usually choose to set your browser to warn you when a
@@ -101,7 +101,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Third-party disclosure'
+            title="Third-party disclosure"
             paragraphs={[
               `We do not sell, trade, or otherwise transfer to outside parties
               your personally identifiable information unless we provide users
@@ -134,7 +134,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Third-party links'
+            title="Third-party links"
             paragraphs={[
               `Occasionally, at our discretion, we may include or offer
               third-party products or services on our website. These third-party
@@ -146,7 +146,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='What Choices Does So Fresh Offer About Personal Information?'
+            title="What Choices Does So Fresh Offer About Personal Information?"
             paragraphs={[
               `So Fresh offers choices for you to request to update or change
               your personal information and how we communicate with you. Here
@@ -159,14 +159,14 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Questions and Feedback'
+            title="Questions and Feedback"
             paragraphs={[
               `We welcome your questions, comments and concerns about privacy.`,
             ]}
           />
 
           <Article
-            title='Card Payments'
+            title="Card Payments"
             paragraphs={[
               `This Web site is available 24 hours a day, 7 days a week and it
               allows you to make electronic payments, including payments by
@@ -176,7 +176,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Privacy of Information'
+            title="Privacy of Information"
             paragraphs={[
               `By agreeing to these terms and conditions, you acknowledge that
               the City will receive certain personal information when you pay
@@ -190,7 +190,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Security'
+            title="Security"
             paragraphs={[
               `To process your payment securely, we use SSL? Secure Sockets Layer
               , a security protocol that provides data encryption, server
@@ -203,7 +203,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Credit/Debit Card Payment'
+            title="Credit/Debit Card Payment"
             paragraphs={[
               `The Credit Card and Debit Card payment service is an
               Internet-based service that allows you to make payments to the So
@@ -216,7 +216,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Limits on Use'
+            title="Limits on Use"
             paragraphs={[
               `You must be of legal age to use our Web site. Payment must be made
               in Naira. You agree not to make a payment on our site that exceeds
@@ -238,7 +238,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Amendments'
+            title="Amendments"
             paragraphs={[
               `We may amend these Terms and Conditions from time to time. In such
               event, we will post the amended terms on the Web site. If you use
@@ -250,7 +250,7 @@ const PrivacyPolicy = () => {
           />
 
           <Article
-            title='Liability'
+            title="Liability"
             paragraphs={[
               `You shall remain liable for all transactions you initiated through
               this Web site, and the payment of all amounts you owe. You agree
@@ -267,7 +267,7 @@ const PrivacyPolicy = () => {
       </div>
       <Footer />
     </main>
-  )
-}
+  );
+};
 
-export default PrivacyPolicy
+export default PrivacyPolicy;

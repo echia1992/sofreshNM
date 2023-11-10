@@ -1,23 +1,23 @@
 // REACT & DEFAULTS
-import { HashLink } from 'react-router-hash-link'
+import { HashLink } from "react-router-hash-link";
 
 // COMPONENTS
-import { useLocation } from 'react-router-dom'
+import { useLocation } from "react-router-dom";
 
 // STYLES
-import styles from './MealPlansBanner.module.scss'
+import styles from "./MealPlansBanner.module.scss";
 
 type props = {
-  name: string
-  description: string
-  image: string
-}
+  name: string;
+  description: string;
+  image: string;
+};
 type TMealPlanBannerProps = {
-  plansData: props
-}
+  plansData: props;
+};
 
 const MealPlansBanner = ({ plansData }: TMealPlanBannerProps) => {
-  const location = useLocation()
+  const location = useLocation();
 
   return (
     <header className={`xxl:container ${styles.mealPlansHero}`}>
@@ -30,10 +30,11 @@ const MealPlansBanner = ({ plansData }: TMealPlanBannerProps) => {
 
         <HashLink
           to={`${location.pathname}#availablePlans`}
-          scroll={el =>
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          scroll={(el) =>
+            el.scrollIntoView({ behavior: "smooth", block: "start" })
           }
-          className={styles.plansHeroBtn}>
+          className={styles.plansHeroBtn}
+        >
           {`View Available ${plansData.name}`}
         </HashLink>
       </article>
@@ -46,7 +47,7 @@ const MealPlansBanner = ({ plansData }: TMealPlanBannerProps) => {
         />
       </div>
     </header>
-  )
-}
+  );
+};
 
-export default MealPlansBanner
+export default MealPlansBanner;

@@ -1,6 +1,6 @@
-import { formatToNigerianNaira } from '../../../lib/utlis/helper'
-import Button from '../Button'
-import styles from './Card.module.scss'
+import { formatToNigerianNaira } from "../../../lib/utlis/helper";
+import Button from "../Button";
+import styles from "./Card.module.scss";
 
 const Card = ({
   smallScreensImageUrl,
@@ -24,7 +24,7 @@ const Card = ({
           <picture>
             <source
               srcSet={bigScreensImageUrl}
-              media='(min-width:650px)'
+              media="(min-width:650px)"
               width={maxWidth}
               style={{ aspectRatio: 1 / 1 }}
               className={styles.cardImageItem}
@@ -35,7 +35,7 @@ const Card = ({
               width={width}
               style={{ aspectRatio: 1 / 1 }}
               className={styles.cardImageItem}
-              loading='eager'
+              loading="eager"
             />
           </picture>
         </div>
@@ -44,7 +44,8 @@ const Card = ({
       <figcaption
         className={`${styles.cardContent} ${
           itemLink && btnText ? styles.equalGrids : styles.flexCards
-        }`}>
+        }`}
+      >
         <article className={styles.cardBody}>
           {cardBadge && <small className={styles.cardBadge}>{cardBadge}</small>}
           <h4 className={`${styles.cardTitle} line-clamp-1`}>{cardTitle}</h4>
@@ -52,15 +53,15 @@ const Card = ({
           <p
             className={`${styles.cardCaption} ${
               brandColor ? styles.brandColor : styles.brandAlt
-            }`}>
+            }`}
+          >
             <span className={styles.startingAt}>
-              {startingAt ? 'From' : ''}
-            </span>{' '}
+              {startingAt ? "From" : ""}
+            </span>{" "}
             <>
               <span
-                className={
-                  discount > 0 ? 'line-through pr-4 text-red-600' : ''
-                }>
+                className={discount > 0 ? "line-through pr-4 text-red-600" : ""}
+              >
                 {formatToNigerianNaira(cardCaption)}
               </span>
               {discount > 0 && <span>{formatToNigerianNaira(discount)}</span>}
@@ -75,7 +76,7 @@ const Card = ({
         )}
       </figcaption>
     </figure>
-  )
-}
+  );
+};
 
-export default Card
+export default Card;

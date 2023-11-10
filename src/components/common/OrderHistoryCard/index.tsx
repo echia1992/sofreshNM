@@ -1,16 +1,16 @@
 // REACT & DEFAULTS
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
 
 // LIBs & UTILs
-import { formatToNigerianNaira } from '../../../lib/utlis/helper'
+import { formatToNigerianNaira } from "../../../lib/utlis/helper";
 
 // IMAGES & ICONS
-import Time from '../../../assests/images/OrderHistoryPage/time.png'
-import Meal from '../../../assests/images/OrderHistoryPage/meal.png'
-import Delivery from '../../../assests/images/OrderHistoryPage/delivery.png'
+import Time from "../../../assests/images/OrderHistoryPage/time.png";
+import Meal from "../../../assests/images/OrderHistoryPage/meal.png";
+import Delivery from "../../../assests/images/OrderHistoryPage/delivery.png";
 
 // STYLES
-import styles from './OrderHistoryCard.module.scss'
+import styles from "./OrderHistoryCard.module.scss";
 
 const OrderHistoryCard = ({
   reference,
@@ -19,11 +19,11 @@ const OrderHistoryCard = ({
   delivery_type,
   total_amount,
 }: TOrderHistoryCard) => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const navigateToReference = () => {
-    navigate(`/order-history/${reference}`)
-  }
+    navigate(`/order-history/${reference}`);
+  };
 
   return (
     <article className={styles.orderStatusCard}>
@@ -31,19 +31,19 @@ const OrderHistoryCard = ({
         <h2 className={styles.orderStatusCaption}>{`Order #${reference}`}</h2>
         <div className={styles.orderStatusDetails}>
           <p className={styles.orderStatusItem}>
-            <img className={styles.orderStatusIcon} src={Time} alt='time' />
+            <img className={styles.orderStatusIcon} src={Time} alt="time" />
             <span>{created_at.toString()}</span>
             {/* <span>30 - 40 mins</span> */}
           </p>
           <p className={styles.orderStatusItem}>
-            <img className={styles.orderStatusIcon} src={Meal} alt='meal' />
+            <img className={styles.orderStatusIcon} src={Meal} alt="meal" />
             <span>{`${carts_id_length} Meal Items`}</span>
           </p>
           <p className={styles.orderStatusItem}>
             <img
               className={styles.orderStatusIcon}
               src={Delivery}
-              alt='delivery'
+              alt="delivery"
             />
             <span>{delivery_type}</span>
           </p>
@@ -55,7 +55,8 @@ const OrderHistoryCard = ({
       <div className={styles.moreInfoBtnContainer}>
         <button
           className={`${styles.moreInfoBtn} ${styles.viewDetailsBtn}`}
-          onClick={navigateToReference}>
+          onClick={navigateToReference}
+        >
           {/* <button className={`${styles.moreInfoBtn} ${styles.viewDetailsBtn}`}> */}
           View Order Details
         </button>
@@ -65,7 +66,7 @@ const OrderHistoryCard = ({
         </button> */}
       </div>
     </article>
-  )
-}
+  );
+};
 
-export default OrderHistoryCard
+export default OrderHistoryCard;

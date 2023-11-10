@@ -1,4 +1,4 @@
-import styles from './PromoBanner.module.scss'
+import styles from "./PromoBanner.module.scss";
 
 const PromoBanner = () => {
   return (
@@ -7,7 +7,7 @@ const PromoBanner = () => {
         FREE DELIVERY TO ALL LOCATIONS FOR ORDERS N5,000 AND ABOVE.
       </small>
     </article>
-  )
-}
+  );
+};
 
-export default PromoBanner
+export default PromoBanner;

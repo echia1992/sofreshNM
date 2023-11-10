@@ -1,6 +1,6 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
 
 /*==============================================
   =            MODAL SECTION                   =
@@ -33,7 +33,7 @@
     transition: all 300ms ease-in;
 
     .modalHeader {
-      font-family: 'BR Firma';
+      font-family: "BR Firma";
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -93,7 +93,7 @@
     }
 
     .modalBody {
-      font-family: 'BR Firma';
+      font-family: "BR Firma";
       padding-block-start: 10px;
     }
   }

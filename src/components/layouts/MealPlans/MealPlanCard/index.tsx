@@ -1,9 +1,9 @@
 // COMPONENTS
-import { formatToNigerianNaira } from '../../../../lib/utlis/helper'
-import Button from '../../../common/Button'
+import { formatToNigerianNaira } from "../../../../lib/utlis/helper";
+import Button from "../../../common/Button";
 
 // STYLES
-import styles from './MealPlanCard.module.scss'
+import styles from "./MealPlanCard.module.scss";
 
 const MealPlanCard = ({
   reverseCard,
@@ -24,7 +24,8 @@ const MealPlanCard = ({
     <figure
       className={`${styles.mealPlansCard} ${
         reverseCard && styles.reverseMealPlansCard
-      }`}>
+      }`}
+    >
       <figcaption className={styles.mealPlansCardBody}>
         <article className={styles.mealPlansCardCaption}>
           <h3 className={styles.cardTitle}>{name}</h3>
@@ -47,13 +48,14 @@ const MealPlanCard = ({
             <p
               className={`${styles.detailDescription} ${
                 maxDiscountPrice > 0 || minDiscountPrice > 0
-                  ? 'text-red-600 bg-red-200 line-through'
-                  : 'text-[#339E35] bg-[#EBF3EB]'
-              }`}>
+                  ? "text-red-600 bg-red-200 line-through"
+                  : "text-[#339E35] bg-[#EBF3EB]"
+              }`}
+            >
               {duration.length > 1 ? (
                 <span>
                   {`${formatToNigerianNaira(
-                    minPrice
+                    minPrice,
                   )} - ${formatToNigerianNaira(maxPrice)}`}
                 </span>
               ) : (
@@ -66,11 +68,12 @@ const MealPlanCard = ({
             <article className={styles.cardDetailContent}>
               <h4 className={styles.detailCaption}>Discount Cost</h4>
               <p
-                className={`%{styles.detailDescription} text-[#339E35] bg-[#EBF3EB]`}>
+                className={`%{styles.detailDescription} text-[#339E35] bg-[#EBF3EB]`}
+              >
                 {duration.length > 1 ? (
                   <span>
                     {`${formatToNigerianNaira(
-                      minDiscountPrice
+                      minDiscountPrice,
                     )} - ${formatToNigerianNaira(maxDiscountPrice)}`}
                   </span>
                 ) : (
@@ -83,12 +86,12 @@ const MealPlanCard = ({
 
         <div className={styles.mealPlansCardFoter}>
           <Button
-            linkHref={downloadLink || '/meal-plans'}
-            linkText={'View Meal Plan Calendar'}
+            linkHref={downloadLink || "/meal-plans"}
+            linkText={"View Meal Plan Calendar"}
             lightBtn
             download={name}
           />
-          <Button linkHref={linkUrl} linkText={'Order This Plan'} />
+          <Button linkHref={linkUrl} linkText={"Order This Plan"} />
         </div>
       </figcaption>
 
@@ -96,7 +99,7 @@ const MealPlanCard = ({
         <img className={styles.cardImage} src={image} alt={name} />
       </div>
     </figure>
-  )
-}
+  );
+};
 
-export default MealPlanCard
+export default MealPlanCard;

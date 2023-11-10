@@ -1,7 +1,7 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/breakpoints' as screens;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/breakpoints" as screens;
 
 .promoBanner {
   background: colors.$mint-alt;

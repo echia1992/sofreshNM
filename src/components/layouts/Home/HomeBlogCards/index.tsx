@@ -1,26 +1,26 @@
 // COMPONENTS
-import SectionHeader from '../SectionHeader'
-import { BLOG_DATA } from '../utils'
+import SectionHeader from "../SectionHeader";
+import { BLOG_DATA } from "../utils";
 
 // IMAGES & ICONS
-import { VscArrowRight } from 'react-icons/vsc'
+import { VscArrowRight } from "react-icons/vsc";
 
 // STYLES
-import styles from './HomeBlogCards.module.scss'
-import { Link } from 'react-router-dom'
+import styles from "./HomeBlogCards.module.scss";
+import { Link } from "react-router-dom";
 
 const HomeBlogCards = () => {
   return (
     <section className={`container ${styles.homeBlogCards}`}>
       <SectionHeader
-        title='From Our'
-        caption='Blog'
-        linkText='Read More'
-        LinkHref='/blog'
+        title="Latest"
+        caption="News"
+        linkText="Read More"
+        LinkHref="/blog"
       />
 
       <div className={styles.blogCardsContainer}>
-        {BLOG_DATA.map(blog => (
+        {BLOG_DATA.map((blog) => (
           <article className={styles.blogCardItem} key={blog.blogImgUrl}>
             <figure className={styles.blogCardBody}>
               <div className={styles.overflowHidden}>
@@ -28,7 +28,7 @@ const HomeBlogCards = () => {
                   className={styles.blogCardImage}
                   src={blog.blogImgUrl}
                   alt={blog.blogTitle}
-                  loading='eager'
+                  loading="eager"
                 />
               </div>
 
@@ -49,7 +49,7 @@ const HomeBlogCards = () => {
         ))}
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default HomeBlogCards
+export default HomeBlogCards;

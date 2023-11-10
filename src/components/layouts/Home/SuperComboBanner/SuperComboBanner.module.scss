@@ -1,11 +1,11 @@
-@use '../../../../scss/global/colors' as colors;
-@use '../../../../scss/utils/mixins' as mixins;
-@use '../../../../scss/utils/functions' as fn;
-@use '../../../../scss/utils/breakpoints' as screens;
+@use "../../../../scss/global/colors" as colors;
+@use "../../../../scss/utils/mixins" as mixins;
+@use "../../../../scss/utils/functions" as fn;
+@use "../../../../scss/utils/breakpoints" as screens;
 
 .superComboBanner {
   width: 100%;
-  background-image: url('../../../../assests/images/HomePage/BannerOverlay.webp');
+  background-image: url("../../../../assests/images/HomePage/BannerOverlay.webp");
   background-size: cover;
   background-color: colors.$mint-alt;
   background-repeat: no-repeat;
@@ -14,7 +14,7 @@
 
   .superComboContainer {
     width: 100%;
-    padding-block: fn.rem(20);
+    // padding-block: fn.rem(20);
     @include mixins.flex_align;
     @include mixins.flex_column;
 
@@ -30,7 +30,8 @@
 
     .superComboArticle {
       text-align: center;
-      padding-block: fn.rem(18);
+      // padding-block: fn.rem(18);
+      padding-block: fn.rem(38);
       @include mixins.flex_column;
       gap: fn.rem(20);
 

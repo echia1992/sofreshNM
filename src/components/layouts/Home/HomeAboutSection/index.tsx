@@ -1,9 +1,9 @@
 // COMPONENTS, IMAGES & ICONS
-import Button from '../../../common/Button'
-import AboutImage from '../../../../assests/images/HomePage/aboutBannerImage.webp'
+import Button from "../../../common/Button";
+import AboutImage from "../../../../assests/images/HomePage/aboutBannerImage.webp";
 
 // STYLES
-import styles from './HomeAboutSection.module.scss'
+import styles from "./HomeAboutSection.module.scss";
 
 const HomeAboutSection = () => {
   return (
@@ -11,7 +11,9 @@ const HomeAboutSection = () => {
       <div className={`xxl:container ${styles.homeAboutSection}`}>
         <article className={`container ${styles.aboutSectionCaptionContainer}`}>
           <div className={styles.aboutSectionCaption}>
-            <h2 className={styles.aboutSectionCaptionTitle}>About Us</h2>
+            <h2 className={styles.aboutSectionCaptionTitle}>
+              The So Fresh Story
+            </h2>
             <p className={styles.aboutSectionCaptionText}>
               SoFresh is Nigeria&apos;s pioneer and number one healthy food
               chain, providing fresh, delicious, nutrient-rich healthy meals and
@@ -24,7 +26,7 @@ const HomeAboutSection = () => {
               </span>
               .
             </p>
-            <Button linkHref='/about-us' linkText='Read More' lightBtn />
+            <Button linkHref="/about-us" linkText="Read More" lightBtn />
           </div>
         </article>
 
@@ -32,13 +34,13 @@ const HomeAboutSection = () => {
           <img
             className={styles.aboutSectionImage}
             src={AboutImage}
-            alt='about us section'
-            loading='eager'
+            alt="about us section"
+            loading="eager"
           />
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default HomeAboutSection
+export default HomeAboutSection;

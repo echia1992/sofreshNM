@@ -1,4 +1,4 @@
-import '../QualityStatement/QualityStatement.css'
+import "../QualityStatement/QualityStatement.css";
 const QualityStatement = () => {
   return (
     <section className="px-[20px] py-[100px] bg-[#FD9F28] bg-center bg-no-repeat bg-cover quality">

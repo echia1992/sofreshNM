@@ -1,47 +1,49 @@
 // REACT & DEFAULTS
-import { useContext } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useContext } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 // COMPONENTS, LIBs & UTILs
-import { getSingleProducts } from '../../../lib/handlers/productHandler'
-import { formatToNigerianNaira } from '../../../lib/utlis/helper'
+import { getSingleProducts } from "../../../lib/handlers/productHandler";
+import { formatToNigerianNaira } from "../../../lib/utlis/helper";
 
 // IMAGES & ICONS
-import { Oval } from 'react-loader-spinner'
-import { VscClose } from 'react-icons/vsc'
+import { Oval } from "react-loader-spinner";
+import { VscClose } from "react-icons/vsc";
 
 // STYLES
-import styles from './OrderPlusExtraModal.module.scss'
-import { OrderContext } from '../../../context/OrderContext'
-import SingleOrderModal from '../SingleOrderModal'
+import styles from "./OrderPlusExtraModal.module.scss";
+import { OrderContext } from "../../../context/OrderContext";
+import SingleOrderModal from "../SingleOrderModal";
 
 const OrderPlusExtraModal = ({
   toggleModal,
   slug,
   handleClick,
 }: IOrderPlusExtraModalProps) => {
-  const { cartState } = useContext(OrderContext)
+  const { cartState } = useContext(OrderContext);
 
   // GET SINGLE MENU/PRODUCT
   const {
     data: singleProductsData,
     isLoading: isSingleProductsDataLoading,
     isSuccess,
-  } = useQuery(['single-products'], () => getSingleProducts(`${slug}`))
+  } = useQuery(["single-products"], () => getSingleProducts(`${slug}`));
   // console.log('singleProductsData: ', singleProductsData)
   // console.log('isSingleProductsDataLoading: ', isSingleProductsDataLoading)
   // console.log('isRefetching: ', isRefetching)
 
   // FIND SELECTED PRODUCT
-  const selectedProduct = cartState?.products.find(item => item.slug === slug)
+  const selectedProduct = cartState?.products.find(
+    (item) => item.slug === slug,
+  );
 
   // CALCULATE TOTAL PRICE OF ANY EXTRA ADDED
   const totalExtras =
     selectedProduct?.extras?.reduce(
       (initialExtraPrice, currentExtra) =>
         initialExtraPrice + currentExtra.quantity * Number(currentExtra.price),
-      0
-    ) ?? 0
+      0,
+    ) ?? 0;
 
   // CALCULATE TOTAL PRICE OF SINGLE PRODUCT ADDED PLUS ITS ADDED EXTRAS
   const productPrice =
@@ -49,7 +51,7 @@ const OrderPlusExtraModal = ({
       (selectedProduct?.discount
         ? Number(selectedProduct?.discount)
         : Number(selectedProduct?.price)) +
-    totalExtras
+    totalExtras;
   // const productPrice =
   //   (selectedProduct?.quantity ?? 0) * Number(selectedProduct?.price) +
   //   totalExtras
@@ -70,7 +72,7 @@ const OrderPlusExtraModal = ({
             {isSingleProductsDataLoading ? (
               <div className={styles.modalLoader}>
                 <Oval
-                  wrapperClass='mx-auto'
+                  wrapperClass="mx-auto"
                   height={50}
                   width={50}
                   strokeWidth={5}
@@ -85,11 +87,12 @@ const OrderPlusExtraModal = ({
                     <button
                       className={styles.addToCartBtn}
                       disabled={!selectedProduct ? true : false}
-                      onClick={handleClick}>
+                      onClick={handleClick}
+                    >
                       {`Add To Cart ${
                         productPrice > 0
                           ? formatToNigerianNaira(productPrice)
-                          : ''
+                          : ""
                       }`}
                     </button>
                   </div>
@@ -100,7 +103,7 @@ const OrderPlusExtraModal = ({
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default OrderPlusExtraModal
+export default OrderPlusExtraModal;

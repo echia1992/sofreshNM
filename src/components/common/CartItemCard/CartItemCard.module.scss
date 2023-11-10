@@ -1,8 +1,8 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/breakpoints' as screens;
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/breakpoints" as screens;
 
 .cartItemCard {
   width: 100%;
@@ -78,11 +78,11 @@
         gap: fn.rem(4);
 
         .cartItemExtra:after {
-          content: ',';
+          content: ",";
         }
 
         .cartItemExtra:last-of-type:after {
-          content: '';
+          content: "";
         }
       }
 

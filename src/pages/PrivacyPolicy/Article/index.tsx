@@ -1,11 +1,11 @@
-import React from 'react'
+import React from "react";
 
 type ArticleProps = {
-  title: string
-  unorderedListItems?: string[]
-  orderedListItems?: string[]
-  paragraphs?: string[]
-}
+  title: string;
+  unorderedListItems?: string[];
+  orderedListItems?: string[];
+  paragraphs?: string[];
+};
 
 const Article = ({
   title,
@@ -14,17 +14,18 @@ const Article = ({
   paragraphs,
 }: ArticleProps) => {
   return (
-    <article className='w-full flex flex-col justify-center gap-4 md:gap-5'>
+    <article className="w-full flex flex-col justify-center gap-4 md:gap-5">
       {orderedListItems && orderedListItems.length > 0 ? (
         <>
-          <h2 className='text-[#041D05] text-xl md:text-3xl font-bold'>
+          <h2 className="text-[#041D05] text-xl md:text-3xl font-bold">
             {title}
           </h2>
-          <ol style={{ listStyle: 'revert' }} className='px-8'>
+          <ol style={{ listStyle: "revert" }} className="px-8">
             {orderedListItems.map((item, index) => (
               <li
                 key={index}
-                className='text-[#041D05] text-sm font-light leading-[1.6]'>
+                className="text-[#041D05] text-sm font-light leading-[1.6]"
+              >
                 {item}
               </li>
             ))}
@@ -32,7 +33,7 @@ const Article = ({
         </>
       ) : (
         <>
-          <h2 className='text-[#041D05] text-xl md:text-3xl font-bold'>
+          <h2 className="text-[#041D05] text-xl md:text-3xl font-bold">
             {title}
           </h2>
           <>
@@ -40,7 +41,8 @@ const Article = ({
               paragraphs?.map((paragraph, index) => (
                 <p
                   key={index}
-                  className='text-[#041D05] text-sm font-light leading-[1.6]'>
+                  className="text-[#041D05] text-sm font-light leading-[1.6]"
+                >
                   {paragraph}
                 </p>
               ))}
@@ -48,7 +50,8 @@ const Article = ({
               unorderedListItems.map((item, index) => (
                 <li
                   key={index}
-                  className='text-[#041D05] text-sm font-light leading-[1.6]'>
+                  className="text-[#041D05] text-sm font-light leading-[1.6]"
+                >
                   {item}
                 </li>
               ))}
@@ -56,7 +59,7 @@ const Article = ({
         </>
       )}
     </article>
-  )
-}
+  );
+};
 
-export default Article
+export default Article;

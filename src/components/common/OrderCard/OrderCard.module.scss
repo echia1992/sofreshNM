@@ -1,9 +1,8 @@
-@use '../../../scss/global/colors' as colors;
-@use '../../../scss/utils/mixins' as mixins;
-@use '../../../scss/utils/functions' as fn;
-@use '../../../scss/utils/variables' as var;
-@use '../../../scss/utils/breakpoints' as screens;
-
+@use "../../../scss/global/colors" as colors;
+@use "../../../scss/utils/mixins" as mixins;
+@use "../../../scss/utils/functions" as fn;
+@use "../../../scss/utils/variables" as var;
+@use "../../../scss/utils/breakpoints" as screens;
 
 /*=============================================
 =                MAIN ORDER CARD              =
@@ -16,7 +15,7 @@
   grid-template-rows: 2fr 1fr;
   gap: fn.rem(10);
 
-  @include screens.breakpoint-up('md') {
+  @include screens.breakpoint-up("md") {
     grid-template-columns: 2fr 3fr;
     grid-template-rows: 1fr;
     gap: fn.rem(32);
@@ -34,7 +33,7 @@
     gap: fn.rem(10);
     text-align: center;
 
-    @include screens.breakpoint-up('md') {
+    @include screens.breakpoint-up("md") {
       text-align: start;
     }
 
@@ -45,7 +44,7 @@
       line-height: 120%;
       text-transform: uppercase;
 
-      @include screens.breakpoint-up('md') {
+      @include screens.breakpoint-up("md") {
         font-size: fn.rem(30);
       }
     }
@@ -69,7 +68,7 @@
       padding-block: fn.rem(4);
       @include mixins.flex_centered;
 
-      @include screens.breakpoint-up('md') {
+      @include screens.breakpoint-up("md") {
         padding-block-start: fn.rem(20);
         padding-block-end: fn.rem(20);
         @include mixins.flex_align;

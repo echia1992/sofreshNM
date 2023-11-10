@@ -1,11 +1,11 @@
-import CartItemCard from '../../components/common/CartItemCard'
-import CartItemsSummary from '../../components/common/CartItemsSummary'
-import Layout from '../../components/layouts/Layout'
-import styles from './Cart.module.scss'
+import CartItemCard from "../../components/common/CartItemCard";
+import CartItemsSummary from "../../components/common/CartItemsSummary";
+import Layout from "../../components/layouts/Layout";
+import styles from "./Cart.module.scss";
 
 const Cart = () => {
   return (
-    <Layout title={' Cart '} description={'Cart Page'}>
+    <Layout title={" Cart "} description={"Cart Page"}>
       <main className={styles.cartPage}>
         <section className={`container ${styles.cart}`}>
           <h1 className={styles.cartTitle}>My Cart</h1>
@@ -22,7 +22,7 @@ const Cart = () => {
         </section>
       </main>
     </Layout>
-  )
-}
+  );
+};
 
-export default Cart
+export default Cart;

@@ -1,10 +1,10 @@
 // IMAGES & ICONS
-import Preffered from '../../../../assests/images/MealPlan/mealplan_preffered.png'
-import Duration from '../../../../assests/images/MealPlan/mealplan_duration.png'
-import Recieve from '../../../../assests/images/MealPlan/mealplan_recieve.png'
+import Preffered from "../../../../assests/images/MealPlan/mealplan_preffered.png";
+import Duration from "../../../../assests/images/MealPlan/mealplan_duration.png";
+import Recieve from "../../../../assests/images/MealPlan/mealplan_recieve.png";
 
 // STYLES
-import styles from './MealPlansHowSection.module.scss'
+import styles from "./MealPlansHowSection.module.scss";
 
 const MealPlansHowSection = () => {
   return (
@@ -17,7 +17,7 @@ const MealPlansHowSection = () => {
             <img
               className={styles.cardImage}
               src={Preffered}
-              alt='Select Preferred Meal Plan'
+              alt="Select Preferred Meal Plan"
             />
 
             <figcaption className={styles.cardText}>
@@ -29,7 +29,7 @@ const MealPlansHowSection = () => {
             <img
               className={styles.cardImage}
               src={Duration}
-              alt='Specify Meal Duration'
+              alt="Specify Meal Duration"
             />
 
             <figcaption className={styles.cardText}>
@@ -41,7 +41,7 @@ const MealPlansHowSection = () => {
             <img
               className={styles.cardImage}
               src={Recieve}
-              alt='Receive Freshly prepared Meals'
+              alt="Receive Freshly prepared Meals"
             />
 
             <figcaption className={styles.cardText}>
@@ -51,7 +51,7 @@ const MealPlansHowSection = () => {
         </div>
       </article>
     </section>
-  )
-}
+  );
+};
 
-export default MealPlansHowSection
+export default MealPlansHowSection;

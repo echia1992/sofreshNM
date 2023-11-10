@@ -1,11 +1,11 @@
 // REACT DEFAULTS
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 // IMAGES & ICONS
-import { HiOutlineArrowRight } from 'react-icons/hi'
+import { HiOutlineArrowRight } from "react-icons/hi";
 
 // STYLES
-import styles from './SectionHeader.module.scss'
+import styles from "./SectionHeader.module.scss";
 
 const SectionHeader = ({
   title,
@@ -21,14 +21,15 @@ const SectionHeader = ({
 
       <Link
         className={`${styles.sectionHeaderLink} ${styles.brandColor}`}
-        to={LinkHref}>
+        to={LinkHref}
+      >
         <span className={styles.sectionHeaderLinkText}>{linkText}</span>
         <span className={styles.sectionHeaderLinkIcon}>
           <HiOutlineArrowRight />
         </span>
       </Link>
     </div>
-  )
-}
+  );
+};
 
-export default SectionHeader
+export default SectionHeader;

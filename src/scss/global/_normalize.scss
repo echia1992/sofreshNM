@@ -1,9 +1,9 @@
-@use '../utils' as utils;
-@use './colors' as colors;
-@use './fonts' as fonts;
-@use '../utils/functions' as fn;
-@use '../utils/breakpoints' as screens;
-@use '../utils/mixins' as mixins;
+@use "../utils" as utils;
+@use "./colors" as colors;
+@use "./fonts" as fonts;
+@use "../utils/functions" as fn;
+@use "../utils/breakpoints" as screens;
+@use "../utils/mixins" as mixins;
 
 html {
   box-sizing: border-box;

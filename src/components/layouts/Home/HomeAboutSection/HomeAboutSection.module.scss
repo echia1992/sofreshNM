@@ -1,14 +1,14 @@
-@use '../../../../scss/global/colors' as colors;
-@use '../../../../scss/utils/mixins' as mixins;
-@use '../../../../scss/utils/functions' as fn;
-@use '../../../../scss/utils/variables' as var;
-@use '../../../../scss/utils/breakpoints' as screens;
+@use "../../../../scss/global/colors" as colors;
+@use "../../../../scss/utils/mixins" as mixins;
+@use "../../../../scss/utils/functions" as fn;
+@use "../../../../scss/utils/variables" as var;
+@use "../../../../scss/utils/breakpoints" as screens;
 
 .homeAboutSection {
   width: 100%;
   // height: max-content;
   background: colors.$brandColor;
-  background-image: url('../../../../assests/images/HomePage/aboutBannerBg.webp');
+  background-image: url("../../../../assests/images/HomePage/aboutBannerBg.webp");
   background-repeat: repeat;
   background-position: center;
   background-size: contain;
@@ -44,7 +44,6 @@
     }
 
     .aboutSectionCaptionContainer {
-
       // SCREENS 425px and SMALLER
       @include screens.breakpoint-down(sm) {
         order: 1;
