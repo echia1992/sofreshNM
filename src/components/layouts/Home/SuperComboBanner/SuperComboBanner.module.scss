@@ -17,7 +17,6 @@
     // padding-block: fn.rem(20);
     @include mixins.flex_align;
     @include mixins.flex_column;
-    @include mixins.flex_justifyBetween;
 
     // SCREENS 768px and LARGER
     @include screens.breakpoint-up(md) {

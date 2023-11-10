@@ -1,6 +1,6 @@
-import Button from '../../../common/Button'
-import styles from './SuperComboBanner.module.scss'
-import SuperComboMeal from '../../../../assests/images/HomePage/super-combo-meal-plan.png'
+import Button from "../../../common/Button";
+import styles from "./SuperComboBanner.module.scss";
+import SuperComboMeal from "../../../../assests/images/HomePage/super-combo-meal-plan.png";
 // import SuperComboMeal from '../../../../assests/images/HomePage/super-combo-meal-plan__.webp'
 
 const SuperComboBanner = () => {
@@ -31,24 +31,26 @@ const SuperComboBanner = () => {
 
           <div className={styles.btnContainer}>
             <Button
-              linkHref='https://chowdeck.com/store/tag/so-fresh?page=tags'
-              linkText='Order Now'
+              linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
+              linkText="Order Now"
             />
             {/* <Button linkHref='/meal-plans' linkText='Order Now' /> */}
           </div>
         </article>
 
-        <figure className={styles.superComboImageContainer}>
+        <figure
+          className={`${styles.superComboImageContainer} w-full flex items-center justify-end`}
+        >
           <img
             className={styles.superComboImage}
             src={SuperComboMeal}
-            alt='Super Combo Meal Plans'
-            loading='eager'
+            alt="Super Combo Meal Plans"
+            loading="eager"
           />
         </figure>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default SuperComboBanner
+export default SuperComboBanner;
