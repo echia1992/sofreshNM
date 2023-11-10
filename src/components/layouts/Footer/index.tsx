@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 
 // COMPONENTS, LIBs & UTILs
 import { scrollToTop } from "../../../lib/utlis/helper";
-import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import { FaSquareXTwitter } from "react-icons/fa6";
 
 // STYLES
 import styles from "./Footer.module.scss";
@@ -14,15 +15,27 @@ const Footer = () => {
       <div className={`container ${styles.footer}`}>
         <div className={styles.footerSocialsContainer}>
           <div className={styles.footerSocials}>
-            <div className={styles.footerSocialIcons}>
+            <Link
+              className={styles.footerSocialIcons}
+              target={"_blank"}
+              to="https://www.facebook.com/sofreshng"
+            >
               <FaFacebookF />
-            </div>
-            <div className={styles.footerSocialIcons}>
-              <FaTwitter />
-            </div>
-            <div className={styles.footerSocialIcons}>
+            </Link>
+            <Link
+              className={styles.footerSocialIcons}
+              target={"_blank"}
+              to="https://twitter.com/sofreshng"
+            >
+              <FaSquareXTwitter />
+            </Link>
+            <Link
+              className={styles.footerSocialIcons}
+              target={"_blank"}
+              to="https://www.instagram.com/sofreshng/"
+            >
               <FaInstagram />
-            </div>
+            </Link>
           </div>
           <small className={styles.footerCopyright}>
             SoFresh Neighbourhood Market &copy; {new Date().getFullYear()}.

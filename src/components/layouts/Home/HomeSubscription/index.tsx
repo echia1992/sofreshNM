@@ -52,10 +52,12 @@ const HomeSubscription = () => {
     <section className={styles.homeSubscription}>
       <div className={`container ${styles.homeSubscriptionContainer}`}>
         <article className={styles.subscription}>
-          <h5 className={styles.subscriptionTitle}>JOIN OUR NEWSLETTER</h5>
+          <h5 className={`${styles.subscriptionTitle} uppercase`}>
+            Get Fresh Updates! 🍃
+          </h5>
           <p className={styles.subscriptionText}>
-            Sign up for exclusive promos, new menu <wbr /> drops, store
-            openings, and more.
+            Sign up for exclusive promos, health tips, new product launches and
+            more
           </p>
           <form
             className={styles.subscriptionForm}

@@ -15,7 +15,12 @@ module.exports = {
         BRFirma: ["BR-Firma", "sans-serif"],
       },
     },
-    extend: {},
+    extend: {
+      backgroundImage: {
+        "about-us-banner":
+          "url('/src/assests/images/AboutPage/about-us-hero-banner.webp')",
+      },
+    },
   },
   // plugins: [],
   // plugins: [require('@tailwindcss/forms')],

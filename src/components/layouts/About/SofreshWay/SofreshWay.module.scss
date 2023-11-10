@@ -1,0 +1,10 @@
+.soFreshWay {
+  display: grid;
+  grid-template-areas: stack;
+  align-items: center;
+  justify-content: start;
+
+  .stack {
+    grid-area: stack;
+  }
+}

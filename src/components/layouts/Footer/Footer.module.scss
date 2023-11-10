@@ -129,6 +129,7 @@
 
         .footerLinks {
           @include mixins.flex_column;
+          @include mixins.flex_alignStart;
           gap: fn.rem(10);
 
           .footerLinkItem {
