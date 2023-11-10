@@ -1,7 +1,7 @@
 import BreadCrumb from "../../components/layouts/Contact/BreadCrumb";
 import FormContact from "../../components/layouts/Contact/Form";
 import Hotlines from "../../components/layouts/Contact/Hotlines";
-import SofreshOutlets from "../../components/layouts/Contact/SofreshOutlets";
+// import SofreshOutlets from "../../components/layouts/Contact/SofreshOutlets";
 import Layout from "../../components/layouts/Layout";
 
 const ContactUs = () => {
@@ -11,7 +11,7 @@ const ContactUs = () => {
         <BreadCrumb />
         <FormContact />
         <Hotlines />
-        <SofreshOutlets />
+        {/* <SofreshOutlets /> */}
       </main>
     </Layout>
   );
