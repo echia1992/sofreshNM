@@ -16,10 +16,6 @@ use Illuminate\Support\Str;
 */
 
 Route::get('/', function () {
-    // $user = App\Models\User::find(1);
-    // $order = Order::where('id', 2)->first();
-
-    // return new App\Mail\EmailCustomerNewOrder($user, $order);
     return response()->json([
         "message" => "Sofresh API",
         "...." => now()
