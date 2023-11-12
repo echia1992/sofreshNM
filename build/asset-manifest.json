@@ -76,8 +76,5 @@
     "main.5d552232.css.map": "/static/css/main.5d552232.css.map",
     "main.816137e9.js.map": "/static/js/main.816137e9.js.map"
   },
-  "entrypoints": [
-    "static/css/main.5d552232.css",
-    "static/js/main.816137e9.js"
-  ]
+  "entrypoints": ["static/css/main.5d552232.css", "static/js/main.816137e9.js"]
 }
