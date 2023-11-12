@@ -1,0 +1,108 @@
+# name: sofreshng CI-CD
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+# jobs:
+#   CI-CD:
+#     runs-on: ubuntu-latest
+#     outputs:
+#       branch: ${{ steps.extract_branch.outputs.branch }}
+#     steps:
+#       - uses: actions/checkout@v2
+#       - name: Run tests
+#         run: npm install --force
+
+#   build-dev:
+#     name: Build-Production
+#     runs-on: ubuntu-latest
+#     needs: test
+#     outputs:
+#       branch: ${{ steps.extract_branch.outputs.branch }}
+#     if: ${{ github.ref == 'refs/heads/dev' }}
+#     steps:
+#       - name: Checkout ${{ steps.extract_branch.outputs.branch }}
+#         uses: actions/checkout@v2
+#         with:
+#           ref: main
+#       - name: Build
+#         run: |
+#           npm ci
+#           npm run build
+
+#   deploy-to-droplet:
+#     name: Deploy to DigitalOcean Droplet
+#     runs-on: ubuntu-latest
+#     needs: build-dev
+#     if: ${{ github.ref == 'refs/heads/main' }}
+#     steps:
+#       - name: Checkout main branch
+#         uses: actions/checkout@v2
+#         with:
+#           ref: main
+
+#       - name: Set up SSH keys
+#         uses: webfactory/ssh-agent@v0.5.0
+#         with:
+#           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+#       - name: Deploy to DigitalOcean Droplet
+#         run: |
+#           # Customize this based on your deployment process
+#           # e.g., scp, rsync, or any other deployment method
+#           scp -r ./dist/* user@your-droplet-ip:/path/to/destination
+
+# # # # Handles CI for push to main branch
+# # name: sofreshng CI-CD
+# # on:
+# #   push:
+# #     branches:
+# #       - main
+# # jobs:
+# #   CI-CD:
+# #     runs-on: ubuntu-latest
+# #     outputs:
+# #       branch: ${{ steps.extract_branch.outputs.branch }}
+# #     steps:
+# #       - uses: actions/checkout@v2
+# #       - name: Run tests
+# #         run: npm install --force
+# #   build-dev:
+# #     name: Build-Production
+# #     runs-on: ubuntu-latest
+# #     needs: test
+# #     outputs:
+# #       branch: ${{ steps.extract_branch.outputs.branch }}
+# #     if: ${{ github.ref == 'refs/heads/dev' }}
+# #     steps:
+# #       - name: Checkout ${{ steps.extract_branch.outputs.branch }}
+# #         uses: actions/checkout@v2
+# #         with:
+# #           ref: main
+# #       - name: Build
+# #         run: |
+# #           npm ci
+# #           npm run build
+
+# #   # name: Deploy to DigitalOcean Droplet
+# #   # runs-on: ubuntu-latest
+# #   # needs: build-dev
+# #   # if: ${{ github.ref == 'refs/heads/main' }}
+# #   # steps:
+# #   #   - name: Checkout main branch
+# #   #     uses: actions/checkout@v2
+# #   #     with:
+# #   #       ref: main
+
+# #   #   - name: Set up SSH keys
+# #   #     uses: webfactory/ssh-agent@v0.5.0
+# #   #     with:
+# #   #       ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+# #   #   - name: Deploy to DigitalOcean Droplet
+# #   #     run: |
+# #   #       # Customize this based on your deployment process
+# #   #       # e.g., scp, rsync, or any other deployment method
+# #   #       scp -r ./dist/* user@your-droplet-ip:/path/to/destination

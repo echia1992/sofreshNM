@@ -19,6 +19,8 @@ module.exports = {
       backgroundImage: {
         "about-us-banner":
           "url('/src/assests/images/AboutPage/about-us-hero-banner.webp')",
+        "404-background":
+          "url('https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif')",
       },
     },
   },

@@ -51,7 +51,7 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/about-us"
+                  to="/about"
                 >
                   The So Fresh Story
                 </Link>
@@ -92,7 +92,7 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/contact-us"
+                  to="/contact"
                 >
                   Contact Us
                 </Link>

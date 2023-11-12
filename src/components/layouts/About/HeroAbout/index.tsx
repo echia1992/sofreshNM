@@ -1,6 +1,6 @@
 const HeroAbout = () => {
   return (
-    <section className="w-full h-fit bg-white px-[20px] py-[150px] bg-about-us-banner  bg-contain">
+    <section className="w-full h-fit bg-white px-[20px] py-[150px] bg-about-banner  bg-contain">
       <div className="container flex flex-row justify-center">
         <div className="w-full lg:w-4/5 text-center">
           <p className="text-[#041D05] font-[400] text-[18px] leading-[28px]">

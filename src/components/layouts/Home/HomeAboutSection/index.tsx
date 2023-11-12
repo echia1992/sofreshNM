@@ -26,7 +26,7 @@ const HomeAboutSection = () => {
               </span>
               .
             </p>
-            <Button linkHref="/about-us" linkText="Read More" lightBtn />
+            <Button linkHref="/about" linkText="Read More" lightBtn />
           </div>
         </article>
 

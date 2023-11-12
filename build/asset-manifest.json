@@ -5,7 +5,7 @@
     "static/media/vision.svg": "/static/media/vision.9d6e069dda1b228a14afe8f33a6f53b5.svg",
     "static/media/mission.svg": "/static/media/mission.4953caae835abc7d5b54afa740018122.svg",
     "static/media/locator.svg": "/static/media/locator.6a16422f391a4c97b15bed9f8eaa9844.svg",
-    "static/media/about-us-hero-banner.webp": "/static/media/about-us-hero-banner.304556a165eeff272f65.webp",
+    "static/media/about-hero-banner.webp": "/static/media/about-hero-banner.304556a165eeff272f65.webp",
     "static/media/super-combo-meal-plan.png": "/static/media/super-combo-meal-plan.2d294a9105aadb22e1e5.png",
     "static/media/Healthy-Food-Made-For-You.webp": "/static/media/Healthy-Food-Made-For-You.77deb8b4c55859a08aba.webp",
     "static/media/BannerOverlay.webp": "/static/media/BannerOverlay.c4e46471f1578f15d0b5.webp",
@@ -76,8 +76,5 @@
     "main.5d552232.css.map": "/static/css/main.5d552232.css.map",
     "main.927fd5f4.js.map": "/static/js/main.927fd5f4.js.map"
   },
-  "entrypoints": [
-    "static/css/main.5d552232.css",
-    "static/js/main.927fd5f4.js"
-  ]
+  "entrypoints": ["static/css/main.5d552232.css", "static/js/main.927fd5f4.js"]
 }

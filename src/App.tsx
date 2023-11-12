@@ -28,6 +28,7 @@ import "./App.module.scss";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import ReturnPolicy from "./pages/ReturnPolicy";
 import ContactUs from "./pages/ContactUs";
+import ErrorPage from "./pages/ErrorPage";
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -43,8 +44,8 @@ const App = () => {
                 <Route path="/" element={<Home />} />
                 <Route path="/sign-up" element={<SignUp />} />
                 <Route path="/login" element={<Login />} />
-                <Route path="/about-us" element={<AboutUs />} />
-                <Route path="/contact-us" element={<ContactUs />} />
+                <Route path="/about" element={<AboutUs />} />
+                <Route path="/contact" element={<ContactUs />} />
                 <Route path="/menu" element={<Menu />} />
                 <Route path="/menu/:slug" element={<SingleMenu />} />
                 <Route path="/plans/:slug" element={<MealPlans />} />
@@ -59,6 +60,7 @@ const App = () => {
                 />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/return-policy" element={<ReturnPolicy />} />
+                <Route path="*" element={<ErrorPage />} />
               </Routes>
             </BrowserRouter>
           </OrderProvider>
