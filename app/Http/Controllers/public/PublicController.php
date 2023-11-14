@@ -60,7 +60,7 @@ class PublicController extends Controller
             $query->where('name', 'like', '%'.$request->search.'%');
         });
      
-        return $query->inRandomOrder()->paginate($request->page_size ?? 10);
+        return $query->latest()->paginate($request->page_size ?? 10);
     }
 
     public function getSlider() {
