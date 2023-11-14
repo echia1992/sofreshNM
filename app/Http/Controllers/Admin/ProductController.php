@@ -9,7 +9,8 @@ use App\Http\Requests\Product\UpdateProductRequest;
 use App\Http\Resources\Admin\GenericPivotResource;
 use App\Http\Resources\Admin\ProductResource as AdminProductResource;
 use App\Http\Resources\SubAdmin\ProductResource as SubAdminProductResource;
-
+use App\Models\Category;
+use App\Models\CategoryProduct;
 use App\Models\Product;
 use App\Services\Admin\ProductService;
 use Illuminate\Http\Request;
@@ -67,7 +68,20 @@ class ProductController extends Controller
     public function updateProduct(UpdateProductRequest $request, Product $product)
     {
         try {
-            $updated_product = $product->update($request->validated());
+            $data = $request->validated();
+            $product->update($data);
+           if($request->category_id){
+                $categoryProduct = CategoryProduct::where('product_id', $product->id)
+                            ->where('category_id', $request->category_id)
+                            ->first();
+                if($categoryProduct){
+                    $categoryProduct->update([
+                        'product_id' => $product->id,
+                        'category_id' => $request->category_id
+                    ]);
+                }
+                $product->categories()->sync($request->category_id);
+           }
 
             return Response::successResponse('Product Updated', new AdminProductResource($product));
         } catch (\Throwable $th) {
