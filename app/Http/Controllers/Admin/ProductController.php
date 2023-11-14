@@ -37,7 +37,7 @@ class ProductController extends Controller
     {
 
         if (request()->user()->isAdmin()) {
-            return AdminProductResource::collection(Product::withCount('reviews')->paginateData($request));
+            return AdminProductResource::collection(Product::with('categories:id,name')->withCount('reviews')->paginateData($request));
         }
 
         if (request()->user()->isSubAdmin()) {
