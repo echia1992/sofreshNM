@@ -59,7 +59,7 @@ class ProductController extends Controller
     public function getProduct(Product $product)
     {
         try {
-            return new AdminProductResource($product->load('reviews'));
+            return new AdminProductResource($product->load(['reviews', 'categories:id,name']));
         } catch (\Throwable $th) {
             return Response::serverErrorResponse('Something went wrong');
         }
