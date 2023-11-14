@@ -2,7 +2,7 @@ import { axiosClient } from "../utlis/axiosClient";
 
 export const getStores = async () => {
   try {
-    const { data } = await axiosClient.get(`/public/stores`);
+    const { data } = await axiosClient.get(`/public/stores?page_size=5000`);
     return data;
   } catch (error: any) {
     console.error({ error });
