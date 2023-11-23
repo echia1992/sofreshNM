@@ -18,7 +18,7 @@ class BlogCategoryResource extends JsonResource
 
         return [
             'id' => $this->id,
-            'name' => $this->name,
+            'title' => $this->title,
             'slug' => $this->slug,
             'images' => $this->images,
             'is_active' => $this->is_active,
