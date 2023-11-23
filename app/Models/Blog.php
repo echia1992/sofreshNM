@@ -13,7 +13,7 @@ class Blog extends Model
 
     protected $fillable = [
         'blog_category_id',
-        'name',
+        'title',
         'slug',
         'images',
         'article',
