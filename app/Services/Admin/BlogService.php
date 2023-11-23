@@ -23,8 +23,8 @@ class BlogService
     public function createBlog($data) {
         try {
             return $this->blog->updateOrCreate(
-                ['name' => $data['name']],
-                Arr::except($data, 'name')
+                ['title' => $data['title']],
+                Arr::except($data, 'title')
             );
         } catch (\Throwable $th) {
             throw $th;
