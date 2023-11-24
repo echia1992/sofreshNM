@@ -5,7 +5,7 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 // COMPONENTS
 import NavBar from "../NavBar";
 import Footer from "../Footer";
-import PromoBanner from "../../common/PromoBanner";
+// import PromoBanner from "../../common/PromoBanner";
 
 const Layout = ({ title, description, children }: ILayout) => {
   return (
@@ -15,7 +15,7 @@ const Layout = ({ title, description, children }: ILayout) => {
         <meta name="description" content={description} />
       </Helmet>
 
-      <PromoBanner />
+      {/* <PromoBanner /> */}
       <NavBar />
       <>{children}</>
       <Footer />

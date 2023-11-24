@@ -1,18 +1,10 @@
 import axios from "axios";
 
 const BASE_URL =
-  process.env.NODE_ENV === "production"
-    ? "https://staging-sofresh.herokuapp.com/api/v1"
-    : "https://api-sofresh.herokuapp.com/api/v1";
-// ? process.env.SOFRESH_PROD
-// : process.env.SOFRESH_DEV
+  process.env.NODE_ENV === "development"
+    ? process.env.REACT_APP_DEV
+    : process.env.REACT_APP_PROD;
 
 export const axiosClient = axios.create({
   baseURL: BASE_URL,
 });
-
-//: ? 'https://staging-sofresh.herokuapp.com/api/v1'
-// 'https://api-sofresh.herokuapp.com/api/v1'
-// export const axiosClient = axios.create({
-//   baseURL: process.env.REACT_APP_API_URI,
-// })
