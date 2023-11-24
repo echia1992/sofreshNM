@@ -6,6 +6,7 @@ use App\Traits\PaginateCollection;
 use App\Traits\SlugTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Sluggable\SlugOptions;
 
 class Blog extends Model
 {
@@ -29,5 +30,15 @@ class Blog extends Model
 
     public function blogCategories() {
         return $this->belongsTo(BlogCategory::class);
+    }
+
+    public function getSlugOptions(): SlugOptions {
+        return SlugOptions::create()
+            ->generateSlugsFrom('title')
+            ->saveSlugsTo('slug');
+    }
+
+    public function getRouteKeyName(): string {
+        return 'slug';
     }
 }

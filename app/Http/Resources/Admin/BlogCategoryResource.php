@@ -20,6 +20,7 @@ class BlogCategoryResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'slug' => $this->slug,
+            'description' => $this->description,
             'images' => $this->images,
             'is_active' => $this->is_active,
             'meta' => $this->meta,
