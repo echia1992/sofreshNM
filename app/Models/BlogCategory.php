@@ -12,7 +12,7 @@ class BlogCategory extends Model
     use HasFactory, SlugTrait, PaginateCollection;
 
     protected $fillable = [
-        'name',
+        'title',
         'slug',
         'images',
         'description',
