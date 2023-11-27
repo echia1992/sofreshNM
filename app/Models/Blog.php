@@ -6,6 +6,7 @@ use App\Traits\PaginateCollection;
 use App\Traits\SlugTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Sluggable\SlugOptions;
 
 class Blog extends Model
 {
@@ -13,7 +14,7 @@ class Blog extends Model
 
     protected $fillable = [
         'blog_category_id',
-        'name',
+        'title',
         'slug',
         'images',
         'article',
@@ -27,7 +28,17 @@ class Blog extends Model
         'meta' => 'array',
     ];
 
-    public function blogCategories() {
+    public function blogCategory() {
         return $this->belongsTo(BlogCategory::class);
+    }
+
+    public function getSlugOptions(): SlugOptions {
+        return SlugOptions::create()
+            ->generateSlugsFrom('title')
+            ->saveSlugsTo('slug');
+    }
+
+    public function getRouteKeyName(): string {
+        return 'slug';
     }
 }

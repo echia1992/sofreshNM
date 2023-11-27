@@ -18,12 +18,13 @@ class BlogCategoryResource extends JsonResource
 
         return [
             'id' => $this->id,
-            'name' => $this->name,
+            'title' => $this->title,
             'slug' => $this->slug,
+            'description' => $this->description,
             'images' => $this->images,
             'is_active' => $this->is_active,
             'meta' => $this->meta,
-            'blogs' => GenericNamedResource::collection($blogs),
+            'blogs' => BlogResource::collection($blogs),
         ];
     }
 }

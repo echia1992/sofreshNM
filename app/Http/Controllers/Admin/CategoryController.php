@@ -30,7 +30,7 @@ class CategoryController extends Controller
     }
 
     public function getCategory(Category $category) {
-        return Response::successResponse('Category Found', new CategoryResource($category));
+        return Response::successResponse('Category Found', new CategoryResource($category->load('products')));
     }
 
     public function updateCategory(UpdateCategoryRequest $request, Category $category) {

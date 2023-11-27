@@ -24,7 +24,7 @@ class BlogFormRequest extends FormRequest
      */
     public function rules() {
         return [
-            'name' => ['bail', 'required'],
+            'title' => ['bail', 'required'],
             'images' => ['bail', 'nullable', 'array'],
             'article' => ['bail', 'required'],
             'blog_category_id' => ['bail', 'nullable', 'exists:blog_categories,id'],

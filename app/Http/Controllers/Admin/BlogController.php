@@ -24,13 +24,18 @@ class BlogController extends Controller
 
     public function createBlogCategory(BlogCategoryFormRequest $request) {
         $new_blog_category = $this->blogService->createBlogCategory($request->validated());
-        return new BlogCategoryResource($new_blog_category);
+        return response()->json([
+            "status" => true,
+            "message" => "Blog Category Created"
+        ]);
     }
 
     public function createBlog(BlogFormRequest $request) {
         $new_blog = $this->blogService->createBlog($request->validated());
-
-        return new BlogResource($new_blog);
+        return response()->json([
+            "status" => true,
+            "message" => "Blog Article Created"
+        ]);
     }
 
     public function allBlogCategories(Request $request) {
