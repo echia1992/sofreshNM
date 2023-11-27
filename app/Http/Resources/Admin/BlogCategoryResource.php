@@ -24,7 +24,7 @@ class BlogCategoryResource extends JsonResource
             'images' => $this->images,
             'is_active' => $this->is_active,
             'meta' => $this->meta,
-            'blogs' => GenericNamedResource::collection($blogs),
+            'blogs' => BlogResource::collection($blogs),
         ];
     }
 }

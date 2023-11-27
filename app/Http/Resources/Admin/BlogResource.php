@@ -13,7 +13,7 @@ class BlogResource extends JsonResource
      * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
      */
     public function toArray($request) {
-        $blog_categories = $this->whenLoaded('blogCategories');
+        $blogCategory = $this->whenLoaded('blogCategory');
 
         return [
             'id' => $this->id,
@@ -23,7 +23,7 @@ class BlogResource extends JsonResource
             'images' => $this->images,
             'is_active' => $this->is_active,
             'meta' => $this->meta,
-            'category' => $blog_categories,
+            'category' => BlogCategoryResource::make($blogCategory),
         ];
     }
 }
