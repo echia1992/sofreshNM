@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\public\BlogController;
 use App\Http\Controllers\public\CouponController;
 use App\Http\Controllers\public\NewsLetterController;
 use App\Http\Controllers\public\PublicController;
@@ -92,6 +93,7 @@ Route::prefix('public')->group(function(){
     Route::resource('stores.products', StoreProductController::class);
     Route::apiResource('news-letters', NewsLetterController::class);
     Route::get('coupons', CouponController::class);
+    Route::get('blogs', BlogController::class);
 
 
 });
