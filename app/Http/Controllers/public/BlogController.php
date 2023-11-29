@@ -17,7 +17,7 @@ class BlogController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $blogs = Blog::paginateData($request); 
+        $blogs = Blog::with('blogCategory:id,title')->paginateData($request); 
         return BlogResource::collection($blogs)->additional([
             "status" => true
         ]);
