@@ -21,4 +21,5 @@ class BlogCategoryController extends Controller
         $blog_categories = BlogCategory::with('blogs')->paginateData($request);
         return BlogCategoryResource::collection($blog_categories);
     }
+    
 }

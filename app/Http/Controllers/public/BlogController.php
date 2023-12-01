@@ -24,7 +24,7 @@ class BlogController extends Controller
 
     public function show(Blog $blog)
     {
-        return BlogResource::make($blog);
+        return BlogResource::make($blog->load('blogCategory:id,title'));
     }
 
 }
