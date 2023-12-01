@@ -18,7 +18,6 @@ class BlogCategoryController extends Controller
      */
     public function __invoke(Request $request)
     {
-     
         $blog_categories = BlogCategory::with('blogs')->paginateData($request);
         return BlogCategoryResource::collection($blog_categories);
     }

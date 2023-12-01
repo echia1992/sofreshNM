@@ -16,8 +16,15 @@ class BlogController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke(Blog $blog)
+
+    public function index(Request $request){
+        $blogs = Blog::where('is_active', true)->latest()->paginate(3);
+        return BlogResource::collection($blogs);
+    }
+
+    public function show(Blog $blog)
     {
         return BlogResource::make($blog);
     }
+
 }
