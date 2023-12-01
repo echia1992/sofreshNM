@@ -16,10 +16,17 @@ class BlogCategoryController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke(Request $request)
+    public function index(Request $request)
     {
-        $blog_categories = BlogCategory::with('blogs')->paginateData($request);
+        $blog_categories = BlogCategory::with(['blogs' => function($q){
+            $q->latest()->limit(4);
+        }])->paginateData($request);
         return BlogCategoryResource::collection($blog_categories);
     }
-    
+
+
+    function show(BlogCategory $blogCategory){
+        return BlogCategoryResource::make($blogCategory->load('blogs'));
+    }
+
 }

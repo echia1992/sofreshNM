@@ -95,7 +95,7 @@ Route::prefix('public')->group(function(){
     Route::apiResource('news-letters', NewsLetterController::class);
     Route::get('coupons', CouponController::class);
     Route::apiResource('blogs', BlogController::class);
-    Route::get('blog-categories', BlogCategoryController::class);
+    Route::apiResource('blog-categories', BlogCategoryController::class);
 
 
 
