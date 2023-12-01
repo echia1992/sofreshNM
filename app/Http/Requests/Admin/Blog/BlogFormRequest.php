@@ -27,7 +27,7 @@ class BlogFormRequest extends FormRequest
             'title' => ['bail', 'required'],
             'images' => ['bail', 'nullable', 'array'],
             'article' => ['bail', 'required'],
-            'blog_category_id' => ['bail', 'nullable', 'exists:blog_categories,id'],
+            'blog_category_id' => ['bail', 'required', 'exists:blog_categories,id'],
             'is_active' => ['bail', 'nullable', 'boolean'],
             'meta' => ['bail', 'nullable', 'array'],
         ];
