@@ -1,55 +1,73 @@
 // COMPONENTS
-import SectionHeader from "../SectionHeader";
-import { BLOG_DATA } from "../utils";
+import SectionHeader from '../SectionHeader'
+import parse from 'html-react-parser'
+// import { BLOG_DATA } from '../utils'
 
 // IMAGES & ICONS
-import { VscArrowRight } from "react-icons/vsc";
+import { VscArrowRight } from 'react-icons/vsc'
 
 // STYLES
-import styles from "./HomeBlogCards.module.scss";
-import { Link } from "react-router-dom";
+import styles from './HomeBlogCards.module.scss'
+import { Link } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { getLatestBlogs } from '../../../../lib/handlers/blogs'
 
 const HomeBlogCards = () => {
+  const { data: blogsData, isLoading: isBlogsDataLoading } = useQuery(
+    ['blogs'],
+    () => getLatestBlogs()
+  )
+
   return (
     <section className={`container ${styles.homeBlogCards}`}>
       <SectionHeader
-        title="Latest"
-        caption="News"
-        linkText="Read More"
-        LinkHref="/blog"
+        title='Latest'
+        caption='News'
+        linkText='Read More'
+        LinkHref='/blogs'
       />
 
       <div className={styles.blogCardsContainer}>
-        {BLOG_DATA.map((blog) => (
-          <article className={styles.blogCardItem} key={blog.blogImgUrl}>
-            <figure className={styles.blogCardBody}>
-              <div className={styles.overflowHidden}>
-                <img
-                  className={styles.blogCardImage}
-                  src={blog.blogImgUrl}
-                  alt={blog.blogTitle}
-                  loading="eager"
-                />
-              </div>
+        {!isBlogsDataLoading &&
+          blogsData &&
+          blogsData.map(blog => (
+            <article className={styles.blogCardItem} key={blog.slug}>
+              <figure className={styles.blogCardBody}>
+                <div className={styles.overflowHidden}>
+                  <img
+                    className={styles.blogCardImage}
+                    src={blog.images[0]}
+                    alt={blog.title}
+                    loading='eager'
+                  />
+                </div>
 
-              <figcaption className={styles.blogCardTitle}>
-                {blog.blogTitle}
-              </figcaption>
-              <p className={styles.blogCardText}>{blog.blogText}</p>
+                <figcaption
+                  className={`${styles.blogCardTitle} line-clamp-3 text-elipsis`}>
+                  {blog.title}
+                </figcaption>
+                <div
+                  className={`${styles.blogCardText} line-clamp-3 text-elipsis`}>
+                  {parse(blog.article)}
+                </div>
 
-              <div className={styles.blogCardFooter}>
-                <small className={styles.blogCardDate}>{blog.blogDate}</small>
-                <Link to={blog.blogLinkHref} className={styles.blogCardBtn}>
-                  <span>Read More</span>
-                  <VscArrowRight className={styles.blogCardBtnIcon} />
-                </Link>
-              </div>
-            </figure>
-          </article>
-        ))}
+                <div className={styles.blogCardFooter}>
+                  <small className={styles.blogCardDate}>
+                    {blog.created_at}
+                  </small>
+                  <Link
+                    to={`/blogs/${blog.slug}`}
+                    className={styles.blogCardBtn}>
+                    <span>Read More</span>
+                    <VscArrowRight className={styles.blogCardBtnIcon} />
+                  </Link>
+                </div>
+              </figure>
+            </article>
+          ))}
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default HomeBlogCards;
+export default HomeBlogCards
