@@ -156,6 +156,7 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
     dispatch({ type: 'ADD_PLAN_TO_CART', payload: planTypeFormData })
 
     // navigate(-1);
+    // navigate(-1);
     navigate('/cart')
     toast.success('Plan Added to Cart')
   }
