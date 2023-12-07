@@ -7,16 +7,16 @@
 .cartItemCard {
   width: 100%;
   @include mixins.flex_align;
-  gap: fn.rem(14);
+  gap: fn.rem(8);
   padding-block-end: fn.rem(10);
   box-shadow: colors.$mint-bg 0px 2px 2px 0px;
   transition: var.$nav-transition;
 
   .removeFromCartBtn {
-    height: fn.rem(145);
+    height: fn.rem(140);
     background: colors.$mint-bg;
     border-radius: var.$borderRadiusSm;
-    padding-inline: fn.rem(8);
+    padding-inline: fn.rem(4);
     @include mixins.flex_centered;
     box-shadow: none;
     transition: var.$nav-transition;
@@ -27,7 +27,7 @@
 
     .removeItemIcon {
       cursor: pointer;
-      font-size: fn.rem(32);
+      font-size: fn.rem(30);
       transition: var.$nav-transition;
 
       &:hover {
@@ -38,7 +38,8 @@
 
   .cartItem {
     width: 100%;
-    @include mixins.flex_alignStart;
+    // @include mixins.flex_alignStart;
+    @include mixins.flex_align;
     border-radius: var.$borderRadius;
     box-shadow: none;
     transition: var.$nav-transition;
@@ -48,7 +49,7 @@
     // }
 
     .cartItemImage {
-      width: fn.rem(145);
+      width: fn.rem(140);
       aspect-ratio: 1/1;
       border-radius: var.$borderRadiusSm;
     }
@@ -97,15 +98,21 @@
       .cartItemDownloadLink {
         color: colors.$brandColor;
         font-weight: 500;
-        font-size: 14px;
-        line-height: 120%;
+        font-size: 12px;
+        line-height: 140%;
         text-decoration-line: underline;
-        padding-block-start: fn.rem(24);
+        padding-block-start: fn.rem(18);
         transition: var.$transition;
 
         &:hover {
           color: colors.$mint;
           text-decoration-line: none;
+        }
+
+        @include screens.breakpoint-up(md) {
+          font-size: 14px;
+          line-height: 120%;
+          padding-block-start: fn.rem(24);
         }
       }
     }

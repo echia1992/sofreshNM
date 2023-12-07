@@ -34,17 +34,21 @@
       width: 100%;
       padding-block: fn.rem(48);
       display: grid;
-      grid-template-columns: 1fr;
-      grid-template-rows: repeat(2, 1fr);
-      gap: fn.rem(40);
+      gap: fn.rem(32);
+      // grid-template-columns: 1fr;
+      // grid-template-rows: repeat(2, 1fr);
 
       @include screens.breakpoint-up(md) {
         grid-template-columns: 3fr 2fr;
         grid-template-rows: 1fr;
+        gap: fn.rem(40);
       }
 
       .cartItemsContainer {
         background: colors.$base-bg;
+        @include mixins.flex_column;
+        @include mixins.flex_align;
+        gap: fn.rem(24);
       }
 
       .cartItemsSummaryContainer {
