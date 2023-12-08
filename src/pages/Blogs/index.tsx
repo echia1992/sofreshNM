@@ -10,8 +10,6 @@ const Blogs = () => {
     isLoading: iscategoriesWithBlogsDataLoading,
   } = useQuery(['categories-with-blogs'], () => getCategoriesWithBlogs())
 
-  console.log('categoriesWithBlogsData: ', categoriesWithBlogsData)
-
   return (
     <Layout title='Blogs' description='Blogs Page'>
       <main className='container'>
