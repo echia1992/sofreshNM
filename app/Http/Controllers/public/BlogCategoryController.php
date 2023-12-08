@@ -18,9 +18,7 @@ class BlogCategoryController extends Controller
      */
     public function index(Request $request)
     {
-        $blog_categories = BlogCategory::with(['blogs' => function($q){
-            $q->latest()->limit(4);
-        }])->paginateData($request);
+        $blog_categories = BlogCategory::with('blogs')->paginateData($request);
         return BlogCategoryResource::collection($blog_categories);
     }
 
