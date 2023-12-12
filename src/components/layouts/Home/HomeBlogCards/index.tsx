@@ -20,12 +20,14 @@ const HomeBlogCards = () => {
 
   return (
     <section className={`container ${styles.homeBlogCards}`}>
-      <SectionHeader
-        title='Latest'
-        caption='News'
-        linkText='Read More'
-        LinkHref='/blogs'
-      />
+      {!isBlogsDataLoading && blogsData && blogsData?.length > 0 && (
+        <SectionHeader
+          title='Latest'
+          caption='News'
+          linkText='Read More'
+          LinkHref='/blogs'
+        />
+      )}
 
       <div className={styles.blogCardsContainer}>
         {!isBlogsDataLoading &&
