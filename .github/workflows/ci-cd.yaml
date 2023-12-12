@@ -18,13 +18,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/checkout@v4
         with:
-          node-version: 17
+          node-version: 18
 
       - name: Install dependencies
-        run: npm install
+        run: yarn install
 
       - name: Build SoFresh Admin app
-        run: npm run build --force
+        run: yarn build --force
 
       - name: Deploy to DigitalOcean
         uses: appleboy/scp-action@v0.1.4
