@@ -16,7 +16,10 @@ import { Oval } from 'react-loader-spinner'
 const HomeBlogCards = () => {
   const { data: blogsData, isLoading: isBlogsDataLoading } = useQuery(
     ['blogs'],
-    () => getLatestBlogs()
+    () => getLatestBlogs(),
+    {
+      retry: 1,
+    }
   )
 
   return (
