@@ -2,18 +2,18 @@
 // import { useState } from 'react'
 
 // COMPONENTS, UTILS& EXTERNAL LIBs
-import Layout from "../../components/layouts/Layout";
-import HeroBanner from "../../components/layouts/Home/HeroBanner";
-import HomeCarousel from "../../components/layouts/Home/HomeCarousel";
-import SuperComboBanner from "../../components/layouts/Home/SuperComboBanner";
+import Layout from '../../components/layouts/Layout'
+import HeroBanner from '../../components/layouts/Home/HeroBanner'
+import HomeCarousel from '../../components/layouts/Home/HomeCarousel'
+import SuperComboBanner from '../../components/layouts/Home/SuperComboBanner'
 // import CustomersFavourite from '../../components/layouts/Home/CustomersFavourite'
-import HomeBlogCards from "../../components/layouts/Home/HomeBlogCards";
-import HomeAboutSection from "../../components/layouts/Home/HomeAboutSection";
-import HomeSubscription from "../../components/layouts/Home/HomeSubscription";
+import HomeBlogCards from '../../components/layouts/Home/HomeBlogCards'
+import HomeAboutSection from '../../components/layouts/Home/HomeAboutSection'
+import HomeSubscription from '../../components/layouts/Home/HomeSubscription'
 // import SelectStoreModal from '../../components/layouts/Home/SelectStoreModal'
 
 // STYLES
-import styles from "./Home.module.scss";
+import styles from './Home.module.scss'
 
 const Home = () => {
   // const isStoreVailable = localStorage.getItem('soFreshStore')
@@ -26,7 +26,7 @@ const Home = () => {
   // }
 
   return (
-    <Layout title={" Home "} description={"Home Page"}>
+    <Layout title={' Home '} description={'Home Page'}>
       <main className={styles.home}>
         <HeroBanner />
         <HomeCarousel />
@@ -44,7 +44,7 @@ const Home = () => {
         )} */}
       </main>
     </Layout>
-  );
-};
+  )
+}
 
-export default Home;
+export default Home
