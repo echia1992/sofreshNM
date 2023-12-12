@@ -1,6 +1,6 @@
 import { axiosClient } from '../utlis/axiosClient'
 
-type CategoryData = {
+export type CategoryData = {
   description: string
   id: number
   is_active: boolean
@@ -9,7 +9,7 @@ type CategoryData = {
   title: string
 }
 
-type BlogPostDataResponse = {
+export type BlogPostDataResponse = {
   article: string
   category: CategoryData
   created_at: string
@@ -21,7 +21,7 @@ type BlogPostDataResponse = {
   title: string
 }
 
-type BlogsData = {
+export type BlogsData = {
   article: string
   created_at: string
   id: number
@@ -31,7 +31,8 @@ type BlogsData = {
   slug: string
   title: string
 }
-type CategoriesWithBlogsDataResponse = {
+
+export type CategoriesWithBlogsDataResponse = {
   description: string
   created_at: string
   id: number

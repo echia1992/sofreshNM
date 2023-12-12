@@ -42,14 +42,17 @@ const HomeBlogCards = () => {
                   />
                 </div>
 
-                <figcaption
-                  className={`${styles.blogCardTitle} line-clamp-3 text-elipsis`}>
-                  {blog.title}
+                <figcaption className='w-100 flex flex-col gap-5'>
+                  <span
+                    className={`${styles.blogCardTitle} line-clamp-1 text-elipsis`}>
+                    {blog.title}
+                  </span>
+
+                  <div
+                    className={`${styles.blogCardText} line-clamp-3 text-elipsis`}>
+                    {parse(blog.article)}
+                  </div>
                 </figcaption>
-                <div
-                  className={`${styles.blogCardText} line-clamp-3 text-elipsis`}>
-                  {parse(blog.article)}
-                </div>
 
                 <div className={styles.blogCardFooter}>
                   <small className={styles.blogCardDate}>

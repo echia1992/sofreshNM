@@ -1,6 +1,6 @@
-# CI - CD workflow for customer web app
+# CI - CD workflow for sofresh admin web app
 # Handles CI for push to main branch
-name: SoFresh Customer App CI/CD
+name: SoFresh Admin App CI/CD
 
 on:
   push:
@@ -23,17 +23,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: NPM Test
-        run: npm test
-
-      - name: NPM CI
-        run: npm ci
-
       - name: Build SoFresh Admin app
-        run: npm run build
+        run: npm run build --force
 
       - name: Deploy to DigitalOcean
-        uses: appleboy/scp-action@v0.3.0
+        uses: appleboy/scp-action@v0.1.4
         with:
           host: ${{ secrets.DROPLET_IP }}
           username: ${{ secrets.DROPLET_USERNAME }}

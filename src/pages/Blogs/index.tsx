@@ -10,8 +10,6 @@ const Blogs = () => {
     isLoading: iscategoriesWithBlogsDataLoading,
   } = useQuery(['categories-with-blogs'], () => getCategoriesWithBlogs())
 
-  console.log('categoriesWithBlogsData: ', categoriesWithBlogsData)
-
   return (
     <Layout title='Blogs' description='Blogs Page'>
       <main className='container'>
@@ -22,14 +20,14 @@ const Blogs = () => {
         ) : (
           categoriesWithBlogsData &&
           categoriesWithBlogsData.map(
-            (blogCategory: any) =>
+            blogCategory =>
               blogCategory.blogs.length > 0 && (
-                <section className='px-3 py-10' key={blogCategory.title}>
-                  <h1 className='text-[#041D05] text-[30px] font-semibold leading-[1.1]'>
+                <section className='px-4 py-10' key={blogCategory.title}>
+                  <h1 className='text-[#041D05] text-[30px] font-semibold leading-[1.1] text-center lg:text-start'>
                     {blogCategory.title}
                   </h1>
 
-                  <div className='w-full flex items-center justify-between py-10'>
+                  <div className='w-full flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-8 lg:gap-0 lg:justify-between py-10'>
                     {blogCategory.blogs.map((blog: any) => (
                       <figure
                         className='w-[270px] flex flex-col items-center justify-center hover:shadow-blog-card rounded-lg p-4'
@@ -44,9 +42,9 @@ const Blogs = () => {
 
                         <figcaption className='w-full flex flex-col gap-3 pt-4'>
                           <span className='w-fit bg-[#F4E4D7] text-[#A17759] text-xs font-semibold leading-[1.4] rounded-[4px] px-[10px] py-[5px]'>
-                            Fitness
+                            {blogCategory.title}
                           </span>
-                          <h2 className='text-[#374935] text-[20px] font-semibold leading-[1.4]'>
+                          <h2 className='text-[#374935] text-[20px] font-semibold leading-[1.4] line-clamp-2 text-ellipsis'>
                             {blog.title}
                           </h2>
                           <p className='text-[#041D05] text-[12px] font-normal leading-[1.4] pb-4'>
@@ -55,6 +53,7 @@ const Blogs = () => {
                               {blog.created_at}
                             </span>
                           </p>
+
                           <Button
                             linkText='Read Blog'
                             linkHref={`/blogs/${blog.slug}`}

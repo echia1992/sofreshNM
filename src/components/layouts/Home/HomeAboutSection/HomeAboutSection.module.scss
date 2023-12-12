@@ -17,6 +17,8 @@
   .homeAboutSection {
     width: 100%;
     @include mixins.flex_column;
+    // @include mixins.flex_align;
+    // @include mixins.flex_justifyBetween;
     @include mixins.flex_centered;
     gap: fn.rem(36);
 
@@ -53,8 +55,8 @@
 
       // SCREENS 425px and SMALLER
       @include screens.breakpoint-up(md) {
-        padding-inline-end: 0;
-        padding-inline-start: 60px;
+        // padding-inline-end: 0;
+        // padding-inline-start: 60px;
         max-width: 50ch;
       }
 
