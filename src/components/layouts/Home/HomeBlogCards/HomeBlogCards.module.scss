@@ -23,14 +23,14 @@
     // SCREENS 1024px and LARGER
     @include screens.breakpoint-up(lg) {
       grid-template-columns: repeat(3, 1fr);
-      gap: fn.rem(30);
+      gap: fn.rem(32);
     }
 
     .blogCardItem {
       width: 100%;
       background: colors.$brandColor-light;
       border-radius: 10px;
-      padding: fn.rem(25);
+      padding: fn.rem(24);
 
       &:hover {
         // box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
@@ -41,19 +41,24 @@
       }
 
       .blogCardBody {
+        width: 100%;
         @include mixins.flex_column;
         @include mixins.flex_centered;
         gap: fn.rem(20);
 
         .overflowHidden {
+          width: 100%;
           border-radius: fn.rem(10);
           overflow: hidden;
 
           .blogCardImage {
-            width: 100%;
+            width: inherit;
+            aspect-ratio: 1/1;
             transform: scale(1);
+            object-fit: cover;
             transition: var.$transition;
           }
+
           .blogCardImage:hover {
             transform: scale(1.2);
           }

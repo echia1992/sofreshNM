@@ -1,15 +1,15 @@
 // COMPONENTS, IMAGES & ICONS
-import Button from "../../../common/Button";
-import AboutImage from "../../../../assests/images/HomePage/aboutBannerImage.webp";
+import Button from '../../../common/Button'
+import AboutImage from '../../../../assests/images/HomePage/aboutBannerImage.webp'
 
 // STYLES
-import styles from "./HomeAboutSection.module.scss";
+import styles from './HomeAboutSection.module.scss'
 
 const HomeAboutSection = () => {
   return (
     <section className={styles.homeAboutSection}>
-      <div className={`xxl:container ${styles.homeAboutSection}`}>
-        <article className={`container ${styles.aboutSectionCaptionContainer}`}>
+      <div className={`container ${styles.homeAboutSection}`}>
+        <article className={`${styles.aboutSectionCaptionContainer}`}>
           <div className={styles.aboutSectionCaption}>
             <h2 className={styles.aboutSectionCaptionTitle}>
               The So Fresh Story
@@ -26,7 +26,7 @@ const HomeAboutSection = () => {
               </span>
               .
             </p>
-            <Button linkHref="/about" linkText="Read More" lightBtn />
+            <Button linkHref='/about' linkText='Read More' lightBtn />
           </div>
         </article>
 
@@ -34,13 +34,13 @@ const HomeAboutSection = () => {
           <img
             className={styles.aboutSectionImage}
             src={AboutImage}
-            alt="about us section"
-            loading="eager"
+            alt='about us section'
+            loading='eager'
           />
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default HomeAboutSection;
+export default HomeAboutSection

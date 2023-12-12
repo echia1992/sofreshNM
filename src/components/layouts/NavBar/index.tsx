@@ -193,7 +193,7 @@ const Navbar = () => {
           isScrolled ? styles.invertNavBar : ''
         } ${isNavOpen ? styles.navSolidBg : styles.invertNavBar}`}>
         <div className={`lg:container relative ${styles.navbar}`}>
-          <div className={`px-4 ${styles.navBrand}`}>
+          <div className={`px-4 lg:px-0 ${styles.navBrand}`}>
             <Link
               to={'/'}
               className={styles.navLogoContainer}
