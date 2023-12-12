@@ -17,9 +17,7 @@ const HomeBlogCards = () => {
   const { data: blogsData, isLoading: isBlogsDataLoading } = useQuery(
     ['blogs'],
     () => getLatestBlogs(),
-    {
-      retry: 1,
-    }
+    { refetchOnWindowFocus: false, retry: 1 }
   )
 
   return (
