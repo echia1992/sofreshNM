@@ -93,6 +93,7 @@
           }
 
           .subscriptionInput {
+            width: 72%;
             caret-color: colors.$brandColor;
             background: colors.$brandColor-light;
             color: colors.$base-text;
@@ -114,12 +115,13 @@
           }
 
           .subscriptionBtn {
+            width: 25%;
             background: colors.$brandColor;
             color: colors.$light;
             font-weight: 500;
-            font-size: fn.rem(12);
+            font-size: fn.rem(14);
             line-height: fn.rem(15);
-            padding-block: fn.rem(8);
+            padding-block: fn.rem(12);
             padding-inline: fn.rem(16);
             border-radius: 25px;
             transition: var.$transition;
