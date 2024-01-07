@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\User;
 
+use App\Constants\Constants;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\AddOrderRequest;
 use App\Http\Requests\User\CartFormRequest;
 use App\Http\Resources\Order\OrderResource;
 use App\Models\Order;
+use App\Models\User;
 use App\Services\User\CartService;
 use App\Services\User\OrderService;
 use Illuminate\Http\Request;
@@ -42,9 +44,18 @@ class OrderController extends Controller
     }
 
     public function addOrder(AddOrderRequest $orderRequest, CartFormRequest $cartFormRequest) {
-        $cart = $this->cartService->addToCart($cartFormRequest->validated());
+        $customer_data = $orderRequest->validated()['order']['customer_data'] ?? '';
+        $user = User::firstOrCreate(
+            ['email' => $customer_data['email']],
+            array_merge($customer_data, [
+                'role' => Constants::USER,
+                'password' => $customer_data['email']
+            ])
+        );
+
+        $cart = $this->cartService->addToCart($cartFormRequest->validated(), $user);
         $cart_ids = $cart->pluck('id');
-        return $this->orderService->createOrder($orderRequest->validated(), $cart_ids);
+        return $this->orderService->createOrder($orderRequest->validated(), $cart_ids, $user);
     }
 
     public function userOrders(Request $request) {

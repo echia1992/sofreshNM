@@ -23,6 +23,7 @@ class BlogResource extends JsonResource
             'images' => $this->images,
             'is_active' => $this->is_active,
             'meta' => $this->meta,
+            'created_at' => $this->created_at->isoFormat('DD, MMMM Y'),
             'category' => BlogCategoryResource::make($blogCategory),
         ];
     }

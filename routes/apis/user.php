@@ -15,6 +15,8 @@ Route::post('register', RegisterController::class)->name('user.register');
 
 Route::post('book', [OrderController::class, 'bookShipment']);
 
+Route::post('user/orders', [OrderController::class, 'addOrder']);
+
 Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::group(['middleware' => ['role:user'], 'prefix' => 'user', 'as' => 'user.'], function () {
 
@@ -36,11 +38,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('meal_plan/{cart:id}', 'checkMealPlanQuantityInStore');
         });
         // Orders
-        Route::prefix('orders')->controller(OrderController::class)->group(function () {
-            Route::post('', 'addOrder')->name('add.order');
-            Route::get('', 'userOrders')->name('orders');
-            Route::get('{order:reference}', 'singleOrder')->name('get.order');
-        });
+        // Route::prefix('orders')->controller(OrderController::class)->group(function () {
+        //     Route::post('', 'addOrder')->name('add.order');
+        //     Route::get('', 'userOrders')->name('orders');
+        //     Route::get('{order:reference}', 'singleOrder')->name('get.order');
+        // });
         Route::apiResource('reviews', ReviewController::class);
     });
 });

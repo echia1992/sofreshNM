@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\User;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
@@ -25,6 +26,7 @@ class AddOrderRequest extends FormRequest
      * @return array<string, mixed>
      */
     public function rules() {
+        Log::info($this->order['customer_data']['email']);
         return [
             'order.store_id' => ['bail', 'nullable', 'exists:stores,id'],
             'order.delivery_type' => ['bail', 'required', Rule::in(['pickup', 'delivery'])],
@@ -33,6 +35,10 @@ class AddOrderRequest extends FormRequest
             'order.customer_data' => ['bail', 'nullable', 'array'],
             'order.customer_data.allergies' => ['bail', 'nullable', 'string'],
             'order.customer_data.expectant_mum' => ['bail', 'nullable', 'string'],
+            'order.customer_data.name' => ['bail', 'required', 'string'],
+            'order.customer_data.phone_no' => ['bail', 'required', 'numeric'],
+            'order.customer_data.email' => ['bail', 'required', 'email'],
+
             // 'order.customer_data.existing_customer' => ['bail', 'nullable', 'boolean'],
             'order.recipient' => ['bail', 'nullable', 'array'],
             'order.recipient.recipient_name' => ['bail', 'nullable', 'string'],

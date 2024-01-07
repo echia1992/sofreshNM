@@ -44,7 +44,7 @@ class BlogController extends Controller
     }
 
     public function allBlogs(Request $request) {
-        $blogs = Blog::PaginateData($request);
+        $blogs = Blog::with('blogCategory:id,title')->latest()->paginate(10);
         return BlogResource::collection($blogs);
     }
 }
