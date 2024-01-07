@@ -141,9 +141,8 @@ class CartService
         return array_merge($products, $plans);
     }
 
-    public function addToCart($data) {
+    public function addToCart($data, $user) {
         try {
-            $user = Auth::user();
 
             $cart_data = $data['cart'];
 

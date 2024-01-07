@@ -2,6 +2,7 @@
 
 namespace App\Services\User;
 
+use App\Constants\Constants;
 use App\Enums\CouponTypeEnum;
 use App\Jobs\AdminEmailForNewOrder;
 use App\Jobs\SubAdminEmailForNewOrder;
@@ -11,6 +12,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductStore;
 use App\Models\Transaction;
+use App\Models\User;
 use App\Services\Admin\CouponService;
 use App\Services\Integration\PaystackService;
 use App\Traits\PercentageCalculation;
@@ -59,7 +61,8 @@ class OrderService
         $this->couponService = $couponService;
     }
 
-    public function generateReference($length) {
+    public function generateReference($length)
+    {
         try {
             $reference = Str::random($length);
             $check_referenece = $this->getOrderByReference($reference);
@@ -73,11 +76,13 @@ class OrderService
         }
     }
 
-    private function addOrder($user, $order_data) {
+    private function addOrder($user, $order_data)
+    {
         return $user->orders()->create($order_data);
     }
 
-    public function createOrder($data, $cart_ids) {
+    public function createOrder($data, $cart_ids, $user)
+    {
         try {
             $order_data = $data['order'];
 
@@ -85,8 +90,6 @@ class OrderService
 
             $recipient = $data['order']['recipient'] ?? '';
 
-
-            $user = auth()->user();
 
             // get all cart by there ids and sum the total amount
             $cart = $this->cartService->getCartById($cart_ids);
@@ -103,16 +106,23 @@ class OrderService
             $total_cart_amount = $cart_amount + $extras_amount;
 
             $payment_url = DB::transaction(function () use (
-                $cart_ids, $data, $user, $order_data, $total_cart_amount, $cart, $customer_data, $recipient) 
-            {
+                $cart_ids,
+                $data,
+                $user,
+                $order_data,
+                $total_cart_amount,
+                $cart,
+                $customer_data,
+                $recipient
+            ) {
                 $delivery_fee = $order_data['delivery_fee'] ?? null;
 
 
-                if(!is_null($order_data['coupon_code'])){
+                if (!is_null($order_data['coupon_code'])) {
                     $coupon = $this->coupon->where('code', $order_data['coupon_code'])
                         ->where('is_active', true)->firstOrFail();
 
-                    if($coupon->type->value == 'order'){
+                    if ($coupon->type->value == 'order') {
 
                         $total_cart_amount = $this->couponService->calculateCoupon(
                             $coupon,
@@ -120,17 +130,16 @@ class OrderService
                         );
                     }
 
-                    if($coupon->type->value == 'delivery'){
-                        if(!is_null($delivery_fee)){
+                    if ($coupon->type->value == 'delivery') {
+                        if (!is_null($delivery_fee)) {
                             $delivery_fee = $this->couponService->calculateCoupon(
                                 $coupon,
                                 $order_data['delivery_fee']
                             );
                         }
                     }
-              
                 }
-               
+
                 // create order
                 $other_order_data = [
                     'carts_id' => $cart_ids,
@@ -138,13 +147,13 @@ class OrderService
                     'reference' => $this->generateReference(20),
                     'delivery_fee' => $delivery_fee,
                     'delivery_address' => $order_data['delivery_address'] ?? null,
-                    'meta' => ["recipient" => $recipient] 
+                    'meta' => ["recipient" => $recipient]
                 ];
                 $order = $this->addOrder($user, array_merge($order_data, $other_order_data));
 
                 // create order details and order details extras if theres any
                 $order_details = $order->orderDetails()->createMany($cart->toArray());
-                $order_details->each(function($order_detail){
+                $order_details->each(function ($order_detail) {
                     // create extra order details if theres any
                     if (Arr::exists($order_detail, 'extras')) {
                         $extras = $order_detail['extras'];
@@ -153,7 +162,7 @@ class OrderService
                 });
 
                 //update customer info
-                if (! empty($customer_data)) {
+                if (!empty($customer_data)) {
                     $user->update([
                         'meta' => $customer_data,
                     ]);
@@ -167,7 +176,7 @@ class OrderService
                 //transaction
                 $total_amount = ($total_cart_amount + $delivery_fee) * 100;
                 $data = [
-                    'email' => Auth::user()->email,
+                    'email' => $user->email,
                     'amount' => $total_amount,
                     'callback_url' => config('services.paystack.callback_url'),
                 ];
@@ -203,21 +212,21 @@ class OrderService
     }
 
 
-    function calculateCoupon($coupon_code, $amount){
+    function calculateCoupon($coupon_code, $amount)
+    {
 
         $coupon = $this->coupon->where('code', $coupon_code)
-        ->where('is_active', true)->firstOrFail();
-      
-
+            ->where('is_active', true)->firstOrFail();
     }
 
-    public function checkIfStoreHasProduct($cart_ids, $store) {
+    public function checkIfStoreHasProduct($cart_ids, $store)
+    {
         try {
             $carts = $this->cartService->getCartById($cart_ids);
             foreach ($carts as $cart) {
                 $check_product = $this->productStore->where('store_id', $store)
-                                    ->where('product_id', $cart['product_id'])
-                                    ->first();
+                    ->where('product_id', $cart['product_id'])
+                    ->first();
 
                 $product = $this->product->where('id', $cart['product_id'])->first();
                 $message = "This store does not have $product->name in stock";
@@ -241,7 +250,8 @@ class OrderService
         }
     }
 
-    public function getOrderById($id) {
+    public function getOrderById($id)
+    {
         try {
             return $this->order->where('id', $id)->first();
         } catch (\Throwable $th) {
@@ -249,13 +259,15 @@ class OrderService
         }
     }
 
-    public function initializeTranaction($data) {
+    public function initializeTranaction($data)
+    {
         $paystack = App::make(PaystackService::class);
 
         return $paystack->initializeTransaction($data);
     }
 
-    public function getOrderByReference($reference) {
+    public function getOrderByReference($reference)
+    {
         try {
             return $this->order->where('reference', $reference)->first();
         } catch (\Throwable $th) {
@@ -263,7 +275,8 @@ class OrderService
         }
     }
 
-    public function getUserOrders(Request $request) {
+    public function getUserOrders(Request $request)
+    {
         try {
             $user = auth()->user();
 
