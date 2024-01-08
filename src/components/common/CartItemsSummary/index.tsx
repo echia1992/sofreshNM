@@ -70,6 +70,10 @@ type IOrder = {
   customer_data?: {
     allergies: string
     expectant_mum?: string
+    existing_customer: boolean
+    email: string
+    name: string
+    phone_no: string
   }
 }
 
@@ -182,6 +186,7 @@ const CartItemsSummary = () => {
 
   const [orderFormValues, setOrderFormValues] = useState({
     name: '',
+    email: '',
     phone: '',
     recipients_name: '',
     recipients_mobile_number: '',
@@ -356,6 +361,10 @@ const CartItemsSummary = () => {
       customer_data: {
         allergies: orderFormValues.allergies,
         expectant_mum: orderFormValues.expectant_mum,
+        existing_customer: user?.name ? true : false,
+        name: orderFormValues.name,
+        email: orderFormValues.email,
+        phone_no: orderFormValues.phone,
       },
     },
   }
@@ -428,6 +437,22 @@ const CartItemsSummary = () => {
             className={styles.paymentFormInput}
             onChange={handleChange}
             value={orderFormValues.name}
+            required
+          />
+        </div>
+
+        <div className={styles.paymentFormGroup}>
+          <label htmlFor='email' className={styles.paymentFormLabel}>
+            Email
+          </label>
+          <input
+            type='email'
+            name='email'
+            id='email'
+            placeholder='Enter full email'
+            className={styles.paymentFormInput}
+            onChange={handleChange}
+            value={orderFormValues.email}
             required
           />
         </div>
