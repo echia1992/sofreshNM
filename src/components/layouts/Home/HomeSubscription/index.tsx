@@ -1,52 +1,81 @@
 // REACT DEFAULTS
-import { useState, ChangeEvent, FormEvent } from "react";
+import { useState, ChangeEvent, FormEvent } from 'react'
+import jsonp from 'jsonp'
+// import { useMutation } from '@tanstack/react-query'
 // import { Link } from 'react-router-dom'
 
 // // COMPONENTS, IMAGES & ICONS
+import { toast } from '../../../common/Toast'
+// import { subscribeToNewsletter } from '../../../../lib/handlers/newsletterHandler'
 // import Playstore from '../../../../assests/images/HomePage/Play-Store.png'
 // import Appstore from '../../../../assests/images/HomePage/App-Store.png'
 
 // STYLES
-import styles from "./HomeSubscription.module.scss";
-import { useMutation } from "@tanstack/react-query";
-import { subscribeToNewsletter } from "../../../../lib/handlers/newsletterHandler";
-import { toast } from "../../../common/Toast";
+import styles from './HomeSubscription.module.scss'
+
+type SubscriptionResponse = {
+  msg: string
+  result: string
+}
 
 const HomeSubscription = () => {
-  const [subscription, setSubscription] = useState("");
+  const [subscriptionEmail, setSubscriptionEmail] = useState('')
 
   const handleSubscriptionChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setSubscription(e.target.value);
-  };
+    setSubscriptionEmail(e.target.value)
+  }
 
   // HANDLE MUTATAE FORM DATA
-  const { mutate: subscribeToNewsletterMutation } = useMutation(
-    () =>
-      subscribeToNewsletter({
-        data: {
-          email: subscription,
-        },
-      }),
-    {
-      onSuccess: async (res: any) => {
-        const { message, status } = res;
+  // const { mutate: subscribeToNewsletterMutation } = useMutation(
+  //   () =>
+  //     subscribeToNewsletter({
+  //       data: {
+  //         email: subscription,
+  //       },
+  //     }),
+  //   {
+  //     onSuccess: async (res: any) => {
+  //       const { message, status } = res;
 
-        if (message !== "" && status) {
-          toast.success(message);
-          setSubscription("");
-        }
-      },
-      onError: (e: Error) => {
-        toast.error("Newsletter Subscription Failed, Please try again.");
-        console.error({ e });
-      },
-    },
-  );
+  //       if (message !== "" && status) {
+  //         toast.success(message);
+  //         setSubscription("");
+  //       }
+  //     },
+  //     onError: (e: Error) => {
+  //       toast.error("Newsletter Subscription Failed, Please try again.");
+  //       console.error({ e });
+  //     },
+  //   },
+  // );
 
   const handleSubscribeToNewsletter = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    subscribeToNewsletterMutation();
-  };
+    event.preventDefault()
+    // subscribeToNewsletterMutation();
+    const url =
+      'https://sofreshng.us7.list-manage.com/subscribe/post-json?u=c4859b5fa5283f0e2e678ecab&amp;id=1d3901923d&amp;f_id=00a70fe0f0'
+    try {
+      jsonp(
+        `${url}&EMAIL=${subscriptionEmail}`,
+        { param: 'c' },
+        (_: unknown, data: SubscriptionResponse) => {
+          console.info('data', data)
+          const { msg } = data
+
+          if (msg.includes('0 - ')) {
+            toast.error('Newsletter Subscription Failed, Please try again.')
+            console.error(msg)
+          } else {
+            toast.success(msg)
+            setSubscriptionEmail('')
+          }
+        }
+      )
+    } catch (error: unknown) {
+      toast.error('Newsletter Subscription Failed, Please try again.')
+      console.error({ error })
+    }
+  }
 
   return (
     <section className={styles.homeSubscription}>
@@ -61,19 +90,18 @@ const HomeSubscription = () => {
           </p>
           <form
             className={styles.subscriptionForm}
-            onSubmit={handleSubscribeToNewsletter}
-          >
-            <label className={styles.subscriptionLabel} htmlFor="subscription">
+            onSubmit={handleSubscribeToNewsletter}>
+            <label className={styles.subscriptionLabel} htmlFor='subscription'>
               <input
                 className={styles.subscriptionInput}
-                type="email"
-                name="subscription"
-                id="subscription"
-                placeholder="Enter Email Address"
-                value={subscription}
+                type='email'
+                name='subscriptionEmail'
+                id='subscriptionEmail'
+                placeholder='Enter Email Address'
+                value={subscriptionEmail}
                 onChange={handleSubscriptionChange}
               />
-              <button className={styles.subscriptionBtn} type="submit">
+              <button className={styles.subscriptionBtn} type='submit'>
                 Subscribe
               </button>
             </label>
@@ -98,7 +126,7 @@ const HomeSubscription = () => {
         </article> */}
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default HomeSubscription;
+export default HomeSubscription
