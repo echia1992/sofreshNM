@@ -69,6 +69,8 @@ class Kernel extends HttpKernel
         'check.mealplan.quantity' => \App\Http\Middleware\CheckMealPlanQuantityInStore::class,
         'check.store' => \App\Http\Middleware\CheckStoreForProduct::class,
         'subadmin.store' => \App\Http\Middleware\SubAdminAssignToStore::class,
+        'paystack' => \App\Http\Middleware\PaystackIPs::class,
+
 
     ];
 }

@@ -8,7 +8,7 @@ use App\Http\Controllers\User\ReviewController;
 use App\Http\Controllers\User\WebhookController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('sofresh/paystack-webhook', [WebhookController::class, 'paystackWebhook']);
+Route::post('sofresh/paystack-webhook', [WebhookController::class, 'paystackWebhook'])->middleware('paystack');
 Route::post('sofresh/shiip-webhook', [WebhookController::class, 'shiipWebhook']);
 
 Route::post('register', RegisterController::class)->name('user.register');
