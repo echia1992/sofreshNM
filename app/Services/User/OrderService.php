@@ -194,7 +194,7 @@ class OrderService
                     'status' => Transaction::PENDING,
                 ];
                 $this->transactionService->addTransaction($user, $transaction_data);
-                
+
                 return $response;
             });
 
@@ -207,7 +207,6 @@ class OrderService
 
     function calculateCoupon($coupon_code, $amount)
     {
-
         $coupon = $this->coupon->where('code', $coupon_code)
             ->where('is_active', true)->firstOrFail();
     }
