@@ -19,7 +19,6 @@ class PaystackIPs
 
     public function handle(Request $request, Closure $next)
     {
-        Log::info($request->ip());
         abort_if(!in_array($request->ip(), self::ips), 403, "Unrecognised request");
         return $next($request);
     }
