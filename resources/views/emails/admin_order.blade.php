@@ -108,18 +108,15 @@
 <body bgcolor="#fff" style="margin: 90px 20px;">
   <div style="text-align: center;">
     <img src="./img/new-order.png" alt="">
-    <h1 style="color: #041D05; font-size: 40px; font-weight: 600; line-height: 44px; font-family: 'BR Firma', sans-serif;">New Order</h1>
-    <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <h1 style="color: #041D05; font-size: 40px; font-weight: 600; line-height: 44px; font-family: 'BR Firma', sans-serif;">You’ve received a new SoFresh order!👍. </h1>
+    {{-- <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p> --}}
   </div>
   <div class="content">
-    <div style="padding: 60px 30px; margin: 30px 10px; border: 1px solid #EBF5EB;">
+    <div style="padding: 20px 30px; margin: 10px 10px; border: 1px solid #EBF5EB;">
       <div>
-        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Dear </p>
-        <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">We are delighted to inform you that your meal order has been successfully placed
-          and is being processed. Thank you for choosing Sofresh!. Please see below for order
-          details</p>
+        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">See order details are shown below for your reference: </p>
       </div>
-      <div class="brn" style="margin-top: 50px;">
+      <div class="brn" style="margin-top: 20px;">
         <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Order Details</p>
         @foreach ($order->orderDetails as $orderDetail)
         <div class="price">
@@ -141,30 +138,41 @@
         @endforeach
         <div class="total">
           <div style="margin-bottom: 15px;">
-            <h4>Total Amount</h4>
+            <h4>Total Amount:</h4>
             <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->total_amount, 2) }}</h3>
           </div>
           <div style="margin-bottom: 15px;">
-            <h4>Delivery Fee</h4>
+            <h4>Delivery Fee:</h4>
             <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->delivery_fee ?? 0.00, 2) }}</h3>
           </div>
           <div style="margin-bottom: 15px;">
-            <h4>Total</h4>
+            <h4>Total:</h4>
             <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->total_amount + $order->delivery_fee, 2) }}</h3>
           </div>
         </div>
-      </div>
-      <div class="date">
-        <div style="padding-right: 40px; margin-bottom: 20px;">
-          <p>Date</p>
-          <h6>{{ $order->created_at }}</h6>
+        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Customer details</p>
+        <div class="total">
+          <div style="margin-bottom: 15px;">
+            <h4>Email address:</h4>
+            <h3 style="float: right; margin-top: -38px;">{{ $user->email }}</h3>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <h4>Phone:</h4>
+            <h3 style="float: right; margin-top: -38px;">{{ $user->phone_no }}</h3>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <h4>Billing Address:</h4>
+            <h3 style="float: right; margin-top: -38px;">{{ $order->delivery_address ?? ""}}</h3>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <h4>Name:</h4>
+            <h3 style="float: right; margin-top: -38px;">{{ $user->name }}</h3>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <h4>Delivery Address:</h4>
+            <h3 style="float: right; margin-top: -38px;">{{ $order->delivery_address }}</h3>
+          </div>
         </div>
-        @if ($order->delivery_type == 'delivery')
-        <div>
-          <p>Delivery Address</p>
-          <h6>{{ $order->delivery_address }}</h6>
-        </div>
-        @endif
       </div>
     </div>
   </div>

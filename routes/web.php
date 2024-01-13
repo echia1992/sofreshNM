@@ -1,6 +1,8 @@
 <?php
 
+use App\Mail\EmailCustomerNewOrder;
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
@@ -20,4 +22,11 @@ Route::get('/', function () {
         "message" => "Sofresh API",
         "...." => now()
     ]);
+});
+
+
+Route::get('email', function(){
+    $user = User::first();
+    $order = Order::first();
+    return new EmailCustomerNewOrder($user, $order);
 });
