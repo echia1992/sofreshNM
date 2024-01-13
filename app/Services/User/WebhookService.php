@@ -67,6 +67,8 @@ class WebhookService
 
                 $user = $order->user;
 
+                Log::info("Payment is successful");
+
                 // chain jobs to dispatch after order is placed
                 Bus::chain([
                     new UserEmailForNewOrder($user, $order),
