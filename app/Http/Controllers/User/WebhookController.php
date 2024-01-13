@@ -29,11 +29,4 @@ class WebhookController extends Controller
         ], 200);
     }
 
-    public function shiipWebhook(Request $request) {
-        $this->webhookService->verifyShiipWebhook();
-
-        return response()->json([
-            'success' => true,
-        ], 200);
-    }
 }

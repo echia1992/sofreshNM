@@ -29,7 +29,7 @@ class DeliveryPointService
 
     public function allDeliveryPoints(Request $request) {
         try {
-            return $this->deliveryPoint->with('store')->paginateData($request);
+            return $this->deliveryPoint->with('store')->get();
         } catch (\Throwable $th) {
             throw $th;
         }

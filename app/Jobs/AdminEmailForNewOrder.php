@@ -35,7 +35,7 @@ class AdminEmailForNewOrder implements ShouldQueue
     public function handle() {
         $admin = User::admin()->first();
         Mail::to($admin->email)->later(
-            now()->addSeconds(4),
+            now()->addMinutes(1),
             new EmailAdminNewOrder($admin, $this->order)
         );
     }
