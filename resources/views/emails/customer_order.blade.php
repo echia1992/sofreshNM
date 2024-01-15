@@ -114,7 +114,7 @@
   <div class="content">
     <div style="padding: 60px 30px; margin: 30px 10px; border: 1px solid #EBF5EB;">
       <div>
-        <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Your SoFresh order has been confirmed 👍. Your order details are shown below for your reference:</p>
+        <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Your SoFresh order has been confirmed 👍. <br> Your order details are shown below for your reference:</p>
       </div>
       <div class="brn" style="margin-top: 50px;">
         <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Order Details</p>

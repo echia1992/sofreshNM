@@ -3,6 +3,7 @@
 use App\Mail\EmailCustomerNewOrder;
 use App\Models\Order;
 use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
