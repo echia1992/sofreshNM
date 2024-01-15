@@ -1,18 +1,18 @@
 // REACT DEFAULTS
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 // STYLES
-import styles from './Button.module.scss'
+import styles from "./Button.module.scss";
 
 interface IButton {
-  linkHref?: string
-  onClick?: () => void
-  lightBtn?: boolean
-  linkText: string
-  full?: boolean
-  download?: string
-  smallPaddingInline?: boolean
-  className?: string
+  linkHref?: string;
+  onClick?: () => void;
+  lightBtn?: boolean;
+  linkText: string;
+  full?: boolean;
+  download?: string;
+  smallPaddingInline?: boolean;
+  className?: string;
 }
 
 const Button = ({
@@ -33,27 +33,29 @@ const Button = ({
           className={`${styles.btn} ${
             lightBtn ? styles.lightBtn : styles.solidBtn
           } 
-    ${full ? styles.fullWidth : ''} ${className} ${
-      smallPaddingInline ? styles.smallPaddingInline : ''
+    ${full ? styles.fullWidth : ""} ${className} ${
+      smallPaddingInline ? styles.smallPaddingInline : ""
     }`}>
           {linkText}
         </button>
       ) : (
         <Link
-          to={linkHref || '/'}
+          to={linkHref || "/"}
           onClick={onClick}
           className={`${styles.btn} ${
             lightBtn ? styles.lightBtn : styles.solidBtn
           }
-       ${full ? styles.fullWidth : ''} ${
-         smallPaddingInline ? styles.smallPaddingInline : ''
+       ${full ? styles.fullWidth : ""} ${
+         smallPaddingInline ? styles.smallPaddingInline : ""
        }`}
-          download={download}>
+          download={download}
+          target={download && "_blank"}
+          rel={download && "noopener noreferrer"}>
           {linkText}
         </Link>
       )}
     </>
-  )
-}
+  );
+};
 
-export default Button
+export default Button;
