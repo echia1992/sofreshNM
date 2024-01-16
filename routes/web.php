@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 |
 */
 
-Route::get('email', function(){
+// Route::get('email', function(){
 //     $user = User::first();
 //     $order = Order::find(8);
 //     // return (new EmailCustomerNewOrder($user,  $order));
