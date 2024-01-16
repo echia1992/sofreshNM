@@ -105,22 +105,41 @@
     
   </style>
 </head>
-<body bgcolor="#fff" style="margin: 90px 20px;">
-  <div style="text-align: center;">
-    <img src="./img/new-order.png" alt="">
-    <h1 style="color: #041D05; font-size: 40px; font-weight: 600; line-height: 44px; font-family: 'BR Firma', sans-serif;">You’ve received a new SoFresh order!👍. </h1>
-    {{-- <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p> --}}
+<body bgcolor="#fff" style="margin: 90px 20px">
+  <div style="text-align: center">
+    <img src="./img/new-order.png" alt="" />
+    <h1
+      style="
+        color: #041d05;
+        font-size: 40px;
+        font-weight: 600;
+        line-height: 44px;
+        font-family: 'BR Firma', sans-serif;
+      "
+    >
+    You’ve received a new SoFresh order!👍.
+    </h1>
   </div>
   <div class="content">
     <div style="padding: 20px 30px; margin: 10px 10px; border: 1px solid #EBF5EB;">
       <div>
         <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">See order details are shown below for your reference: </p>
       </div>
-      <div class="brn" style="margin-top: 20px;">
-        <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Order Details</p>
-        @foreach ($order->orderDetails as $orderDetail)
-        <div class="price">
-          <div style="padding-right: 70px;">
+      <div class="brn" style="margin-top: 50px">
+        <p
+          style="
+            color: #041d05;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 22px;
+            font-family: 'BR Firma', sans-serif;
+          "
+        >
+          Order Details
+        </p>
+        {{-- @foreach ($order->orderDetails as $orderDetail)
+        <div class="price" style="width: 100%">
+          <div style="padding-right: 70px">
               <h3 style="margin-bottom: -1px">{{ $orderDetail->product->name ?? $orderDetail->planType->name  }}</h3>  
               @foreach ($orderDetail->extraOrders as $extra)
                 <span style="font-size: 14px">
@@ -128,49 +147,109 @@
                 </span>
               @endforeach
           </div>
-          <div style="padding-right: 70px;">
+          <div style="margin-left: auto">
             <h3>X{{ $orderDetail->quantity }}</h3>
-          </div>
-          <div>
             <h3>₦{{ $orderDetail->total_amount }}</h3>
           </div>
         </div>
-        @endforeach
-        <div class="total">
-          <div style="margin-bottom: 15px;">
+        @endforeach --}}
+        <div class="total" style="width: 100%">
+          <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Total Amount:</h4>
-            <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->total_amount, 2) }}</h3>
+            <h3 style="margin-left: auto">₦{{ number_format($order->total_amount, 2) }}</h3>
           </div>
-          <div style="margin-bottom: 15px;">
+          <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Delivery Fee:</h4>
-            <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->delivery_fee ?? 0.00, 2) }}</h3>
+            
+              <h3 style="margin-left: auto">₦{{ number_format($order->delivery_fee ?? 0.00, 2) }}</h3>
           </div>
-          <div style="margin-bottom: 15px;">
+          <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Total:</h4>
-            <h3 style="float: right; margin-top: -38px;">₦{{ number_format($order->total_amount + $order->delivery_fee, 2) }}</h3>
+            
+              <h3 style="margin-left: auto">₦{{ number_format($order->total_amount + $order->delivery_fee, 2) }}</h3>
           </div>
         </div>
         <p style="color: #041D05; font-size: 16px; font-weight: 600; line-height: 22px; font-family: 'BR Firma', sans-serif;">Customer details</p>
         <div class="total">
-          <div style="margin-bottom: 15px;">
+          <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Email address:</h4>
-            <h3 style="float: right; margin-top: -38px;">{{ $user->email }}</h3>
+            
+              <h3 style="margin-left: auto">{{ $user->email }}</h3>
           </div>
-          <div style="margin-bottom: 15px;">
+          <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Phone:</h4>
-            <h3 style="float: right; margin-top: -38px;">{{ $user->phone_no }}</h3>
+            
+              <h3 style="margin-left: auto">{{ $user->phone_no }}</h3>
           </div>
-          <div style="margin-bottom: 15px;">
+          {{-- <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Billing Address:</h4>
-            <h3 style="float: right; margin-top: -38px;">{{ $order->delivery_address ?? ""}}</h3>
-          </div>
-          <div style="margin-bottom: 15px;">
+            
+              <h3 style="margin-left: auto">{{ $order->delivery_address ?? ""}}</h3>
+          </div> --}}
+          <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Name:</h4>
-            <h3 style="float: right; margin-top: -38px;">{{ $user->name }}</h3>
+            
+              <h3 style="margin-left: auto">{{ $user->name }}</h3>
           </div>
-          <div style="margin-bottom: 15px;">
+          <div
+              style="
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
             <h4>Delivery Address:</h4>
-            <h3 style="float: right; margin-top: -38px;">{{ $order->delivery_address }}</h3>
+              <h3 style="margin-left: auto">{{ $order->delivery_address }}</h3>
           </div>
         </div>
       </div>

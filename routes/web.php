@@ -1,5 +1,7 @@
 <?php
 
+use App\Jobs\AdminEmailForNewOrder;
+use App\Mail\EmailAdminNewOrder;
 use App\Mail\EmailCustomerNewOrder;
 use App\Models\Order;
 use App\Models\User;
@@ -25,9 +27,3 @@ Route::get('/', function () {
     ]);
 });
 
-
-Route::get('email', function(){
-    $user = User::first();
-    $order = Order::first();
-    return new EmailCustomerNewOrder($user, $order);
-});
