@@ -20,6 +20,13 @@ use Illuminate\Support\Str;
 |
 */
 
+Route::get('email', function(){
+//     $user = User::first();
+//     $order = Order::find(8);
+//     // return (new EmailCustomerNewOrder($user,  $order));
+//     Mail::to('toheebabiodun03@gmail.com')->send(new EmailAdminNewOrder($user, $order));
+// });
+
 Route::get('/', function () {
     return response()->json([
         "message" => "Sofresh API",

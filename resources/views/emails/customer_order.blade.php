@@ -145,23 +145,22 @@
           >
             Order Details
           </p>
-          {{-- @foreach ($order->orderDetails as $orderDetail)
-          <div class="price" style="width: 100%">
-            <div style="padding-right: 70px">
-                <h3 style="margin-bottom: -1px">{{ $orderDetail->product->name ?? $orderDetail->planType->name  }}</h3>  
-                @foreach ($orderDetail->extraOrders as $extra)
-                  <span style="font-size: 14px">
-                    {{ $extra->extra->name }}
-                  </span>
-                @endforeach
-            </div>
-            <div style="margin-left: auto">
-              <h3>X{{ $orderDetail->quantity }}</h3>
-              <h3>₦{{ $orderDetail->total_amount }}</h3>
-            </div>
-          </div>
-          @endforeach --}}
           <div class="total" style="width: 100%">
+            @foreach ($order->orderDetails as $orderDetail)
+            <div
+            style="
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            "
+            >
+              <h3>{{ $orderDetail->product->name ?? $orderDetail->planType->name  }}</h3>  
+              <h3 style="margin-left: auto">X{{ $orderDetail->quantity }}</h3>
+              <h3 style="margin-left: auto">₦{{ number_format($orderDetail->total_amount, 2) }}</h3>
+
+            </div>
+          @endforeach
             <div
                 style="
                   width: 100%;
@@ -258,12 +257,26 @@
               >
               <h4>Delivery Address:</h4>
               
-                <h3 style="margin-left: auto">{{ $order->delivery_address }}</h3>
+                <h3 style="margin-left: auto">{{ $order->delivery_address ?? "N/A" }}</h3>
             </div>
           </div>
         </div>
       </div>
+      <div class="date">
+        <div style="padding-right: 40px; margin-bottom: 20px">
+          <p>
+            We encourage you to share your feedback on your experience, feel
+            free to reply to this email! 💚
+          </p>
+          <p>
+            You can also send our Online Customer Support a message on
+            WhatsApp and we'll be glad to help: 08062868430 <br />
+            Thank you!
+          </p>
+        </div>
+      </div>
     </div>
+ 
     <div align="center">
       <p style="color: #041D05; font-size: 16px; font-weight: 400; line-height: 22px; font-family: 'BR Firma', sans-serif;"><span style="color: #041D0566;">Powered by:</span> SoFresh</p>
       <p style="color: #041D05; font-size: 16px; font-weight: 300; line-height: 22px; font-family: 'BR Firma', sans-serif;">71, Opebi Road, Ikeja, Lagos State</p>
