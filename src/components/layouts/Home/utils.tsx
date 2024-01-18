@@ -16,7 +16,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Mini - Spicy Shrimp Avocado salad",
     slug: "Spicy shrimp, Avocado, Tomatoes & Eggs, Cucumber, Carrot and Lettuce",
     price: 2600,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
   {
     category: "Parfait & Fruit Packs",
@@ -24,7 +24,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Pineapple parfait with coconut flakes (mini)",
     slug: "Berries, Grapes, Pineapple, roasted coconut flakes in Low Fat yoghurt",
     price: 1400,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
   {
     category: "Sandwich & Wraps",
@@ -32,7 +32,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Chicken & avo sandwich ",
     slug: "Lettuce, spicy chicken, avocado & tomatoes",
     price: 2600,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
   {
     category: "Juices & Smoothies",
@@ -40,7 +40,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Delightful twist",
     slug: "Pineapple, Apple, Orange and Lime",
     price: 1600,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
   {
     category: "Salads2",
@@ -48,7 +48,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Mini - Spicy Shrimp Avocado salad",
     slug: "Spicy shrimp, Avocado, Tomatoes & Eggs, Cucumber, Carrot and Lettuce",
     price: 2600,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
   {
     category: "Parfait & Fruit Packs2",
@@ -56,7 +56,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Pineapple parfait with coconut flakes (mini)",
     slug: "Berries, Grapes, Pineapple, roasted coconut flakes in Low Fat yoghurt",
     price: 1400,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
   {
     category: "Sandwich & Wraps2",
@@ -64,7 +64,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Chicken & avo sandwich ",
     slug: "Lettuce, spicy chicken, avocado & tomatoes",
     price: 2600,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
   {
     category: "Juices & Smoothies2",
@@ -72,7 +72,7 @@ export const customerFave: ICustomerFave[] = [
     name: "Delightful twist",
     slug: "Pineapple, Apple, Orange and Lime",
     price: 1600,
-    linkHref: "/menu",
+    linkHref: "menu",
   },
 ];
 
@@ -84,7 +84,7 @@ export const BLOG_DATA: IBlogData[] = [
     blogText:
       "I am Olagoke Balogun, CEO of So Fresh, the healthy food brand you love. This year at So Fresh, we are on a mission to serve you.",
     blogDate: "25th February, 2022",
-    blogLinkHref: "/blog",
+    blogLinkHref: "blogs",
   },
   {
     blogImgUrl: BlogTwo,
@@ -93,7 +93,7 @@ export const BLOG_DATA: IBlogData[] = [
     blogText:
       "I am Olagoke Balogun, CEO of So Fresh, the healthy food brand you love. This year at So Fresh, we are on a mission to serve you.",
     blogDate: "25th February, 2022",
-    blogLinkHref: "/blog",
+    blogLinkHref: "blogs",
   },
   {
     blogImgUrl: BlogThree,
@@ -102,6 +102,6 @@ export const BLOG_DATA: IBlogData[] = [
     blogText:
       "I am Olagoke Balogun, CEO of So Fresh, the healthy food brand you love. This year at So Fresh, we are on a mission to serve you.",
     blogDate: "25th February, 2022",
-    blogLinkHref: "/blog",
+    blogLinkHref: "blogs",
   },
 ];
