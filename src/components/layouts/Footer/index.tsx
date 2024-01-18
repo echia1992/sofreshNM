@@ -18,22 +18,19 @@ const Footer = () => {
             <Link
               className={styles.footerSocialIcons}
               target={"_blank"}
-              to="https://www.facebook.com/sofreshng"
-            >
+              to="https://www.facebook.com/sofreshng">
               <FaFacebookF />
             </Link>
             <Link
               className={styles.footerSocialIcons}
               target={"_blank"}
-              to="https://twitter.com/sofreshng"
-            >
+              to="https://twitter.com/sofreshng">
               <FaSquareXTwitter />
             </Link>
             <Link
               className={styles.footerSocialIcons}
               target={"_blank"}
-              to="https://www.instagram.com/sofreshng/"
-            >
+              to="https://www.instagram.com/sofreshng/">
               <FaInstagram />
             </Link>
           </div>
@@ -51,8 +48,7 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/about"
-                >
+                  to="/about">
                   The So Fresh Story
                 </Link>
               </li>
@@ -67,8 +63,7 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/return-policy"
-                >
+                  to="/return-policy">
                   Return Policy
                 </Link>
               </li>
@@ -76,8 +71,7 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/privacy-policy"
-                >
+                  to="/privacy-policy">
                   Privacy Policy
                 </Link>
               </li>
@@ -92,8 +86,7 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/contact"
-                >
+                  to="/contact">
                   Contact Us
                 </Link>
               </li>
@@ -101,8 +94,7 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/locations"
-                >
+                  to="/locations">
                   Locations
                 </Link>
               </li>
@@ -117,9 +109,8 @@ const Footer = () => {
                 <Link
                   className={styles.footerLinkItem}
                   onClick={() => scrollToTop()}
-                  to="/blog"
-                >
-                  Blog
+                  to="/blogs">
+                  Blogs
                 </Link>
               </li>
             </ul>

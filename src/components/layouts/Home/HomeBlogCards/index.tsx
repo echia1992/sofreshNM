@@ -1,38 +1,38 @@
 // COMPONENTS
-import SectionHeader from '../SectionHeader'
-import parse from 'html-react-parser'
-import { BLOG_DATA } from '../utils'
+import SectionHeader from "../SectionHeader";
+import parse from "html-react-parser";
+import { BLOG_DATA } from "../utils";
 
 // IMAGES & ICONS
-import { VscArrowRight } from 'react-icons/vsc'
+import { VscArrowRight } from "react-icons/vsc";
 
 // STYLES
-import styles from './HomeBlogCards.module.scss'
-import { Link } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
-import { getLatestBlogs } from '../../../../lib/handlers/blogs'
-import { Oval } from 'react-loader-spinner'
+import styles from "./HomeBlogCards.module.scss";
+import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getLatestBlogs } from "../../../../lib/handlers/blogs";
+import { Oval } from "react-loader-spinner";
 
 const HomeBlogCards = () => {
   const { data: blogsData, isLoading: isBlogsDataLoading } = useQuery(
-    ['blogs'],
+    ["blogs"],
     () => getLatestBlogs(),
     { refetchOnWindowFocus: false, retry: 1 }
-  )
+  );
 
   return (
     <section className={`container ${styles.homeBlogCards}`}>
       {isBlogsDataLoading ? (
-        <div className='w-full flex align-middle justify-center my-32'>
-          <Oval wrapperClass='ml-2' height={50} width={50} strokeWidth={5} />
+        <div className="w-full flex align-middle justify-center my-32">
+          <Oval wrapperClass="ml-2" height={50} width={50} strokeWidth={5} />
         </div>
       ) : blogsData && blogsData?.length > 0 ? (
         <>
           <SectionHeader
-            title='Latest'
-            caption='News'
-            linkText='Read More'
-            LinkHref='/blogs'
+            title="Latest"
+            caption="News"
+            linkText="Read More"
+            LinkHref="/blogs"
           />
 
           <div className={styles.blogCardsContainer}>
@@ -44,11 +44,11 @@ const HomeBlogCards = () => {
                       className={styles.blogCardImage}
                       src={blog.images[0]}
                       alt={blog.title}
-                      loading='eager'
+                      loading="eager"
                     />
                   </div>
 
-                  <figcaption className='w-100 flex flex-col gap-5'>
+                  <figcaption className="w-100 flex flex-col gap-5">
                     <span
                       className={`${styles.blogCardTitle} line-clamp-1 text-elipsis`}>
                       {blog.title}
@@ -79,10 +79,10 @@ const HomeBlogCards = () => {
       ) : (
         <>
           <SectionHeader
-            title='Latest'
-            caption='News'
-            linkText='Read More'
-            LinkHref='/blogs'
+            title="Latest"
+            caption="News"
+            linkText="Read More"
+            LinkHref="/blogs"
           />
 
           <div className={styles.blogCardsContainer}>
@@ -94,11 +94,11 @@ const HomeBlogCards = () => {
                       className={styles.blogCardImage}
                       src={blog.blogImgUrl}
                       alt={blog.blogTitle}
-                      loading='eager'
+                      loading="eager"
                     />
                   </div>
 
-                  <figcaption className='w-100 flex flex-col gap-5'>
+                  <figcaption className="w-100 flex flex-col gap-5">
                     <span
                       className={`${styles.blogCardTitle} line-clamp-1 text-elipsis`}>
                       {blog.blogTitle}
@@ -128,7 +128,7 @@ const HomeBlogCards = () => {
         </>
       )}
     </section>
-  )
-}
+  );
+};
 
-export default HomeBlogCards
+export default HomeBlogCards;
