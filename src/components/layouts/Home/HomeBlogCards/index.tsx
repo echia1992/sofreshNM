@@ -115,7 +115,7 @@ const HomeBlogCards = () => {
                       {blog.blogDate}
                     </small>
                     <Link
-                      to={`/blogs/${blog.blogLinkHref}`}
+                      to={`/${blog.blogLinkHref}`}
                       className={styles.blogCardBtn}>
                       <span>Read More</span>
                       <VscArrowRight className={styles.blogCardBtnIcon} />
