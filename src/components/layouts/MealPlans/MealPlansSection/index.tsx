@@ -12,7 +12,7 @@ const MealPlansSection = ({ plansData }: any) => {
 
       <div className={`xxl:container ${styles.mealPlansCardsContainer}`}>
         {/* SORTFN is a function that sorts the data in order of LIFO to display consistent data */}
-        {plansData?.[0]?.plan_types
+        {plansData[0]?.plan_types
           .sort(sortFn)
           .map((item: any, index: number) => (
             <MealPlanCard

@@ -38,9 +38,9 @@ const SingleMealPlan = () => {
       getSinglePlanType({
         planType: `${removeSubstringAfterLastSlash(location)}`,
         slug: `${params.slug}`,
-      }),
+      })
   );
-  // console.log('planTypeData[0]?.plan_types: ', planTypeData)
+  // console.log("planTypeData[0]?.plan_types: ", planTypeData);
 
   // MODAL
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -86,13 +86,11 @@ const SingleMealPlan = () => {
 
                       <p className={styles.singleMealPlanCardDuration}>
                         <span
-                          className={styles.singleMealPlanCardDurationTitle}
-                        >
+                          className={styles.singleMealPlanCardDurationTitle}>
                           Duration of Plan
                         </span>
                         <span
-                          className={styles.singleMealPlanCardDurationContent}
-                        >
+                          className={styles.singleMealPlanCardDurationContent}>
                           {item.duration[0].days}{" "}
                           {`${
                             item.duration[1]?.days
@@ -107,11 +105,23 @@ const SingleMealPlan = () => {
                           Cost of Plan
                         </span>
                         <span className={styles.singleMealPlanCardPriceContent}>
-                          {`${formatToNigerianNaira(item.duration[0]?.price)} ${
+                          {`${
+                            item.duration[0]?.discount_price
+                              ? formatToNigerianNaira(
+                                  item.duration[0]?.discount_price
+                                )
+                              : formatToNigerianNaira(item.duration[0]?.price)
+                          } ${
                             item.duration[1]
-                              ? `- ${formatToNigerianNaira(
-                                  item.duration[1]?.price,
-                                )}`
+                              ? `- ${
+                                  item.duration[1]?.discount_price
+                                    ? formatToNigerianNaira(
+                                        item.duration[1]?.discount_price
+                                      )
+                                    : formatToNigerianNaira(
+                                        item.duration[1]?.price
+                                      )
+                                }`
                               : ""
                           }`}
                         </span>
@@ -122,18 +132,17 @@ const SingleMealPlan = () => {
                           className={styles.singleMealPlanCardBtn}
                           onClick={() =>
                             cartState.plans.find(
-                              (cart) => cart.slug === item.slug,
+                              cart => cart.slug === item.slug
                             )
                               ? dispatch({
                                   type: "REMOVE_PLAN_FROM_CART",
                                   payload: item.slug,
                                 })
                               : handleIsModalOpen()
-                          }
-                        >
+                          }>
                           {`${
                             cartState.plans.find(
-                              (cart) => cart.slug === item.slug,
+                              cart => cart.slug === item.slug
                             )
                               ? "Remove Meal Plan From Cart"
                               : "Add Meal Plan To Cart"
@@ -159,8 +168,7 @@ const SingleMealPlan = () => {
                         {item.reviews.map((review: Reviews) => (
                           <div
                             className="w-[45%] py-5 px-6 flex flex-col items-start justify-center rounded-lg outline-transparent hover:outline hover:outline-1 hover:outline-[#fd9f2880] transition-all duration-300 ease-in"
-                            key={review.id}
-                          >
+                            key={review.id}>
                             <div className="w-full flex items-center justify-between">
                               <h1 className="font-semibold text-[20px] text-[#041D05] leading-[1.6]">
                                 {review?.user ? review?.user : "Anonymous"}
@@ -169,7 +177,7 @@ const SingleMealPlan = () => {
                                 {review.rating && review.rating === 5 ? (
                                   Array(Number(review.rating))
                                     .fill(
-                                      <TiStarFullOutline className="text-2xl text-[#339E35]" />,
+                                      <TiStarFullOutline className="text-2xl text-[#339E35]" />
                                     )
                                     .map((star: ReactNode, index: number) => (
                                       <Fragment key={index}>{star}</Fragment>
@@ -178,7 +186,7 @@ const SingleMealPlan = () => {
                                   <>
                                     {Array(Number(review.rating))
                                       .fill(
-                                        <TiStarFullOutline className="text-2xl text-[#339E35]" />,
+                                        <TiStarFullOutline className="text-2xl text-[#339E35]" />
                                       )
                                       .map((star: ReactNode, index: number) => (
                                         <Fragment key={index}>{star}</Fragment>
@@ -186,14 +194,14 @@ const SingleMealPlan = () => {
                                     {review.rating < 5 &&
                                       Array(5 - Number(review.rating))
                                         .fill(
-                                          <TiStarOutline className="text-2xl text-[#339E35]" />,
+                                          <TiStarOutline className="text-2xl text-[#339E35]" />
                                         )
                                         .map(
                                           (star: ReactNode, index: number) => (
                                             <Fragment key={index}>
                                               {star}
                                             </Fragment>
-                                          ),
+                                          )
                                         )}
                                   </>
                                 )}
@@ -219,6 +227,7 @@ const SingleMealPlan = () => {
                 onClose={handleCloseModal}
                 planTypeData={planTypeData}
                 isplanTypeDataLoading={isplanTypeDataLoading}
+                key={planTypeData[0].slug}
               />
             )}
           </section>
