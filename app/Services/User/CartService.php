@@ -76,9 +76,11 @@ class CartService
         $plans = [];
         foreach($plan->duration as $durations){
             if($durations['days'] == $duration){
+                $discount_price = Arr::exists($duration, 'discount_price') ? $duration['discount_price'] : 0;
+                $product_cost = $discount_price == 0 || "" ? $duration['price'] : $discount_price;
                 $plans = [
-                    "product_cost" => $durations['price'],
-                    "product_total_amount" => $durations['price'],
+                    "product_cost" => $product_cost,
+                    "product_total_amount" => $product_cost,
                 ];
             }
         }
