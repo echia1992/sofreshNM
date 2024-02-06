@@ -31,7 +31,6 @@ class WebhookService
     }
 
     public function verifyTransactionStatus($event) {
-        Log::info($event->event);
         if ($event->event == 'charge.success') {
             $this->successfulChargeEvent($event->data);
         }

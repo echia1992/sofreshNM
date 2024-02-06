@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StoreController;
 use App\Http\Controllers\Admin\SubAdminController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WebsiteContentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -132,5 +133,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::apiResource('marketing-items', MarketingItemController::class);
         Route::apiResource('reviews', ReviewController::class);
         Route::apiResource('news-letters', NewsLetterController::class);
+        Route::apiResource('website-contents', WebsiteContentController::class);
     });
 });
