@@ -19,7 +19,7 @@ const Blogs = () => {
           </div>
         ) : categoriesWithBlogsData && categoriesWithBlogsData.length < 0 ? (
           categoriesWithBlogsData.map(
-            blogCategory =>
+            (blogCategory) =>
               blogCategory.blogs.length > 0 && (
                 <section className="px-4 py-10" key={blogCategory.title}>
                   <h1 className="text-[#041D05] text-[30px] font-semibold leading-[1.1] text-center lg:text-start">
@@ -30,7 +30,8 @@ const Blogs = () => {
                     {blogCategory.blogs.map((blog: any) => (
                       <figure
                         className="w-[270px] flex flex-col items-center justify-center hover:shadow-blog-card rounded-lg p-4"
-                        key={blog.id}>
+                        key={blog.id}
+                      >
                         <div className="w-full aspect-square flex group/blogImage overflow-hidden">
                           <img
                             className="group-hover/blogImage:scale-[1.1] transition-all duration-300 ease-in"
@@ -62,7 +63,7 @@ const Blogs = () => {
                     ))}
                   </div>
                 </section>
-              )
+              ),
           )
         ) : (
           <div className="w-full min-h-[60dvh] flex items-center justify-center">

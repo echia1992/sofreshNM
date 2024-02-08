@@ -17,7 +17,7 @@ const HomeBlogCards = () => {
   const { data: blogsData, isLoading: isBlogsDataLoading } = useQuery(
     ["blogs"],
     () => getLatestBlogs(),
-    { refetchOnWindowFocus: false, retry: 1 }
+    { refetchOnWindowFocus: false, retry: 1 },
   );
 
   return (
@@ -36,7 +36,7 @@ const HomeBlogCards = () => {
           />
 
           <div className={styles.blogCardsContainer}>
-            {blogsData?.map(blog => (
+            {blogsData?.map((blog) => (
               <article className={styles.blogCardItem} key={blog.slug}>
                 <figure className={styles.blogCardBody}>
                   <div className={styles.overflowHidden}>
@@ -50,12 +50,14 @@ const HomeBlogCards = () => {
 
                   <figcaption className="w-100 flex flex-col gap-5">
                     <span
-                      className={`${styles.blogCardTitle} line-clamp-1 text-elipsis`}>
+                      className={`${styles.blogCardTitle} line-clamp-1 text-elipsis`}
+                    >
                       {blog.title}
                     </span>
 
                     <div
-                      className={`${styles.blogCardText} line-clamp-3 text-elipsis`}>
+                      className={`${styles.blogCardText} line-clamp-3 text-elipsis`}
+                    >
                       {parse(blog.article)}
                     </div>
                   </figcaption>
@@ -66,7 +68,8 @@ const HomeBlogCards = () => {
                     </small>
                     <Link
                       to={`/blogs/${blog.slug}`}
-                      className={styles.blogCardBtn}>
+                      className={styles.blogCardBtn}
+                    >
                       <span>Read More</span>
                       <VscArrowRight className={styles.blogCardBtnIcon} />
                     </Link>
@@ -86,7 +89,7 @@ const HomeBlogCards = () => {
           />
 
           <div className={styles.blogCardsContainer}>
-            {BLOG_DATA?.map(blog => (
+            {BLOG_DATA?.map((blog) => (
               <article className={styles.blogCardItem} key={blog.blogTitle}>
                 <figure className={styles.blogCardBody}>
                   <div className={styles.overflowHidden}>
@@ -100,12 +103,14 @@ const HomeBlogCards = () => {
 
                   <figcaption className="w-100 flex flex-col gap-5">
                     <span
-                      className={`${styles.blogCardTitle} line-clamp-1 text-elipsis`}>
+                      className={`${styles.blogCardTitle} line-clamp-1 text-elipsis`}
+                    >
                       {blog.blogTitle}
                     </span>
 
                     <div
-                      className={`${styles.blogCardText} line-clamp-3 text-elipsis`}>
+                      className={`${styles.blogCardText} line-clamp-3 text-elipsis`}
+                    >
                       {parse(blog.blogText)}
                     </div>
                   </figcaption>
@@ -116,7 +121,8 @@ const HomeBlogCards = () => {
                     </small>
                     <Link
                       to={`/${blog.blogLinkHref}`}
-                      className={styles.blogCardBtn}>
+                      className={styles.blogCardBtn}
+                    >
                       <span>Read More</span>
                       <VscArrowRight className={styles.blogCardBtnIcon} />
                     </Link>

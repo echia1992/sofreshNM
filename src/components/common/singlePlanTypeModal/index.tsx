@@ -94,7 +94,7 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
     planTypeData &&
       planTypeData[0]?.plan_types &&
       setDurationArr(
-        planTypeData[0].plan_types[0].duration.map((day: any) => day)
+        planTypeData[0].plan_types[0].duration.map((day: any) => day),
       );
   }, [planTypeData]);
 
@@ -105,7 +105,7 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
   }, [durationArr]);
 
   const selectedDuration = durationArr.find(
-    duration => duration.days === selectedDays
+    (duration) => duration.days === selectedDays,
   );
 
   // SET MINIMUM DATE TO TODAY's DATE
@@ -123,10 +123,10 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
     });
 
   const handlePlanPreferenceChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = event.target;
-    setPlanPreferenceState(prevState => ({
+    setPlanPreferenceState((prevState) => ({
       ...prevState,
       [name]: value,
     }));
@@ -172,7 +172,8 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
           <div className={styles.singlePlanTypeModalContainer}>
             <button
               className={styles.singlePlanTypeModalCloseBtn}
-              onClick={closeModal}>
+              onClick={closeModal}
+            >
               <VscClose />
             </button>
 
@@ -199,14 +200,16 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
 
                 <form
                   className={styles.singlePlanTypeModalForm}
-                  onSubmit={handlePlanAddToCart}>
+                  onSubmit={handlePlanAddToCart}
+                >
                   {planTypeData &&
                     planTypeData[0]?.plan_types?.map((item: any) => (
                       <div className={styles.formDynamicData} key={item.id}>
                         <div className={styles.formGroup}>
                           <label
                             className={styles.formLabel}
-                            htmlFor="planDuration">
+                            htmlFor="planDuration"
+                          >
                             Meal plan period
                           </label>
                           <select
@@ -214,12 +217,14 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
                             id="planDuration"
                             className={`${styles.formField} ${styles.formFieldSelect}`}
                             value={selectedDays}
-                            onChange={handleSelectChange}>
+                            onChange={handleSelectChange}
+                          >
                             {durationArr.map((duration: any) => (
                               <option
                                 className={styles.formFieldOption}
                                 key={duration.days}
-                                value={duration.days}>
+                                value={duration.days}
+                              >
                                 {`${duration.days} days`}
                               </option>
                             ))}
@@ -229,7 +234,8 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
                         <div className={styles.formGroup}>
                           <label
                             className={styles.formLabel}
-                            htmlFor="planCost">
+                            htmlFor="planCost"
+                          >
                             Meal Cost
                           </label>
                           <input
@@ -245,7 +251,8 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
                         <div className={styles.formGroup}>
                           <label
                             className={styles.formLabel}
-                            htmlFor="startDate">
+                            htmlFor="startDate"
+                          >
                             Start Date
                           </label>
                           <input
@@ -264,7 +271,8 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
                   <div className={styles.formGroup}>
                     <label
                       className={styles.formLabel}
-                      htmlFor="planPreferences">
+                      htmlFor="planPreferences"
+                    >
                       Menu preferences and adjustments
                     </label>
                     <textarea
@@ -273,7 +281,8 @@ const SinglePlanTypeModal: FC<SinglePlanTypeModalProps> = ({
                       className={styles.formField}
                       placeholder={`Kindly state your menu preferences if any`}
                       value={planPreferenceState.planPreferences}
-                      onChange={handlePlanPreferenceChange}></textarea>
+                      onChange={handlePlanPreferenceChange}
+                    ></textarea>
                   </div>
 
                   <div className={styles.singlePlanTypeModalSubmitBtnContainer}>

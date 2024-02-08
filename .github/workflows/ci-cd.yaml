@@ -35,6 +35,6 @@ jobs:
           username: ${{ secrets.DROPLET_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: 22
-          source: 'build/' # Update this path to match your build output
-          target: '/var/www/sofresh_frontend/' # Update this path to your web server root.
+          source: "build/" # Update this path to match your build output
+          target: "/var/www/sofresh_frontend/" # Update this path to your web server root.
 

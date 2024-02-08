@@ -10,6 +10,7 @@ interface IButton {
   lightBtn?: boolean;
   linkText: string;
   full?: boolean;
+  target?: boolean;
   download?: string;
   smallPaddingInline?: boolean;
   className?: string;
@@ -21,6 +22,7 @@ const Button = ({
   lightBtn,
   linkText,
   full,
+  target,
   download,
   smallPaddingInline,
   className,
@@ -35,7 +37,8 @@ const Button = ({
           } 
     ${full ? styles.fullWidth : ""} ${className} ${
       smallPaddingInline ? styles.smallPaddingInline : ""
-    }`}>
+    }`}
+        >
           {linkText}
         </button>
       ) : (
@@ -49,8 +52,9 @@ const Button = ({
          smallPaddingInline ? styles.smallPaddingInline : ""
        }`}
           download={download}
-          target={download && "_blank"}
-          rel={download && "noopener noreferrer"}>
+          target={download || target ? "_blank" : ""}
+          rel={download || target ? "noopener noreferrer" : ""}
+        >
           {linkText}
         </Link>
       )}
