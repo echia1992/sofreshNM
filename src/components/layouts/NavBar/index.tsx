@@ -307,6 +307,14 @@ const Navbar = () => {
                 </NavLink>
               </li>
 
+              <li className={styles.navLinkBtn}>
+                <Button
+                  linkHref="http://valentine.sofreshng.com"
+                  linkText="Valentine Store"
+                  target
+                />
+              </li>
+
               {/* <>
               {selectedStore ? (
                 <>
@@ -434,13 +442,6 @@ const Navbar = () => {
                   <Button linkHref='/login' linkText={'Sign In'} lightBtn />
                 </li> */}
 
-                  <li className={styles.navLinkBtn}>
-                    <Button
-                      linkHref="http://valentine.sofreshng.com"
-                      linkText="Valentine Store"
-                      target
-                    />
-                  </li>
                   <li className={styles.navLinkBtn}>
                     <Button
                       // linkHref='https://chowdeck.com/store/tag/so-fresh?page=tags'
