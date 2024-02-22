@@ -307,13 +307,13 @@ const Navbar = () => {
                 </NavLink>
               </li>
 
-              <li className={styles.navLinkBtn}>
+              {/* <li className={styles.navLinkBtn}>
                 <Button
                   linkHref="http://valentine.sofreshng.com"
                   linkText="Valentine Store"
                   target
                 />
-              </li>
+              </li> */}
 
               {/* <>
               {selectedStore ? (
