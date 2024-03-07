@@ -245,6 +245,7 @@ const Navbar = () => {
                 </li>
               )}
 
+              
               {allPlans && allPlans.length > 0 && (
                 <li className={styles.navLink}>
                   <button
@@ -305,6 +306,13 @@ const Navbar = () => {
                 >
                   Find Us
                 </NavLink>
+              </li>
+
+              <li className={styles.navLinkBtn}>
+                <Button
+                  linkHref='https://ramadan.sofreshng.com'
+                  linkText="Ramadan Store"
+                />
               </li>
 
               {/* <li className={styles.navLinkBtn}>
