@@ -29,7 +29,7 @@ const locations = [
     name: "Gbagada Outlet",
     address: "310, Oworoshoki Expressway, Gbagada, Lagos",
     services: "Delivery & Pickup",
-    phone: "09064764454",
+    phone: "08124054767",
   },
   {
     id: 3,
@@ -37,7 +37,7 @@ const locations = [
     name: "Yaba Outlet",
     address: "280, Herbert Macaulay Way, Yaba, Lagos",
     services: "Delivery & Pickup",
-    phone: "08138304293",
+    phone: "07036037059",
   },
   {
     id: 4,

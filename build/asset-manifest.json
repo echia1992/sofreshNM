@@ -1,10 +1,10 @@
 {
   "files": {
-    "main.css": "/static/css/main.0fe633e9.css",
-    "main.js": "/static/js/main.f5259b50.js",
-    "static/media/vision.svg": "/static/media/vision.9d6e069dda1b228a14afe8f33a6f53b5.svg",
-    "static/media/mission.svg": "/static/media/mission.4953caae835abc7d5b54afa740018122.svg",
-    "static/media/locator.svg": "/static/media/locator.6a16422f391a4c97b15bed9f8eaa9844.svg",
+    "main.css": "/static/css/main.ee062762.css",
+    "main.js": "/static/js/main.08f819bb.js",
+    "static/media/vision.svg": "/static/media/vision.d1fdd3f2c446cab9f6ee08d5d8070d14.svg",
+    "static/media/mission.svg": "/static/media/mission.8b1b680e849e73781badf001cc7d809c.svg",
+    "static/media/locator.svg": "/static/media/locator.d8c9916c353048ff7c28cdd60131e1bb.svg",
     "static/media/super-combo-meal-plan.png": "/static/media/super-combo-meal-plan.2d294a9105aadb22e1e5.png",
     "static/media/Healthy-Food-Made-For-You.webp": "/static/media/Healthy-Food-Made-For-You.77deb8b4c55859a08aba.webp",
     "static/media/BannerOverlay.webp": "/static/media/BannerOverlay.c4e46471f1578f15d0b5.webp",
@@ -54,9 +54,9 @@
     "static/media/BRFirma-Regular.woff2": "/static/media/BRFirma-Regular.bf9ad3327044b5271858.woff2",
     "static/media/BRFirma-Thin.woff2": "/static/media/BRFirma-Thin.9557dce75e9b2183fda2.woff2",
     "static/media/blogTwo.webp": "/static/media/blogTwo.139d1c4f53d00611fe84.webp",
-    "static/media/customers.svg": "/static/media/customers.33a8e346469fee23ff83a3c3826d148e.svg",
+    "static/media/customers.svg": "/static/media/customers.1f422cfd061c483cc8907430399fc7c4.svg",
     "static/media/blogThree.webp": "/static/media/blogThree.2bfb23fa6ee49082eaa7.webp",
-    "static/media/meal.svg": "/static/media/meal.562ba19a7b6e5c9722d45cffde4457ee.svg",
+    "static/media/meal.svg": "/static/media/meal.b2ec8e5860bf457e51bce87a52f7ea24.svg",
     "static/media/blogOne.webp": "/static/media/blogOne.a234d935665616b7bdc2.webp",
     "static/media/fave-sandwich.webp": "/static/media/fave-sandwich.02b7909707d2bb6ab823.webp",
     "static/media/successfull-order.png": "/static/media/successfull-order.a185c07b87cdf20288f9.png",
@@ -66,17 +66,17 @@
     "static/media/soFreshLogoBig.png": "/static/media/soFreshLogoBig.a6a1a2d8d88fd72478b5.png",
     "static/media/fave-shrimp.webp": "/static/media/fave-shrimp.dcac537c11c0f5183f15.webp",
     "static/media/fave-parfait.webp": "/static/media/fave-parfait.703b2a5f89965ef3748f.webp",
-    "static/media/bubble.svg": "/static/media/bubble.fc80155aac8836c58d189247e7bc847b.svg",
-    "static/media/call.svg": "/static/media/call.fbcc491d0435e403d16cb2c78b5a9f5e.svg",
-    "static/media/house.svg": "/static/media/house.3097aebdb4cc7ade90d05a72e6b8af0d.svg",
-    "static/media/map.svg": "/static/media/map.342c8a25b7a29a0ecde6798faa5af8a8.svg",
+    "static/media/bubble.svg": "/static/media/bubble.ba4a568c15c484815e2c571931f578ea.svg",
+    "static/media/call.svg": "/static/media/call.e8db05f62a14697abfbacaae634fae64.svg",
+    "static/media/house.svg": "/static/media/house.824ccac374b206f5c09b93f4419a04eb.svg",
+    "static/media/map.svg": "/static/media/map.7ae388e830645c8ae7af40ced673e337.svg",
     "index.html": "/index.html",
-    "static/media/email.svg": "/static/media/email.40ab1c1e372d9abe9cf411d20d014fd1.svg",
-    "main.0fe633e9.css.map": "/static/css/main.0fe633e9.css.map",
-    "main.f5259b50.js.map": "/static/js/main.f5259b50.js.map"
+    "static/media/email.svg": "/static/media/email.2ea121c56941108c0aa5b4a4289fae5e.svg",
+    "main.ee062762.css.map": "/static/css/main.ee062762.css.map",
+    "main.08f819bb.js.map": "/static/js/main.08f819bb.js.map"
   },
   "entrypoints": [
-    "static/css/main.0fe633e9.css",
-    "static/js/main.f5259b50.js"
+    "static/css/main.ee062762.css",
+    "static/js/main.08f819bb.js"
   ]
 }
