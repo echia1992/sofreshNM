@@ -21,7 +21,7 @@ const locations = [
     name: "Ogudu Outlet",
     address: "40b, Ogudu Road, Ojota, Lagos",
     services: "Delivery & Pickup",
-    phone: "07036359229",
+    phone: "09033759763",
   },
   {
     id: 2,
@@ -133,7 +133,7 @@ const locations = [
     name: "Opebi Outlet",
     address: "71, Opebi road, Ikeja, Lagos",
     services: "Delivery & Pickup",
-    phone: "09033759763",
+    phone: "07060695508",
   },
 ];
 
