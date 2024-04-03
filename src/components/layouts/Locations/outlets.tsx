@@ -12,6 +12,8 @@ import Yaba from "../../../assests/images/LocationsPage/stores/Yaba.jpg";
 import Gbagada from "../../../assests/images/LocationsPage/stores/gbagada.jpg";
 import Ikoyi from "../../../assests/images/LocationsPage/stores/ikoyi.jpg";
 
+
+
 const locations = [
   {
     id: 1,
