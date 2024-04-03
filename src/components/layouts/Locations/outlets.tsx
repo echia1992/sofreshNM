@@ -11,8 +11,6 @@ import Wuse2 from "../../../assests/images/LocationsPage/stores/Wuse2.jpg";
 import Yaba from "../../../assests/images/LocationsPage/stores/Yaba.jpg";
 import Gbagada from "../../../assests/images/LocationsPage/stores/gbagada.jpg";
 import Ikoyi from "../../../assests/images/LocationsPage/stores/ikoyi.jpg";
-// import sofresh from "../../../assests/images/LocationsPage/sofresh.svg";
-// import Lekki1AClosed from '../../../assests/images/LocationsPage/stores/lekki-1A-closed.jpg'
 
 const locations = [
   {
