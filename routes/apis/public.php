@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Misc\NavigationController;
 use App\Http\Controllers\public\BlogCategoryController;
 use App\Http\Controllers\public\BlogController;
 use App\Http\Controllers\public\CouponController;
@@ -57,6 +58,7 @@ Route::prefix('public')->group(function(){
     Route::apiResource('blogs', BlogController::class);
     Route::apiResource('blog-categories', BlogCategoryController::class);
     Route::get('website-content', WebsiteContentController::class);
+    Route::get('navigations', NavigationController::class);
 
 
 
