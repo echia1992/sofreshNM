@@ -307,13 +307,6 @@ const Navbar = () => {
                 </NavLink>
               </li>
 
-              <li className={styles.navLinkBtn}>
-                <Button
-                  linkHref="https://ramadan.sofreshng.com"
-                  linkText="Ramadan Store"
-                />
-              </li>
-
               {/* <li className={styles.navLinkBtn}>
                 <Button
                   linkHref="http://valentine.sofreshng.com"
