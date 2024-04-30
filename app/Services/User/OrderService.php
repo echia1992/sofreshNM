@@ -195,13 +195,6 @@ class OrderService
                 ];
                 $this->transactionService->addTransaction($user, $transaction_data);
 
-                // chain jobs to dispatch after order is placed
-                Bus::chain([
-                    new UserEmailForNewOrder($user, $order),
-                    new AdminEmailForNewOrder($order),
-                    // new SubAdminEmailForNewOrder($order->store, $order),
-                ])->dispatch();
-
                 return $response;
             });
 
@@ -214,7 +207,6 @@ class OrderService
 
     function calculateCoupon($coupon_code, $amount)
     {
-
         $coupon = $this->coupon->where('code', $coupon_code)
             ->where('is_active', true)->firstOrFail();
     }

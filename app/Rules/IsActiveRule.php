@@ -23,11 +23,13 @@ class IsActiveRule implements InvokableRule
             if($discount)
                 $fail('You have an active discount applied to all products');
         }
-        if(request()->applied_to === Discount::PLAN_TYPE){
-            $discount = Discount::where('is_active', true)
-                ->where('applied_to', Discount::PLAN_TYPE)->exists();
-            if($discount)
-                $fail('You have an active discount applied to all plans');
+        if(request()->isMethod('post')) {
+            if(request()->applied_to === Discount::PLAN_TYPE){
+                $discount = Discount::where('is_active', true)
+                    ->where('applied_to', Discount::PLAN_TYPE)->exists();
+                if($discount)
+                    $fail('You have an active discount applied to all plans');
+            }
         }
     }
 }

@@ -1,6 +1,11 @@
 <?php
 
+use App\Jobs\AdminEmailForNewOrder;
+use App\Mail\EmailAdminNewOrder;
+use App\Mail\EmailCustomerNewOrder;
 use App\Models\Order;
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
@@ -15,9 +20,11 @@ use Illuminate\Support\Str;
 |
 */
 
+
 Route::get('/', function () {
     return response()->json([
         "message" => "Sofresh API",
         "...." => now()
     ]);
 });
+

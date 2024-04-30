@@ -33,7 +33,7 @@ class EmailAdminNewOrder extends Mailable
      */
     public function build() {
         return $this
-        ->subject("New order was made by {$this->user->name}")
-        ->view('emails.new-order');
+        ->subject("You’ve received a new Website order!")
+        ->view('emails.admin_order');
     }
 }

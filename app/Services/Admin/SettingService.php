@@ -18,36 +18,19 @@ use Illuminate\Support\Facades\Log;
 class SettingService
 {
     use PercentageCalculation;
-    
-    private $slider;
-
-    private $sticker;
-
-    private $contact;
-
-    private $freeDelivery;
-
-    private $discount;
-
-    private $productOnDiscount;
 
     public function __construct(
-        Slider $slider,
-        Sticker $sticker,
-        Contact $contact,
-        FreeDelivery $freeDelivery,
-        Discount $discount,
-        ProductOnDiscount $productOnDiscount
+        private Slider $slider,
+        private Sticker $sticker,
+        private Contact $contact,
+        private FreeDelivery $freeDelivery,
+        private Discount $discount,
+        private ProductOnDiscount $productOnDiscount
     ) {
-        $this->slider = $slider;
-        $this->sticker = $sticker;
-        $this->contact = $contact;
-        $this->freeDelivery = $freeDelivery;
-        $this->discount = $discount;
-        $this->productOnDiscount = $productOnDiscount;
     }
 
-    public function addSticker($data, $sticker) {
+    public function addSticker($data, $sticker)
+    {
         try {
             return $this->sticker->updateOrCreate(
                 [
@@ -60,7 +43,8 @@ class SettingService
         }
     }
 
-    public function addSlider($data) {
+    public function addSlider($data)
+    {
         try {
             return $this->slider->updateOrCreate(
                 ['name' => $data['name']],
@@ -71,7 +55,8 @@ class SettingService
         }
     }
 
-    public function addWebsiteContact($data) {
+    public function addWebsiteContact($data)
+    {
         try {
             return $this->contact->updateOrCreate(
                 ['is_active' => $data['is_active']],
@@ -82,7 +67,8 @@ class SettingService
         }
     }
 
-    public function getWebsiteContact() {
+    public function getWebsiteContact()
+    {
         try {
             return $this->contact->first();
         } catch (\Throwable $th) {
@@ -90,16 +76,18 @@ class SettingService
         }
     }
 
-    public function getSticker($request) {
+    public function getSticker($request)
+    {
         try {
             return $this->sticker->where('is_active', true)
-                    ->where('type', $request->type)->first();
+                ->where('type', $request->type)->first();
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    public function getSlider() {
+    public function getSlider()
+    {
         try {
             return $this->slider->where('is_active', true)->first();
         } catch (\Throwable $th) {
@@ -107,22 +95,23 @@ class SettingService
         }
     }
 
-    public function addFreeDelivery($data) {
+    public function addFreeDelivery($data)
+    {
         try {
-           DB::transaction(function() use($data){
+            DB::transaction(function () use ($data) {
                 $freeDelivery = $this->freeDelivery->create($data);
-                collect($data['delivery_point_ids'])->each(function($deliveryPointId) use($freeDelivery){
+                collect($data['delivery_point_ids'])->each(function ($deliveryPointId) use ($freeDelivery) {
                     $freeDelivery->deliveryPointsOnFreeDelivery()->create(['delivery_point_id' => $deliveryPointId]);
                 });
-                
-           });
+            });
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
 
-    public function addOrUpdateDiscount($data, ?Discount $discount = null) {
+    public function addOrUpdateDiscount($data, ?Discount $discount = null)
+    {
         try {
             DB::transaction(function () use ($data, $discount) {
                 $discount = $this->discount->updateOrCreate(
@@ -131,12 +120,12 @@ class SettingService
                     ],
                     $data
                 );
-              
+
                 if ($data['applied_to'] === Discount::PRODUCT && $data['is_active'] === true) {
                     $this->addDiscountToAllProduct($discount);
                 }
 
-                if ($data['applied_to'] === Discount::PLAN_TYPE && $data['is_active'] === true) {
+                if ($data['applied_to'] === Discount::PLAN_TYPE) {
                     $this->addDiscountToAllPlanType($discount);
                 }
 
@@ -150,16 +139,29 @@ class SettingService
     }
 
 
-    private function getDiscountOfPlanDurations($decode, $discount) {
+    private function getDiscountOfPlanDurations($decode, $discount)
+    {
         $updated_duration = collect($decode)->map(function ($duration) use ($discount) {
-            if(is_object($discount)){
-                if($discount->type === Discount::PERCENTAGE){
+
+            if(!$discount->is_active){
+                $duration = [
+                    'days' => $duration['days'],
+                    'pdf_url' => $duration['pdf_url'],
+                    'price' => $duration['price'],
+                    'discount_price' => 0,
+                ];
+    
+                return $duration;
+            }
+
+            if (is_object($discount)) {
+                if ($discount->type === Discount::PERCENTAGE) {
                     $discount_price = $this->calculatePercentage($discount->discount, $duration['price']);
                 }
-                if($discount->type === Discount::FLAT){
+                if ($discount->type === Discount::FLAT) {
                     $discount_price =  $duration['price'] - $discount->discount;
                 }
-            }else {
+            } else {
                 $discount_price = 0;
             }
             $duration = [
@@ -175,31 +177,33 @@ class SettingService
         return $updated_duration->all();
     }
 
-    public function addDiscountToAllProduct($discount) {
+    public function addDiscountToAllProduct($discount)
+    {
         try {
             DB::table('products')->where('is_active', true)
                 ->lazyById()->each(function ($product) use ($discount) {
-                    if(is_object($discount)){
-                        if($discount->type === Discount::PERCENTAGE){
+                    if (is_object($discount)) {
+                        if ($discount->type === Discount::PERCENTAGE) {
                             $discount_price = $this->calculatePercentage($discount->discount, $product->price);
                         }
-                        if($discount->type === Discount::FLAT){
+                        if ($discount->type === Discount::FLAT) {
                             $discount_price = $product->price - $discount->discount;
                         }
-                    }else {
+                    } else {
                         $discount_price = 0;
                     }
-                   
+
                     DB::table('products')
                         ->where('id', $product->id)
-                        ->update(['discount' => $discount_price ]);
+                        ->update(['discount' => $discount_price]);
                 });
         } catch (\Throwable $th) {
             throw $th;
         }
     }
 
-    public function addDiscountToAllPlanType($discount) {
+    public function addDiscountToAllPlanType($discount)
+    {
         try {
             DB::table('plan_types')->where('is_active', true)
                 ->lazyById()->each(function ($plan_type) use ($discount) {
@@ -214,11 +218,12 @@ class SettingService
         }
     }
 
-    public function addDiscountToSelectedProduct($discount, $discount_data) {
+    public function addDiscountToSelectedProduct($discount, $discount_data)
+    {
         DB::transaction(function () use ($discount, $discount_data) {
 
-            if(!empty(request()->input('selections.products'))){
-                request()->collect('selections.products')->each(function ($product) use($discount) {
+            if (!empty(request()->input('selections.products'))) {
+                request()->collect('selections.products')->each(function ($product) use ($discount) {
                     Log::info($discount->id);
                     $discount->productOnDiscounts()->updateOrcreate(
                         [
@@ -231,14 +236,14 @@ class SettingService
                     );
 
                     $product = Product::where('id', $product)->firstOrFail();
-                    if($discount->type === Discount::PERCENTAGE){
+                    if ($discount->type === Discount::PERCENTAGE) {
                         $discount_price = $this->calculatePercentage($discount->discount, $product->price);
                     }
-                    if($discount->type === Discount::FLAT){
+                    if ($discount->type === Discount::FLAT) {
                         $discount_price = $product->price - $discount->discount;
                     }
 
-                    if($discount->is_active === true){
+                    if ($discount->is_active === true) {
                         $product->update([
                             'discount' => $discount_price,
                         ]);
@@ -246,8 +251,8 @@ class SettingService
                 });
             }
 
-            if(!empty(request()->input('selections.plan_types'))){
-                request()->collect('selections.plan_types')->each(function ($plan_type_id) use($discount) {
+            if (!empty(request()->input('selections.plan_types'))) {
+                request()->collect('selections.plan_types')->each(function ($plan_type_id) use ($discount) {
                     $discount->productOnDiscounts()->updateOrcreate(
                         [
                             'plan_type_id' => $plan_type_id,
@@ -260,11 +265,11 @@ class SettingService
 
                     $plan_type = PlanType::where('id', $plan_type_id)->firstOrFail();
                     $updated_duration = $this->getDiscountOfPlanDurations($plan_type->duration, $discount);
-                    if($discount->is_active === true){
+                    // if ($discount->is_active === true) {
                         $plan_type->update([
                             'duration' => $updated_duration,
                         ]);
-                    }
+                    // }
                 });
             }
         });

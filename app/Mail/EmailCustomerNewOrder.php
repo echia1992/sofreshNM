@@ -42,7 +42,7 @@ class EmailCustomerNewOrder extends Mailable
      */
     public function build() {
         return $this
-        ->subject('New order was successful.')
-        ->view('emails.new-order');
+        ->subject('Your Sofresh Order is confirmed.')
+        ->view('emails.customer_order');
     }
 }

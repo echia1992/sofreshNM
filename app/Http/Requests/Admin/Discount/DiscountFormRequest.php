@@ -67,6 +67,7 @@ class DiscountFormRequest extends FormRequest
                 'nullable', 
                 'array',
                 'exists:plan_types,id', 
+                Rule::excludeIf(request()->isMethod('put')),
                 Rule::unique('product_on_discounts', 'plan_type_id')->where(fn($q) => $q->where('is_active', true))
             ],
             // 'selection.*.percentage' => ['bail', 'required', 'numeric'],

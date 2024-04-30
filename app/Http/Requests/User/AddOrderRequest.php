@@ -26,7 +26,6 @@ class AddOrderRequest extends FormRequest
      * @return array<string, mixed>
      */
     public function rules() {
-        Log::info($this->order['customer_data']['email']);
         return [
             'order.store_id' => ['bail', 'nullable', 'exists:stores,id'],
             'order.delivery_type' => ['bail', 'required', Rule::in(['pickup', 'delivery'])],

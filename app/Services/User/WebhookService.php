@@ -2,8 +2,11 @@
 
 namespace App\Services\User;
 
+use App\Jobs\AdminEmailForNewOrder;
+use App\Jobs\UserEmailForNewOrder;
 use App\Models\Order;
 use App\Models\Transaction;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -22,27 +25,12 @@ class WebhookService
     }
 
     public function verifyPaystackWebhook() {
-        // if ((strtoupper($_SERVER['REQUEST_METHOD']) != 'POST' ) || !array_key_exists('x-paystack-signature', $_SERVER) )
-        //     exit();
-        // // Retrieve the request's body
-        // $input = @file_get_contents("php://input");
-        // define('PAYSTACK_SECRET_KEY', config('services.paystack.secret_key'));
-
-        // // validate event do all at once to avoid timing attack
-        // if($_SERVER['HTTP_X_PAYSTACK_SIGNATURE'] !== hash_hmac('sha512', $input, PAYSTACK_SECRET_KEY))
-        //     exit();
-
-        // http_response_code(200);
-
-        // parse event (which is json string) as object
-        // Do something - that will not take long - with $event
         $input = @file_get_contents('php://input');
         $event = json_decode($input, false);
         $this->verifyTransactionStatus($event);
     }
 
     public function verifyTransactionStatus($event) {
-        Log::info($event->event);
         if ($event->event == 'charge.success') {
             $this->successfulChargeEvent($event->data);
         }
@@ -75,6 +63,17 @@ class WebhookService
                 $order->update([
                     'order_status' => Order::COMPLETED,
                 ]);
+
+                $user = $order->user;
+
+                Log::info("Payment is successful");
+
+                // chain jobs to dispatch after order is placed
+                Bus::chain([
+                    new UserEmailForNewOrder($user, $order),
+                    new AdminEmailForNewOrder($order),
+                    // new SubAdminEmailForNewOrder($order->store, $order),
+                ])->dispatch();
             });
         }
     }

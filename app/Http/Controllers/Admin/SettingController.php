@@ -107,7 +107,7 @@ class SettingController extends Controller
     }
 
     public function addOrUpdateDiscount(Discount $discount, DiscountFormRequest $request) {
-        $discount = $this->settingService->addOrUpdateDiscount($request->validated(), $discount);
+        $discount = $this->settingService->addOrUpdateDiscount($request->all(), $discount);
         return Response::createdResponse('Discount added', $discount);
     }
 
