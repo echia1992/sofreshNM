@@ -188,6 +188,13 @@ const Navbar = () => {
 
   return (
     <>
+      <div className="relative flex justify-center items-center text-center border-b border-gray-100">
+        <div className="absolute left-0 w-full h-full bg-[#EBF5EB]"></div>
+        <div className="mx-auto py-4 px-6 relative text-[#339E35] text-sm">
+          BIG SAVINGS ALERT! Enjoy FREE DELIVERY today!!
+        </div>
+      </div>
+
       <nav
         className={`md:px-6 lg:px-0 ${styles.navbarContainer} ${
           isScrolled ? styles.invertNavBar : ""
