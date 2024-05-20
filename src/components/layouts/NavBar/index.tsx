@@ -23,18 +23,19 @@ import { MdShoppingCart } from "react-icons/md";
 import styles from "./NavBar.module.scss";
 import Modal from "../../common/Modal";
 
-// type StoreDataProps = {
-//   id: number
-//   name: string
-//   slug: string
-// }
+interface NavigationData {
+  id: number;
+  title: string;
+  url: string;
+  is_active: string;
+  created_at: string;
+  updated_at: string;
+}
 
-// type StoresData = StoreDataProps[]
-
-// interface EmptyCart {
-//   products: []
-//   plans: []
-// }
+const apiUrl =
+  process.env.REACT_APP_ENV === "production"
+    ? process.env.REACT_APP_PROD
+    : process.env.REACT_APP_DEV;
 
 const Navbar = () => {
   const { user, handleAuthState } = useContext(AuthContext);
@@ -47,88 +48,6 @@ const Navbar = () => {
   const handleOpenFulfilmentModal = () => {
     setIsFulfilmentModalOpen((prev) => !prev);
   };
-
-  // const handleSelectStore = () => {
-  //   const cartState: EmptyCart = {
-  //     products: [],
-  //     plans: [],
-  //   }
-
-  //   dispatch({
-  //     type: 'DELETE_ALL_ITEMS_IN_CART',
-  //     payload: cartState,
-  //   })
-  //   scrollToTop()
-
-  //   const EndsWith_3000: boolean = window.location.href.endsWith('3000')
-  //   const EndsWith_3000Slash: boolean = window.location.href.endsWith('3000/')
-  //   const EndsWith_com: boolean = window.location.href.endsWith('.com')
-  //   const EndsWith_com_Slash: boolean = window.location.href.endsWith('.com/')
-  //   const EndsWith_app: boolean = window.location.href.endsWith('.app')
-  //   const EndsWith_app_Slash: boolean = window.location.href.endsWith('.app/')
-
-  //   if (
-  //     EndsWith_3000 ||
-  //     EndsWith_3000Slash ||
-  //     EndsWith_com ||
-  //     EndsWith_com_Slash ||
-  //     EndsWith_app ||
-  //     EndsWith_app_Slash
-  //   ) {
-  //     window.location.reload()
-  //   } else {
-  //     navigate('/')
-  //     scrollToTop()
-  //   }
-  //   scrollToTop()
-  // }
-
-  // const handleChangeStore = () => {
-  //   const isStoreAvailable = localStorage.getItem('soFreshStore')
-
-  //   if (isStoreAvailable) {
-  //     localStorage.removeItem('soFreshStore')
-  //     localStorage.removeItem('cart')
-  //     localStorage.setItem('cart', JSON.stringify(cartState))
-  //     navigate('/')
-  //     scrollToTop()
-  //   } else {
-  //     handleSelectStore()
-  //   }
-  // }
-
-  // // GET STORE DATA
-  // const { data: storesData, isLoading: isStoresDataLoading } = useQuery(
-  //   ['stores'],
-  //   () => getStores()
-  // )
-
-  // const getStoreSlugById = (
-  //   stores: StoresData,
-  //   storeID: number | null
-  // ): string | undefined => {
-  //   const foundStore = stores?.find(store => store.id === storeID)
-  //   return foundStore ? foundStore.slug : undefined
-  // }
-
-  // // GET STORE ID
-  // const getSelectedStore = localStorage.getItem('soFreshStore')
-  // const selectedStore = getSelectedStore
-  //   ? JSON.parse(getSelectedStore)?.id
-  //   : null
-
-  // // GET STORE ID SLUG
-  // const storeSlug =
-  //   !isStoresDataLoading &&
-  //   selectedStore &&
-  //   getStoreSlugById(storesData, Number(selectedStore))
-
-  // const handleNavigateToStore = () => {
-  //   navigate(`/stores/${storeSlug}`)
-
-  //   scrollToTop()
-  // }
-
   const [plansDropDownActive, setPlansDropDownActive] = useState(false);
   const [dropDownActive, setDropDownActive] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
@@ -186,6 +105,31 @@ const Navbar = () => {
       ? cartState?.plans?.length
       : 0);
 
+  const [data, setData] = useState<NavigationData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const requestOptions: RequestInit = {
+      method: "GET",
+      redirect: "follow",
+    };
+
+    fetch(`${apiUrl}/public/navigations`, requestOptions)
+      .then((response) => response.json())
+      .then((result) => {
+        setData(result[0]);
+      })
+      .catch((error) => setError(error.toString()));
+  }, []);
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
+  if (!data) {
+    return <p>Loading...</p>;
+  }
+
   return (
     <>
       <div className="sticky top-0 z-10">
@@ -196,7 +140,6 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-
       <nav
         className={`md:px-6 lg:px-0 ${styles.navbarContainer} ${
           isScrolled ? styles.invertNavBar : ""
@@ -315,50 +258,10 @@ const Navbar = () => {
                   Find Us
                 </NavLink>
               </li>
-
-              {/* <li className={styles.navLinkBtn}>
-                <Button
-                  linkHref="http://valentine.sofreshng.com"
-                  linkText="Valentine Store"
-                  target
-                />
-              </li> */}
-
-              {/* <>
-              {selectedStore ? (
-                <>
-                  <li className={styles.navLink}>
-                    <button
-                      onClick={handleNavigateToStore}
-                      className={
-                        location.pathname.includes('/stores/')
-                          ? styles.activeNavLink
-                          : styles.inActiveNavLink
-                      }>
-                      Store
-                    </button>
-                  </li>
-
-                  <li className={styles.navLink}>
-                    <button
-                      onClick={handleChangeStore}
-                      className={styles.inActiveNavLink}>
-                      Change Store
-                    </button>
-                  </li>
-                </>
-              ) : (
-                <li className={styles.navLink}>
-                  <button
-                    onClick={handleSelectStore}
-                    className={styles.inActiveNavLink}>
-                    Select Store
-                  </button>
-                </li>
-              )}
-            </> */}
+              <li className={styles.navLinkBtn}>
+                <Button linkHref={data.url} linkText={data.title} />
+              </li>
             </ul>
-
             <ul className={styles.navItemsRight}>
               <li className={styles.navLinkIcon}>
                 <FiSearch />
