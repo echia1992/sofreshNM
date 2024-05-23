@@ -105,7 +105,9 @@ const Navbar = () => {
       ? cartState?.plans?.length
       : 0);
 
-  const [data, setData] = useState<NavigationData | null>(null);
+  const [navigationData, setNavigationData] = useState<NavigationData | null>(
+    null
+  );
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -117,7 +119,7 @@ const Navbar = () => {
     fetch(`${apiUrl}/public/navigations`, requestOptions)
       .then((response) => response.json())
       .then((result) => {
-        setData(result[0]);
+        setNavigationData(result[0]);
       })
       .catch((error) => setError(error.toString()));
   }, []);
@@ -125,21 +127,8 @@ const Navbar = () => {
   if (error) {
     return <div>Error: {error}</div>;
   }
-
-  if (!data) {
-    return <p>Loading...</p>;
-  }
-
   return (
     <>
-      {/* <div className="sticky top-0 z-10">
-        <div className="relative flex justify-center items-center text-center border-b border-gray-100">
-          <div className="absolute left-0 w-full h-full bg-[#EBF5EB]"></div>
-          <div className="mx-auto py-4 px-6 relative text-[#339E35] text-sm">
-            BIG SAVINGS ALERT! Enjoy FREE DELIVERY today!!
-          </div>
-        </div>
-      </div> */}
       <nav
         className={`md:px-6 lg:px-0 ${styles.navbarContainer} ${
           isScrolled ? styles.invertNavBar : ""
@@ -258,9 +247,14 @@ const Navbar = () => {
                   Find Us
                 </NavLink>
               </li>
-              <li className={styles.navLinkBtn}>
-                <Button linkHref={data.url} linkText={data.title} />
-              </li>
+              {navigationData && (
+                <li className={styles.navLinkBtn}>
+                  <Button
+                    linkHref={navigationData.url}
+                    linkText={navigationData.title}
+                  />
+                </li>
+              )}
             </ul>
             <ul className={styles.navItemsRight}>
               <li className={styles.navLinkIcon}>
