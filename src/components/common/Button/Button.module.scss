@@ -59,3 +59,16 @@
     width: 100%;
   }
 }
+
+.greenBtn {
+  background-color: #339e35;
+  color: colors.$light;
+  border: 1px solid #339e35;
+  transition: var.$transition;
+
+  &:hover {
+    background-color: #fd9f28;
+    color: #fff;
+    border: 1px solid #fd9f28;
+  }
+}
