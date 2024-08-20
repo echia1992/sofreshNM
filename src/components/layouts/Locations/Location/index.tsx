@@ -1,8 +1,17 @@
+import { useQuery } from "@tanstack/react-query";
 import locator from "../../../../assests/images/LocationsPage/locator.svg";
 import LocationCard from "../LocatorCard";
-import locations from "../outlets";
+// import locations from "../outlets";
+import { getLocations } from "../../../../lib/handlers/locationHandler";
+
+import { Oval } from "react-loader-spinner";
 
 const Location = () => {
+  // GET ALL LOCATIONS
+  const { data: allLocations, isLoading } = useQuery(["locations"], () =>
+    getLocations<TStoreLocationData[]>()
+  );
+
   return (
     <section className="bg-[#fffaf4]">
       <div className="container flex">
@@ -34,21 +43,32 @@ const Location = () => {
           </div>
 
           <h4 className="my-4 text-[#041D0566] text-[14px] leading-[17px] font-medium">
-            Found 58 stores
+            Found{" "}
+            {allLocations && allLocations.length > 0 ? allLocations.length : 0}{" "}
+            store
+            {allLocations && allLocations.length < 2 ? "" : "s"}
           </h4>
 
           <div className="w-full grid grid-cols-1 lg:grid-cols-2">
             <div className="w-full h-[520px] overflow-y-auto flex flex-col gap-4">
-              {locations.map((location) => (
-                <LocationCard
-                  key={location.id}
-                  imageSrc={location.imageSrc}
-                  name={location.name}
-                  address={location.address}
-                  services={location.services}
-                  phone={location.phone}
-                />
-              ))}
+              {isLoading ? (
+                <div className="my-5 w-full h-full flex  items-center justify-center">
+                  <Oval height="40" width="40" color="#495057" visible={true} />
+                </div>
+              ) : (
+                <>
+                  {allLocations?.map((location) => (
+                    <LocationCard
+                      key={location.id}
+                      imageSrc={location.image}
+                      name={location.name}
+                      address={location.address}
+                      services={location.delivery_option}
+                      phone={location.phone_no}
+                    />
+                  ))}
+                </>
+              )}
             </div>
 
             <div className="w-full h-[300px] md:h-[520px] flex py-10 lg:py-0">

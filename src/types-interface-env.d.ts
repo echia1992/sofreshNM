@@ -315,3 +315,22 @@ type TMealPlansData = {
 };
 /*----------  END OF MEAL PLAN PAGE ----------*/
 /*=====     End of MEAL PLANS DATA     ======*/
+
+/*=============================================
+=            BEGINING OF STORE LOCATION TYPES          =
+=============================================*/
+
+interface TStoreLocationData {
+  address: string;
+  created_at: string;
+  delivery_option: string;
+  id: number | string;
+  image: string;
+  is_active: boolean;
+  name: string;
+  phone_no: string;
+  slug: string;
+  updated_at: string;
+}
+
+/*=====  End of STORE LOCATION TYPES  ======*/
