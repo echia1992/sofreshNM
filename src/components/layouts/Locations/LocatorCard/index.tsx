@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Dispatch, SetStateAction } from "react";
 
 interface LocationCardProps {
   imageSrc: string;
@@ -6,6 +6,7 @@ interface LocationCardProps {
   address: string;
   services: string;
   phone: string;
+  setImage: Dispatch<SetStateAction<string>>;
 }
 
 const LocationCard: React.FC<LocationCardProps> = ({
@@ -14,9 +15,15 @@ const LocationCard: React.FC<LocationCardProps> = ({
   address,
   services,
   phone,
+  setImage,
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row">
+    <button
+      onClick={() => {
+        setImage(imageSrc);
+      }}
+      className="flex flex-col sm:flex-row"
+    >
       <div className="w-full md:w-[152px] h-[114px] flex">
         <img
           src={imageSrc}
@@ -26,20 +33,20 @@ const LocationCard: React.FC<LocationCardProps> = ({
       </div>
 
       <div className="ms-3 w-full md:w-1/2">
-        <h4 className="text-[#041D05] text-[20px] leading-[25px] font-[700] mb-2">
+        <h4 className="text-[#041D05] text-[20px] text-left leading-[25px] font-[700] mb-2">
           {name}
         </h4>
-        <h3 className="text-[#041D05] text-[14px] leading-[19px] font-[500] mb-1 line-clamp-2 text-ellipsis">
+        <h3 className="text-[#041D05] text-[14px] text-left leading-[19px] font-[500] mb-1 line-clamp-2 text-ellipsis">
           {address}
         </h3>
-        <p className="text-[#041D05] text-[12px] leading-[16px] font-[400] mb-2">
+        <p className="text-[#041D05] text-[12px] text-left leading-[16px] font-[400] mb-2">
           {services}
         </p>
-        <p className="text-[#041D05] text-[12px] leading-[16px] font-[400]">
+        <p className="text-[#041D05] text-[12px] text-left leading-[16px] font-[400]">
           {phone}
         </p>
       </div>
-    </div>
+    </button>
   );
 };
 

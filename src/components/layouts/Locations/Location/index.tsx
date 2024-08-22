@@ -5,12 +5,33 @@ import LocationCard from "../LocatorCard";
 import { getLocations } from "../../../../lib/handlers/locationHandler";
 
 import { Oval } from "react-loader-spinner";
+import { useEffect, useState } from "react";
 
 const Location = () => {
+  const [locatorImg, setLocatorImg] = useState(locator);
+  const [locations, setLocations] = useState<TStoreLocationData[]>([]);
   // GET ALL LOCATIONS
   const { data: allLocations, isLoading } = useQuery(["locations"], () =>
     getLocations<TStoreLocationData[]>()
   );
+
+  function handleSearch(search: string) {
+    if (allLocations) {
+      setLocations(
+        allLocations.filter(
+          (location) =>
+            location.name.toLowerCase().includes(search.toLowerCase()) ||
+            location.address.toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    }
+  }
+
+  useEffect(() => {
+    if (allLocations) {
+      setLocations(allLocations);
+    }
+  }, [allLocations]);
 
   return (
     <section className="bg-[#fffaf4]">
@@ -22,6 +43,7 @@ const Location = () => {
                 className="peer h-full w-full outline-none bg-[transparent] pl-2"
                 type="text"
                 id="search"
+                onChange={(e) => handleSearch(e.target.value)}
               />
               <div className="grid place-items-center h-full w-12 text-[#F27E0A]">
                 <svg
@@ -57,7 +79,7 @@ const Location = () => {
                 </div>
               ) : (
                 <>
-                  {allLocations?.map((location) => (
+                  {locations?.map((location) => (
                     <LocationCard
                       key={location.id}
                       imageSrc={location.image}
@@ -65,6 +87,7 @@ const Location = () => {
                       address={location.address}
                       services={location.delivery_option}
                       phone={location.phone_no}
+                      setImage={setLocatorImg}
                     />
                   ))}
                 </>
@@ -73,7 +96,7 @@ const Location = () => {
 
             <div className="w-full h-[300px] md:h-[520px] flex py-10 lg:py-0">
               <img
-                src={locator}
+                src={locatorImg}
                 alt="location"
                 className="w-full object-cover"
               />
