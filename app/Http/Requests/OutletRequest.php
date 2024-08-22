@@ -30,6 +30,7 @@ class OutletRequest extends FormRequest
             'phone_no' => ['bail', 'required'],
             'address' => ['bail', 'required'],
             'delivery_option' => ['bail', 'required'],
+            "is_active" => ['bail', 'nullable', 'boolean'],
             'image' => ['bail', 'required', 'url']
         ];
     }
