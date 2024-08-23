@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.353fa5b9.css",
-    "main.js": "/static/js/main.78803228.js",
+    "main.css": "/static/css/main.9aecfeeb.css",
+    "main.js": "/static/js/main.f24f45ec.js",
     "static/media/vision.svg": "/static/media/vision.d1fdd3f2c446cab9f6ee08d5d8070d14.svg",
     "static/media/mission.svg": "/static/media/mission.8b1b680e849e73781badf001cc7d809c.svg",
     "static/media/locator.svg": "/static/media/locator.d8c9916c353048ff7c28cdd60131e1bb.svg",
@@ -10,10 +10,8 @@
     "static/media/BannerOverlay.webp": "/static/media/BannerOverlay.c4e46471f1578f15d0b5.webp",
     "static/media/our-spaces.webp": "/static/media/our-spaces.9f240d86837e2937dc22.webp",
     "static/media/fruities.png": "/static/media/fruities.2cd2ef74ebc5b95e637f.png",
-    "static/media/Port-Harcourt.jpg": "/static/media/Port-Harcourt.dd4caf91358d2783ac8f.jpg",
     "static/media/sofreshLogo__.png": "/static/media/sofreshLogo__.c59a42a232539ec1f776.png",
     "static/media/aboutBannerBg.webp": "/static/media/aboutBannerBg.5f420f50dba42d89cba2.webp",
-    "static/media/Yaba.jpg": "/static/media/Yaba.7d001decf4954937eeba.jpg",
     "static/media/BRFirma-Bold.ttf": "/static/media/BRFirma-Bold.ad8d18172b4ebba20fb9.ttf",
     "static/media/BRFirma-Black.ttf": "/static/media/BRFirma-Black.eb8be93b4399fe244082.ttf",
     "static/media/BRFirma-Regular.ttf": "/static/media/BRFirma-Regular.1e9d0a8dae83e53db904.ttf",
@@ -21,20 +19,9 @@
     "static/media/BRFirma-Medium.ttf": "/static/media/BRFirma-Medium.2dbb1e586dfa0ee690f7.ttf",
     "static/media/BRFirma-Light.ttf": "/static/media/BRFirma-Light.9299a0789dacc26b25ee.ttf",
     "static/media/BRFirma-ExtraLight.ttf": "/static/media/BRFirma-ExtraLight.39300de996760d716e8d.ttf",
-    "static/media/Ibadan.jpg": "/static/media/Ibadan.99ec74ea72275435126b.jpg",
     "static/media/BRFirma-Thin.ttf": "/static/media/BRFirma-Thin.fcf79bf7ee693351639c.ttf",
-    "static/media/Ogudu.jpg": "/static/media/Ogudu.64be167745f284960928.jpg",
-    "static/media/Opebi.jpg": "/static/media/Opebi.0ce51327c3a0f31b7a54.jpg",
-    "static/media/OPic-Isheri.jpg": "/static/media/OPic-Isheri.7cc7d87158aaab9944a2.jpg",
-    "static/media/Pure-fitness-lekki-phase-2.jpg": "/static/media/Pure-fitness-lekki-phase-2.c06b78083b79e1e45531.jpg",
-    "static/media/Pure-fitness-oniru.jpg": "/static/media/Pure-fitness-oniru.c06b78083b79e1e45531.jpg",
-    "static/media/VGC.jpg": "/static/media/VGC.c06b78083b79e1e45531.jpg",
     "static/media/aboutBannerImage.webp": "/static/media/aboutBannerImage.b43237ab49da8d4cbffe.webp",
-    "static/media/Lekki-1B.jpg": "/static/media/Lekki-1B.098fcf338a00f1a84d56.jpg",
-    "static/media/gbagada.jpg": "/static/media/gbagada.25a92068e735bdd13825.jpg",
-    "static/media/Wuse2.jpg": "/static/media/Wuse2.82a46d9f86e2f6a0887e.jpg",
     "static/media/authImage.webp": "/static/media/authImage.bad5b86b27a2d3437967.webp",
-    "static/media/ikoyi.jpg": "/static/media/ikoyi.7efef674751f0bbf6124.jpg",
     "static/media/heroBanner__.webp": "/static/media/heroBanner__.78511e952b901b5ef861.webp",
     "static/media/BRFirma-Bold.woff": "/static/media/BRFirma-Bold.d2327cf4016456a78739.woff",
     "static/media/BRFirma-SemiBold.woff": "/static/media/BRFirma-SemiBold.7c98b2f882e234fa1dce.woff",
@@ -72,11 +59,11 @@
     "static/media/map.svg": "/static/media/map.7ae388e830645c8ae7af40ced673e337.svg",
     "index.html": "/index.html",
     "static/media/email.svg": "/static/media/email.2ea121c56941108c0aa5b4a4289fae5e.svg",
-    "main.353fa5b9.css.map": "/static/css/main.353fa5b9.css.map",
-    "main.78803228.js.map": "/static/js/main.78803228.js.map"
+    "main.9aecfeeb.css.map": "/static/css/main.9aecfeeb.css.map",
+    "main.f24f45ec.js.map": "/static/js/main.f24f45ec.js.map"
   },
   "entrypoints": [
-    "static/css/main.353fa5b9.css",
-    "static/js/main.78803228.js"
+    "static/css/main.9aecfeeb.css",
+    "static/js/main.f24f45ec.js"
   ]
 }
