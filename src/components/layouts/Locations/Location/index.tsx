@@ -65,7 +65,7 @@ const Location = () => {
           </div>
 
           <h4 className="my-4 text-[#041D0566] text-[14px] leading-[17px] font-medium">
-            Found{" "}
+            Found{' '}
             {allLocations && allLocations.length > 0 ? allLocations.length : 0}{" "}
             store
             {allLocations && allLocations.length < 2 ? "" : "s"}
