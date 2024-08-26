@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\MarketingItemController;
 use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\NewsLetterController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\OutletController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\PolicyController;
 use App\Http\Controllers\Admin\ProductController;
@@ -136,5 +137,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::apiResource('news-letters', NewsLetterController::class);
         Route::apiResource('website-contents', WebsiteContentController::class);
         Route::apiResource('navigations', NavigationController::class);
+        Route::apiResource('outlets', OutletController::class);
     });
 });
