@@ -16,7 +16,7 @@ const ErrorPage = () => {
           <div className={`mt-[-120px] xl:mt-[-100px]`}>
             <h2 className="text-[32px]">Look like you're lost</h2>
 
-            <p>the page you are looking for not avaible!</p>
+            <p>the page you are looking for is not available!</p>
 
             <div className="w-full flex items-center justify-center pt-6">
               <Button linkHref="/" linkText="Go to Home" />

@@ -4,7 +4,7 @@ import Location from "../../components/layouts/Locations/Location";
 
 const Home = () => {
   return (
-    <Layout title={" Locations "} description={"Locations Page"}>
+    <Layout title={"Healthy Food Made for You"} description={"Locations Page"}>
       <main>
         <Location />
       </main>

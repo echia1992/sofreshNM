@@ -26,7 +26,7 @@ const Home = () => {
   // }
 
   return (
-    <Layout title={" Home "} description={"Home Page"}>
+    <Layout title={"Healthy Food Made for You"} description={"Home Page"}>
       <main className={styles.home}>
         <HeroBanner />
         <HomeCarousel />

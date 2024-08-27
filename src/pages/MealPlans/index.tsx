@@ -38,7 +38,7 @@ const MealPlan = () => {
   }, [plansData]);
 
   return (
-    <Layout title={"Meal Plans"} description={"Meal Plans Page"}>
+    <Layout title={"Healthy Food Made for You"} description={"Meal Plans Page"}>
       <main className={`container ${styles.mealPlans}`}>
         {isplansDataLoading ? (
           <div className={styles.modalLoader}>

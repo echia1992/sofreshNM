@@ -11,7 +11,10 @@ import Layout from "../../components/layouts/Layout";
 
 const AboutUs = () => {
   return (
-    <Layout title={" About Us "} description={"The So Fresh Story"}>
+    <Layout
+      title={"Healthy Food Made for You"}
+      description={"The So Fresh Story"}
+    >
       <main>
         <HeroAbout />
         <Tractions />

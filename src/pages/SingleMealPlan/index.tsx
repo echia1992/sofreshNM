@@ -38,7 +38,7 @@ const SingleMealPlan = () => {
       getSinglePlanType({
         planType: `${removeSubstringAfterLastSlash(location)}`,
         slug: `${params.slug}`,
-      }),
+      })
   );
   // console.log("planTypeData[0]?.plan_types: ", planTypeData);
 
@@ -53,7 +53,7 @@ const SingleMealPlan = () => {
   };
 
   return (
-    <Layout title={"Meal Plans"} description={"Meal Plans Page"}>
+    <Layout title={"Healthy Food Made for You"} description={"Meal Plans Page"}>
       <main className={`container ${styles.mealPlans}`}>
         {isplanTypeDataLoading ? (
           <div className={styles.modalLoader}>
@@ -110,7 +110,7 @@ const SingleMealPlan = () => {
                           {`${
                             item.duration[0]?.discount_price
                               ? formatToNigerianNaira(
-                                  item.duration[0]?.discount_price,
+                                  item.duration[0]?.discount_price
                                 )
                               : formatToNigerianNaira(item.duration[0]?.price)
                           } ${
@@ -118,10 +118,10 @@ const SingleMealPlan = () => {
                               ? `- ${
                                   item.duration[1]?.discount_price
                                     ? formatToNigerianNaira(
-                                        item.duration[1]?.discount_price,
+                                        item.duration[1]?.discount_price
                                       )
                                     : formatToNigerianNaira(
-                                        item.duration[1]?.price,
+                                        item.duration[1]?.price
                                       )
                                 }`
                               : ""
@@ -134,7 +134,7 @@ const SingleMealPlan = () => {
                           className={styles.singleMealPlanCardBtn}
                           onClick={() =>
                             cartState.plans.find(
-                              (cart) => cart.slug === item.slug,
+                              (cart) => cart.slug === item.slug
                             )
                               ? dispatch({
                                   type: "REMOVE_PLAN_FROM_CART",
@@ -145,7 +145,7 @@ const SingleMealPlan = () => {
                         >
                           {`${
                             cartState.plans.find(
-                              (cart) => cart.slug === item.slug,
+                              (cart) => cart.slug === item.slug
                             )
                               ? "Remove Meal Plan From Cart"
                               : "Add Meal Plan To Cart"
@@ -181,7 +181,7 @@ const SingleMealPlan = () => {
                                 {review.rating && review.rating === 5 ? (
                                   Array(Number(review.rating))
                                     .fill(
-                                      <TiStarFullOutline className="text-2xl text-[#339E35]" />,
+                                      <TiStarFullOutline className="text-2xl text-[#339E35]" />
                                     )
                                     .map((star: ReactNode, index: number) => (
                                       <Fragment key={index}>{star}</Fragment>
@@ -190,7 +190,7 @@ const SingleMealPlan = () => {
                                   <>
                                     {Array(Number(review.rating))
                                       .fill(
-                                        <TiStarFullOutline className="text-2xl text-[#339E35]" />,
+                                        <TiStarFullOutline className="text-2xl text-[#339E35]" />
                                       )
                                       .map((star: ReactNode, index: number) => (
                                         <Fragment key={index}>{star}</Fragment>
@@ -198,14 +198,14 @@ const SingleMealPlan = () => {
                                     {review.rating < 5 &&
                                       Array(5 - Number(review.rating))
                                         .fill(
-                                          <TiStarOutline className="text-2xl text-[#339E35]" />,
+                                          <TiStarOutline className="text-2xl text-[#339E35]" />
                                         )
                                         .map(
                                           (star: ReactNode, index: number) => (
                                             <Fragment key={index}>
                                               {star}
                                             </Fragment>
-                                          ),
+                                          )
                                         )}
                                   </>
                                 )}

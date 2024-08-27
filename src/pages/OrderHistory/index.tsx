@@ -55,7 +55,7 @@ const OrderHistory = () => {
     useQuery(
       // const { data: pendingOrderHistory } = useQuery(
       ["pending-order-history"],
-      () => getPendingOrderHistory(cookies["sofresh-token"]),
+      () => getPendingOrderHistory(cookies["sofresh-token"])
     );
   // console.log('pendingOrderHistory: ', pendingOrderHistory)
   // END OF GET PENDING ORDER HISTORY DATA
@@ -65,7 +65,7 @@ const OrderHistory = () => {
     data: completedOrderHistory,
     isLoading: isCompletedOrderHistoryLoading,
   } = useQuery(["completed-order-history"], () =>
-    getCompletedOrderHistory(cookies["sofresh-token"]),
+    getCompletedOrderHistory(cookies["sofresh-token"])
   );
   // console.log('completedOrderHistory: ', completedOrderHistory)
   // GET COMPLTED ORDER HISTORY DATA
@@ -127,7 +127,10 @@ const OrderHistory = () => {
   };
 
   return (
-    <Layout title={" Order History "} description={"Order History Page"}>
+    <Layout
+      title={"Healthy Food Made for You"}
+      description={"Order History Page"}
+    >
       <main className={styles.orderHistory}>
         <section className={`container ${styles.orderHistoryContainer}`}>
           <h1 className={styles.orderTitle}>Orders</h1>
@@ -138,7 +141,7 @@ const OrderHistory = () => {
                 onClick={() => handleSwitchTabs(1)}
                 className={`${styles.orderStatusBtn} ${getActiveClass(
                   1,
-                  styles.activeStatus,
+                  styles.activeStatus
                 )}`}
                 type="button"
               >
@@ -148,7 +151,7 @@ const OrderHistory = () => {
                 onClick={() => handleSwitchTabs(2)}
                 className={`${styles.orderStatusBtn} ${getActiveClass(
                   2,
-                  styles.activeStatus,
+                  styles.activeStatus
                 )}`}
                 type="button"
               >

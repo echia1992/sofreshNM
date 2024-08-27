@@ -69,7 +69,7 @@ const SingleMenu = () => {
     isLoading: isSingleProductsDataLoading,
     isSuccess,
   } = useQuery<SingleProductData>([`single-products-${slug}`], () =>
-    getSingleProducts(`${slug}`),
+    getSingleProducts(`${slug}`)
   );
 
   const toggleModal = useCallback(() => {
@@ -92,7 +92,10 @@ const SingleMenu = () => {
   };
 
   return (
-    <Layout title={` ${slug} `} description={`${slug}-order-page`}>
+    <Layout
+      title={`Healthy Food Made for You`}
+      description={`${slug}-order-page`}
+    >
       <section className={styles.singleMenu}>
         {isSingleProductsDataLoading ? (
           <div className={styles.loader}>
@@ -176,7 +179,7 @@ const SingleMenu = () => {
                             {review.rating && review.rating === 5 ? (
                               Array(Number(review.rating))
                                 .fill(
-                                  <TiStarFullOutline className="text-2xl text-[#339E35]" />,
+                                  <TiStarFullOutline className="text-2xl text-[#339E35]" />
                                 )
                                 .map((star: ReactNode, index: number) => (
                                   <Fragment key={index}>{star}</Fragment>
@@ -185,7 +188,7 @@ const SingleMenu = () => {
                               <>
                                 {Array(Number(review.rating))
                                   .fill(
-                                    <TiStarFullOutline className="text-2xl text-[#339E35]" />,
+                                    <TiStarFullOutline className="text-2xl text-[#339E35]" />
                                   )
                                   .map((star: ReactNode, index: number) => (
                                     <Fragment key={index}>{star}</Fragment>
@@ -193,7 +196,7 @@ const SingleMenu = () => {
                                 {review.rating < 5 &&
                                   Array(5 - Number(review.rating))
                                     .fill(
-                                      <TiStarOutline className="text-2xl text-[#339E35]" />,
+                                      <TiStarOutline className="text-2xl text-[#339E35]" />
                                     )
                                     .map((star: ReactNode, index: number) => (
                                       <Fragment key={index}>{star}</Fragment>

@@ -11,7 +11,7 @@ const Blogs = () => {
   } = useQuery(["categories-with-blogs"], () => getCategoriesWithBlogs());
 
   return (
-    <Layout title="Blogs" description="Blogs Page">
+    <Layout title="Healthy Food Made for You" description="Blogs Page">
       <main className="container">
         {iscategoriesWithBlogsDataLoading ? (
           <div className="w-full flex items-center justify-center my-32">
@@ -63,7 +63,7 @@ const Blogs = () => {
                     ))}
                   </div>
                 </section>
-              ),
+              )
           )
         ) : (
           <div className="w-full min-h-[60dvh] flex items-center justify-center">

@@ -65,7 +65,7 @@ const Location = () => {
           </div>
 
           <h4 className="my-4 text-[#041D0566] text-[14px] leading-[17px] font-medium">
-            Found{' '}
+            Found{" "}
             {allLocations && allLocations.length > 0 ? allLocations.length : 0}{" "}
             store
             {allLocations && allLocations.length < 2 ? "" : "s"}
@@ -79,17 +79,23 @@ const Location = () => {
                 </div>
               ) : (
                 <>
-                  {locations?.map((location) => (
-                    <LocationCard
-                      key={location.id}
-                      imageSrc={location.image}
-                      name={location.name}
-                      address={location.address}
-                      services={location.delivery_option}
-                      phone={location.phone_no}
-                      setImage={setLocatorImg}
-                    />
-                  ))}
+                  {locations?.map((location) => {
+                    if (location.is_active) {
+                      return (
+                        <LocationCard
+                          key={location.id}
+                          imageSrc={location.image}
+                          name={location.name}
+                          address={location.address}
+                          services={location.delivery_option}
+                          phone={location.phone_no}
+                          setImage={setLocatorImg}
+                        />
+                      );
+                    } else {
+                      return null;
+                    }
+                  })}
                 </>
               )}
             </div>
