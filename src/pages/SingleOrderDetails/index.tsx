@@ -26,7 +26,7 @@ const SingleOrderDetails = () => {
       getSingleOrder({
         token: cookies["sofresh-token"],
         reference,
-      }),
+      })
     );
 
   const convertExtrasPricesToArray = (extras: Array<number>) => {
@@ -44,11 +44,14 @@ const SingleOrderDetails = () => {
     Number(singleOrderData.total_amount) + Number(singleOrderData.delivery_fee);
 
   const formattedStartDate = new Date(
-    singleOrderData?.order_details[0]?.delivery_start_date,
+    singleOrderData?.order_details[0]?.delivery_start_date
   ).toLocaleString();
 
   return (
-    <Layout title={" Order History "} description={"Order History Page"}>
+    <Layout
+      title={"Healthy Food Made for You"}
+      description={"Order History Page"}
+    >
       <main className={styles.singleOrderDetails}>
         {isSingleOrderDataLoading ? (
           <div className="w-full flex items-center justify-center my-32">
@@ -89,7 +92,7 @@ const SingleOrderDetails = () => {
                         quantity={1}
                         price={order.total_amount}
                       />
-                    ),
+                    )
                   )}
               </>
 

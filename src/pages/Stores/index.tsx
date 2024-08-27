@@ -26,14 +26,14 @@ const Stores = () => {
 
   const { data: storeDetails, isLoading: isStoreDetailsLoading } = useQuery(
     ["single-store"],
-    () => getSingleStore({ slug }),
+    () => getSingleStore({ slug })
   );
 
   const {
     data: inStoreProductCategoriesData,
     isLoading: isInStoreProductCategoriesDataLoading,
   } = useQuery([`inStore-categories-${slug}`], () =>
-    getProductCategoriesInStore({ slug }),
+    getProductCategoriesInStore({ slug })
   );
 
   const { data: inStoreProductsData, isLoading: isInStoreProductsDataLoading } =
@@ -50,8 +50,8 @@ const Stores = () => {
             (product: any) =>
               product?.categories &&
               product?.categories?.find(
-                (item: ICategory) => item?.name === category,
-              ),
+                (item: ICategory) => item?.name === category
+              )
           )
           .map((product: any) => {
             if (!product) return null; // Added a check to handle undefined values
@@ -70,7 +70,7 @@ const Stores = () => {
   };
 
   return (
-    <Layout title={" Stores "} description={"Stores Page"}>
+    <Layout title={"Healthy Food Made for You"} description={"Stores Page"}>
       <main className={styles.stores}>
         {isStoreDetailsLoading ? (
           <div className="w-full flex items-center justify-center my-32">
@@ -132,7 +132,7 @@ const Stores = () => {
                         >
                           {item?.category?.name}
                         </button>
-                      ),
+                      )
                   )}
                 </div>
               )}
@@ -176,7 +176,7 @@ const Stores = () => {
                                 itemLink={`/menu/${product?.slug}`}
                                 btnText={"Select"}
                               />
-                            ),
+                            )
                         )}
                     </div>
                   )}

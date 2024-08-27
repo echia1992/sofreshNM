@@ -6,7 +6,7 @@ import Layout from "../../components/layouts/Layout";
 
 const ContactUs = () => {
   return (
-    <Layout title={" Contact "} description={"Contact Page"}>
+    <Layout title={"Healthy Food Made for You"} description={"Contact Page"}>
       <main>
         <BreadCrumb />
         <FormContact />

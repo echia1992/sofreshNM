@@ -40,8 +40,8 @@ const Menu = () => {
             (product) =>
               product.categories &&
               product.categories.find(
-                (item: ICategory) => item.name === category,
-              ),
+                (item: ICategory) => item.name === category
+              )
           )
           .map((product) => {
             if (!product) return null; // Add a check to handle undefined values
@@ -64,7 +64,7 @@ const Menu = () => {
   };
 
   return (
-    <Layout title={" Menu "} description={"Menu Page"}>
+    <Layout title={"Healthy Food Made for You"} description={"Menu Page"}>
       <main className={styles.menu}>
         <div className={`container ${styles.categoriesContainer}`}>
           {isProductCaegoryLoading ? (

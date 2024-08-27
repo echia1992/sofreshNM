@@ -21,12 +21,12 @@ const SingleBlog = () => {
   const { data: blogData, isLoading: isBlogDataLoading } = useQuery(
     ["single-blog", slug],
     () => getSingleBlogPost(pageSlug),
-    { enabled: Boolean(pageSlug) },
+    { enabled: Boolean(pageSlug) }
   );
   console.log("BLOG_DATA:", blogData);
 
   return (
-    <Layout title="Blog" description="Blogs Page">
+    <Layout title="Healthy Food Made for You" description="Blogs Page">
       <main className="container">
         <section className="px-3 py-10">
           {isBlogDataLoading ? (
