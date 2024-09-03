@@ -109,7 +109,7 @@ const CartItemsSummary = () => {
 
   // GET STORE DATA
   const { data: storesData, isLoading } = useQuery(["stores"], () =>
-    getStores(),
+    getStores()
   );
 
   // GET STORE ID
@@ -124,7 +124,7 @@ const CartItemsSummary = () => {
     useState(false);
 
   const handleSwitchOrderRecipient = (
-    event: ChangeEvent<HTMLSelectElement>,
+    event: ChangeEvent<HTMLSelectElement>
   ) => {
     const selectedValue = event.target.value;
     const newValue = selectedValue === "true";
@@ -147,7 +147,7 @@ const CartItemsSummary = () => {
       item.extras?.forEach((extra: any) => {
         const extraAmount = Number(extra.price) * extra.quantity;
         const foundExtra = product.extras?.find(
-          (e: { extra_id: number }) => e.extra_id === extra.id,
+          (e: { extra_id: number }) => e.extra_id === extra.id
         );
 
         if (foundExtra) {
@@ -220,7 +220,7 @@ const CartItemsSummary = () => {
   // END OF SET USER
 
   const handleChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = event.target;
     setOrderFormValues({ ...orderFormValues, [name]: value });
@@ -245,24 +245,24 @@ const CartItemsSummary = () => {
         (initialExtraPrice, currentExtra) =>
           initialExtraPrice +
           currentExtra.quantity * Number(currentExtra.price),
-        0,
+        0
       ),
-    0,
+    0
   );
 
   const totalPlansAmount = cartState.plans.reduce(
     (sum, item) => sum + item.total_amount,
-    0,
+    0
   );
 
   const deliveryDaysArray = cartState?.plans.map(
-    (plan: any) => plan?.plan_duration,
+    (plan: any) => plan?.plan_duration
   );
 
   const calculateTotal = (numbers: number[]): number => {
     return numbers.reduce(
       (accumulator, currentValue) => accumulator + currentValue,
-      0,
+      0
     );
   };
   const totalDeliveryDays: number = calculateTotal(deliveryDaysArray);
@@ -375,7 +375,7 @@ const CartItemsSummary = () => {
         { token: cookies["sofresh-token"] },
         {
           ...orderData,
-        },
+        }
       ),
     {
       onSuccess: async (res: PaymentData) => {
@@ -393,11 +393,11 @@ const CartItemsSummary = () => {
             e.message === "Validation Error"
               ? "All fields are required, Please fill the empty fields!"
               : "An error occured, Please try again!"
-          } `,
+          } `
         );
         console.error({ e });
       },
-    },
+    }
   );
 
   // HANDLE CHECKOUT/PAYMENT LOGIC
@@ -546,7 +546,7 @@ const CartItemsSummary = () => {
               onClick={() => handleSwitchTabs(1)}
               className={`${styles.formTabsSwitchBtn} ${getActiveClass(
                 1,
-                styles.active,
+                styles.active
               )}`}
             >
               Pickup Order
@@ -556,7 +556,7 @@ const CartItemsSummary = () => {
               onClick={() => handleSwitchTabs(2)}
               className={`${styles.formTabsSwitchBtn} ${getActiveClass(
                 2,
-                styles.active,
+                styles.active
               )}`}
             >
               Delivery
