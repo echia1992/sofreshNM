@@ -72,6 +72,8 @@ const Blogs = () => {
                             </figure>
                           </Link>
                         );
+                      } else {
+                        return null;
                       }
                     })}
                   </div>
