@@ -4,8 +4,9 @@ import Layout from "../../components/layouts/Layout";
 import { getSingleBlogPost } from "../../lib/handlers/blogs";
 import { useQuery } from "@tanstack/react-query";
 import parse from "html-react-parser";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Oval } from "react-loader-spinner";
+import HomeSubscription from "../../components/layouts/Home/HomeSubscription";
 
 const SingleBlog = () => {
   const { slug } = useParams();
@@ -23,7 +24,11 @@ const SingleBlog = () => {
     () => getSingleBlogPost(pageSlug),
     { enabled: Boolean(pageSlug) }
   );
-  console.log("BLOG_DATA:", blogData);
+  // console.log("BLOG_DATA:", blogData);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   return (
     <Layout title="Healthy Food Made for You" description="Blogs Page">
@@ -81,6 +86,8 @@ const SingleBlog = () => {
           )}
         </section>
       </main>
+
+      <HomeSubscription />
     </Layout>
   );
 };

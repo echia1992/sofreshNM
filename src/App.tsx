@@ -22,6 +22,9 @@ import OrderHistory from "./pages/OrderHistory";
 import SingleOrderDetails from "./pages/SingleOrderDetails";
 import SingleMealPlan from "./pages/SingleMealPlan";
 import Stores from "./pages/Stores";
+import SingleBlog from "./pages/SingleBlog";
+import Blogs from "./pages/Blogs";
+import SingleBlogCategory from "./pages/SingleBlogCategory";
 
 // STYLES
 import "./App.module.scss";
@@ -29,8 +32,6 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import ReturnPolicy from "./pages/ReturnPolicy";
 import ContactUs from "./pages/ContactUs";
 import ErrorPage from "./pages/ErrorPage";
-import SingleBlog from "./pages/SingleBlog";
-import Blogs from "./pages/Blogs";
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -64,6 +65,10 @@ const App = () => {
                 <Route path="/return-policy" element={<ReturnPolicy />} />
                 <Route path="*" Component={ErrorPage} element={<ErrorPage />} />
                 <Route path="/blogs" element={<Blogs />} />
+                <Route
+                  path="/blogs/category/:slug"
+                  element={<SingleBlogCategory />}
+                />
                 <Route path="/blogs/:slug" element={<SingleBlog />} />
               </Routes>
             </BrowserRouter>
