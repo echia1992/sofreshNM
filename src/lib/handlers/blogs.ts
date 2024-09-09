@@ -97,3 +97,21 @@ export const getCategoriesWithBlogs = async (): Promise<
     throw new Error("An error occured. Please try again.");
   }
 };
+
+export const getCategoryWithBlogs = async (slug:string): Promise<
+  CategoriesWithBlogsDataResponse
+> => {
+  try {
+    const { data } = await axiosClient.get<{
+      data: CategoriesWithBlogsDataResponse;
+    }>(`public/blog-categories/${slug}`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return data.data;
+  } catch (error: unknown) {
+    console.error({ error });
+    throw new Error("An error occured. Please try again.");
+  }
+};
