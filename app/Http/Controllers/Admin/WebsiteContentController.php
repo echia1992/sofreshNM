@@ -35,9 +35,6 @@ class WebsiteContentController extends Controller
     {
         $validated = $request->validate([
             'contents' => ['bail', 'required', 'array'],
-            'contents.*.section' => ['bail', 'required'],
-            'contents.*.text' => ['bail', 'required'],
-            'contents.*.image_url' => ['bail', 'required', 'url'] 
         ]);
 
         $websiteContent = $this->websiteContent->first();
