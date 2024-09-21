@@ -40,7 +40,15 @@ class WebsiteContentController extends Controller
             'contents.*.image_url' => ['bail', 'required', 'url'] 
         ]);
 
-        $contents = $this->websiteContent->updateOrCreate($request->all());
+        $websiteContent = $this->websiteContent->first();
+
+        if($websiteContent){
+            $websiteContent->update($validated);
+        }
+        else {
+            $this->websiteContent->create($validated);
+        }
+
         return response()->json([
             "status" => true,
             "message" => "Website Content Created",
