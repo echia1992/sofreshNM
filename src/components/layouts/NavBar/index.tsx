@@ -400,7 +400,6 @@ const Navbar = () => {
                 linkHref="https://wa.link/4y9ebv"
                 linkText="Pick Up"
                 brownBtn
-                className="!bg-[#3e3131] hover:!bg-[#3e3131]"
               />
             </div>
           </div>

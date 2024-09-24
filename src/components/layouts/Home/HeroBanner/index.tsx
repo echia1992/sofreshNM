@@ -59,7 +59,7 @@ const HeroBanner = () => {
         <Modal
           isOpen={isFulfilmentModalOpen}
           onClose={() => setIsFulfilmentModalOpen(false)}
-          width={`max-w-[450px]`}
+          width={`max-w-[500px]`}
           displayCloseIcon
         >
           <div className="w-full flex flex-col items-center justify-center gap-8">
@@ -78,9 +78,9 @@ const HeroBanner = () => {
               />
 
               <Button
-                linkHref="https://api.whatsapp.com/send/?phone=2348062868430&text&type=phone_number&app_absent=0"
+                linkHref="https://wa.link/4y9ebv"
                 linkText="Pick Up"
-                lightBtn
+                brownBtn
               />
             </div>
           </div>
