@@ -9,6 +9,7 @@ interface IButton {
   onClick?: () => void;
   lightBtn?: boolean;
   greenBtn?: boolean; // Add this line
+  brownBtn?: boolean;
   linkText: string;
   full?: boolean;
   target?: boolean;
@@ -22,6 +23,7 @@ const Button = ({
   onClick,
   lightBtn,
   greenBtn, // Add this line
+  brownBtn,
   linkText,
   full,
   target,
@@ -35,7 +37,11 @@ const Button = ({
         <button
           onClick={onClick}
           className={`${styles.btn} ${
-            lightBtn ? styles.lightBtn : greenBtn ? styles.greenBtn : styles.solidBtn // Update this line
+            lightBtn
+              ? styles.lightBtn
+              : greenBtn
+              ? styles.greenBtn
+              : styles.solidBtn // Update this line
           } 
     ${full ? styles.fullWidth : ""} ${className} ${
       smallPaddingInline ? styles.smallPaddingInline : ""
@@ -48,7 +54,13 @@ const Button = ({
           to={linkHref || "/"}
           onClick={onClick}
           className={`${styles.btn} ${
-            lightBtn ? styles.lightBtn : greenBtn ? styles.greenBtn : styles.solidBtn // Update this line
+            lightBtn
+              ? styles.lightBtn
+              : greenBtn
+              ? styles.greenBtn
+              : brownBtn
+              ? styles.brownBtn
+              : styles.solidBtn // Update this line
           }
        ${full ? styles.fullWidth : ""} ${
          smallPaddingInline ? styles.smallPaddingInline : ""
