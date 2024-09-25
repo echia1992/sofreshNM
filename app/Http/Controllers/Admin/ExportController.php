@@ -53,7 +53,14 @@ class ExportController extends Controller
     }
 
     function exportProduct(){
-        $products = Product::select(["name", "image", "price", "is_active"])->latest()->get();
+        $products = Product::select(["name", "image", "price", "is_active"])->latest()->get()->map(function($product){
+            return [
+                "name" => $product->name,
+                "image" => implode(", ", array_values($product->image[0])),
+                "price" => $product->price,
+                "status" => $product->is_active
+            ];
+        });
         return $this->export($products);
     }
 

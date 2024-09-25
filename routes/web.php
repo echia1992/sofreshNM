@@ -24,6 +24,17 @@ use Rap2hpoutre\FastExcel\FastExcel;
 
 
 Route::get('/', function () {
+
+    $products = Product::select(["name", "image", "price", "is_active"])->latest()->get()->map(function($product){
+        return [
+            "name" => $product->name,
+            "image" => implode(", ", array_values($product->image[0])),
+            "price" => $product->price,
+            "status" => $product->is_active
+        ];
+    });
+
+    return (new FastExcel($products))->download("exports.xlsx");
     return response()->json([
         "message" => "Sofresh API",
         "...." => now()
