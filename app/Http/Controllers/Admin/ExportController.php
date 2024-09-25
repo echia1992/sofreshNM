@@ -69,7 +69,8 @@ class ExportController extends Controller
             return [
                 "name" => $plan->name,
                 "email" => $plan->email,
-                "image" => implode(", ", $plan->image)
+                "image" => implode(", ", $plan->image),
+                "no_of_plan_type" => $plan->plan_types_count
             ];
         });
         return $this->export($plans);
