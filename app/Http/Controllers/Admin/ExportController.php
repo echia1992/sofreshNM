@@ -78,13 +78,36 @@ class ExportController extends Controller
     }
 
     function exportPlanType(){
-        $plan_types = PlanType::select(["name", "image", "duration", "is_active"])->with('plan:id,name')->latest()->get();
+        $plan_types =  PlanType::select(["plan_id", "name", "image", "duration", "is_active"])->with(['plan:id,name'])->latest()
+        ->get()->map(function($plan_type){
+            $price = collect($plan_type->duration)->map(fn($duration) => $duration['price']);
+            $days = collect($plan_type->duration)->map(fn($duration) => $duration['days']);
+            return [
+                "name" => $plan_type->name,
+                "plan_name" => $plan_type->plan->name,
+                "image" => implode(", ", $plan_type->image),
+                "price_range" => implode("-", $price->toArray()),
+                "duration" => implode("-", $days->toArray()),
+                "status" => $plan_type->is_active
+            ];
+        });
+
         return $this->export($plan_types);
 
     }
 
     function order(){
-        $orders = Order::select(["delivery_fee", "delivery_type", "total_amount", "order_status"])->with('user:id,name,email')->latest()->get();
+        $orders = Order::select(["user_id", "delivery_fee", "delivery_type", "total_amount", "order_status"])
+        ->with('user:id,name,email')->latest()->get()->map(function($order){
+            return [
+                "customer_name" => $order->user->name,
+                "customer_email" => $order->user->email,
+                "delivery_type" => $order->delivery_type,
+                "delivery_fee" => $order->delivery_fee,
+                "total_amount" => $order->total_amount,
+                "order_status" => $order->order_status
+            ];
+        });
         return $this->export($orders);
     }
 

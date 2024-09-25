@@ -5,6 +5,7 @@ use App\Mail\EmailAdminNewOrder;
 use App\Mail\EmailCustomerNewOrder;
 use App\Models\Order;
 use App\Models\Plan;
+use App\Models\PlanType;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
@@ -26,14 +27,17 @@ use Rap2hpoutre\FastExcel\FastExcel;
 
 Route::get('/', function () {
 
-    $products = Plan::select(["name", "image", "email"])->withCount('planTypes')->latest()->get()->map(function($plan){
-        return [
-            "name" => $plan->name,
-            "email" => $plan->email,
-            "image" => implode(", ", $plan->image),
-            "no_of_plan_type" => $plan->plan_types_count
-        ];
-    });
+    $products =  Order::select(["user_id", "delivery_fee", "delivery_type", "total_amount", "order_status"])
+        ->with('user:id,name,email')->latest()->get()->map(function($order){
+            return [
+                "customer_name" => $order->user->name,
+                "customer_email" => $order->user->email,
+                "delivery_type" => $order->delivery_type,
+                "delivery_fee" => $order->delivery_fee,
+                "total_amount" => $order->total_amount,
+                "order_status" => $order->order_status
+            ];
+        });
 
     return (new FastExcel($products))->download("exports.xlsx");
     return response()->json([
