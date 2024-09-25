@@ -4,6 +4,7 @@ use App\Jobs\AdminEmailForNewOrder;
 use App\Mail\EmailAdminNewOrder;
 use App\Mail\EmailCustomerNewOrder;
 use App\Models\Order;
+use App\Models\Plan;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
@@ -25,12 +26,11 @@ use Rap2hpoutre\FastExcel\FastExcel;
 
 Route::get('/', function () {
 
-    $products = Product::select(["name", "image", "price", "is_active"])->latest()->get()->map(function($product){
+    $products = Plan::select(["name", "image", "email"])->withCount('planTypes')->latest()->get()->map(function($plan){
         return [
-            "name" => $product->name,
-            "image" => implode(", ", array_values($product->image[0])),
-            "price" => $product->price,
-            "status" => $product->is_active
+            "name" => $plan->name,
+            "email" => $plan->email,
+            "image" => implode(", ", $plan->image)
         ];
     });
 

@@ -65,7 +65,13 @@ class ExportController extends Controller
     }
 
     function exportPlan(){
-        $plans = Plan::select(["name", "image", "email"])->withCount('planTypes')->latest()->get();
+        $plans = Plan::select(["name", "image", "email"])->withCount('planTypes')->latest()->get()->map(function($plan){
+            return [
+                "name" => $plan->name,
+                "email" => $plan->email,
+                "image" => implode(", ", $plan->image)
+            ];
+        });
         return $this->export($plans);
 
     }
