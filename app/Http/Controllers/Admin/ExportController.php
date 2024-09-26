@@ -49,7 +49,7 @@ class ExportController extends Controller
     }
 
     function export($type){
-        return (new FastExcel($type))->download("exports.xlsx");
+        return (new FastExcel($type))->download("exports.csv");
     }
 
     function exportProduct(){
