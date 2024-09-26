@@ -384,7 +384,7 @@ const Navbar = () => {
           <div className="w-full flex flex-col items-center justify-center gap-8">
             <h4 className="text-lg">Select Delivery Type</h4>
 
-            <div className="w-full flex items-center justify-center gap-8">
+            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-2 md:gap-8">
               <Button
                 linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
                 linkText="Chowdeck"
