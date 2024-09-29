@@ -56,7 +56,7 @@ class ExportController extends Controller
         $products = Product::select(["name", "image", "price", "is_active"])->latest()->get()->map(function($product){
             return [
                 "name" => $product->name,
-                "image" => implode(", ", array_values($product->image[0])),
+                "image" => is_array($product->image) ? implode(", ", array_values($product->image[0])) : $product->image,
                 "price" => $product->price,
                 "status" => $product->is_active
             ];
@@ -96,7 +96,7 @@ class ExportController extends Controller
 
     }
 
-    function order(){
+    function exportOrder(){
         $orders = Order::select(["user_id", "delivery_fee", "delivery_type", "total_amount", "order_status"])
         ->with('user:id,name,email')->latest()->get()->map(function($order){
             return [
@@ -111,7 +111,7 @@ class ExportController extends Controller
         return $this->export($orders);
     }
 
-    function deliveryPoint(){
+    function exportDeliveryPoint(){
         $delivery_points = DeliveryPoint::select(["name", "longitude", "latitude", "price", "is_active"])->latest()->get();
         return $this->export($delivery_points);
 
