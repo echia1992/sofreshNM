@@ -34,8 +34,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::group(['middleware' => ['auth:sanctum']], function () {
-    Route::group(['middleware' => ['role:admin'], 'prefix' => 'admin', 'as' => 'admin.'], function () {
+// Route::group(['middleware' => ['auth:sanctum']], function () {
+    Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         // Stores endpoint
         Route::prefix('stores')->controller(StoreController::class)->group(function () {
             Route::post('', 'createStore')->name('create.store');
@@ -141,4 +141,4 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::apiResource('outlets', OutletController::class);
         Route::get('exports', ExportController::class);
     });
-});
+// });
