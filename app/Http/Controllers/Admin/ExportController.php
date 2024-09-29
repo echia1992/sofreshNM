@@ -56,7 +56,7 @@ class ExportController extends Controller
         $products = Product::select(["name", "image", "price", "is_active"])->latest()->get()->map(function($product){
             return [
                 "name" => $product->name,
-                "image" => is_array($product->image) ? implode(", ", array_values($product->image[0])) : $product->image,
+                "image" => implode(",", $product->image),
                 "price" => $product->price,
                 "status" => $product->is_active
             ];
