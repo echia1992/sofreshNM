@@ -1,12 +1,10 @@
 // REACT DEFAULTS
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
 // LIBs & UTILs
 import AppContextProvider from "./context/AppContext";
 import { ProductContextProvider } from "./context/ProductContextProvider";
 import { OrderProvider } from "./context/OrderContext";
-
 // PAGES & COMPONENTS
 import Toast from "./components/common/Toast";
 import Home from "./pages/Home";
