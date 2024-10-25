@@ -10,9 +10,11 @@ const Mission = () => {
             <h2 className="text-[#FD9F28] font-[600] text-[40px] leading-[48px]">
               <span className="text-[#041D05]">Our</span> Mission
             </h2>
-            <p className="text-[#041D05] font-[400] text-[16px] leading-[29px] mt-6">
+
+            <h4 className="text-[#041D05] font-semibold text-[18px] leading-[36px] mt-6">
               Inspiring you to Live Fresh, Live Healthy
-              <br />
+            </h4>
+            <p className="text-[#041D05] font-[400] text-[16px] leading-[29px] mt-1">
               We inspire people to live healthier and happier lives, by
               enriching them with fresh, wholesome, nutrient-rich and delicious
               meals. Not only do we serve real food, fresh and healthy from

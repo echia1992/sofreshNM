@@ -21,6 +21,7 @@
     // SCREENS 768px and LARGER
     @include screens.breakpoint-up(md) {
       @include mixins.flex_row;
+      gap: fn.rem(20);
     }
 
     .superComboArticle,
