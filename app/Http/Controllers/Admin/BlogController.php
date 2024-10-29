@@ -47,4 +47,10 @@ class BlogController extends Controller
         $blogs = Blog::with('blogCategory:id,title')->latest()->paginate(10);
         return BlogResource::collection($blogs);
     }
+
+
+    public function show(Blog $blog)
+    {
+        return BlogResource::make($blog->load('blogCategory:id,title'));
+    }
 }

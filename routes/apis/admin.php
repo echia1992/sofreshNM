@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryPointController;
+use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Admin\ExtraController;
 use App\Http\Controllers\Admin\MarketingItemController;
 use App\Http\Controllers\Admin\NavigationController;
@@ -114,6 +115,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::prefix('blogs')->controller(BlogController::class)->group(function () {
             Route::post('', 'createBlog')->name('create.blog');
             Route::get('', 'allBlogs')->name('all.blog');
+            Route::get('{blog}', 'show');
+
         });
 
         Route::post('blog-categories', [BlogController::class, 'createBlogCategory'])->name('create.blog.category');
@@ -138,5 +141,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::apiResource('website-contents', WebsiteContentController::class);
         Route::apiResource('navigations', NavigationController::class);
         Route::apiResource('outlets', OutletController::class);
+        Route::get('exports', ExportController::class);
     });
 });

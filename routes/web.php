@@ -4,10 +4,14 @@ use App\Jobs\AdminEmailForNewOrder;
 use App\Mail\EmailAdminNewOrder;
 use App\Mail\EmailCustomerNewOrder;
 use App\Models\Order;
+use App\Models\Plan;
+use App\Models\PlanType;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Rap2hpoutre\FastExcel\FastExcel;
 
 /*
 |--------------------------------------------------------------------------
