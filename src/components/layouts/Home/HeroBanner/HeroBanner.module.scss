@@ -6,6 +6,8 @@
 
 .homeHeroBanner {
   width: 100%;
+  display: flex;
+  justify-content: center;
 
   // SCREENS 768px and LARGER
   @include screens.breakpoint-up(md) {
@@ -18,7 +20,9 @@
   }
 
   .homeHeroBannerContainer {
+    width: 100%;
     display: grid;
+    justify-content: center;
 
     .homeHeroImage,
     .heading {
@@ -31,8 +35,18 @@
       }
     }
 
+    .homeHeroImage {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
     .heading {
+      height: 100%;
+      max-width: 100vw;
       display: flex;
+      background-color: rgba(0, 0, 0, 0.3);
       flex-direction: column;
       margin-block: auto;
       @include mixins.flex_column;
@@ -44,6 +58,7 @@
 
         .homeHeroCaption {
           width: max-content;
+          max-width: 100vw;
           white-space: nowrap;
           margin: 0;
           line-height: 117%;

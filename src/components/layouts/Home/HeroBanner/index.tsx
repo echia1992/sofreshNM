@@ -8,8 +8,15 @@ import HeroBannerImage from "../../../../assests/images/HomePage/heroBanner__.we
 
 // STYLES
 import styles from "./HeroBanner.module.scss";
+import { SectionSchema } from "../../../../pages/Home";
+import { Oval } from "react-loader-spinner";
 
-const HeroBanner = () => {
+export interface BannerProps {
+  heroSection: SectionSchema | null | undefined;
+  isLoading: boolean;
+}
+
+const HeroBanner = ({ heroSection, isLoading }: BannerProps) => {
   const [isFulfilmentModalOpen, setIsFulfilmentModalOpen] = useState(false);
   const handleOpenFulfilmentModal = () => {
     setIsFulfilmentModalOpen((prev) => !prev);
@@ -18,41 +25,103 @@ const HeroBanner = () => {
   return (
     <>
       <header className={`${styles.homeHeroBanner}`}>
-        <div className={`xxl:container px-0 ${styles.homeHeroBannerContainer}`}>
-          <img
-            className={styles.homeHeroImage}
-            src={HeroBannerImage}
-            alt="hero banner"
-            loading="eager"
-          />
-          <article className={`container ${styles.heading}`}>
-            <div className={styles.captionOverflow}>
-              <h1 className={`${styles.slideUp} ${styles.homeHeroCaption}`}>
-                More Than Food.
-              </h1>
-            </div>
-            <div className={styles.captionOverflow}>
-              <h1 className={`${styles.slideUp} ${styles.homeHeroCaption}`}>
-                It's A Lifestyle
-              </h1>
-            </div>
-            {/* <div className={styles.captionOverflow}>
+        {isLoading ? (
+          <div className="w-full flex items-center justify-center py-[250px]">
+            <Oval wrapperClass="ml-2" height={50} width={50} strokeWidth={5} />
+          </div>
+        ) : (
+          <div
+            className={`xxl:container px-0 ${styles.homeHeroBannerContainer}`}
+          >
+            {/* <div className={`${styles.homeHeroImageContainer}`}>
+              <img
+                className={styles.homeHeroImage}
+                src={
+                  !isLoading && heroSection?.image_url
+                    ? heroSection?.image_url
+                    : HeroBannerImage
+                }
+                alt="hero banner"
+                loading="eager"
+              />
+            </div> */}
+
+            {/* <img
+              className={styles.homeHeroImage}
+              src={HeroBannerImage}
+              alt="hero banner"
+              loading="eager"
+            /> */}
+
+            <img
+              className={styles.homeHeroImage}
+              src={
+                !isLoading && heroSection?.image_url
+                  ? heroSection?.image_url
+                  : HeroBannerImage
+              }
+              alt="hero banner"
+              loading="eager"
+            />
+
+            <article className={`container ${styles.heading}`}>
+              {heroSection?.first_text ? (
+                <>
+                  <div className={styles.captionOverflow}>
+                    <h1
+                      className={`${styles.slideUp} ${styles.homeHeroCaption}`}
+                    >
+                      {heroSection?.first_text}
+                    </h1>
+                  </div>
+
+                  {heroSection?.second_text && (
+                    <div className={styles.captionOverflow}>
+                      <h1
+                        className={`${styles.slideUp} ${styles.homeHeroCaption}`}
+                      >
+                        {heroSection?.second_text}
+                      </h1>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className={styles.captionOverflow}>
+                    <h1
+                      className={`${styles.slideUp} ${styles.homeHeroCaption}`}
+                    >
+                      More Than Food.
+                    </h1>
+                  </div>
+                  <div className={styles.captionOverflow}>
+                    <h1
+                      className={`${styles.slideUp} ${styles.homeHeroCaption}`}
+                    >
+                      It's A Lifestyle
+                    </h1>
+                  </div>
+                </>
+              )}
+
+              {/* <div className={styles.captionOverflow}>
               <h1
                 className={`${styles.slideUp} ${styles.homeHeroCaption} ${styles.lastCaption}`}>
                 with Sofresh
               </h1>
             </div> */}
 
-            <div className="mt-4 lg:mt-16">
-              <Button
-                // linkHref='https://chowdeck.com/store/tag/so-fresh?page=tags'
-                linkText="Order Now"
-                onClick={handleOpenFulfilmentModal}
-              />
-              {/* <Button linkHref='/menu' linkText='Order Now' /> */}
-            </div>
-          </article>
-        </div>
+              <div className="mt-4 lg:mt-16">
+                <Button
+                  // linkHref='https://chowdeck.com/store/tag/so-fresh?page=tags'
+                  linkText="Order Now"
+                  onClick={handleOpenFulfilmentModal}
+                />
+                {/* <Button linkHref='/menu' linkText='Order Now' /> */}
+              </div>
+            </article>
+          </div>
+        )}
       </header>
 
       {isFulfilmentModalOpen && (

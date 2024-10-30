@@ -33,7 +33,7 @@ const Blogs = () => {
                     {blogCategory.title}
                   </h1>
 
-                  <div className="w-full flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-8 lg:gap-0 lg:justify-between py-10">
+                  <div className="w-full grid grid-cols-1 md:grid-cols-3 items-center justify-center gap-8 lg:gap-10 lg:grid-cols-4 py-10">
                     {blogCategory.blogs.map((blog: any, index: number) => {
                       if (index < 4) {
                         return (
