@@ -59,10 +59,15 @@ const Home = () => {
   );
 
   useEffect(() => {
+    // console.log(websiteContent);
+    // setHeroSection(websiteContent?.contents[0]);
+    // setFirstSection(websiteContent?.contents[1]);
+    // setSecondSection(websiteContent?.contents[2]);
+
     console.log(websiteContent);
-    setHeroSection(websiteContent?.contents[0]);
-    setFirstSection(websiteContent?.contents[1]);
-    setSecondSection(websiteContent?.contents[2]);
+    setHeroSection(null);
+    setFirstSection(null);
+    setSecondSection(null);
   }, [websiteContent]);
   return (
     <Layout title={"Healthy Food Made for You"} description={"Home Page"}>
