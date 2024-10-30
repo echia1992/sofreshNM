@@ -53,4 +53,14 @@ class BlogController extends Controller
     {
         return BlogResource::make($blog->load('blogCategory:id,title'));
     }
+
+    public function update(BlogFormRequest $request, Blog $blog) {
+        $blog->update($request->validated());
+        return response()->json([
+            "status" => true,
+            "message" => "Blog Article Updated"
+        ]);
+    }
+
+
 }
