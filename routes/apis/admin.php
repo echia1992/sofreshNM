@@ -116,11 +116,17 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::post('', 'createBlog')->name('create.blog');
             Route::get('', 'allBlogs')->name('all.blog');
             Route::get('{blog}', 'show');
+            Route::put('{blog}', 'update');
+
 
         });
 
         Route::post('blog-categories', [BlogController::class, 'createBlogCategory'])->name('create.blog.category');
         Route::get('blog-categories',   [BlogController::class, 'allBlogCategories'])->name('all.blog.category');
+        Route::get('blog-categories/{blogCategory}',   [BlogController::class, 'showBlogCategory']);
+        Route::put('blog-categories/{blogCategory}',   [BlogController::class, 'updateBlogCategory']);
+
+
 
 
 
