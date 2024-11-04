@@ -59,8 +59,7 @@ const Mission = () => {
               <span className="text-[#041D05]">Our</span> Vision
             </h2>
             <p className="text-[#041D05] font-[400] text-[16px] leading-[29px] mt-6">
-              Our vision is to be the prime destination for people to make
-              Clean, Safe & Healthy Food Choices in Africa.
+              To be the prime destination for Healthy Lifestyle in Africa.
             </p>
           </div>
         </div>
