@@ -9,7 +9,7 @@ const Values = () => {
             <span className="text-[#041D05]">Our</span> Values
           </h2>
           <p className="text-[#041D05] font-[400] text-[16px] leading-[25px] mt-6">
-            These six core values embody what we stand for, what drives us and
+            These five core values embody what we stand for, what drives us and
             our way of doing things the right way. They keep us focused and help
             us make decisions about every aspect of our business
           </p>
