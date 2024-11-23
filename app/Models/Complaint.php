@@ -9,15 +9,7 @@ class Complaint extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'phone_no',
-        'subject',
-        'meta',
-        'content',
-        'is_active'
-    ];
+    protected $guarded = ["id"];
 
     protected $casts = [
         'is_active' => 'boolean',
