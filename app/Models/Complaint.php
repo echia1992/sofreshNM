@@ -16,6 +16,7 @@ class Complaint extends Model
         'subject',
         'meta',
         'content',
+        'is_active'
     ];
 
     protected $casts = [

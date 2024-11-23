@@ -30,7 +30,7 @@ class ComplainFormRequest extends FormRequest
             'phone_no' => ['bail', 'required', 'numeric', 'digits:11'],
             'subject' => ['bail', 'required', Rule::in(["Complaint", "Inquiry", "Suggestion"])],
             'content' => ['bail', 'required', 'max:256'],
-            'is_active' => ['bail', 'boolean']
+            'is_active' => ['bail', 'nullable', 'boolean']
         ];
     }
 }
