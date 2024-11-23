@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AboutUsController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\ComplaintController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryPointController;
@@ -95,6 +96,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::apiResource('coupons', CouponController::class)->scoped(['coupon' => 'code']);
             Route::apiResource('abouts', AboutUsController::class);
             Route::apiResource('policies', PolicyController::class);
+            Route::apiResource("complaints", ComplaintController::class);
 
         });
 
