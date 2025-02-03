@@ -21,7 +21,7 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               </h2>
             ) : (
               <h2 className={styles.superComboArticleTitle}>
-                Discover Fresh Flavours
+                Celebrate This Valentine’s Day with Heartfelt, Healthy Gifts!
               </h2>
             )}
 
@@ -31,10 +31,10 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               </p>
             ) : (
               <p className={styles.superComboArticleText}>
-                Feeling like a full meal, grab-and-go snack or a refreshing
-                drink? We've got the freshest and healthiest flavours to keep
-                you going all day. Order a So Fresh meal now, the #1 convenient
-                way to get fresh, better-for-you food on demand.
+                Share the gift of love, health, and freshness with our curated
+                Valentine’s packages, perfect for your lover, partner, family,
+                friends, and colleagues. Add a personalized touch with LOVE
+                NOTES and FRESH FLOWERS for an unforgettable surprise!
               </p>
             )}
 
@@ -52,7 +52,8 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
 
             <div className={styles.btnContainer}>
               <Button
-                linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
+                // linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
+                linkHref="https://valentine.sofreshng.com/"
                 linkText="Order Now"
               />
               {/* <Button linkHref='/meal-plans' linkText='Order Now' /> */}

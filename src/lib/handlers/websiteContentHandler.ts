@@ -5,7 +5,7 @@ export const getWebsiteContent = async <T>() => {
     const { data }: { data: T } = await axiosClient.get(
       `/public/website-content`
     );
-    console.log(data, "== this is content");
+    // console.log(data, "== this is content");
     return data;
   } catch (error: any) {
     console.error({ error });
