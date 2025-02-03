@@ -64,7 +64,7 @@ const Home = () => {
     // setFirstSection(websiteContent?.contents[1]);
     // setSecondSection(websiteContent?.contents[2]);
 
-    console.log(websiteContent);
+    // console.log(websiteContent);
     setHeroSection(null);
     setFirstSection(null);
     setSecondSection(null);
