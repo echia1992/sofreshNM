@@ -1,8 +1,9 @@
 import Button from "../../../common/Button";
 import styles from "./SuperComboBanner.module.scss";
-import SuperComboMeal from "../../../../assests/images/HomePage/super-combo-meal-plan.png";
+// import SuperComboMeal from "../../../../assests/images/HomePage/super-combo-meal-plan.png";
 import { BannerProps } from "../HeroBanner";
 import { Oval } from "react-loader-spinner";
+import ValentineGift from "../../../../assests/images/HomePage/valentine-gift.jpeg";
 // import SuperComboMeal from '../../../../assests/images/HomePage/super-combo-meal-plan__.webp'
 
 const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
@@ -68,7 +69,7 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               src={
                 !isLoading && heroSection?.image_url
                   ? heroSection?.image_url
-                  : SuperComboMeal
+                  : ValentineGift
               }
               alt="Super Combo Meal Plans"
               loading="eager"
