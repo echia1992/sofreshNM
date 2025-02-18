@@ -3,7 +3,7 @@ import styles from "./SuperComboBanner.module.scss";
 // import SuperComboMeal from "../../../../assests/images/HomePage/super-combo-meal-plan.png";
 import { BannerProps } from "../HeroBanner";
 import { Oval } from "react-loader-spinner";
-import ValentineGift from "../../../../assests/images/HomePage/valentine-gift.jpeg";
+import TakeCharge from "../../../../assests/images/HomePage/sofresh-take-charge.webp";
 // import SuperComboMeal from '../../../../assests/images/HomePage/super-combo-meal-plan__.webp'
 
 const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
@@ -22,7 +22,7 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               </h2>
             ) : (
               <h2 className={styles.superComboArticleTitle}>
-                Celebrate This Valentine’s Day with Heartfelt, Healthy Gifts!
+                Take Charge of Your Health & Wellness with So Fresh Meal Plans!
               </h2>
             )}
 
@@ -32,15 +32,20 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               </p>
             ) : (
               <p className={styles.superComboArticleText}>
-                Share the gift of love, health, and freshness with our curated
-                Valentine’s packages, perfect for your lover, partner, family,
-                friends, and colleagues. Add a personalized touch with LOVE
-                NOTES and FRESH FLOWERS for an unforgettable surprise!
+                Transform your lifestyle with our expertly crafted meal and
+                detox plans, designed to nourish, energize, and support your
+                health goals. Whether you’re cleansing, boosting your energy, or
+                committing to healthier choices, we make it easy and enjoyable
+                to stay on track. <br />
+                For over 15 years, So Fresh has been a trusted partner in
+                healthy living.
               </p>
             )}
 
             <p className={styles.superComboArticleSubText}>
-              Order now for delivery or pickup
+              {/* Order now for delivery or pickup */}
+              Your health journey starts now — order your plan today and embrace a
+              healthier, happier you!
             </p>
             {/* <p className={styles.superComboArticleText}>
             Thrill your taste buds, while you nourish your body, with our
@@ -54,7 +59,7 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
             <div className={styles.btnContainer}>
               <Button
                 // linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
-                linkHref="https://valentine.sofreshng.com/"
+                linkHref="https://mealplan.sofreshng.com/"
                 linkText="Order Now"
               />
               {/* <Button linkHref='/meal-plans' linkText='Order Now' /> */}
@@ -69,7 +74,7 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               src={
                 !isLoading && heroSection?.image_url
                   ? heroSection?.image_url
-                  : ValentineGift
+                  : TakeCharge
               }
               alt="Super Combo Meal Plans"
               loading="eager"
