@@ -1,11 +1,11 @@
 {
   "files": {
     "main.css": "/static/css/main.73f8d6f2.css",
-    "main.js": "/static/js/main.e3b34f83.js",
+    "main.js": "/static/js/main.e8890021.js",
     "static/media/vision.svg": "/static/media/vision.d1fdd3f2c446cab9f6ee08d5d8070d14.svg",
     "static/media/mission.svg": "/static/media/mission.8b1b680e849e73781badf001cc7d809c.svg",
     "static/media/locator.svg": "/static/media/locator.d8c9916c353048ff7c28cdd60131e1bb.svg",
-    "static/media/valentine-gift.jpeg": "/static/media/valentine-gift.c10e39f6e5630c6497c1.jpeg",
+    "static/media/sofresh-take-charge.webp": "/static/media/sofresh-take-charge.e5ad7d35b4de36273637.webp",
     "static/media/Healthy-Food-Made-For-You.webp": "/static/media/Healthy-Food-Made-For-You.77deb8b4c55859a08aba.webp",
     "static/media/BannerOverlay.webp": "/static/media/BannerOverlay.c4e46471f1578f15d0b5.webp",
     "static/media/our-spaces.webp": "/static/media/our-spaces.9f240d86837e2937dc22.webp",
@@ -60,10 +60,10 @@
     "static/media/map.svg": "/static/media/map.7ae388e830645c8ae7af40ced673e337.svg",
     "static/media/email.svg": "/static/media/email.2ea121c56941108c0aa5b4a4289fae5e.svg",
     "main.73f8d6f2.css.map": "/static/css/main.73f8d6f2.css.map",
-    "main.e3b34f83.js.map": "/static/js/main.e3b34f83.js.map"
+    "main.e8890021.js.map": "/static/js/main.e8890021.js.map"
   },
   "entrypoints": [
     "static/css/main.73f8d6f2.css",
-    "static/js/main.e3b34f83.js"
+    "static/js/main.e8890021.js"
   ]
 }
