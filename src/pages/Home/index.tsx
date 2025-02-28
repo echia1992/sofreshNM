@@ -26,6 +26,7 @@ export interface SectionSchema {
   image_url: string;
   sub_text?: string;
   link?: string;
+  action_text?: string;
 }
 
 interface WebsiteContentSchema {
@@ -60,15 +61,15 @@ const Home = () => {
   );
 
   useEffect(() => {
-    console.log(websiteContent);
-    // setHeroSection(websiteContent?.contents[0]);
-    // setFirstSection(websiteContent?.contents[1]);
-    // setSecondSection(websiteContent?.contents[2]);
+    // console.log(websiteContent);
+    setHeroSection(websiteContent?.contents[0]);
+    setFirstSection(websiteContent?.contents[1]);
+    setSecondSection(websiteContent?.contents[2]);
 
     // console.log(websiteContent);
-    setHeroSection(null);
-    setFirstSection(null);
-    setSecondSection(null);
+    // setHeroSection(null);
+    // setFirstSection(null);
+    // setSecondSection(null);
   }, [websiteContent]);
   return (
     <Layout title={"Healthy Food Made for You"} description={"Home Page"}>

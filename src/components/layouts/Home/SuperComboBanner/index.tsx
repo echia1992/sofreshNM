@@ -39,12 +39,19 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               </p>
             )}
 
-            <p className={styles.superComboArticleSubText}>
-              {/* Order now for delivery or pickup */}
-              <strong>REFRESH YOUR FAST</strong> with our exclusive offers:
-              packed with fresh, natural goodness to fuel your body and uplift
-              your soul.
-            </p>
+            {heroSection?.action_text ? (
+              <p className={styles.superComboArticleSubText}>
+                {heroSection?.action_text}
+              </p>
+            ) : (
+              <p className={styles.superComboArticleSubText}>
+                {/* Order now for delivery or pickup */}
+                <strong>REFRESH YOUR FAST</strong> with our exclusive offers:
+                packed with fresh, natural goodness to fuel your body and uplift
+                your soul.
+              </p>
+            )}
+
             {/* <p className={styles.superComboArticleText}>
             Thrill your taste buds, while you nourish your body, with our
             incredibly delicious SUPER COMBO OFFERS! Relish the best of fresh,
