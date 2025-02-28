@@ -61,7 +61,7 @@ const Home = () => {
   );
 
   useEffect(() => {
-    console.log(websiteContent);
+    // console.log(websiteContent);
     setHeroSection(websiteContent?.contents[0]);
     setFirstSection(websiteContent?.contents[1]);
     setSecondSection(websiteContent?.contents[2]);
