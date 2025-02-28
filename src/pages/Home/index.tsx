@@ -25,6 +25,7 @@ export interface SectionSchema {
   second_text?: string;
   image_url: string;
   sub_text?: string;
+  link?: string;
 }
 
 interface WebsiteContentSchema {
@@ -59,7 +60,7 @@ const Home = () => {
   );
 
   useEffect(() => {
-    // console.log(websiteContent);
+    console.log(websiteContent);
     // setHeroSection(websiteContent?.contents[0]);
     // setFirstSection(websiteContent?.contents[1]);
     // setSecondSection(websiteContent?.contents[2]);

@@ -22,7 +22,7 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               </h2>
             ) : (
               <h2 className={styles.superComboArticleTitle}>
-                Take Charge of Your Health & Wellness with So Fresh Meal Plans!
+                Fresh Beginnings, Fresh Blessings This Ramadan!
               </h2>
             )}
 
@@ -32,20 +32,18 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
               </p>
             ) : (
               <p className={styles.superComboArticleText}>
-                Transform your lifestyle with our expertly crafted meal and
-                detox plans, designed to nourish, energize, and support your
-                health goals. Whether you’re cleansing, boosting your energy, or
-                committing to healthier choices, we make it easy and enjoyable
-                to stay on track. <br />
-                For over 15 years, So Fresh has been a trusted partner in
-                healthy living.
+                Embrace the spirit of Ramadan with nourishing meals that keep
+                you refreshed and energized throughout your fast. Our Ramadan
+                Specials are thoughtfully crafted to support your well-being,
+                making every day wholesome and satisfying.
               </p>
             )}
 
             <p className={styles.superComboArticleSubText}>
               {/* Order now for delivery or pickup */}
-              Your health journey starts now — order your plan today and embrace a
-              healthier, happier you!
+              <strong>REFRESH YOUR FAST</strong> with our exclusive offers:
+              packed with fresh, natural goodness to fuel your body and uplift
+              your soul.
             </p>
             {/* <p className={styles.superComboArticleText}>
             Thrill your taste buds, while you nourish your body, with our
@@ -59,7 +57,11 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
             <div className={styles.btnContainer}>
               <Button
                 // linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
-                linkHref="https://mealplan.sofreshng.com/"
+                linkHref={
+                  heroSection?.link
+                    ? heroSection?.link
+                    : "https://ramadan.sofreshng.com/"
+                }
                 linkText="Order Now"
               />
               {/* <Button linkHref='/meal-plans' linkText='Order Now' /> */}
