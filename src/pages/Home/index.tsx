@@ -17,6 +17,7 @@ import styles from "./Home.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import { getWebsiteContent } from "../../lib/handlers/websiteContentHandler";
 import { useEffect, useState } from "react";
+import NewSuperComboBanner from "../../components/layouts/Home/NewSuperComboBanner";
 
 export interface SectionSchema {
   section: string;
@@ -46,6 +47,10 @@ const Home = () => {
   const [secondSection, setSecondSection] = useState<
     SectionSchema | null | undefined
   >(null);
+
+  const [newSecondSection, setNewSecondSection] = useState<
+    SectionSchema | null | undefined
+  >(null);
   // const isStoreVailable = localStorage.getItem('soFreshStore')
 
   // const [isSelectStoreModalOpen, setIsSelectStoreModalOpen] = useState(
@@ -66,6 +71,10 @@ const Home = () => {
     setFirstSection(websiteContent?.contents[1]);
     setSecondSection(websiteContent?.contents[2]);
 
+    if (websiteContent && websiteContent?.contents.length > 3) {
+      setNewSecondSection(websiteContent.contents[3]);
+    }
+
     // console.log(websiteContent);
     // setHeroSection(null);
     // setFirstSection(null);
@@ -79,6 +88,9 @@ const Home = () => {
         <SuperComboBanner heroSection={firstSection} isLoading={isLoading} />
         {/* <CustomersFavourite /> */}
         <HomeBlogCards />
+        {newSecondSection && (
+          <NewSuperComboBanner heroSection={firstSection} isLoading={isLoading} />
+        )}
         <HomeAboutSection heroSection={secondSection} isLoading={isLoading} />
         <HomeSubscription />
 
