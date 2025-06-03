@@ -88,8 +88,11 @@ const Home = () => {
         <SuperComboBanner heroSection={firstSection} isLoading={isLoading} />
         {/* <CustomersFavourite /> */}
         <HomeBlogCards />
-        {newSecondSection && (
-          <NewSuperComboBanner heroSection={firstSection} isLoading={isLoading} />
+        {newSecondSection && newSecondSection.text && (
+          <NewSuperComboBanner
+            heroSection={newSecondSection}
+            isLoading={isLoading}
+          />
         )}
         <HomeAboutSection heroSection={secondSection} isLoading={isLoading} />
         <HomeSubscription />
