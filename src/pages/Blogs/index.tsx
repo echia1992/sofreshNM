@@ -1,5 +1,4 @@
 import Layout from "../../components/layouts/Layout";
-// import Button from "../../components/common/Button";
 import { getCategoriesWithBlogs } from "../../lib/handlers/blogs";
 import { useQuery } from "@tanstack/react-query";
 import { Oval } from "react-loader-spinner";
