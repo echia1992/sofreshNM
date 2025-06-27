@@ -46,7 +46,7 @@ const SingleBlog = () => {
           ) : blogData ? (
             <section key={blogData.title}>
               <figure className="w-full flex flex-col items-center justify-center rounded-lg">
-                <div className="w-full max-h-[400px] flex object-cover overflow-hidden rounded-lg">
+                <div className="w-full max-w-[986px] max-h-[478px] flex object-cover overflow-hidden rounded-lg">
                   <img
                     className="w-full rounded-lg"
                     src={blogData.images[0]}
@@ -54,7 +54,7 @@ const SingleBlog = () => {
                   />
                 </div>
 
-                <figcaption className="w-full flex items-center justify-between py-4">
+                <figcaption className="w-full max-w-[986px] flex items-center justify-between py-4">
                   <span className="w-fit bg-[#F4E4D7] text-[#A17759] text-xs font-semibold leading-[1.4] rounded-[4px] px-[10px] py-[5px]">
                     {blogData.category
                       ? blogData.category.title

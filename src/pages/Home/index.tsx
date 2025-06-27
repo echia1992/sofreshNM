@@ -27,7 +27,9 @@ export interface SectionSchema {
   image_url: string;
   sub_text?: string;
   link?: string;
+  link_text?: string;
   action_text?: string;
+  is_active?: boolean;
 }
 
 interface WebsiteContentSchema {
@@ -85,16 +87,23 @@ const Home = () => {
       <main className={styles.home}>
         <HeroBanner heroSection={heroSection} isLoading={isLoading} />
         <HomeCarousel />
-        <SuperComboBanner heroSection={firstSection} isLoading={isLoading} />
+        {firstSection && firstSection.is_active && (
+          <SuperComboBanner heroSection={firstSection} isLoading={isLoading} />
+        )}
+
         {/* <CustomersFavourite /> */}
         <HomeBlogCards />
-        {newSecondSection && newSecondSection.text && (
+        {newSecondSection && newSecondSection.is_active && (
           <NewSuperComboBanner
             heroSection={newSecondSection}
             isLoading={isLoading}
           />
         )}
-        <HomeAboutSection heroSection={secondSection} isLoading={isLoading} />
+
+        {secondSection && secondSection.is_active && (
+          <HomeAboutSection heroSection={secondSection} isLoading={isLoading} />
+        )}
+
         <HomeSubscription />
 
         {/* {isSelectStoreModalOpen && (

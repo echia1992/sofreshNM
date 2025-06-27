@@ -136,6 +136,7 @@ const HeroBanner = ({ heroSection, isLoading }: BannerProps) => {
 
             <div className="w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
               <Button
+                target={true}
                 linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
                 linkText="Chowdeck"
                 greenBtn
@@ -143,12 +144,14 @@ const HeroBanner = ({ heroSection, isLoading }: BannerProps) => {
               />
 
               <Button
+                target={true}
                 linkHref="https://glovo.go.link/open?link_type=store&brand_id=8453&adjust_t=vj6hcng&adjust_campaign=Web_To_App&adjust_adgroup=Referral_Acquisition_PartnerWeb_All_PartnersVisibility_Eng_Pm01_NG_AllCities_LocalBudget_09072024&adjust_deeplink=glovoapp%3A%2F%2Fopen%3Flink_type%3Dstore%26brand_id%3D8453&adjust_fallback=https%3A%2F%2Fglovoapp.com%2F%3Futm_source%3DWeb_to_app_banner%26utm_medium%3DWeb_To_App%26utm_campaign%3DReferral_Acquisition_PartnerWeb_All_PartnersVisibility_Eng_Pm01_NG_AllCities_LocalBudget_09072024&adj_redirect_macos=https%3A%2F%2Fglovoapp.com%2F%3Futm_source%3DWeb_to_app_banner%26utm_medium%3DWeb_To_App%26utm_campaign%3DReferral_Acquisition_PartnerWeb_All_PartnersVisibility_Eng_Pm01_NG_AllCities_LocalBudget_09072024"
                 linkText="Glovo"
                 full
               />
 
               <Button
+                target={true}
                 linkHref="https://wa.link/4y9ebv"
                 linkText="Pick Up"
                 brownBtn

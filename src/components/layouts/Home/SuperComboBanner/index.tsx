@@ -64,12 +64,15 @@ const SuperComboBanner = ({ heroSection, isLoading }: BannerProps) => {
             <div className={styles.btnContainer}>
               <Button
                 // linkHref="https://chowdeck.com/store/tag/so-fresh?page=tags"
+                target={true}
                 linkHref={
                   heroSection?.link
                     ? heroSection?.link
                     : "https://ramadan.sofreshng.com/"
                 }
-                linkText="Order Now"
+                linkText={
+                  heroSection?.link_text ? heroSection.link_text : "Order Now"
+                }
               />
               {/* <Button linkHref='/meal-plans' linkText='Order Now' /> */}
             </div>
