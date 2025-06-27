@@ -47,7 +47,12 @@ const HomeAboutSection = ({ heroSection, isLoading }: BannerProps) => {
                 </p>
               )}
 
-              <Button linkHref="/about" linkText="Read More" lightBtn />
+              <Button
+                target={true}
+                linkHref="/about"
+                linkText="Read More"
+                lightBtn
+              />
             </div>
           </article>
 
